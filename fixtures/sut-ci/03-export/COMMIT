@@ -1,0 +1,7 @@
+author: Tally Dev <dev@tally.invalid>
+date: 2025-04-02T11:05:00-04:00
+
+Export counts as TOML
+
+The writer is optional, so tally itself still has no dependencies.
+CI installs it for the export test.

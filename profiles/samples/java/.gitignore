@@ -1,0 +1,6 @@
+# Build and tool output from check.sh.
+sut/target/
+sut/build/
+sut/.gradle/
+# Written by devbox's gradle plugin on every start.
+gradle.properties

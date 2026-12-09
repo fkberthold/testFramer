@@ -1,0 +1,3 @@
+xfail: harness/unit/test_tz_offset.py:16 test_new_york_default_offset_is_local_minus_five: strict expected failure, pins a real bug
+backed: harness/unit/test_tz_offset.py:16 test_new_york_default_offset_is_local_minus_five: pick intent-char-1 (local) names -5
+ok: 1 new tests carry provenance and an assertion

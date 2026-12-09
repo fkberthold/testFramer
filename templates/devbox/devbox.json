@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.2/.schema/devbox.schema.json",
+  "packages": [
+    "jq@latest",
+    "ripgrep@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "[ -z \"${FRAMER_SUT_PYTHONPATH:-}\" ] || export PYTHONPATH=\"${PYTHONPATH:+$PYTHONPATH:}$FRAMER_SUT_PYTHONPATH\""
+    ],
+    "scripts": {}
+  }
+}

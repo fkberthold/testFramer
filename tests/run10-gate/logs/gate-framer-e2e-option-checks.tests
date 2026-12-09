@@ -1,0 +1,2 @@
+backed: harness/e2e/test_option_checks.py:21 test_option_rule_stops_with_message: doc-5 names 2, doc-6 names 2 (parser.error at sut/Whatsapp_Chat_Exporter/__main__.py:328), doc-7 names 2 (parser.error at sut/Whatsapp_Chat_Exporter/__main__.py:380), doc-8 names 2, doc-9 names 2 (parser.error at sut/Whatsapp_Chat_Exporter/__main__.py:342), doc-14 names 2 (parser.error at sut/Whatsapp_Chat_Exporter/__main__.py:323)
+ok: 1 new tests carry provenance and an assertion

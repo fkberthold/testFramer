@@ -1,0 +1,2 @@
+dup-check: main's footprint from 8 of 9 tests on main
+ok: harness/e2e/test_device_type.py::test_two_device_types_are_refused adds 10 lines, 5 branches and 0 kills over main

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-e2e-date-cutoff",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "test"
+    ],
+    "description": "Proves --date rejects dates before 2002-01-01 UTC and accepts later ones. Frank picked code on intent-doc-2, so the test holds the code's 2002 cutoff, not the 2009 the message implies. It covers the top hotspot, __main__.py (churn 71).\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/__main__.py, pick intent-doc-2\nOracle: doc-2\nKind: spec\nFiles: harness/e2e/test_date_cutoff.py\nProof: in this tree's sut/, change 1009843200 at __main__.py:415 to 1230768000 (2009-01-01), watch the 2005 case fail, then revert",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-date-cutoff harness/run e2e\nResult: 5 passed, 0 failed, 1s. Log .framer/logs/framer-e2e-date-cutoff-green.2.log\nBreak: sut/Whatsapp_Chat_Exporter/__main__.py:415 1009843200 to 1230768000, both after-2002 cases failed \"assert 2 != 2\", reverted. Log .framer/logs/framer-e2e-date-cutoff-red.log:54\nBrief: .framer/briefs/framer-e2e-date-cutoff.md, check-brief ok\nProvenance: 2 new tests (3 cases), provenance.py ok\nLines: 32, budget 120\nVerify: n/a\nFindings: the cutoff compares local-time timestamps, so its exact edge shifts with TZ. Tests stay a day clear of it.\nProposed: none"
+  }
+]

@@ -1,0 +1,9 @@
+// Adds JaCoCo to every Java project in a Gradle build, without editing it.
+// usage: gradle test jacocoTestReport --init-script <this file>
+allprojects {
+    plugins.withId("java") {
+        apply plugin: "jacoco"
+        jacoco { toolVersion = "0.8.16" }
+        tasks.named("jacocoTestReport") { reports { csv.required = true } }
+    }
+}

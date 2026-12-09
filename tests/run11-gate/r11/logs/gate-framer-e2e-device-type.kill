@@ -1,0 +1,2 @@
+kill-check: framer-e2e-device-type is not a survivor bead, nothing to check
+kill-check: ran 70 of 530 mutants on bead/framer-e2e-device-type's new tests, 530 of them live on their lines. kills: 70 of 530 mutants run, 151s, budget 150s. 0 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-e2e-device-type/kills/

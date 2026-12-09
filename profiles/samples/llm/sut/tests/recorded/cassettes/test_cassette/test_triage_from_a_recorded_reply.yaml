@@ -1,0 +1,64 @@
+interactions:
+- request:
+    body: '{"max_tokens":256,"messages":[{"role":"user","content":"Classify this support
+      message. Reply with JSON only, like {\"category\": \"billing\", \"urgency\":
+      \"low\"}. category is one of billing, bug, account, other. urgency is low or
+      high.\n\nMessage: I was charged twice!"}],"model":"claude-opus-5-5"}'
+    headers:
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      anthropic-version:
+      - '2026-10-21'
+      connection:
+      - keep-alive
+      content-length:
+      - '300'
+      content-type:
+      - application/json
+      host:
+      - 127.0.0.1:8765
+      user-agent:
+      - Anthropic/Python 2.14.0
+      x-stainless-arch:
+      - x64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - Linux
+      x-stainless-package-version:
+      - 2.14.0
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.13.15
+      x-stainless-timeout:
+      - '600'
+    method: POST
+    uri: http://127.0.0.1:8765/v1/messages
+  response:
+    body:
+      string: '{"id": "msg_fake_1", "type": "message", "role": "assistant", "model":
+        "fake", "content": [{"type": "text", "text": "{\"category\": \"billing\",
+        \"urgency\": \"high\"}"}], "stop_reason": "end_turn", "stop_sequence": null,
+        "usage": {"input_tokens": 10, "output_tokens": 10}}'
+    headers:
+      content-length:
+      - '272'
+      content-type:
+      - application/json
+      date:
+      - Thu, 26 Nov 2026 10:08:20 GMT
+      server:
+      - BaseHTTP/0.6 Python/3.13.15
+    status:
+      code: 200
+      message: OK
+version: 1

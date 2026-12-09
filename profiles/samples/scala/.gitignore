@@ -1,0 +1,8 @@
+# Build and tool output from check.sh.
+sut/target/
+sut/project/target/
+sut/project/project/
+sut/.bsp/
+sut/out/
+sut/.bloop/
+sut/.metals/

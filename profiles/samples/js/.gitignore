@@ -1,0 +1,9 @@
+# Installed packages and tool output from check.sh.
+.devbox/
+sut/node_modules/
+sut/coverage/
+sut/reports/
+sut/results.xml
+sut/test-results/
+sut/playwright-report/
+sut/.stryker-tmp/

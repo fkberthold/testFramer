@@ -1,0 +1,4 @@
+# Logs from check.sh.
+*.log
+.venv/
+sut/__pycache__/

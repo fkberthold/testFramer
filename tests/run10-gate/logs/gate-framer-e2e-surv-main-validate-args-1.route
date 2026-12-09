@@ -1,0 +1,4 @@
+stop: characterization test in a high-risk area: harness/e2e/test_survivor_main_validate_args_1.py:7 test_one_device_passes_device_checks (Whatsapp_Chat_Exporter/__main__.py is a risk module)
+stop: characterization test in a high-risk area: harness/e2e/test_survivor_main_validate_args_1.py:21 test_import_alone_passes_device_checks (Whatsapp_Chat_Exporter/__main__.py is a risk module)
+stop: characterization test in a high-risk area: harness/e2e/test_survivor_main_validate_args_1.py:35 test_three_of_four_devices_is_not_the_one_device_error (Whatsapp_Chat_Exporter/__main__.py is a risk module)
+route: live

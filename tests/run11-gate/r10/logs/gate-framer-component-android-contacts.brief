@@ -1,0 +1,13 @@
+--- key lines
+harness/component/test_android_contacts.py:34:     assert result is False
+harness/component/test_android_contacts.py:35:     assert len(data) == 0
+harness/component/test_android_contacts.py:36:     hits = [r for r in caplog.records if "consider using --enrich-from-vcards" in r.getMessage()]
+harness/component/test_android_contacts.py:37:     assert len(hits) == 1
+harness/component/test_android_contacts.py:38:     assert hits[0].levelno == logging.WARNING
+harness/component/test_android_contacts.py:56:     assert result is True
+harness/component/test_android_contacts.py:57:     alice, bob = rows
+harness/component/test_android_contacts.py:58:     assert data.get_chat(alice[0]).name == alice[1]
+harness/component/test_android_contacts.py:59:     assert data.get_chat(bob[0]).name == bob[2]
+harness/component/test_android_contacts.py:60:     assert not [r for r in caplog.records if r.levelno >= logging.WARNING]
+lines: 60, budget 120
+ok: brief matches the red run

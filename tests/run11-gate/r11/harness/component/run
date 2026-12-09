@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# component layer
+# Tool: pytest 9 from $FRAMER_ROOT/.venv, where the SUT is installed
+# Tests go in: harness/component/
+# File names: test_*.py (copy test_pattern.py)
+# Run one file: FRAMER_BEAD=x harness/run component, or from the tree root: $FRAMER_ROOT/.venv/bin/pytest -c harness/component/pytest.ini harness/component/test_x.py
+# Setup comes from: pytest tmp_path for files, import Whatsapp_Chat_Exporter in process
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="<entry id> real bug: ...")
+set -euo pipefail
+cd "$HARNESS_TREE"
+set +e
+"$FRAMER_ROOT/.venv/bin/python" -m pytest -q -p no:cacheprovider -c "$HARNESS_DIR/$HARNESS_LAYER/pytest.ini" \
+  --rootdir "$HARNESS_DIR/$HARNESS_LAYER" --junitxml "$HARNESS_JUNIT" "$HARNESS_DIR/$HARNESS_LAYER"
+rc=$?
+set -e
+# pytest exits 5 when it collects no tests. A layer with no tests passes.
+[ "$rc" -eq 5 ] && exit 0
+exit "$rc"

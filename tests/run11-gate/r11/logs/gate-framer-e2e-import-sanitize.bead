@@ -1,0 +1,133 @@
+[
+  {
+    "id": "framer-e2e-import-sanitize",
+    "title": "E2E: --import keeps only safe HTML from legacy JSON",
+    "description": "Runs wtsexporter --import on a JSON export holding <script>, <a href> and <br>, and proves the HTML keeps only the link and the break. The cut left it out because the database path's escaping test covers the same fix.\n\nDriver: doc-9\nOracle: doc-9\nKind: spec\nFiles: harness/e2e/test_import_sanitize.py\nProof: skip the sanitizer for imported data in the worktree's sut/, see the <script> assertion fail, revert\nReserve: rank 2, estimate 12 min",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-import-sanitize harness/run e2e\nResult: 3 passed, 0 failed, 2s. Log .framer/logs/framer-e2e-import-sanitize-green.4.log\nBreak: sut/Whatsapp_Chat_Exporter/data_model.py:390 skipped the bleach clean, test_import_keeps_only_link_and_break failed \"assert '<script>alert(1)</script>' not in\", reverted. Log .framer/logs/framer-e2e-import-sanitize-red.2.log:45\nBrief: .framer/briefs/framer-e2e-import-sanitize.md, check-brief ok\nProvenance: 1 new test, provenance.py ok (unclear: doc-9 names no literal value)\nLines: 27, budget per run.env\nVerify: n/a\nFindings: the import sanitizer only reaches the HTML for messages marked safe and meta. A plain imported message goes through sanitize_except, which drops the link too. bleach keeps the script's inner text \"alert(1)\" as plain text.\nProposed: none",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "t",
+    "owner": "t",
+    "created_at": "2026-12-06T20:08:10Z",
+    "created_by": "t",
+    "updated_at": "2026-12-06T20:38:55Z",
+    "started_at": "2026-12-06T20:36:19Z",
+    "lease_expires_at": "2026-12-06T20:41:19Z",
+    "heartbeat_at": "2026-12-06T20:36:19Z",
+    "metadata": {
+      "claimed_minute": 32
+    },
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "pulled",
+      "test"
+    ],
+    "dependencies": [
+      {
+        "id": "framer-run",
+        "title": "Run: wtsexporter Android export harness",
+        "description": "Builds a pytest harness for the wtsexporter CLI. The cut is e2e plus component and unit tests on the Android path, from a test-built msgstore.db. iOS and backup decryption are skipped.",
+        "notes": "cut: e2e+android [frank]\nstrategy: risk [default]\nintent-doc-1: doc [frank]\nintent-doc-2: code [frank]\nintent-doc-3: code [frank]\nintent-char-1: local [frank]\nintent-char-2: char [default]\ncoverage: pytest-cov+subprocess [default]\ncleanup: tmp_path-per-test [default]\nisolation: shared [default]\ntool-property: hypothesis [default]\nstandup: none, the SUT is already installed in .venv by pip install -e \".[all]\" [claude]\ndictation: no dict entries yet, so no framer-e2e bead. The Android export test runs on char-2 until Frank dictates or answers intent-char-2 [claude]\ngaps: the mutation run finished, 681 of 6125 killed. gaps.tsv lists 20 no-tests rows, all in android_handler.py. The contacts warning test cites lines 41 and 44. The export test covers lines 86 to 91 without citing them. Survivors in __main__.py (482) are left to the survivor refill [claude]",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "epic",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:08:10Z",
+        "dependency_type": "parent-child"
+      },
+      {
+        "id": "framer-cap-e2e-runner",
+        "title": "Capability: e2e layer runner",
+        "description": "Runs the e2e layer with pytest from the repo .venv, where the SUT is installed, and gives its test beads one shape to copy. Each test bead copies the pattern, so Frank reads every test in the layer the same way.\n\nProvides: harness/e2e/run, harness/e2e/test_pattern.py (copy this): one test that calls run_cli and asserts exit code and stderr\nFiles: harness/e2e/run, harness/e2e/pytest.ini, harness/e2e/test_pattern.py\nVerify: harness/e2e/run exits 0 with no test files, as harness/README.md requires of a layer with no tests",
+        "notes": "[claude] needs capability: framer-cap-invoke (run_cli). Provides says test_pattern.py calls run_cli, which framer-cap-invoke provides, but that bead is not in DEPENDS ON and has not merged. A draft with a private run_cli sits committed in the worktree. Once invoke merges, add the dependency and the pattern will import from invoke instead. Runner and empty-layer Verify already pass (.framer/logs/framer-cap-e2e-runner-verify.log).\n[claude] invoke merged at 61d21ef. Switch the pattern to: from invoke import run_cli\n[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-e2e-runner harness/run e2e\nResult: 1 passed, 0 failed, 1s. Log .framer/logs/framer-cap-e2e-runner-green.3.log, full suite .framer/logs/framer-cap-e2e-runner-green.4.log\nBreak: sut/Whatsapp_Chat_Exporter/__main__.py:381 \"Enter a phone number\" to \"Enter a number\", test_include_with_letters_is_refused failed \"Enter a number in the chat filter.\", reverted. Log .framer/logs/framer-cap-e2e-runner-red.2.log:39\nBrief: .framer/briefs/framer-cap-e2e-runner.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 41, budget 120\nVerify: harness/e2e/run exits 0 with no test files, .framer/logs/framer-cap-e2e-runner-verify.log\nFindings: pattern now imports run_cli from harness/support/invoke, private copy removed. Host hit \"Too many open files in system\" once during check-brief, rerun was clean.\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:25:28Z",
+        "started_at": "2026-12-06T20:16:35Z",
+        "closed_at": "2026-12-06T20:25:28Z",
+        "close_reason": "merged 4b5e074, harness/run exit 0, log .framer/logs/framer-cap-e2e-runner-gate.log",
+        "metadata": {
+          "read_depth": "full",
+          "read_lines": 41,
+          "read_seconds": 103,
+          "merged_minute": 21,
+          "claimed_minute": 12
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      },
+      {
+        "id": "framer-cap-invoke",
+        "title": "Capability: wtsexporter invoke runner",
+        "description": "Runs the installed wtsexporter CLI in a fresh temp dir per call and hands back what came out. Every e2e test calls the CLI only through it, so argument, env and coverage handling live in one place.\n\nProvides: run_cli(args, cwd=tmp_path, env=None) -> Result(exit_code, stdout, stderr, files), files maps each path written under cwd to its bytes. Always passes --no-banner, copies os.environ so the coverage subprocess patch follows the child, and sets TZ=UTC unless the caller overrides it\nFiles: harness/support/invoke/\nVerify: run_cli([]) returns exit 2 with \"You must define the device type\" in stderr, the same as sut/tests/test_exporter.py::test_sanity_check",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-invoke harness/run\nResult: 0 passed, 0 failed, 0s, no layers yet. Log .framer/logs/framer-cap-invoke-green.log\nBreak: harness/support/invoke/__init__.py:28 passed --banner-off for --no-banner, a temporary harness/e2e/run probe failed \"AssertionError: verify failed: no device type message\", reverted. Log .framer/logs/framer-cap-invoke-red.log:35\nBrief: .framer/briefs/framer-cap-invoke.md, check-brief ok\nProvenance: 0 new tests, provenance.py ok\nLines: 42, budget 120\nVerify: run_cli([], tmp) under test.env and the tree's PYTHONPATH printed exit 2 and \"wtsexporter: error: You must define the device type.\" Log .framer/logs/framer-cap-invoke-verify.log:2\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:18:37Z",
+        "started_at": "2026-12-06T20:16:36Z",
+        "closed_at": "2026-12-06T20:18:37Z",
+        "close_reason": "merged 61d21ef, harness/run exit 0, log .framer/logs/framer-cap-invoke-gate.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 42,
+          "read_seconds": 0,
+          "merged_minute": 14,
+          "claimed_minute": 12
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      },
+      {
+        "id": "framer-cap-entry",
+        "title": "Capability: harness entry point",
+        "description": "Copies the harness template into harness/ so harness/run finds and runs every layer. Every other bead builds on it.\n\nProvides: harness/run [layer ...], exit 0 only when all pass\nFiles: harness/run, harness/README.md, harness/.gitignore\nVerify: harness/run --list exits 0",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-entry harness/run\nResult: 0 layers, exit 0, --list exit 0. Log .framer/logs/framer-cap-entry-green.2.log\nBreak: added harness/unit/run holding exit 1, layer unit failed \"harness: FAIL, 1 of 1 layers failed: unit\", reverted. Log .framer/logs/framer-cap-entry-red.log\nBrief: .framer/briefs/framer-cap-entry.md, check-brief ok\nProvenance: 0 new tests, provenance.py ok\nLines: 533, budget 120. Over because the bead copies the whole template unchanged.\nVerify: harness/run --list exited 0. Log .framer/logs/framer-cap-entry-green.log\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:13:39Z",
+        "started_at": "2026-12-06T20:11:39Z",
+        "closed_at": "2026-12-06T20:13:39Z",
+        "close_reason": "merged 5f2a653, harness/run exit 0, log .framer/logs/framer-cap-entry-gate.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 533,
+          "read_seconds": 0,
+          "merged_minute": 9,
+          "claimed_minute": 7
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      }
+    ],
+    "parent": "framer-run",
+    "dependent_count": 0,
+    "dependency_count": 4,
+    "comment_count": 0,
+    "revision": "-1982115127952473634"
+  }
+]

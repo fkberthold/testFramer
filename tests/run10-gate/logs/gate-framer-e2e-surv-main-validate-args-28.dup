@@ -1,0 +1,2 @@
+dup-check: main's footprint from 22 of 22 tests on main
+ok: harness/e2e/test_survivor_main_validate_args_28.py::test_import_with_one_conflicting_flag_is_refused adds 1 lines, 1 branches and 3 kills over main

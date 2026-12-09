@@ -1,0 +1,7 @@
+author: Rangeset Dev <dev@rangeset.invalid>
+date: 2025-05-22T09:47:00-04:00
+
+Normalize in one pass
+
+The reduce built a new array for every range, so a year of calendar slots
+took seconds to normalize. It now sorts one copy and merges in place.

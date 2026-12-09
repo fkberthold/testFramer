@@ -1,0 +1,5 @@
+kill-check: 2 more survivors die under bead/framer-e2e-surv-main-validate-args-1
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_1 by test_survivor_main_validate_args_1::test_import_alone_passes_device_checks
+survived Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_2: no test failed with it applied, see .framer/logs/kill/framer-e2e-surv-main-validate-args-1.log
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_3 by test_survivor_main_validate_args_1::test_one_device_passes_device_checks[android]
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8 by test_survivor_main_validate_args_1::test_one_device_passes_device_checks[android]

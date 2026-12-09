@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-component-android-contacts",
+    "labels": [
+      "awaiting-read",
+      "layer:component",
+      "test"
+    ],
+    "description": "Proves android_handler.contacts warns about --enrich-from-vcards when wa.db has no profiles, and loads names when it has some. Android parsing is risk area 1, and android_handler is at 9% line coverage.\n\nDriver: hole sut/Whatsapp_Chat_Exporter/android_handler.py:33-48, doc-10\nOracle: doc-10\nKind: spec\nFiles: harness/component/test_android_contacts.py\nTarget: sut/Whatsapp_Chat_Exporter/android_handler.py:41, sut/Whatsapp_Chat_Exporter/android_handler.py:44\nProof: delete the logging.warning call at android_handler.py:43 in this tree's sut/, watch the caplog assertion fail, then revert",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-component-android-contacts harness/run component\nResult: 3 passed, 0 failed, 0s. Whole suite 5 passed. Log .framer/logs/framer-component-android-contacts-green.3.log\nBreak: deleted the logging.warning call at sut/Whatsapp_Chat_Exporter/android_handler.py:43, test_empty_wa_db_warns_enrich_from_vcards failed \"assert 0 == 1\", reverted. Log .framer/logs/framer-component-android-contacts-red.2.log:50\nBrief: .framer/briefs/framer-component-android-contacts.md, check-brief ok\nProvenance: 2 new tests, provenance.py ok (both noted unclear, assertions use a message fragment and booleans)\nLines: 60, budget 120\nVerify: n/a\nFindings: none\nProposed: none"
+  }
+]

@@ -1,0 +1,9 @@
+--- key lines
+harness/e2e/test_survivor_main_validate_args_1.py:16:     assert r.code == 2, r.stderr
+harness/e2e/test_survivor_main_validate_args_1.py:17:     assert "You must either specify a JSON output file" in r.stderr
+harness/e2e/test_survivor_main_validate_args_1.py:18:     assert not any(e in r.stderr for e in DEVICE_ERRORS)
+harness/e2e/test_survivor_main_validate_args_1.py:30:     assert r.code == 2, r.stderr
+harness/e2e/test_survivor_main_validate_args_1.py:31:     assert "JSON file not found." in r.stderr
+harness/e2e/test_survivor_main_validate_args_1.py:32:     assert not any(e in r.stderr for e in DEVICE_ERRORS)
+lines: 32, budget 120
+ok: brief matches the red run

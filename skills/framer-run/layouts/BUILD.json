@@ -1,0 +1,65 @@
+{
+ "doc": "BUILD",
+ "title": "Build: {run.sut_name} harness",
+ "pending": "_Not written yet. The docs agent adds this after the next merge._",
+ "sections": [
+  {"name": "", "blocks": [
+   {"text": "The build is where agents wrote the new tests, one task (a bead) at a time. Each merged once its checks passed. In each table, Confirm links the file behind a row, and a dotted word shows its meaning on hover. Every term is also in Terms at the end.", "lead": true},
+   {"table": "build_glance"},
+   {"slot": "one-line", "about": "context", "prefix": "**Why it matters:** ", "ask": "one or two sentences: what the build has proved so far and what's next"},
+   {"table": "slow_line"}]},
+  {"name": "Bead graph", "blocks": [
+   {"text": "Every planned task, and which waits on which.", "lead": true},
+   {"table": "bead_graph"}]},
+  {"name": "Harness layers", "blocks": [
+   {"text": "The new tests, grouped by how they reach the project's code.", "lead": true},
+   {"slot": "lead", "about": "context", "ask": "one sentence: one command runs every layer, and how tests reach the SUT in each"},
+   {"table": "build_layers_mermaid"},
+   {"table": "build_layers"}]},
+  {"name": "Beads", "blocks": [
+   {"text": "Every task, what it proves and how far it got.", "lead": true},
+   {"table": "beads_lead"},
+   {"table": "beads"}]},
+  {"name": "Read queue", "blocks": [
+   {"text": "Tasks that merged on their checks alone and wait for the user to read them.", "lead": true},
+   {"table": "read_queue"}]},
+  {"name": "Seen failing", "blocks": [
+   {"text": "Proof that each new test can fail when the code is wrong.", "lead": true},
+   {"table": "seen_failing"}]},
+  {"name": "Tests, key lines", "blocks": [
+   {"text": "The lines in each new test that do the checking.", "lead": true},
+   {"list": "keylines", "form": "keyline", "min": 1, "ask": "the asserting lines of each merged test bead, each with --field name=plain name, --field code=PATH#La-Lb, and --field bead=BEAD ID, or --field test=TEST once trace.tsv has it"}]},
+  {"name": "Shared setups", "blocks": [
+   {"text": "Setup code the tests share, such as builders for test data.", "lead": true},
+   {"table": "setups"}]},
+  {"name": "Coverage gain", "blocks": [
+   {"text": "How much more of the project's code runs and is checked with the new tests than without them.", "lead": true},
+   {"table": "gain_lead"},
+   {"table": "gain"},
+   {"heading": "Per risk module"},
+   {"table": "gain_modules"},
+   {"heading": "Branches"},
+   {"table": "gain_branches"},
+   {"heading": "Mutation on the risk modules"},
+   {"table": "gain_mutation"}]},
+  {"name": "Why each test exists", "blocks": [
+   {"text": "Why each test was written, grouped by the stake it serves, a behavior the user said matters most.", "lead": true},
+   {"table": "build_why_lead"},
+   {"table": "why_stakes"}]},
+  {"name": "Gaps and skips", "blocks": [
+   {"text": "What the build left out or didn't finish, and why.", "lead": true},
+   {"table": "build_gaps"},
+   {"table": "build_writer"}]},
+  {"name": "Reserve", "blocks": [
+   {"text": "Extra tasks held back for spare time.", "lead": true},
+   {"table": "build_reserve"}]},
+  {"name": "Merge timeline", "blocks": [
+   {"text": "When each task merged, in minutes from the start of the build.", "lead": true},
+   {"table": "timeline"}]},
+  {"name": "Sources", "blocks": [
+   {"text": "The run's files behind this page.", "lead": true},
+   {"table": "build_sources"}]},
+  {"name": "Terms", "blocks": [
+   {"table": "terms"}]}
+ ]
+}

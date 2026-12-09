@@ -1,0 +1,2 @@
+stop: strict expected failure, pins a real bug: harness/unit/test_tz_offset.py:16 test_new_york_default_offset_is_local_minus_five
+route: live

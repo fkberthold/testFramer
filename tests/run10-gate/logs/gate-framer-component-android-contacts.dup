@@ -1,0 +1,3 @@
+dup-check: main's footprint from 2 of 5 tests on main
+ok: harness/component/test_android_contacts.py::test_empty_wa_db_warns_enrich_from_vcards adds 10 lines, 2 branches and 0 kills over main
+ok: harness/component/test_android_contacts.py::test_filled_wa_db_loads_names adds 37 lines, 9 branches and 0 kills over main

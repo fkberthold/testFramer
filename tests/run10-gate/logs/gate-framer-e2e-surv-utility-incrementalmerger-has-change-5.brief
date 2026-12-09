@@ -1,0 +1,13 @@
+--- key lines
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:35:     before = json.dumps(_reorder(canonical))
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:36:     assert before != json.dumps(canonical)
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:37:     (tgt / "result.json").write_text(before)
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:38:     utility.incremental_merge(str(src), str(tgt), "WhatsApp", None, False)
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:39:     assert (tgt / "result.json").read_text() == before
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:53:     msgs["m2"] = dict(msgs["m1"], key_id="m2", data="new")
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:54:     (src / "result.json").write_text(json.dumps(data))
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:55:     utility.incremental_merge(str(src), str(tgt), "WhatsApp", None, False)
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:56:     merged = json.loads((tgt / "result.json").read_text())
+harness/component/test_survivor_utility_incrementalmerger_has_change_5.py:57:     assert set(merged["111@s.whatsapp.net"]["messages"]) == {"m1", "m2"}
+lines: 57, budget 120
+ok: brief matches the red run

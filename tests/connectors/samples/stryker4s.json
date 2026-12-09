@@ -1,0 +1,316 @@
+{
+ "schemaVersion": "1",
+ "thresholds": {
+  "high": 80,
+  "low": 60
+ },
+ "projectRoot": "src/main/scala/stryker4s",
+ "files": {
+  "src/main/scala/stryker4s/Stryker4s.scala": {
+   "source": "package stryker4s\n\nimport grizzled.slf4j.Logging\nimport stryker4s.config.Config\nimport stryker4s.mutants.Mutator\nimport stryker4s.mutants.findmutants.SourceCollector\nimport stryker4s.run.MutantRunner\nimport stryker4s.report.Reporter\nimport stryker4s.run.threshold.{ScoreStatus, ThresholdChecker}\n\nclass Stryker4s(fileCollector: SourceCollector, mutator: Mutator, runner: MutantRunner, reporter: Reporter)(\n    implicit config: Config)\n    extends Logging {\n\n  def run(): ScoreStatus = {\n    preRunLogs()\n    val filesToMutate = fileCollector.collectFilesToMutate()\n    val mutatedFiles = mutator.mutate(filesToMutate)\n    val runResults = runner(mutatedFiles)\n    reporter.report(runResults)\n    ThresholdChecker.determineScoreStatus(runResults.mutationScore)\n  }\n\n  private def preRunLogs(): Unit = {\n    // sbt grants 1 GB to the JVM by default. We log a warning when the JVM has less than 2 GB,\n    // to encourage the user to make a decision here.\n    if (!jvmMemory2GBOrHigher) {\n      warn(\"The JVM has less than 2GB memory available. We advise increasing this to 4GB when running Stryker4s.\")\n      warn(\n        \"This can be done in sbt by setting an environment variable: SBT_OPTS=\\\"-XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=4G -Xmx4G\\\" \")\n      warn(\"Visit https://github.com/stryker-mutator/stryker4s#memory-usage for more info.\")\n    }\n  }\n  protected def jvmMemory2GBOrHigher: Boolean =\n    // Setting SBT_OPTS to 2GB gives 1820 MB here\n    (Runtime.getRuntime.maxMemory / 1024 / 1024) >= 1820\n}\n",
+   "mutants": [
+    {
+     "id": "223",
+     "mutatorName": "ConditionalExpression",
+     "replacement": "true",
+     "location": {
+      "start": {
+       "line": 27,
+       "column": 9
+      },
+      "end": {
+       "line": 27,
+       "column": 30
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "224",
+     "mutatorName": "ConditionalExpression",
+     "replacement": "false",
+     "location": {
+      "start": {
+       "line": 27,
+       "column": 9
+      },
+      "end": {
+       "line": 27,
+       "column": 30
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "225",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 28,
+       "column": 12
+      },
+      "end": {
+       "line": 28,
+       "column": 114
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "226",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 30,
+       "column": 9
+      },
+      "end": {
+       "line": 30,
+       "column": 140
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "227",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 31,
+       "column": 12
+      },
+      "end": {
+       "line": 31,
+       "column": 92
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "228",
+     "mutatorName": "EqualityOperator",
+     "replacement": ">",
+     "location": {
+      "start": {
+       "line": 36,
+       "column": 50
+      },
+      "end": {
+       "line": 36,
+       "column": 52
+      }
+     },
+     "status": "Survived"
+    },
+    {
+     "id": "229",
+     "mutatorName": "EqualityOperator",
+     "replacement": "<",
+     "location": {
+      "start": {
+       "line": 36,
+       "column": 50
+      },
+      "end": {
+       "line": 36,
+       "column": 52
+      }
+     },
+     "status": "Survived"
+    },
+    {
+     "id": "230",
+     "mutatorName": "EqualityOperator",
+     "replacement": "==",
+     "location": {
+      "start": {
+       "line": 36,
+       "column": 50
+      },
+      "end": {
+       "line": 36,
+       "column": 52
+      }
+     },
+     "status": "Survived"
+    }
+   ],
+   "language": "scala"
+  },
+  "src/main/scala/stryker4s/config/Config.scala": {
+   "source": "package stryker4s.config\n\nimport better.files._\nimport org.apache.logging.log4j.Level\nimport pureconfig.ConfigWriter\nimport stryker4s.report.{ConsoleReporter, MutantRunReporter}\n\ncase class Config(mutate: Seq[String] = Seq(\"**/main/scala/**/*.scala\"),\n                  baseDir: File = File.currentWorkingDirectory,\n                  testRunner: TestRunner = CommandRunner(\"sbt\", \"test\"),\n                  reporters: List[MutantRunReporter] = List(new ConsoleReporter),\n                  logLevel: Level = Level.INFO,\n                  files: Option[Seq[String]] = None,\n                  excludedMutations: ExcludedMutations = ExcludedMutations(),\n                  thresholds: Thresholds = Thresholds()) {\n\n  def toHoconString: String = {\n    import stryker4s.config.implicits.ConfigWriterImplicits._\n\n    ConfigWriter[Config].to(this).render(options)\n  }\n}\n",
+   "mutants": [
+    {
+     "id": "0",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 8,
+       "column": 45
+      },
+      "end": {
+       "line": 8,
+       "column": 71
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "1",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 10,
+       "column": 58
+      },
+      "end": {
+       "line": 10,
+       "column": 63
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "2",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 10,
+       "column": 65
+      },
+      "end": {
+       "line": 10,
+       "column": 71
+      }
+     },
+     "status": "Killed"
+    }
+   ],
+   "language": "scala"
+  },
+  "src/main/scala/stryker4s/config/ConfigReader.scala": {
+   "source": "package stryker4s.config\n\nimport java.io.FileNotFoundException\n\nimport better.files.File\nimport grizzled.slf4j.Logging\nimport org.apache.logging.log4j.Level\nimport org.apache.logging.log4j.core.config.Configurator\nimport pureconfig.error.{CannotReadFile, ConfigReaderException, ConfigReaderFailures}\nimport stryker4s.config.implicits.ConfigReaderImplicits\n\nobject ConfigReader extends Logging with ConfigReaderImplicits {\n\n  /** Read config from stryker4s.conf. Or use the default Config if no config file is found.\n    */\n  def readConfig(confFile: File = File.currentWorkingDirectory / \"stryker4s.conf\"): Config =\n    pureconfig.loadConfig[Config](confFile.path, namespace = \"stryker4s\") match {\n      case Left(failures) => tryRecoverFromFailures(failures)\n      case Right(config) =>\n        setLoggingLevel(config.logLevel)\n        info(\"Using stryker4s.conf in the current working directory\")\n\n        config\n    }\n\n  private def tryRecoverFromFailures(failures: ConfigReaderFailures): Config = failures match {\n    case ConfigReaderFailures(CannotReadFile(fileName, Some(_: FileNotFoundException)), _) =>\n      val defaultConf = Config()\n      setLoggingLevel(defaultConf.logLevel)\n\n      warn(s\"Could not find config file $fileName\")\n      warn(\"Using default config instead...\")\n      // FIXME: sbt has its own (older) dependency on Typesafe config, which causes an error with Pureconfig when running the sbt plugin\n      //  If that's fixed we can add this again\n      //  https://github.com/stryker-mutator/stryker4s/issues/116\n      // info(\"Config used: \" + defaultConf.toHoconString)\n\n      defaultConf\n    case _ =>\n      error(\"Failures in reading config: \")\n      error(failures.toList.map(_.description).mkString(System.lineSeparator))\n      throw ConfigReaderException(failures)\n  }\n\n  /** Sets the logging level to one of the following levels:\n    * OFF, ERROR, WARN, INFO, DEBUG, TRACE, ALL\n    *\n    * @param level the logging level to use\n    */\n  private def setLoggingLevel(level: Level): Unit = {\n    Configurator.setRootLevel(level)\n    info(s\"Set logging level to $level.\")\n  }\n}\n",
+   "mutants": [
+    {
+     "id": "3",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 16,
+       "column": 66
+      },
+      "end": {
+       "line": 16,
+       "column": 82
+      }
+     },
+     "status": "Survived"
+    },
+    {
+     "id": "4",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 17,
+       "column": 62
+      },
+      "end": {
+       "line": 17,
+       "column": 73
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "5",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 21,
+       "column": 14
+      },
+      "end": {
+       "line": 21,
+       "column": 69
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "6",
+     "mutatorName": "StringLiteral",
+     "replacement": "s\"\"",
+     "location": {
+      "start": {
+       "line": 31,
+       "column": 12
+      },
+      "end": {
+       "line": 31,
+       "column": 51
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "7",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 32,
+       "column": 12
+      },
+      "end": {
+       "line": 32,
+       "column": 45
+      }
+     },
+     "status": "Killed"
+    },
+    {
+     "id": "8",
+     "mutatorName": "StringLiteral",
+     "replacement": "\"\"",
+     "location": {
+      "start": {
+       "line": 40,
+       "column": 13
+      },
+      "end": {
+       "line": 40,
+       "column": 43
+      }
+     },
+     "status": "Survived"
+    },
+    {
+     "id": "9",
+     "mutatorName": "StringLiteral",
+     "replacement": "s\"\"",
+     "location": {
+      "start": {
+       "line": 52,
+       "column": 10
+      },
+      "end": {
+       "line": 52,
+       "column": 41
+      }
+     },
+     "status": "Survived"
+    }
+   ],
+   "language": "scala"
+  }
+ }
+}

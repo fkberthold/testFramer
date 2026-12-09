@@ -1,0 +1,10 @@
+author: Tally Dev <dev@tally.invalid>
+date: 2025-05-06T10:20:00-04:00
+
+Add a tally command
+
+tally count FILE prints every word with its count, most common first.
+tally top N FILE prints the N most common. The tests run the command the
+way a user would, by name and with python -m.
+
+FILE may be - for standard input.

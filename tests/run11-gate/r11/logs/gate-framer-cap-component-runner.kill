@@ -1,0 +1,2 @@
+kill-check: framer-cap-component-runner is not a survivor bead, nothing to check
+kill-check: ran 7 of 7 mutants on bead/framer-cap-component-runner's new tests, 7 of them live on their lines. kills: 7 of 7 mutants run, 12s, budget 150s. 0 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-cap-component-runner/kills/

@@ -1,0 +1,12 @@
+--- key lines
+harness/e2e/test_android_export.py:24:     r = wts("-a", "-d", "msgstore.db", "-w", "wa.db", "-o", "out",
+harness/e2e/test_android_export.py:26:     assert r.code == 0, r.stderr
+harness/e2e/test_android_export.py:28:     assert list(data) == [JID]
+harness/e2e/test_android_export.py:29:     chat = data[JID]
+harness/e2e/test_android_export.py:30:     assert chat["name"] == "Alice"
+harness/e2e/test_android_export.py:31:     assert chat["type"] == "android"
+harness/e2e/test_android_export.py:32:     assert list(chat["messages"]) == ["1", "2", "3"]
+harness/e2e/test_android_export.py:35:     assert got == [(text, bool(me), ts / 1000, key, False, False)
+harness/e2e/test_android_export.py:36:                    for me, ts, text, key in MESSAGES]
+lines: 36, budget 120
+ok: brief matches the red run

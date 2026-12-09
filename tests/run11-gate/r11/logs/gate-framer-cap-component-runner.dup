@@ -1,0 +1,2 @@
+dup-check: main's footprint from 0 of 0 tests on main
+ok: harness/component/test_pattern.py::test_load_chat_data_returns_the_files_json adds 141 lines, 0 branches and 0 kills over main

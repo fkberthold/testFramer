@@ -1,0 +1,2 @@
+dup-check: main's footprint from 9 of 9 tests on main
+ok: harness/e2e/test_import_sanitize.py::test_import_keeps_only_link_and_break adds 12 lines, 3 branches and 28 kills over main

@@ -1,0 +1,3 @@
+dup-check: main's footprint from 6 of 9 tests on main
+ok: harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py::test_merge_with_no_json_in_source_exits_1 adds 10 lines, 2 branches and 2 kills over main
+ok: harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py::test_merge_copies_json_from_source_dir_not_cwd adds 27 lines, 6 branches and 1 kills over main

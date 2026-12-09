@@ -1,0 +1,8 @@
+--- key lines
+harness/e2e/test_device_checks.py:5: @pytest.mark.xfail(strict=True, reason="doc-1 real bug: __main__.py:311 joins the device flags with and, so -a -i passes")
+harness/e2e/test_device_checks.py:15:     assert r.code == 2, r.stderr
+harness/e2e/test_device_checks.py:16:     assert "You must define only one device type." in r.stderr
+harness/e2e/test_device_checks.py:28:     assert r.code != 2, r.stderr
+harness/e2e/test_device_checks.py:29:     assert "invalid choice" not in r.stderr
+lines: 30, budget 120
+ok: brief matches the red run

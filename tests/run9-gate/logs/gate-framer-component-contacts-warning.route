@@ -1,0 +1,3 @@
+stop: oracle unclear: harness/component/test_contacts_warning.py:24 test_empty_contacts_warns_enrich_from_vcards (docstring sut/Whatsapp_Chat_Exporter/android_handler.py:23 names no value, so its words can't be held to No contacts profiles found in the default database, consider using --enrich-from-vcards for adopting names from exported contacts from Google)
+stop: oracle unclear: harness/component/test_contacts_warning.py:38 test_empty_contacts_with_vcards_no_hint (the assertions hold no value to compare with doc-4. the assertions hold no value to compare with docstring sut/Whatsapp_Chat_Exporter/android_handler.py:23)
+route: live

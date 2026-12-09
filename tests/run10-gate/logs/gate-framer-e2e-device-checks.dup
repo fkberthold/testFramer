@@ -1,0 +1,3 @@
+dup-check: main's footprint from 6 of 6 tests on main
+redundant: harness/e2e/test_device_checks.py::test_two_device_types_are_refused adds no unique kill and no line or branch main's 6 tests don't run
+redundant: harness/e2e/test_device_checks.py::test_time_offset_14_passes_the_check adds no unique kill and no line or branch main's 6 tests don't run

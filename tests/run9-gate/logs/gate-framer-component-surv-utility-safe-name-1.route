@@ -1,0 +1,2 @@
+stop: characterization test in a high-risk area: harness/component/test_survivor_utility_safe_name_1.py:5 test_safe_name_bytes_input_matches_str_input (Whatsapp_Chat_Exporter/utility.py is a risk module)
+route: live

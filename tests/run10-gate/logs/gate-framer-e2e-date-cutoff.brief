@@ -1,0 +1,10 @@
+--- key lines
+harness/e2e/test_date_cutoff.py:16:     r = wts("-a", "--date", "> 2000-01-01 00:00")
+harness/e2e/test_date_cutoff.py:17:     assert r.code == 2, r.stderr
+harness/e2e/test_date_cutoff.py:18:     assert "error: " + MSG in r.stderr
+harness/e2e/test_date_cutoff.py:21: @pytest.mark.parametrize("when", ["> 2005-01-01 00:00", "> 2002-01-02 00:00"])
+harness/e2e/test_date_cutoff.py:30:     r = wts("-a", "--date", when)
+harness/e2e/test_date_cutoff.py:31:     assert r.code != 2, r.stderr
+harness/e2e/test_date_cutoff.py:32:     assert MSG not in r.stderr
+lines: 32, budget 120
+ok: brief matches the red run

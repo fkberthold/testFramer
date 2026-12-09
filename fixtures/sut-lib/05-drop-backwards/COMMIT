@@ -1,0 +1,8 @@
+author: Calendar Import <import@rangeset.invalid>
+date: 2025-06-03T16:20:00-04:00
+
+Drop backwards ranges instead of throwing
+
+Calendar files from older clients carry a few ranges whose start is after
+their end. Throwing lost the whole import over one bad row, so normalize
+now drops those ranges along with the empty ones.

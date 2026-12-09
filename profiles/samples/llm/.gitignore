@@ -1,0 +1,10 @@
+# Installed packages and tool output from check.sh. pytest ignores its own cache.
+.devbox/
+.venv/
+__pycache__/
+sut/node_modules/
+sut/logs/
+sut/results.xml
+sut/results.json
+sut/.promptfoo/
+sut/.deepeval/

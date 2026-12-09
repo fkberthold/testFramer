@@ -1,0 +1,15 @@
+--- key lines
+harness/component/run:12: "$FRAMER_ROOT/.venv/bin/python" -m pytest -q -p no:cacheprovider -c "$HARNESS_DIR/$HARNESS_LAYER/pytest.ini" \
+harness/component/run:13:   --rootdir "$HARNESS_DIR/$HARNESS_LAYER" --junitxml "$HARNESS_JUNIT" "$HARNESS_DIR/$HARNESS_LAYER"
+harness/component/run:16: # pytest exits 5 when it collects no tests. A layer with no tests passes.
+harness/component/run:17: [ "$rc" -eq 5 ] && exit 0
+harness/component/test_pattern.py:19:     path.write_text(json.dumps(data), encoding="utf-8")
+harness/component/test_pattern.py:20: 
+harness/component/test_pattern.py:21:     loaded = IncrementalMerger(2, False)._load_chat_data(str(path))
+harness/component/test_pattern.py:22: 
+harness/component/test_pattern.py:23:     assert loaded == {"123@s.whatsapp.net": {"name": "Ann", "messages": {}}}
+template: harness/component/pytest.ini has no template
+template: harness/component/run has no template
+template: harness/component/test_pattern.py has no template
+lines: 44, budget 120
+ok: brief matches the red run

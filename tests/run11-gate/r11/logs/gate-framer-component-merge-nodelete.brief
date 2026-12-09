@@ -1,0 +1,10 @@
+--- key lines
+harness/component/test_merge_nodelete.py:33:     _export(source, {"m2": "new from device"}, "new.jpg")
+harness/component/test_merge_nodelete.py:34:     _export(target, {"m1": "deleted from device"}, "old.jpg")
+harness/component/test_merge_nodelete.py:36:     IncrementalMerger(2, False).merge(str(source), str(target), "media")
+harness/component/test_merge_nodelete.py:40:     assert messages["m1"]["data"] == "deleted from device"
+harness/component/test_merge_nodelete.py:41:     assert messages["m2"]["data"] == "new from device"
+harness/component/test_merge_nodelete.py:42:     assert sorted(os.listdir(target / "media")) == ["new.jpg", "old.jpg"]
+harness/component/test_merge_nodelete.py:43:     assert (target / "media" / "old.jpg").read_bytes() == b"old.jpg"
+lines: 43, budget 120
+ok: brief matches the red run

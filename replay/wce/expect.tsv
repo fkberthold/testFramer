@@ -1,0 +1,35 @@
+# WCE (WhatsApp-Chat-Exporter) expectations for replays. Tab separated:
+# POINT	SUBSYSTEM	NAME	CHECK. See replay/replay.sh and replay/checks.sh.
+# Each row cites where its number comes from.
+#
+# Per-merge mutation job (run 11 F1 to F3, .204 to .206): the copy proves it
+# runs every merged test, the job doesn't fail, and the Android export test
+# is never left out.
+merge-*	mutation	the copy's preflight passes	mutinc_preflight_passed
+merge-*	mutation	the job has no hand-fix symptom	mutinc_job_clean
+merge-*	mutation	the job runs mutants and isn't FAILED	mutinc_ran_ge 1
+merge-*	mutation	the Android export test is never deselected	never_deselected 'test_android_export'
+merge-*	mutation	every deselect names a reason	deselects_have_reasons
+#
+# After wrap. Coverage: runs 7 to 11 ended between 45.2% and 47.9%.
+after-wrap	coverage	line coverage after is 44 to 48%	cov_after_between 44 48
+# Mutation: android_handler is 15 to 19% killed when the Android export test
+# runs (run 9 kill matrix, run 10 confirm). Run 11 read 7.8% with it left out.
+# Since .207 the score counts only mutants run in both phases, so it reads
+# higher: 39.6% of 558 in the 2026-12-07 replay from r11-m24.
+after-wrap	mutation	android_handler killed where the harness runs is at least 15%	mut_module_ge android_handler.py 15
+after-wrap	mutation	the Android export test is never deselected	never_deselected 'test_android_export'
+after-wrap	mutation	every deselect names a reason	deselects_have_reasons
+after-wrap	gain	gain.md gives an after mutation score	gain_has_after_score
+after-wrap	gain	gain.md was written after wrap's mutation run	gain_after_wrap_mutation
+after-wrap	gain	gain.md counts no unrun mutant as run	file_lacks .framer/gain.md '^0 of [0-9]+ sampled weren.t run after'
+# TRACE (run 11 F5, .208): has_change_5's gate kill check found 10 kills, and
+# with it removed mutmut 1, 2, 5 and 11 survive, so it has unique kills.
+after-wrap	trace	has_change_5's test is keep	trace_verdict_is test_merge_same_chat_in_other_key_order_keeps_target keep
+after-wrap	trace	has_change_5's test has a unique kill	trace_unique_ge test_merge_same_chat_in_other_key_order_keeps_target 1
+# The strict xfails record bugs, so kills don't judge them (.208).
+after-wrap	trace	the device-type xfail isn't weak	trace_verdict_is test_two_device_types_are_refused 'expected failure'
+# Explore (2026-12-07): roll-forward 7's viewer showed every test's lines,
+# reruns and kills as not measured, since nothing rebuilt the tree after
+# the trace. Wrap's step 4 does.
+after-wrap	viewer	Explore shows each test's covers, reruns and kills	explore_measured covers reruns trace kills

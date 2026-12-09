@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-e2e",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "test"
+    ],
+    "description": "Proves a real `wtsexporter -a -j` run on a built msgstore.db and wa.db writes the result.json char-1 recorded: one chat named Alice with 3 messages in order, their text, from_me flags and timestamps. Android parsing is risk area 1, and android_handler.py runs 47 of 501 statements today. Characterization, since nothing written states the output. Frank added it at the edit [frank].\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/android_handler.py, hole sut/Whatsapp_Chat_Exporter/android_handler.py:63-105, pick intent-char-1\nOracle: char-1\nKind: spec\nFiles: harness/e2e/test_android_export.py\nProof: in this tree's sut/, change `and content[\"key_from_me\"]` at android_handler.py:342 to `and not content[\"key_from_me\"]`, watch the from_me assertion fail, then revert\n",
+    "notes": "[frank] intent-char-1: current. Kind is spec now, so the test holds that answer and its provenance block says Kind: spec with pick intent-char-1 on Driver.\n[claude] needs capability: framer-cap-android-db build_msgstore_db must give message rows an _id. It creates every column untyped, so _id is not INTEGER PRIMARY KEY and stays NULL. The run exits 0 but result.json keys all messages as \"null\" and keeps one, see .framer/logs/framer-e2e-green.log:31. Test draft is uncommitted in .framer/wt/framer-e2e/harness/e2e/test_android_export.py.\n[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e harness/run e2e\nResult: 15 passed (2 skipped), 0 failed, 4s. Full suite PASS. Log .framer/logs/framer-e2e-green.3.log, .framer/logs/framer-e2e-green.4.log\nBreak: android_handler.py:342 and content[\"key_from_me\"] to and not content[\"key_from_me\"], test_android_export_writes_chat_json failed \"('Hello from Alice', True, ...) != ('Hello from Alice', False, ...)\", reverted. Log .framer/logs/framer-e2e-red.log:54\nBrief: .framer/briefs/framer-e2e.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 36, budget per run.env\nVerify: n/a\nFindings: none. The earlier needs-capability block is cleared by framer-cap-android-db-ids, now merged.\nProposed: none"
+  }
+]

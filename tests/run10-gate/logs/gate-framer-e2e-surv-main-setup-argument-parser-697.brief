@@ -1,0 +1,6 @@
+--- key lines
+harness/e2e/test_survivor_main_setup_argument_parser_697.py:12:     r = wts("-a", "--time-offset", "15")
+harness/e2e/test_survivor_main_setup_argument_parser_697.py:13:     assert r.code == 2, r.stderr
+harness/e2e/test_survivor_main_setup_argument_parser_697.py:14:     assert r.files == []
+lines: 14, budget 120
+ok: brief matches the red run

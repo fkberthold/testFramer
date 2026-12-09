@@ -1,0 +1,105 @@
+[
+  {
+    "id": "framer-component-merge-twice",
+    "title": "Component: a second merge changes nothing",
+    "description": "Proves merging the same source twice leaves the target byte for byte the same. The cut left it out because doc-10's test already guards the costlier failure, loss of data.\n\nDriver: inv-1\nOracle: inv-1\nKind: spec\nFiles: harness/component/test_merge_twice.py\nProof: make the merge append messages without a key check in the worktree's sut/utility.py, see the second-run diff fail, revert\nReserve: rank 1, estimate 10 min",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-component-merge-twice harness/run component\nResult: 2 passed, 0 failed, 1s. Full suite 4 passed. Log .framer/logs/framer-component-merge-twice-green.3.log\nBreak: sut/Whatsapp_Chat_Exporter/utility.py _merge_chat_stores adds source messages under fresh keys with no key check, test_second_merge_of_same_source_leaves_target_unchanged failed \"At index 1247 diff: b',' != b'\\n'\", reverted. Log .framer/logs/framer-component-merge-twice-red.2.log:56\nBrief: .framer/briefs/framer-component-merge-twice.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok (unclear note: inv-1 names no value for the count guard of 2, which comes from the fixture)\nLines: 41, budget default\nVerify: n/a\nFindings: none. First red run (red.log) tripped the first-merge guard instead of the second-run diff, so the source now holds only the new message and the guard checks the count.\nProposed: none",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "t",
+    "owner": "t",
+    "created_at": "2026-12-06T20:08:10Z",
+    "created_by": "t",
+    "updated_at": "2026-12-06T20:26:17Z",
+    "started_at": "2026-12-06T20:24:13Z",
+    "lease_expires_at": "2026-12-06T20:29:13Z",
+    "heartbeat_at": "2026-12-06T20:24:13Z",
+    "metadata": {
+      "claimed_minute": 20
+    },
+    "labels": [
+      "awaiting-read",
+      "layer:component",
+      "pulled",
+      "test"
+    ],
+    "dependencies": [
+      {
+        "id": "framer-cap-component-runner",
+        "title": "Capability: component layer runner",
+        "description": "Runs the component layer with pytest from the repo .venv, where the SUT is installed, and gives its test beads one shape to copy. Each test bead copies the pattern, so Frank reads every test in the layer the same way.\n\nProvides: harness/component/run, harness/component/test_pattern.py (copy this): one test that imports a Whatsapp_Chat_Exporter module in process and uses tmp_path\nFiles: harness/component/run, harness/component/pytest.ini, harness/component/test_pattern.py\nVerify: harness/component/run exits 0 with no test files, as harness/README.md requires of a layer with no tests",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-component-runner harness/run component\nResult: 1 passed, 0 failed, 1s. Log .framer/logs/framer-cap-component-runner-green.4.log\nBreak: sut/Whatsapp_Chat_Exporter/utility.py:315 _load_chat_data returns {}, test_load_chat_data_returns_the_files_json failed \"AssertionError: assert {} == {'123@s.whats...essages': {}}}\", reverted. Log .framer/logs/framer-cap-component-runner-red.2.log:43\nBrief: .framer/briefs/framer-cap-component-runner.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 44, budget 120\nVerify: harness/run component with test_pattern.py moved out exited 0, \"harness: PASS, 1 layers\". Log .framer/logs/framer-cap-component-runner-green.log\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:22:59Z",
+        "started_at": "2026-12-06T20:13:52Z",
+        "closed_at": "2026-12-06T20:22:59Z",
+        "close_reason": "merged 854c889, harness/run exit 0, log .framer/logs/framer-cap-component-runner-gate.4.log",
+        "metadata": {
+          "read_depth": "full",
+          "read_lines": 44,
+          "read_seconds": 235,
+          "merged_minute": 18,
+          "claimed_minute": 9
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      },
+      {
+        "id": "framer-run",
+        "title": "Run: wtsexporter Android export harness",
+        "description": "Builds a pytest harness for the wtsexporter CLI. The cut is e2e plus component and unit tests on the Android path, from a test-built msgstore.db. iOS and backup decryption are skipped.",
+        "notes": "cut: e2e+android [frank]\nstrategy: risk [default]\nintent-doc-1: doc [frank]\nintent-doc-2: code [frank]\nintent-doc-3: code [frank]\nintent-char-1: local [frank]\nintent-char-2: char [default]\ncoverage: pytest-cov+subprocess [default]\ncleanup: tmp_path-per-test [default]\nisolation: shared [default]\ntool-property: hypothesis [default]\nstandup: none, the SUT is already installed in .venv by pip install -e \".[all]\" [claude]\ndictation: no dict entries yet, so no framer-e2e bead. The Android export test runs on char-2 until Frank dictates or answers intent-char-2 [claude]\ngaps: the mutation run finished, 681 of 6125 killed. gaps.tsv lists 20 no-tests rows, all in android_handler.py. The contacts warning test cites lines 41 and 44. The export test covers lines 86 to 91 without citing them. Survivors in __main__.py (482) are left to the survivor refill [claude]",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "epic",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:08:10Z",
+        "dependency_type": "parent-child"
+      },
+      {
+        "id": "framer-cap-entry",
+        "title": "Capability: harness entry point",
+        "description": "Copies the harness template into harness/ so harness/run finds and runs every layer. Every other bead builds on it.\n\nProvides: harness/run [layer ...], exit 0 only when all pass\nFiles: harness/run, harness/README.md, harness/.gitignore\nVerify: harness/run --list exits 0",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-entry harness/run\nResult: 0 layers, exit 0, --list exit 0. Log .framer/logs/framer-cap-entry-green.2.log\nBreak: added harness/unit/run holding exit 1, layer unit failed \"harness: FAIL, 1 of 1 layers failed: unit\", reverted. Log .framer/logs/framer-cap-entry-red.log\nBrief: .framer/briefs/framer-cap-entry.md, check-brief ok\nProvenance: 0 new tests, provenance.py ok\nLines: 533, budget 120. Over because the bead copies the whole template unchanged.\nVerify: harness/run --list exited 0. Log .framer/logs/framer-cap-entry-green.log\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:13:39Z",
+        "started_at": "2026-12-06T20:11:39Z",
+        "closed_at": "2026-12-06T20:13:39Z",
+        "close_reason": "merged 5f2a653, harness/run exit 0, log .framer/logs/framer-cap-entry-gate.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 533,
+          "read_seconds": 0,
+          "merged_minute": 9,
+          "claimed_minute": 7
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      }
+    ],
+    "parent": "framer-run",
+    "dependent_count": 0,
+    "dependency_count": 3,
+    "comment_count": 0,
+    "revision": "3020153559412186194"
+  }
+]

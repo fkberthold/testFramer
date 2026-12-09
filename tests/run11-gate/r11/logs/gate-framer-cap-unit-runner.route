@@ -1,0 +1,4 @@
+stop: check-tests skipped: harness/unit/pytest.ini: no provenance check for this language
+stop: check-tests skipped: harness/unit/requirements.txt: no provenance check for this language
+stop: oracle unclear: harness/unit/test_pattern.py:20 test_plain_number_is_already_bytes (the assertions hold no value to compare with doc-4. the assertions hold no value to compare with docstring sut/Whatsapp_Chat_Exporter/utility.py:96)
+route: live

@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+# Run the testFramer rig in the VM, or on the host with --host. Either way
+# setup_framer.sh runs unchanged, so a VM failure costs one relaunch.
+set -euo pipefail
+
+FRAMER_HOME="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/args.sh
+source "$FRAMER_HOME/lib/args.sh"
+# shellcheck source=lib/vm.sh
+source "$FRAMER_HOME/lib/vm.sh"
+
+usage() {
+  cat >&2 <<'EOF'
+usage: framer [--host] <working dir> <SUT> [setup options]
+       framer up | down | status | ports | login
+       framer ssh [working dir]
+       framer code [working dir]
+       framer docs [working dir]
+       framer clean [NAME... | --nix]
+       framer checkpoint save|restore|derive|list|drop ...
+       framer replay ENV --from CHECKPOINT --stage STAGE [--subsystem NAME]
+
+Builds the working repo in the VM unless --host is given. A VM working dir
+sits on the VM's disk at the same path relative to your home.
+  up      boot the VM if needed and copy the rig into it
+  down    shut the VM down
+  status  show whether the VM is up and Claude is signed in there
+  ports   list SUT ports in the VM and where they answer on this machine
+  login   sign Claude Code in inside the VM, which needs you at a browser
+  ssh     open a shell in the VM, in the working dir if given
+  code    open the working dir, or the VM home, in VS Code over Remote-SSH
+  docs    print the doc viewer's URL for a working dir, default this one,
+          and start its server if it's down. A dir that's a working repo on
+          this machine is served here, any other in the VM.
+  clean   list the VM's old working repos and copies with their sizes.
+          With names, as listed, remove only those. It never removes
+          anything you didn't name. --nix collects the VM's nix garbage,
+          which never touches this machine's store.
+  checkpoint  save, restore, derive, list or drop checkpoints of working
+          repos in the VM (skills/framer-run/checkpoint.sh has the details)
+  replay  copy this rig into the VM, restore a checkpoint into scratch, run
+          one stage there and check its expectations (replay/replay.sh)
+EOF
+  exit 2
+}
+
+# Start a working repo's doc server if it's down and print its URL. A repo
+# on this machine is served here. Any other path is the VM's.
+docs() {
+  local dir=${1:-$PWD} rel
+  if [[ -f $dir/.framer/sut.env ]]; then
+    bash "$dir/.claude/skills/framer-run/viewer.sh" start
+    return
+  fi
+  rel=$(vm_path "$dir") || { echo "framer: $dir isn't a working repo here, and isn't under your home for the VM" >&2; exit 1; }
+  vm_alive || { echo "framer: no working repo at $dir here, and the VM is down. Start it with framer up." >&2; exit 1; }
+  vm_run "test -f $(printf %q "$rel")/.framer/sut.env" ||
+    { echo "framer: ~/$rel isn't a working repo in the VM" >&2; exit 1; }
+  vm_run "bash $(printf %q "$rel")/.claude/skills/framer-run/viewer.sh start"
+}
+
+# ssh carries no environment, so the preflight settings go in the command
+# (testFramer-own.211). In run 11 FRAMER_SKIP_PREFLIGHT set here never
+# reached setup in the VM.
+preflight_env() {
+  local v out=''
+  for v in FRAMER_SKIP_PREFLIGHT ${!PREFLIGHT_@}; do
+    [[ -n ${!v:-} ]] && out+=" $v=$(printf %q "${!v}")"
+  done
+  [[ -z $out ]] || printf 'export%s; ' "$out"
+}
+
+# List the VM's working repos and copies by size, or remove the ones named.
+# The script goes over stdin, so the rig in the VM isn't copied over while a
+# run there may be using it.
+clean() {
+  vm_alive || { echo "framer: the VM is down. Start it with framer up." >&2; exit 1; }
+  local args=''
+  (($# == 0)) || args=$(printf '%q ' "$@")
+  vm_run "bash -s -- $args" < "$FRAMER_HOME/lib/clean.sh"
+}
+
+# Checkpoints and replays run in the VM, where the working repos are. A
+# replay tests this rig, so the rig is copied in first.
+in_vm_replay() {
+  local script=$1
+  shift
+  vm_alive || { echo "framer: the VM is down. Start it with framer up." >&2; exit 1; }
+  [[ $script != replay ]] || vm_sync_rig
+  local path=replay/replay.sh
+  [[ $script != checkpoint ]] || path=skills/framer-run/checkpoint.sh
+  vm_run "bash $VM_RIG/$path $(printf '%q ' "$@")"
+}
+
+setup_in_vm() {
+  local dir=$1 sut=$2 rel go=''
+  shift 2
+  # Check everything before booting, so a bad call costs nothing.
+  if ! rel=$(vm_path "$dir"); then
+    echo "framer: a VM working dir must be under your home ($HOME), got $dir" >&2
+    exit 1
+  fi
+  sut=$(normalize_sut "$sut") || { echo "framer: can't use SUT '$sut': not a git URL or a local git repo" >&2; exit 1; }
+  # Read the options the way setup will. A bad call gets no trust record, and
+  # setup says what's wrong with it.
+  if parse_setup_args "$dir" "$sut" "$@" 2>/dev/null; then go=$GO_MODE; fi
+  vm_up
+  if [[ $sut == /* ]]; then sut=$(vm_push_sut "$sut"); fi
+  # With --go, Claude starts as soon as setup ends, with nobody to answer its
+  # trust dialog. Record the answer first. If that fails, setup still runs
+  # and tells Frank which keys answer the dialog.
+  if [[ -n $go ]]; then
+    if vm_trust "$rel"; then
+      echo "framer: pre-accepted Claude's trust dialog for ~/$rel in the VM" >&2
+    else
+      echo "framer: couldn't pre-accept Claude's trust dialog in the VM, so Claude will ask" >&2
+    fi
+  fi
+  # Test for a terminal here, not inside $(...), where stdout is always a
+  # pipe. Without one, Claude in the VM exits at its first pause.
+  local tty=()
+  if [[ -t 0 && -t 1 ]]; then tty=(-t); fi
+  vm_run "${tty[@]}" "$(preflight_env)$VM_RIG/setup_framer.sh $(printf '%q ' "$rel" "$sut" "$@")"
+  echo "framer: working repo is ~/$rel in the VM. Open a shell there with: framer ssh ~/$rel"
+}
+
+[[ $# -gt 0 ]] || usage
+case $1 in
+  up|down|status|ports|login)
+    [[ $# -eq 1 ]] || usage ;;
+  ssh|code|docs)
+    [[ $# -le 2 ]] || usage ;;
+esac
+
+case $1 in
+  -h|--help) usage ;;
+  up) vm_up ;;
+  down) vm_down ;;
+  status) vm_status ;;
+  ports) vm_ports ;;
+  login)
+    vm_alive || vm_boot
+    vm_run -t 'claude auth login' || true
+    vm_run 'claude auth status --text' ;;
+  ssh) vm_shell "${2:-}" ;;
+  code) vm_code "${2:-}" ;;
+  docs) docs "${2:-}" ;;
+  clean) shift; clean "$@" ;;
+  checkpoint) shift; in_vm_replay checkpoint "$@" ;;
+  replay) shift; in_vm_replay replay "$@" ;;
+  --host)
+    shift
+    [[ $# -ge 2 ]] || usage
+    exec "$FRAMER_HOME/setup_framer.sh" "$@" ;;
+  *)
+    [[ $# -ge 2 ]] || usage
+    setup_in_vm "$@" ;;
+esac

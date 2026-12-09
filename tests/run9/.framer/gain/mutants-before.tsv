@@ -1,0 +1,285 @@
+chat_exporter.data_model.xǁTimingǁ__init____mutmut_1	sut/chat_exporter/data_model.py	20	survived	timezone_offset -> None	none
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_4	sut/chat_exporter/data_model.py	195	survived	"Name must be a string or None" -> None	none
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_5	sut/chat_exporter/data_model.py	195	survived	"Name must be a string or None" -> "XXName must be a string or NoneXX"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_6	sut/chat_exporter/data_model.py	195	survived	"Name must be a string or None" -> "name must be a string or none"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_7	sut/chat_exporter/data_model.py	195	survived	"Name must be a string or None" -> "NAME MUST BE A STRING OR NONE"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_12	sut/chat_exporter/data_model.py	201	survived	== -> !=	negate
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_13	sut/chat_exporter/data_model.py	202	survived	os.path.join(media, "Media/Profile/Photo... -> None	none
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_14	sut/chat_exporter/data_model.py	202	survived	media -> None	none
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_15	sut/chat_exporter/data_model.py	202	survived	"Media/Profile/Photo.jpg" -> None	none
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_16	sut/chat_exporter/data_model.py	202	survived	media, -> ''	other
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_17	sut/chat_exporter/data_model.py	202	survived	"Media/Profile/Photo.jpg" -> ''	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_18	sut/chat_exporter/data_model.py	202	survived	"Media/Profile/Photo.jpg" -> "XXMedia/Profile/Photo.jpgXX"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_19	sut/chat_exporter/data_model.py	202	survived	"Media/Profile/Photo.jpg" -> "media/profile/photo.jpg"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_20	sut/chat_exporter/data_model.py	202	survived	"Media/Profile/Photo.jpg" -> "MEDIA/PROFILE/PHOTO.JPG"	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_21	sut/chat_exporter/data_model.py	203	survived	== -> !=	negate
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_22	sut/chat_exporter/data_model.py	204	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_23	sut/chat_exporter/data_model.py	206	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_24	sut/chat_exporter/data_model.py	208	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_25	sut/chat_exporter/data_model.py	209	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_26	sut/chat_exporter/data_model.py	210	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_27	sut/chat_exporter/data_model.py	211	survived	None -> ""	string
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_2	sut/chat_exporter/data_model.py	221	survived	"message must be a Message object" -> None	none
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_3	sut/chat_exporter/data_model.py	221	survived	"message must be a Message object" -> "XXmessage must be a Message objectXX"	string
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_4	sut/chat_exporter/data_model.py	221	survived	"message must be a Message object" -> "message must be a message object"	string
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_5	sut/chat_exporter/data_model.py	221	survived	"message must be a Message object" -> "MESSAGE MUST BE A MESSAGE OBJECT"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_12	sut/chat_exporter/data_model.py	248	survived	and -> or	logic
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_18	sut/chat_exporter/data_model.py	248	survived	"messages" -> "XXmessagesXX"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_19	sut/chat_exporter/data_model.py	248	survived	"messages" -> "MESSAGES"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_20	sut/chat_exporter/data_model.py	248	survived	"type" -> "XXtypeXX"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_21	sut/chat_exporter/data_model.py	248	survived	"type" -> "TYPE"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_22	sut/chat_exporter/data_model.py	248	survived	"name" -> "XXnameXX"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_23	sut/chat_exporter/data_model.py	248	survived	"name" -> "NAME"	string
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_31	sut/chat_exporter/data_model.py	250	survived	{} -> None	none
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_33	sut/chat_exporter/data_model.py	250	survived	{} -> ''	other
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_2	sut/chat_exporter/data_model.py	279	survived	"Can only merge with another ChatStore o... -> None	none
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_3	sut/chat_exporter/data_model.py	279	survived	"Can only merge with another ChatStore o... -> "XXCan only merge with another ChatStore...	string
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_4	sut/chat_exporter/data_model.py	279	survived	"Can only merge with another ChatStore o... -> "can only merge with another chatstore o...	string
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_5	sut/chat_exporter/data_model.py	279	survived	"Can only merge with another ChatStore o... -> "CAN ONLY MERGE WITH ANOTHER CHATSTORE O...	string
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_7	sut/chat_exporter/data_model.py	282	survived	or -> and	logic
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_9	sut/chat_exporter/data_model.py	283	survived	or -> and	logic
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_11	sut/chat_exporter/data_model.py	284	survived	or -> and	logic
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_13	sut/chat_exporter/data_model.py	285	survived	or -> and	logic
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_14	sut/chat_exporter/data_model.py	286	survived	other.their_avatar_thumb or self.their_a... -> None	none
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_15	sut/chat_exporter/data_model.py	286	survived	or -> and	logic
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_16	sut/chat_exporter/data_model.py	287	survived	other.status or self.status -> None	none
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_17	sut/chat_exporter/data_model.py	287	survived	or -> and	logic
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_4	sut/chat_exporter/data_model.py	327	survived	timestamp > 9999999999 -> (timestamp > 9999999999) and False	other
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_6	sut/chat_exporter/data_model.py	327	survived	/ -> *	arith
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_7	sut/chat_exporter/data_model.py	327	survived	1000 -> 1001	boundary
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_8	sut/chat_exporter/data_model.py	327	survived	> -> >=	boundary
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_9	sut/chat_exporter/data_model.py	327	survived	9999999999 -> 10000000000	boundary
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_10	sut/chat_exporter/data_model.py	330	survived	timezone_offset.format_timestamp(self.ti... -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_11	sut/chat_exporter/data_model.py	330	survived	self.timestamp -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_12	sut/chat_exporter/data_model.py	330	survived	"%H:%M" -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_13	sut/chat_exporter/data_model.py	330	survived	self.timestamp, -> ''	other
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_14	sut/chat_exporter/data_model.py	330	survived	"%H:%M" -> ''	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_15	sut/chat_exporter/data_model.py	330	survived	"%H:%M" -> "XX%H:%MXX"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_16	sut/chat_exporter/data_model.py	330	survived	"%H:%M" -> "%h:%m"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_18	sut/chat_exporter/data_model.py	334	survived	"Time must be a string or number" -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_19	sut/chat_exporter/data_model.py	334	survived	"Time must be a string or number" -> "XXTime must be a string or numberXX"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_20	sut/chat_exporter/data_model.py	334	survived	"Time must be a string or number" -> "time must be a string or number"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_21	sut/chat_exporter/data_model.py	334	survived	"Time must be a string or number" -> "TIME MUST BE A STRING OR NUMBER"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_22	sut/chat_exporter/data_model.py	336	survived	False -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_23	sut/chat_exporter/data_model.py	336	survived	False -> True	negate
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_25	sut/chat_exporter/data_model.py	338	survived	False -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_26	sut/chat_exporter/data_model.py	338	survived	False -> True	negate
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_27	sut/chat_exporter/data_model.py	339	survived	None -> ""	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_29	sut/chat_exporter/data_model.py	341	survived	False -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_30	sut/chat_exporter/data_model.py	341	survived	False -> True	negate
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_32	sut/chat_exporter/data_model.py	343	survived	message_type -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_33	sut/chat_exporter/data_model.py	345	survived	timezone_offset.format_timestamp( -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_34	sut/chat_exporter/data_model.py	346	survived	received_timestamp -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_35	sut/chat_exporter/data_model.py	346	survived	"%Y/%m/%d %H:%M" -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_36	sut/chat_exporter/data_model.py	346	survived	received_timestamp, -> ''	other
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_37	sut/chat_exporter/data_model.py	346	survived	"%Y/%m/%d %H:%M" -> ''	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_38	sut/chat_exporter/data_model.py	346	survived	"%Y/%m/%d %H:%M" -> "XX%Y/%m/%d %H:%MXX"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_39	sut/chat_exporter/data_model.py	346	survived	"%Y/%m/%d %H:%M" -> "%y/%m/%d %h:%m"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_40	sut/chat_exporter/data_model.py	346	survived	"%Y/%m/%d %H:%M" -> "%Y/%M/%D %H:%M"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_41	sut/chat_exporter/data_model.py	348	survived	received_timestamp -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_43	sut/chat_exporter/data_model.py	352	survived	timezone_offset.format_timestamp( -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_44	sut/chat_exporter/data_model.py	353	survived	read_timestamp -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_45	sut/chat_exporter/data_model.py	353	survived	"%Y/%m/%d %H:%M" -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_46	sut/chat_exporter/data_model.py	353	survived	read_timestamp, -> ''	other
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_47	sut/chat_exporter/data_model.py	353	survived	"%Y/%m/%d %H:%M" -> ''	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_48	sut/chat_exporter/data_model.py	353	survived	"%Y/%m/%d %H:%M" -> "XX%Y/%m/%d %H:%MXX"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_49	sut/chat_exporter/data_model.py	353	survived	"%Y/%m/%d %H:%M" -> "%y/%m/%d %h:%m"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_50	sut/chat_exporter/data_model.py	353	survived	"%Y/%m/%d %H:%M" -> "%Y/%M/%D %H:%M"	string
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_51	sut/chat_exporter/data_model.py	355	survived	read_timestamp -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_57	sut/chat_exporter/data_model.py	364	survived	False -> None	none
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_58	sut/chat_exporter/data_model.py	364	survived	False -> True	negate
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_6	sut/chat_exporter/data_model.py	381	survived	data.get("message_type") -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_7	sut/chat_exporter/data_model.py	382	survived	data.get("received_timestamp") -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_8	sut/chat_exporter/data_model.py	383	survived	data.get("read_timestamp") -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_13	sut/chat_exporter/data_model.py	381	survived	message_type=data.get("message_type" -> received_timestamp=data.get("received_ti...	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_14	sut/chat_exporter/data_model.py	382	survived	received_timestamp=data.get("received_ti... -> read_timestamp=data.get("read_timestamp")	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_15	sut/chat_exporter/data_model.py	383	survived	read_timestamp=data.get("read_timestamp" -> ''	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_24	sut/chat_exporter/data_model.py	381	survived	"message_type" -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_25	sut/chat_exporter/data_model.py	381	survived	"message_type" -> "XXmessage_typeXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_26	sut/chat_exporter/data_model.py	381	survived	"message_type" -> "MESSAGE_TYPE"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_27	sut/chat_exporter/data_model.py	382	survived	"received_timestamp" -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_28	sut/chat_exporter/data_model.py	382	survived	"received_timestamp" -> "XXreceived_timestampXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_29	sut/chat_exporter/data_model.py	382	survived	"received_timestamp" -> "RECEIVED_TIMESTAMP"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_30	sut/chat_exporter/data_model.py	383	survived	"read_timestamp" -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_31	sut/chat_exporter/data_model.py	383	survived	"read_timestamp" -> "XXread_timestampXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_32	sut/chat_exporter/data_model.py	383	survived	"read_timestamp" -> "READ_TIMESTAMP"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_34	sut/chat_exporter/data_model.py	385	survived	"from_me" -> "XXfrom_meXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_35	sut/chat_exporter/data_model.py	385	survived	"from_me" -> "FROM_ME"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_36	sut/chat_exporter/data_model.py	385	survived	"timestamp" -> "XXtimestampXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_37	sut/chat_exporter/data_model.py	385	survived	"timestamp" -> "TIMESTAMP"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_38	sut/chat_exporter/data_model.py	385	survived	"time" -> "XXtimeXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_39	sut/chat_exporter/data_model.py	385	survived	"time" -> "TIME"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_40	sut/chat_exporter/data_model.py	385	survived	"key_id" -> "XXkey_idXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_41	sut/chat_exporter/data_model.py	385	survived	"key_id" -> "KEY_ID"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_42	sut/chat_exporter/data_model.py	385	survived	"message_type" -> "XXmessage_typeXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_43	sut/chat_exporter/data_model.py	385	survived	"message_type" -> "MESSAGE_TYPE"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_44	sut/chat_exporter/data_model.py	386	survived	"received_timestamp" -> "XXreceived_timestampXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_45	sut/chat_exporter/data_model.py	386	survived	"received_timestamp" -> "RECEIVED_TIMESTAMP"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_46	sut/chat_exporter/data_model.py	386	survived	"read_timestamp" -> "XXread_timestampXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_47	sut/chat_exporter/data_model.py	386	survived	"read_timestamp" -> "READ_TIMESTAMP"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_48	sut/chat_exporter/data_model.py	388	survived	and -> or	logic
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_60	sut/chat_exporter/data_model.py	390	survived	and -> or	logic
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_61	sut/chat_exporter/data_model.py	391	survived	Markup(_bleach_clean( -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_62	sut/chat_exporter/data_model.py	391	survived	_bleach_clean( -> None)	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_63	sut/chat_exporter/data_model.py	392	survived	message.data -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_64	sut/chat_exporter/data_model.py	393	survived	["br", "a"] -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_65	sut/chat_exporter/data_model.py	394	survived	{"a": ["href"]} -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_66	sut/chat_exporter/data_model.py	395	survived	True -> None	none
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_67	sut/chat_exporter/data_model.py	392	survived	message.data -> tags=["br", "a"]	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_68	sut/chat_exporter/data_model.py	393	survived	tags=["br", "a"] -> attributes={"a": ["href"]}	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_69	sut/chat_exporter/data_model.py	394	survived	attributes={"a": ["href"]} -> strip=True	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_70	sut/chat_exporter/data_model.py	395	survived	strip=True, -> ))	other
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_71	sut/chat_exporter/data_model.py	393	survived	"br" -> "XXbrXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_72	sut/chat_exporter/data_model.py	393	survived	"br" -> "BR"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_73	sut/chat_exporter/data_model.py	393	survived	"a" -> "XXaXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_74	sut/chat_exporter/data_model.py	393	survived	"a" -> "A"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_75	sut/chat_exporter/data_model.py	394	survived	"a" -> "XXaXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_76	sut/chat_exporter/data_model.py	394	survived	"a" -> "A"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_77	sut/chat_exporter/data_model.py	394	survived	"href" -> "XXhrefXX"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_78	sut/chat_exporter/data_model.py	394	survived	"href" -> "HREF"	string
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_79	sut/chat_exporter/data_model.py	395	survived	True -> False	negate
+chat_exporter.utility.x_bytes_to_readable__mutmut_1	sut/chat_exporter/utility.py	86	survived	< -> <=	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_2	sut/chat_exporter/utility.py	86	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_3	sut/chat_exporter/utility.py	88	survived	("B", "KB", "MB", "GB", "TB", "PB", "EB"... -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_4	sut/chat_exporter/utility.py	88	survived	"B" -> "XXBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_5	sut/chat_exporter/utility.py	88	survived	"B" -> "b"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_6	sut/chat_exporter/utility.py	88	survived	"KB" -> "XXKBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_7	sut/chat_exporter/utility.py	88	survived	"KB" -> "kb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_8	sut/chat_exporter/utility.py	88	survived	"MB" -> "XXMBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_9	sut/chat_exporter/utility.py	88	survived	"MB" -> "mb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_10	sut/chat_exporter/utility.py	88	survived	"GB" -> "XXGBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_11	sut/chat_exporter/utility.py	88	survived	"GB" -> "gb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_12	sut/chat_exporter/utility.py	88	survived	"TB" -> "XXTBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_13	sut/chat_exporter/utility.py	88	survived	"TB" -> "tb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_14	sut/chat_exporter/utility.py	88	survived	"PB" -> "XXPBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_15	sut/chat_exporter/utility.py	88	survived	"PB" -> "pb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_16	sut/chat_exporter/utility.py	88	survived	"EB" -> "XXEBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_17	sut/chat_exporter/utility.py	88	survived	"EB" -> "eb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_18	sut/chat_exporter/utility.py	88	survived	"ZB" -> "XXZBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_19	sut/chat_exporter/utility.py	88	survived	"ZB" -> "zb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_20	sut/chat_exporter/utility.py	88	survived	"YB" -> "XXYBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_21	sut/chat_exporter/utility.py	88	survived	"YB" -> "yb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_22	sut/chat_exporter/utility.py	89	survived	int(math.floor(math.log(size_bytes, 1024))) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_23	sut/chat_exporter/utility.py	89	survived	math.floor(math.log(size_bytes, 1024)) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_24	sut/chat_exporter/utility.py	89	survived	math.log(size_bytes, 1024) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_25	sut/chat_exporter/utility.py	89	survived	size_bytes -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_26	sut/chat_exporter/utility.py	89	survived	1024 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_27	sut/chat_exporter/utility.py	89	survived	size_bytes, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_28	sut/chat_exporter/utility.py	89	survived	1024 -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_29	sut/chat_exporter/utility.py	89	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_30	sut/chat_exporter/utility.py	90	survived	math.pow(1024, i) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_31	sut/chat_exporter/utility.py	90	survived	1024 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_32	sut/chat_exporter/utility.py	90	survived	i -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_33	sut/chat_exporter/utility.py	90	survived	1024, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_34	sut/chat_exporter/utility.py	90	survived	i -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_35	sut/chat_exporter/utility.py	90	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_36	sut/chat_exporter/utility.py	91	survived	round(size_bytes / p, 2) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_37	sut/chat_exporter/utility.py	91	survived	size_bytes / p -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_38	sut/chat_exporter/utility.py	91	survived	2 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_39	sut/chat_exporter/utility.py	91	survived	size_bytes / p, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_40	sut/chat_exporter/utility.py	91	survived	2 -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_41	sut/chat_exporter/utility.py	91	survived	/ -> *	arith
+chat_exporter.utility.x_bytes_to_readable__mutmut_42	sut/chat_exporter/utility.py	91	survived	2 -> 3	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_43	sut/chat_exporter/utility.py	92	survived	% -> /	arith
+chat_exporter.utility.x_bytes_to_readable__mutmut_44	sut/chat_exporter/utility.py	92	survived	"%s %s" -> "XX%s %sXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_45	sut/chat_exporter/utility.py	92	survived	"%s %s" -> "%S %S"	string
+chat_exporter.utility.x_readable_to_bytes__mutmut_55	sut/chat_exporter/utility.py	124	survived	"Invalid size format for size_str. Expec... -> "XXInvalid size format for size_str. Exp...	string
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_1	sut/chat_exporter/utility.py	269	survived	pretty_print_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_2	sut/chat_exporter/utility.py	270	survived	avoid_encoding_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_2	sut/chat_exporter/utility.py	284	survived	source_dir -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_7	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_8	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "XXNo JSON files found in the source dir...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_9	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "no json files found in the source direc...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_10	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "NO JSON FILES FOUND IN THE SOURCE DIREC...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_11	sut/chat_exporter/utility.py	287	survived	1 -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_12	sut/chat_exporter/utility.py	287	survived	1 -> 2	boundary
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_13	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_14	sut/chat_exporter/utility.py	289	survived	json_files -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_15	sut/chat_exporter/utility.py	289	survived	"JSON files found:", -> ''	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_16	sut/chat_exporter/utility.py	289	survived	json_files -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_17	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "XXJSON files found:XX"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_18	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "json files found:"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_19	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "JSON FILES FOUND:"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_copy_new_file__mutmut_1	sut/chat_exporter/utility.py	301	survived	f"Copying '{json_file}' to target direct... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_chat_stores__mutmut_3	sut/chat_exporter/utility.py	342	survived	chat -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_1	sut/chat_exporter/utility.py	366	survived	merged_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_2	sut/chat_exporter/utility.py	366	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_4	sut/chat_exporter/utility.py	366	survived	sort_keys=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_5	sut/chat_exporter/utility.py	366	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_7	sut/chat_exporter/utility.py	366	survived	original_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_8	sut/chat_exporter/utility.py	366	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_10	sut/chat_exporter/utility.py	366	survived	sort_keys=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_11	sut/chat_exporter/utility.py	366	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_9	sut/chat_exporter/utility.py	379	survived	self.pretty_print_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_10	sut/chat_exporter/utility.py	380	survived	not self.avoid_encoding_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_13	sut/chat_exporter/utility.py	379	survived	indent=self.pretty_print_json -> ensure_ascii=not self.avoid_encoding_json	other
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_14	sut/chat_exporter/utility.py	380	survived	ensure_ascii=not self.avoid_encoding_json, -> )	other
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_15	sut/chat_exporter/utility.py	380	survived	not -> ''	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_1	sut/chat_exporter/utility.py	391	survived	f"Merging '{json_file}' with existing fi... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_2	sut/chat_exporter/utility.py	391	survived	{"clear": True} -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_4	sut/chat_exporter/utility.py	391	survived	extra={"clear": True} -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_5	sut/chat_exporter/utility.py	391	survived	"clear" -> "XXclearXX"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_6	sut/chat_exporter/utility.py	391	survived	"clear" -> "CLEAR"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_7	sut/chat_exporter/utility.py	391	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_23	sut/chat_exporter/utility.py	402	survived	merged_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_24	sut/chat_exporter/utility.py	402	survived	target_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_27	sut/chat_exporter/utility.py	403	survived	f"Changes detected in '{json_file}', upd... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_32	sut/chat_exporter/utility.py	406	survived	f"No changes detected in '{json_file}', ... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_2	sut/chat_exporter/utility.py	418	survived	not -> ''	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_3	sut/chat_exporter/utility.py	418	survived	target_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_5	sut/chat_exporter/utility.py	418	survived	> -> >=	boundary
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_5	sut/chat_exporter/utility.py	428	survived	media_dir -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_9	sut/chat_exporter/utility.py	429	survived	target_dir, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_10	sut/chat_exporter/utility.py	429	survived	media_dir -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_11	sut/chat_exporter/utility.py	431	survived	f"Merging media directories. Source: {so... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_13	sut/chat_exporter/utility.py	433	survived	source_media_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_14	sut/chat_exporter/utility.py	436	survived	source_media_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_23	sut/chat_exporter/utility.py	438	survived	target_media_path, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_24	sut/chat_exporter/utility.py	438	survived	relative_path -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_25	sut/chat_exporter/utility.py	439	survived	target_root -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_26	sut/chat_exporter/utility.py	439	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_27	sut/chat_exporter/utility.py	439	survived	target_root, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_28	sut/chat_exporter/utility.py	439	survived	exist_ok=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_29	sut/chat_exporter/utility.py	439	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_34	sut/chat_exporter/utility.py	442	survived	file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_38	sut/chat_exporter/utility.py	443	survived	target_root, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_39	sut/chat_exporter/utility.py	443	survived	file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_44	sut/chat_exporter/utility.py	446	survived	f"Copying '{source_file}' to '{target_fi... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_45	sut/chat_exporter/utility.py	447	survived	source_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_46	sut/chat_exporter/utility.py	447	survived	target_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_47	sut/chat_exporter/utility.py	447	survived	source_file, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_48	sut/chat_exporter/utility.py	447	survived	target_file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_2	sut/chat_exporter/utility.py	457	survived	source_dir -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_3	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_4	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "XXStarting incremental merge process...XX"	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_5	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "starting incremental merge process..."	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_6	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "STARTING INCREMENTAL MERGE PROCESS..."	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_18	sut/chat_exporter/utility.py	464	survived	target_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_22	sut/chat_exporter/utility.py	465	survived	json_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_29	sut/chat_exporter/utility.py	467	survived	json_file -> None	none
+chat_exporter.utility.x_incremental_merge__mutmut_2	sut/chat_exporter/utility.py	482	survived	pretty_print_json -> None	none
+chat_exporter.utility.x_incremental_merge__mutmut_3	sut/chat_exporter/utility.py	482	survived	avoid_encoding_json -> None	none
+chat_exporter.utility.x_get_file_name__mutmut_42	sut/chat_exporter/utility.py	510	survived	"/" -> "XX/XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_43	sut/chat_exporter/utility.py	510	survived	"-" -> "XX-XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_44	sut/chat_exporter/utility.py	510	survived	"\\" -> "XX\\XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_45	sut/chat_exporter/utility.py	510	survived	"-" -> "XX-XX"	string
+chat_exporter.utility.x__get_group_condition__mutmut_8	sut/chat_exporter/utility.py	551	survived	"Only robot and ios are supported for ... -> "XXOnly robot and ios are supported fo...	string
+chat_exporter.utility.x_get_chat_condition__mutmut_8	sut/chat_exporter/utility.py	585	survived	"There must be at least two elements in ... -> "XXThere must be at least two elements i...	string
+chat_exporter.utility.x_get_chat_condition__mutmut_11	sut/chat_exporter/utility.py	588	survived	None -> ""	string
+chat_exporter.utility.x_get_chat_condition__mutmut_42	sut/chat_exporter/utility.py	604	survived	and -> or	logic
+chat_exporter.utility.x_get_chat_condition__mutmut_43	sut/chat_exporter/utility.py	604	survived	> -> >=	boundary
+chat_exporter.utility.x_get_status_location__mutmut_11	sut/chat_exporter/utility.py	747	survived	static_folder -> None	none
+chat_exporter.utility.x_get_status_location__mutmut_21	sut/chat_exporter/utility.py	750	survived	w3css_path -> None	none
+chat_exporter.utility.x_safe_name__mutmut_1	sut/chat_exporter/utility.py	869	survived	text.decode("utf-8", "ignore") -> None	none
+chat_exporter.utility.x_safe_name__mutmut_2	sut/chat_exporter/utility.py	869	survived	"utf-8" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_3	sut/chat_exporter/utility.py	869	survived	"ignore" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_4	sut/chat_exporter/utility.py	869	survived	"utf-8", -> ''	string
+chat_exporter.utility.x_safe_name__mutmut_5	sut/chat_exporter/utility.py	869	survived	"ignore" -> ''	string
+chat_exporter.utility.x_safe_name__mutmut_6	sut/chat_exporter/utility.py	869	survived	"utf-8" -> "XXutf-8XX"	string
+chat_exporter.utility.x_safe_name__mutmut_7	sut/chat_exporter/utility.py	869	survived	"utf-8" -> "UTF-8"	string
+chat_exporter.utility.x_safe_name__mutmut_8	sut/chat_exporter/utility.py	869	survived	"ignore" -> "XXignoreXX"	string
+chat_exporter.utility.x_safe_name__mutmut_9	sut/chat_exporter/utility.py	869	survived	"ignore" -> "IGNORE"	string
+chat_exporter.utility.x_safe_name__mutmut_11	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_12	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> "XXvalue must be a string or bytesXX"	string
+chat_exporter.utility.x_safe_name__mutmut_13	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> "VALUE MUST BE A STRING OR BYTES"	string
+chat_exporter.utility.x_safe_name__mutmut_24	sut/chat_exporter/utility.py	873	survived	"-_ ." -> "XX-_ .XX"	string

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.2/.schema/devbox.schema.json",
+  "packages": [
+    "python@3.13",
+    "uv@latest"
+  ],
+  "env": {
+    "DEVBOX_PYPROJECT_DIR": "$PWD/sut",
+    "UV_PYTHON_DOWNLOADS": "never",
+    "UV_PYTHON_PREFERENCE": "only-system"
+  },
+  "shell": {
+    "init_hook": [],
+    "scripts": {}
+  }
+}

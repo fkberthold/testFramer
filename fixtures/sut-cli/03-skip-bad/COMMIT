@@ -1,0 +1,7 @@
+author: Colsum Dev <dev@colsum.invalid>
+date: 2025-06-25T16:12:00-05:00
+
+Add -skip-bad
+
+Exports from the till sometimes write n/a for a voided line. -skip-bad
+adds up the rest and says how many values it skipped.

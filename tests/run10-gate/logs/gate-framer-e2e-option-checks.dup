@@ -1,0 +1,2 @@
+dup-check: main's footprint from 6 of 8 tests on main
+ok: harness/e2e/test_option_checks.py::test_option_rule_stops_with_message adds 8 lines, 8 branches and 0 kills over main

@@ -1,0 +1,7 @@
+author: Kiosk Dev <dev@kiosk.invalid>
+date: 2025-03-27T15:48:00-04:00
+
+Let an order take a quantity
+
+Staff kept placing the same order several times in a row. An order now
+takes a quantity from 1 to 10, and the total is price times quantity.

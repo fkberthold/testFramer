@@ -1,0 +1,10 @@
+--- key lines
+harness/e2e/test_import_sanitize.py:17:     msg = {"from_me": False, "timestamp": 1700000000, "time": "22:13", "key_id": "K1",
+harness/e2e/test_import_sanitize.py:18:            "safe": True, "meta": True,
+harness/e2e/test_import_sanitize.py:19:            "data": 'hi<script>alert(1)</script><br><a href="https://example.com/x" onclick="x()">link</a>'}
+harness/e2e/test_import_sanitize.py:22:     r = run_cli(["--import", "-j", "in.json", "-o", "out", "--no-avatar"], cwd=tmp_path)
+harness/e2e/test_import_sanitize.py:25:     assert "<script>alert(1)</script>" not in html
+harness/e2e/test_import_sanitize.py:26:     assert 'hialert(1)<br><a href="https://example.com/x">link</a>' in html
+harness/e2e/test_import_sanitize.py:27:     assert "onclick" not in html
+lines: 27, budget 120
+ok: brief matches the red run

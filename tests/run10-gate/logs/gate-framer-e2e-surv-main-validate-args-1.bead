@@ -1,0 +1,14 @@
+[
+  {
+    "id": "framer-e2e-surv-main-validate-args-1",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "pulled",
+      "survivor",
+      "test"
+    ],
+    "description": "No test kills 4 survivors in `validate_args`: Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_1 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:312, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_2 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:312, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_3 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:312, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:314. A test should assert what `validate_args` decides at sut/Whatsapp_Chat_Exporter/__main__.py:312, 314, so each of them fails it. The reserve ran dry at T+25, so the run made this bead from the survivors.\n\nAssert what a caller sees: a return value, an exit code, an exception, a file or the output. Don't assert log or message text unless the Oracle entry gives it.\n\nDriver: survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_1, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_2, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_3, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8\nOracle: char-2\nKind: characterization\nFiles: harness/e2e/test_survivor_main_validate_args_1.py\nProof: apply each mutant and watch the new tests fail, then revert: Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_1 (sut/Whatsapp_Chat_Exporter/__main__.py:312, and -> or), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_2 (sut/Whatsapp_Chat_Exporter/__main__.py:312, and -> or), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_3 (sut/Whatsapp_Chat_Exporter/__main__.py:312, and -> or), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8 (sut/Whatsapp_Chat_Exporter/__main__.py:314, and -> or). framer.sh kill-check framer-e2e-surv-main-validate-args-1 runs them all against it at the gate and names any that survive.\nReserve: rank 1, estimate 7 min",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-surv-main-validate-args-1 harness/run\nResult: 5 new e2e tests pass. Whole suite PASS, component 1, e2e 11 with 1 skipped. Log .framer/logs/framer-e2e-surv-main-validate-args-1-green.3.log\nBreak: __main__.py:314 first \"and\" to \"or\", test_one_device_passes_device_checks[android] failed \"You must define the device type.\", reverted. Log .framer/logs/framer-e2e-surv-main-validate-args-1-red.log:30\nBrief: .framer/briefs/framer-e2e-surv-main-validate-args-1.md, check-brief ok\nProvenance: 3 new tests (5 cases), provenance.py ok\nLines: 46, budget LINE_BUDGET\nVerify: n/a. Hand applied all six and -> or swaps at 312 and 314, each failed the new tests\nFindings: none\nProposed: none"
+  }
+]

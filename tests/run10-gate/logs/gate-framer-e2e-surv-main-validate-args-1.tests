@@ -1,0 +1,3 @@
+char: harness/e2e/test_survivor_main_validate_args_1.py:7 test_one_device_passes_device_checks: Driver survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_1, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_2, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8
+char: harness/e2e/test_survivor_main_validate_args_1.py:21 test_import_alone_passes_device_checks: Driver survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_3, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_8
+ok: 2 new tests carry provenance and an assertion

@@ -1,0 +1,10 @@
+--- key lines
+harness/component/test_merge_keeps_target.py:53:     utility.incremental_merge(str(src), str(tgt), "WhatsApp", 2, False)
+harness/component/test_merge_keeps_target.py:56:     assert set(merged[shared]["messages"]) == {"t1", "t2", "s1"}
+harness/component/test_merge_keeps_target.py:57:     assert set(merged[only_target]["messages"]) == {"t3"}
+harness/component/test_merge_keeps_target.py:58:     assert set(merged[only_source]["messages"]) == {"s2"}
+harness/component/test_merge_keeps_target.py:59:     assert merged[shared]["messages"]["t1"]["data"] == "old one"
+harness/component/test_merge_keeps_target.py:60:     for rel in ["a/old.jpg", "t.opus", "a/new.jpg"]:
+harness/component/test_merge_keeps_target.py:61:         assert (tgt / "WhatsApp" / rel).read_text() == rel
+lines: 61, budget 120
+ok: brief matches the red run

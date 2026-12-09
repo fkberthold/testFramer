@@ -1,0 +1,8 @@
+--- key lines
+harness/e2e/test_device_type.py:7: @pytest.mark.xfail(strict=True, reason="doc-1 real bug: __main__.py:311 joins the four device flags with and, so two flags pass validation")
+harness/e2e/test_device_type.py:8: @pytest.mark.parametrize("flags", [["-a", "-i"], ["-a", "-e", "x.zip"]])
+harness/e2e/test_device_type.py:17:     r = run_cli(flags + ["-o", "out"], cwd=tmp_path)
+harness/e2e/test_device_type.py:18:     assert r.exit_code == 2
+harness/e2e/test_device_type.py:19:     assert "You must define only one device type." in r.stderr
+lines: 19, budget 120
+ok: brief matches the red run

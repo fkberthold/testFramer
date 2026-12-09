@@ -1,0 +1,54 @@
+{
+ "doc": "RECON",
+ "title": "Recon: {run.sut_name}",
+ "pending": "_Not written yet. Recon's writer adds this next._",
+ "sections": [
+  {"name": "", "blocks": [
+   {"text": "Recon is the run's first look at the project, before any test is written. The user is the person directing this run, and recon puts its open questions to them. In each table, Confirm links the file behind a row, and a dotted word shows its meaning on hover. Every term is also in Terms at the end.", "lead": true},
+   {"table": "recon_glance"},
+   {"slot": "one-line", "about": "context", "prefix": "**Why it matters:** ", "ask": "one or two sentences: what recon means for the plan, citing the facts it rests on"}]},
+  {"name": "User's answers", "blocks": [
+   {"text": "Recon's questions to the user, with their answers and the case recon made for each.", "lead": true},
+   {"table": "answers_lead"},
+   {"table": "answers"}]},
+  {"name": "Shape", "blocks": [
+   {"text": "What kind of program the project is, and what that means for the tests.", "lead": true},
+   {"table": "shape_lead"},
+   {"table": "shape"}]},
+  {"name": "Stand-up", "blocks": [
+   {"text": "How recon installed the project and started it for testing.", "lead": true},
+   {"table": "standup_lead"},
+   {"table": "standup_commands"},
+   {"table": "standup"}]},
+  {"name": "Existing tests and coverage", "blocks": [
+   {"text": "The tests the project already had, and how much of its code they run.", "lead": true},
+   {"table": "suite_lead"},
+   {"table": "suite"},
+   {"table": "holes"}]},
+  {"name": "Maturity and mutation", "blocks": [
+   {"text": "How strong the project's own tests are. Mutants, copies of the code with one small planted bug, show whether the tests would catch a change.", "lead": true},
+   {"table": "maturity_lead"},
+   {"table": "maturity"}]},
+  {"name": "Doc and code conflicts", "blocks": [
+   {"text": "Places where the project's docs say one thing and its code does another.", "lead": true},
+   {"table": "conflicts_lead"},
+   {"table": "conflicts"}]},
+  {"name": "Stakes and risk areas", "blocks": [
+   {"text": "Where a bug would hurt most: the user's stakes first, then recon's ranked risk areas.", "lead": true},
+   {"table": "stakes_lead"},
+   {"table": "stakes"}]},
+  {"name": "What does the stakeholder mean?", "blocks": [
+   {"text": "What the project's docs and code say each behavior should be, so a test knows what to expect. For this run, the stakeholder is the user.", "lead": true},
+   {"table": "intent_lead"},
+   {"table": "intent"}]},
+  {"name": "Draft plan", "blocks": [
+   {"text": "The plan as the user approved it: the tasks, called beads, with what each proves and how far each got by the end.", "lead": true},
+   {"table": "plan_lead"},
+   {"table": "plan"}]},
+  {"name": "Sources", "blocks": [
+   {"text": "The run's files behind this page.", "lead": true},
+   {"table": "recon_sources"}]},
+  {"name": "Terms", "blocks": [
+   {"table": "terms"}]}
+ ]
+}

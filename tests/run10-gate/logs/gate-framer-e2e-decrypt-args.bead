@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-e2e-decrypt-args",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "test"
+    ],
+    "description": "Proves Android -k without -b names the missing -b and nothing else. Today a false missing-dependency error follows and exit is 3, a real bug per doc-4 (Frank picked doc on intent-doc-4).\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/__main__.py, doc-4\nOracle: doc-4\nKind: spec\nFiles: harness/e2e/test_decrypt_args.py\nProof: in this tree's sut/, make __main__.py:447 return a code handle_decrypt_error does not map to dependencies, watch the strict xfail report XPASS, then revert",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-decrypt-args harness/run e2e\nResult: 2 passed, 1 xfailed, 0 failed, 0.52s. Log .framer/logs/framer-e2e-decrypt-args-green.2.log\nBreak: sut/Whatsapp_Chat_Exporter/__main__.py:447 return 6 in place of 1, test_key_without_backup_names_only_missing_b reported \"[XPASS(strict)] doc-4 real bug\", reverted. Log .framer/logs/framer-e2e-decrypt-args-red.log:25\nBrief: .framer/briefs/framer-e2e-decrypt-args.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 17, budget 120\nVerify: n/a\nFindings: doc-4 real bug pinned by strict xfail. -a -k key without -b prints the -b error, then a false \"Dependencies of decrypt_backup\" error, exit 3 (__main__.py:447 returns 1, read at :511 as missing dependencies)\nProposed: none"
+  }
+]

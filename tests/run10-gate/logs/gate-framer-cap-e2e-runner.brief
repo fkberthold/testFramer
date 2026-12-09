@@ -1,0 +1,17 @@
+--- key lines
+harness/support/invoke/invoke.py:38:     p = subprocess.run([exe, "--no-banner", *map(str, args)], cwd=cwd, env=os.environ.copy(),
+harness/support/invoke/invoke.py:39:                        capture_output=True, text=True, timeout=timeout)
+harness/support/invoke/invoke.py:40:     return Result(p.returncode, p.stdout, p.stderr, cwd, sorted(_listing(cwd) - before))
+harness/e2e/run:16: # pytest exits 5 when it collects no tests. A layer with no tests passes.
+harness/e2e/run:17: [ "$rc" -eq 5 ] && exit 0
+harness/e2e/test_pattern.py:13:     assert r.code == 0, r.stderr
+harness/e2e/test_pattern.py:14:     assert r.stdout.startswith("usage: wtsexporter")
+harness/e2e/test_pattern.py:28:     assert r.files == []
+harness/e2e/test_pattern.py:29:     assert sorted(p.name for p in r.cwd.iterdir()) == ["note.txt"]
+template: harness/e2e/conftest.py has no template
+template: harness/e2e/run has no template
+template: harness/e2e/test_pattern.py has no template
+template: harness/support/invoke/.gitignore has no template
+template: harness/support/invoke/invoke.py has no template
+lines: 103, budget 180
+ok: brief matches the red run

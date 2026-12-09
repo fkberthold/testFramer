@@ -1,0 +1,95 @@
+// Command colsum adds up one column of a CSV file and prints the total.
+package main
+
+import (
+	"encoding/csv"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+)
+
+// Exit codes. README.md lists them for users.
+const (
+	exitOK       = 0
+	exitBadValue = 1
+	exitUsage    = 2
+	exitNoInput  = 3
+)
+
+func main() {
+	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+}
+
+func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("colsum", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	column := fs.String("c", "", "header name of the column to add up (required)")
+	delim := fs.String("d", ",", "field delimiter, one character")
+	fs.Usage = func() {
+		fmt.Fprintln(stderr, "usage: colsum -c COLUMN [flags] [FILE]")
+		fs.PrintDefaults()
+	}
+	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return exitOK
+		}
+		return exitUsage
+	}
+	sep := []rune(*delim)
+	switch {
+	case *column == "":
+		return usageError(stderr, "-c is required")
+	case len(sep) != 1:
+		return usageError(stderr, "-d takes one character")
+	case fs.NArg() > 1:
+		return usageError(stderr, "give at most one FILE")
+	}
+
+	name := "-"
+	if fs.NArg() == 1 {
+		name = fs.Arg(0)
+	}
+	res, code := sumInput(name, stdin, stderr, *column, sep[0])
+	if code != exitOK {
+		return code
+	}
+	fmt.Fprintf(stdout, "%.2f\n", res.Sum)
+	return exitOK
+}
+
+func usageError(stderr io.Writer, msg string) int {
+	fmt.Fprintf(stderr, "colsum: %s\n", msg)
+	return exitUsage
+}
+
+// sumInput adds up one input, where "-" means standard input. It reports a
+// problem on stderr and returns the exit code for it.
+func sumInput(name string, stdin io.Reader, stderr io.Writer, column string, delim rune) (Result, int) {
+	in, label := stdin, "standard input"
+	if name != "-" {
+		f, err := os.Open(name)
+		if err != nil {
+			fmt.Fprintf(stderr, "colsum: %v\n", err)
+			return Result{}, exitNoInput
+		}
+		defer f.Close()
+		in, label = f, name
+	}
+	res, err := Sum(in, column, delim)
+	if err == nil {
+		return res, exitOK
+	}
+	fmt.Fprintf(stderr, "colsum: %s: %v\n", label, err)
+	var badValue *BadValueError
+	var badCSV *csv.ParseError
+	switch {
+	case errors.Is(err, ErrNoColumn):
+		return Result{}, exitUsage
+	case errors.As(err, &badValue), errors.As(err, &badCSV):
+		return Result{}, exitBadValue
+	default:
+		return Result{}, exitNoInput
+	}
+}

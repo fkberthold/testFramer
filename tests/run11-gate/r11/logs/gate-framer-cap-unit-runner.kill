@@ -1,0 +1,2 @@
+kill-check: framer-cap-unit-runner is not a survivor bead, nothing to check
+kill-check: ran 5 of 5 mutants on bead/framer-cap-unit-runner's new tests, 5 of them live on their lines. kills: 5 of 5 mutants run, 11s, budget 150s. 0 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-cap-unit-runner/kills/

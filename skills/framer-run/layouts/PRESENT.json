@@ -1,0 +1,64 @@
+{
+ "doc": "PRESENT",
+ "title": "Present: {run.sut_name} harness",
+ "sections": [
+  {"name": "", "blocks": [
+   {"text": "The finished test harness: the new tests this run built, ready to run and show. The user is the person who directed the run. In each table, Confirm links the file behind a row, and a dotted word shows its meaning on hover. Every term is also in Terms at the end.", "lead": true},
+   {"table": "present_glance"},
+   {"slot": "one-line", "about": "data", "prefix": "**One line:** ", "ask": "the harness in one sentence: what it drives and what it found"},
+   {"table": "slow_line"}]},
+  {"name": "Start it", "blocks": [
+   {"text": "How to run every new test with one command.", "lead": true},
+   {"slot": "lead", "about": "context", "ask": "one sentence: what must be up before harness/run"},
+   {"text": "```sh\nharness/run\n```"},
+   {"table": "start_expected"},
+   {"table": "start_table"}]},
+  {"name": "Harness layers", "blocks": [
+   {"text": "The new tests, grouped by how they reach the project's code.", "lead": true},
+   {"slot": "lead", "about": "context", "ask": "one sentence: how tests reach the SUT in each layer"},
+   {"table": "layers_mermaid"},
+   {"table": "layers"}]},
+  {"name": "What the harness added", "blocks": [
+   {"text": "What the new tests add over the project's own: more code run and more planted bugs caught.", "lead": true},
+   {"table": "added_lead"},
+   {"table": "added"},
+   {"table": "added_modules"},
+   {"slot": "why", "about": "data", "prefix": "**Why it matters:** ", "ask": "where the gain is and what it means, citing the per-module facts it describes"}]},
+  {"name": "Why each test exists", "blocks": [
+   {"text": "Why each test was written, grouped by the stake it serves, a behavior the user said matters most.", "lead": true},
+   {"table": "why_lead"},
+   {"table": "why_stakes"}]},
+  {"name": "Redundant tests", "blocks": [
+   {"text": "Tests that catch nothing another test doesn't already catch.", "lead": true},
+   {"table": "redundant"}]},
+  {"name": "Talking points", "blocks": [
+   {"text": "Points to say when presenting the harness, each with the line to show.", "lead": true},
+   {"list": "points", "form": "talk", "min": 1, "ask": "3 to 5 points to say out loud, each with --field show=PATH#Ln and --field note=evidence"}]},
+  {"name": "Tests, key lines", "blocks": [
+   {"text": "The lines in each new test that do the checking.", "lead": true},
+   {"list": "keylines", "form": "keyline", "min": 1, "ask": "2 or 3 tests, each with --field test=TEST, --field name=plain name, --field code=PATH#La-Lb"}]},
+  {"name": "Likely questions", "blocks": [
+   {"text": "Questions a reader may ask, with short answers and the code behind them.", "lead": true},
+   {"list": "questions", "form": "qa", "min": 1, "ask": "3 to 5 questions, each with --field question, --field short, --field code=PATH#Ln, and the full answer as text"}]},
+  {"name": "Gaps and skips", "blocks": [
+   {"text": "What the build left out or didn't finish, and why.", "lead": true},
+   {"table": "gaps_lead"},
+   {"table": "gaps"}]},
+  {"name": "Reserve", "blocks": [
+   {"text": "Extra tasks held back for spare time, and the mutants no test caught.", "lead": true},
+   {"table": "reserve"},
+   {"table": "survivors"}]},
+  {"name": "Extend it live", "blocks": [
+   {"text": "A new test to add live, step by step.", "lead": true},
+   {"slot": "lead", "about": "context", "ask": "one sentence: the test to add live, from a gap, and whether the steps were rehearsed"},
+   {"list": "steps", "form": "step", "min": 1, "ask": "each step as text with --field command=the shell line"}]},
+  {"name": "Gate reads", "blocks": [
+   {"text": "How each task was checked before it merged.", "lead": true},
+   {"table": "gate_reads"}]},
+  {"name": "Sources", "blocks": [
+   {"text": "The run's files behind this page.", "lead": true},
+   {"table": "sources"}]},
+  {"name": "Terms", "blocks": [
+   {"table": "terms"}]}
+ ]
+}

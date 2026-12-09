@@ -1,0 +1,6 @@
+--- key lines
+harness/unit/test_readable_bytes.py:7: @pytest.mark.parametrize("size", ["10XB", "MB", "1.5.5MB", ""])
+harness/unit/test_readable_bytes.py:16:     with pytest.raises(ValueError):
+harness/unit/test_readable_bytes.py:17:         readable_to_bytes(size)
+lines: 17, budget 120
+ok: brief matches the red run

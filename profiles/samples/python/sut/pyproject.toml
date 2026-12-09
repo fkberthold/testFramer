@@ -1,0 +1,38 @@
+[project]
+name = "tally"
+version = "0.1.0"
+description = "Sample SUT for the testFramer Python profile"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+tally = "tally.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "pytest-cov>=7",
+    "hypothesis>=6.170",
+    "httpx>=0.28",
+    "mutmut>=3.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["tally"]
+branch = true
+# Measure the CLI when e2e tests start it as a subprocess.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["src/tally"]
+pytest_add_cli_args_test_selection = ["tests/unit", "tests/component"]

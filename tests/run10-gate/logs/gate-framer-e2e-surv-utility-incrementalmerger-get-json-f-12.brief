@@ -1,0 +1,10 @@
+--- key lines
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:22:     r = wts("-a", "--incremental-merge", "--source-dir", "src", "--target-dir", "tgt",
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:24:     assert r.code == 1, r.stderr
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:25:     assert r.files == []
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:37:     r = wts("-a", "--incremental-merge", "--source-dir", "src", "--target-dir", "tgt",
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:39:     assert r.code == 0, r.stderr
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:40:     assert r.files == ["tgt/a.json"]
+harness/e2e/test_survivor_utility_incrementalmerger_get_json_f_12.py:41:     assert json.loads((r.cwd / "tgt" / "a.json").read_text()) == chat
+lines: 41, budget 120
+ok: brief matches the red run

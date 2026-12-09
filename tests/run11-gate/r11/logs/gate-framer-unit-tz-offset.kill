@@ -1,0 +1,2 @@
+kill-check: framer-unit-tz-offset is not a survivor bead, nothing to check
+kill-check: ran 5 of 5 mutants on bead/framer-unit-tz-offset's new tests, 5 of them live on their lines. kills: 5 of 5 mutants run, 11s, budget 150s. 0 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-unit-tz-offset/kills/

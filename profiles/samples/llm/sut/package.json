@@ -1,0 +1,13 @@
+{
+  "name": "triage-node",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Node tools for the testFramer LLM profile sample",
+  "type": "module",
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "ai": "7.0.183",
+    "msw": "3.0.8",
+    "promptfoo": "0.126.0"
+  }
+}

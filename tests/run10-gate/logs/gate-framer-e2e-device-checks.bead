@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-e2e-device-checks",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "test"
+    ],
+    "description": "Proves the CLI refuses two device types at once and an out of range --time-offset. It covers the top hotspot, __main__.py (churn 71). The -a -i case fails today, a real bug per doc-1 (Frank picked doc on intent-doc-1).\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/__main__.py, doc-1, doc-12\nOracle: doc-1, doc-12\nKind: spec\nFiles: harness/e2e/test_device_checks.py\nProof: change the expected exit code for --time-offset 15 from 2 to 0 and watch the case fail. For doc-1, change `and` to `or` at __main__.py:311 in this tree's sut/ and watch the strict xfail report XPASS, then revert",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-device-checks harness/run e2e\nResult: 3 new tests: 2 passed, 1 strict xfail (doc-1), 1s. Log .framer/logs/framer-e2e-device-checks-green.log\nBreak: __main__.py:312 and to or, test_two_device_types_are_refused failed \"[XPASS(strict)]\", reverted. Log .framer/logs/framer-e2e-device-checks-red.2.log:59. Also the 15 case's expected exit 2 to 0 failed, .framer/logs/framer-e2e-device-checks-red.log:58\nBrief: .framer/briefs/framer-e2e-device-checks.md, check-brief ok\nProvenance: 3 new tests, provenance.py ok\nLines: 42, budget LINE_BUDGET\nVerify: n/a\nFindings: doc-1 real bug. -a -i passes validation because __main__.py:312 joins the device flags with and. Strict xfail pins it. doc-1 cites line 311, the check is at 312 in this tree.\nProposed: none\n[claude] rework by dup-check: redundant: harness/e2e/test_device_checks.py::test_time_offset_15_is_refused adds no unique kill and no line or branch main's 2 tests don't run\n[claude] evidence (rework)\nCommand: FRAMER_BEAD=framer-e2e-device-checks harness/run e2e\nResult: 2 tests: 1 passed, 1 strict xfail (doc-1). Log .framer/logs/framer-e2e-device-checks-green.3.log, full suite .framer/logs/framer-e2e-device-checks-green.4.log exit 0\nBreak: __main__.py:312 and to or, test_two_device_types_are_refused failed \"[XPASS(strict)]\", reverted. Log .framer/logs/framer-e2e-device-checks-red.3.log:59\nBrief: .framer/briefs/framer-e2e-device-checks.md, check-brief ok\nProvenance: 2 new tests, provenance.py ok\nLines: 30, budget LINE_BUDGET\nVerify: n/a\nFindings: dropped test_time_offset_15_is_refused per dup-check. The Proof's 15 case half no longer applies. doc-1 real bug stands, check is at line 312 not 311.\nProposed: none"
+  }
+]

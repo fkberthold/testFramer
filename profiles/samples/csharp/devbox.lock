@@ -1,0 +1,62 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "dotnet-sdk_10@10.0.401": {
+      "last_modified": "2026-10-02T22:55:44Z",
+      "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#dotnet-sdk_10",
+      "source": "devbox-search",
+      "version": "10.0.401",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/6vd1qnhwgmdvp5lvbm57jiar3hk9scx9-dotnet-sdk-wrapped-10.0.401-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/21gq6svkg2pyjjgnl4jcxcw4mq4h95jl-dotnet-sdk-wrapped-10.0.401-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/nb2crcx93vxkxbrz8p6zj0hyjfp7miip-dotnet-sdk-wrapped-10.0.401-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401"
+        }
+      }
+    },
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-06T15:06:19Z",
+      "resolved": "github:NixOS/nixpkgs/4fe25e12eb9f4c744966dd3de5a05246cf098601?lastModified=1793977579&narHash=sha256-WrSODdZFVIs%2FHh2NzC0bY%2BROByi0bATg8WfePX8dPj8%3D"
+    }
+  }
+}

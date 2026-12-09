@@ -1,0 +1,12 @@
+[
+  {
+    "id": "framer-component-merge",
+    "labels": [
+      "awaiting-read",
+      "layer:component",
+      "test"
+    ],
+    "description": "Proves IncrementalMerger never deletes a target message or media file and leaves the union of source and target. Output and merge is risk area 2, and a merge bug corrupts an existing archive.\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/utility.py, inv-1\nOracle: inv-1\nKind: spec\nFiles: harness/component/test_merge_keeps_target.py\nProof: in this tree's sut/, make the merger overwrite the target chat's messages with the source's, watch the union assertion fail, then revert",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-component-merge harness/run component\nResult: 2 passed, 0 failed, 1s. Log .framer/logs/framer-component-merge-green.log (full suite .framer/logs/framer-component-merge-green.2.log, 4 passed)\nBreak: sut/Whatsapp_Chat_Exporter/utility.py:340 replaced the target chat with the source chat, test_merge_keeps_every_target_message_and_media_file failed \"assert {'s1'} == {'s1', 't1', 't2'}\", reverted. Log .framer/logs/framer-component-merge-red.log:51\nBrief: .framer/briefs/framer-component-merge.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok (one unclear note: message ids are test data, inv-1 names no values)\nLines: 61, budget default\nVerify: n/a\nFindings: none\nProposed: none"
+  }
+]

@@ -1,0 +1,7 @@
+# Build and tool output from check.sh.
+sut/**/bin/
+sut/**/obj/
+sut/**/TestResults/
+sut/**/StrykerOutput/
+# Tools installed with --tool-path, outside sut/.
+tools/

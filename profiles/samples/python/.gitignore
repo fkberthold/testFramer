@@ -1,0 +1,7 @@
+# Tool output from check.sh. Hypothesis and pytest ignore their own caches.
+.venv/
+__pycache__/
+sut/.coverage
+sut/coverage.json
+sut/results.xml
+sut/mutants/

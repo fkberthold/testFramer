@@ -1,0 +1,27 @@
+# Runs the triage CLI against the fake model server through the exec:
+# provider. Every assertion is deterministic, so no grader model is called.
+description: triage CLI against the fake model
+prompts:
+  - '{{message}}'
+providers:
+  - id: 'exec: uv run --no-sync python evals/promptfoo_exec.py'
+    label: triage-cli
+tests:
+  - vars:
+      message: I was charged twice!
+    assert:
+      - type: is-json
+      - type: javascript
+        value: JSON.parse(output).category === 'billing' && JSON.parse(output).urgency === 'high'
+  - vars:
+      message: The app crashes when I upload a photo.
+    assert:
+      - type: is-json
+        value:
+          type: object
+          required: [category, urgency]
+          properties:
+            category:
+              enum: [billing, bug, account, other]
+            urgency:
+              enum: [low, high]

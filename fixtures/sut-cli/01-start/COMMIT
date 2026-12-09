@@ -1,0 +1,7 @@
+author: Colsum Dev <dev@colsum.invalid>
+date: 2025-06-16T13:05:00-05:00
+
+Start colsum: add up one column of a CSV
+
+Reads one file or standard input. The exit code tells a bad value from a
+usage error and from a file that can't be read.

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "framer-e2e-surv-main-setup-argument-parser-697",
+    "labels": [
+      "ask",
+      "awaiting-read",
+      "layer:e2e",
+      "survivor",
+      "test"
+    ],
+    "description": "Survivor Whatsapp_Chat_Exporter.__main__.x_setup_argument_parser__mutmut_697 changes `15 -> 16` at sut/Whatsapp_Chat_Exporter/__main__.py:203, and no test fails. A test should assert what sut/Whatsapp_Chat_Exporter/__main__.py:203 `\"--time-offset\", dest=\"timezone_offset\", default=0, type=int, choices=range(-12, 15),` decides. Frank asked for it from the viewer at T+34.\n\nAssert what a caller sees: a return value, an exit code, an exception, a file or the output. Don't assert log or message text unless the Oracle entry gives it.\n\nDriver: survivor Whatsapp_Chat_Exporter.__main__.x_setup_argument_parser__mutmut_697\nOracle: char-5\nKind: characterization\nFiles: harness/e2e/test_survivor_main_setup_argument_parser_697.py\nProof: apply mutant Whatsapp_Chat_Exporter.__main__.x_setup_argument_parser__mutmut_697 (sut/Whatsapp_Chat_Exporter/__main__.py:203, 15 -> 16) and watch the new test fail, then revert. framer.sh kill-check framer-e2e-surv-main-setup-argument-parser-697 runs the same mutant against it at the gate.\nAsked from the viewer's Ask panel. The analyst's why: Run wtsexporter -a --time-offset 15 and assert exit 2 and invalid choice on stderr. Doc-12 says the range tops out at 14. No current test rejects 15, so the range 12 to 15 mutant survives. [claude]",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-surv-main-setup-argument-parser-697 harness/run e2e\nResult: 16 passed, 0 failed, 2 skipped, 3s. Log .framer/logs/framer-e2e-surv-main-setup-argument-parser-697-green.2.log (full suite .3.log)\nBreak: sut/Whatsapp_Chat_Exporter/__main__.py:203 range(-12, 15) to range(-12, 16), test_time_offset_15_is_refused failed \"assert 6 == 2\", reverted. Log .framer/logs/framer-e2e-surv-main-setup-argument-parser-697-red.log:40\nBrief: .framer/briefs/framer-e2e-surv-main-setup-argument-parser-697.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 14, budget per run.env\nVerify: n/a\nFindings: none\nProposed: none"
+  }
+]

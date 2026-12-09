@@ -1,0 +1,15 @@
+# rank	path	fixes	untested	churn	recent	last
+1	sut/chat_exporter/__main__.py	7	67	71	4	2026-01-24
+2	sut/chat_exporter/utility.py	7	36	40	3	2026-10-12
+3	sut/chat_exporter/data_model.py	7	23	26	3	2026-10-12
+4	sut/chat_exporter/robot_handler.py	2	18	22	4	2026-10-12
+5	sut/chat_exporter/ios_handler.py	2	12	15	4	2026-10-12
+6	sut/chat_exporter/vcards_contacts.py	2	2	5	2	2026-01-24
+7	sut/chat_exporter/ios_media_handler.py	0	8	11	2	2026-01-24
+8	sut/chat_exporter/__init__.py	0	8	8	0	2025-02-09
+9	sut/.github/generate-website.js	0	5	5	0	2025-05-04
+10	sut/chat_exporter/exported_handler.py	0	1	4	2	2026-01-24
+11	sut/scripts/bruteforce_crypt15.py	0	1	3	1	2026-01-01
+12	sut/chat_exporter/bplist.py	0	1	3	1	2026-01-01
+13	sut/chat_exporter/robot_crypt.py	0	0	3	2	2026-01-24
+14	sut/scripts/brazilian_number_processing.py	0	0	2	1	2026-01-01

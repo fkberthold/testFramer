@@ -1,0 +1,7 @@
+author: Kiosk Dev <dev@kiosk.invalid>
+date: 2025-03-11T10:05:00-04:00
+
+Add orders
+
+POST /orders buys one item from a prepaid account. The checks and both
+updates run in one write transaction, so a rejected order changes nothing.

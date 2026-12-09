@@ -1,0 +1,71 @@
+{
+ "doc": "REPORT",
+ "title": "Test harness report: {run.sut_name}",
+ "pending": "Not written yet: the docs agent hasn't written this.",
+ "sections": [
+  {"name": "", "blocks": [
+   {"table": "headline"},
+   {"table": "key_numbers"},
+   {"table": "bases"},
+   {"slot": "bottom-line", "about": "data", "ask": "the verdict in one or two sentences: what the harness proves about the SUT and the biggest finding, citing the facts it rests on"}]},
+  {"name": "Measured gain", "blocks": [
+   {"table": "gain"},
+   {"slot": "read", "about": "data", "ask": "where the gain is and where it isn't, citing the per-module facts it describes"},
+   {"table": "gain_modules"}]},
+  {"name": "Checked decisions", "blocks": [
+   {"table": "checked"},
+   {"table": "checked_key"},
+   {"table": "checked_bars"},
+   {"table": "checked_grid"},
+   {"table": "checked_writer"}]},
+  {"name": "Bugs found", "blocks": [
+   {"table": "bugs_lead"},
+   {"slot": "lead", "about": "data", "ask": "what the bugs mean for someone who uses the SUT, citing bugs.count and each bug's facts it names"},
+   {"table": "bugs"},
+   {"table": "bugs_known"}]},
+  {"name": "Why each test exists", "blocks": [
+   {"table": "drivers"},
+   {"table": "trace_verdicts"},
+   {"table": "value_tests"},
+   {"table": "gates"}]},
+  {"name": "How it was built", "blocks": [
+   {"slot": "lead", "about": "context", "ask": "one or two sentences on how the run worked: who decided what, and what a script checked"},
+   {"table": "stages"}]},
+  {"name": "Read further", "blocks": [
+   {"table": "links"},
+   {"table": "sources"}]},
+  {"name": "Words used on this page", "blocks": [
+   {"table": "glossary"}]}
+ ],
+ "drivers": {
+  "doc": "a rule in the project's docs, help text or messages",
+  "pick": "a question the user answered about what the code should do",
+  "hotspot": "a file past commits fixed bugs in often",
+  "hole": "code the project's own tests never ran",
+  "stake": "a behavior the user said matters most",
+  "survivor": "a planted change (mutant) no test noticed",
+  "probe": "a decision in the code no test checked, found by forcing it the other way",
+  "none": "no driver recorded"
+ },
+ "checked_states": [
+  ["deliberate", "P", "Checked on purpose", "a test's assert or raises check failed"],
+  ["incidental", "C", "Caught by a crash", "a test crashed or timed out, and no check failed"],
+  ["unchecked", "U", "Unchecked", "every test that ran it still passed"],
+  ["not reached", "–", "Not reached", "no test took this way"],
+  ["not measured", "?", "Not measured", "the budget ran out first"]
+ ],
+ "checked_grid": {"changed": 10, "unchanged": 4},
+ "checked_areas": {
+  "data": "data functions",
+  "html": "HTML functions",
+  "plot": "plot functions",
+  "rule": "A test can hold a plot function only to returning a figure without raising, so its outcomes count but say less."
+ },
+ "gates": [
+  ["gate.auto", "Merged on their checks alone"],
+  ["gate.live", "Read by the user before they merged"],
+  ["gate.read", "Merged on checks, read by the user since"],
+  ["gate.unlogged", "Merged with no gate log line, so how they were read is not measured"],
+  ["merges.count", "Merges on main in all"]
+ ]
+}

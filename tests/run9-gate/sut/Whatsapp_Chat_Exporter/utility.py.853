@@ -1,0 +1,22 @@
+def safe_name(text: Union[str, bytes]) -> str:
+    """
+    Sanitize the input text and generates a safe file name.
+    This function serves a similar purpose to slugify() from
+    Django previously used in this project, but is a clean-room
+    Reimplementation tailored for performance and a narrower
+    Use case for this project. Licensed under the same terms
+    As the project (MIT).
+
+    Args:
+        text (str|bytes): The string to be sanitized.
+
+    Returns:
+        str: The sanitized string with only alphanumerics, underscores, or hyphens.
+    """
+    if isinstance(text, bytes):
+        text = text.decode("utf-8", "ignore")
+    elif not isinstance(text, str):
+        raise TypeError("value must be a string or bytes")
+    normalized_text = unicodedata.normalize("NFKC", text)
+    safe_chars = [char for char in normalized_text if char.isalnum() or char in "-_ ."]
+    return "-".join(''.join(safe_chars).split())

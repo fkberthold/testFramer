@@ -1,0 +1,8 @@
+--- key lines
+harness/e2e/test_decrypt_args.py:4: @pytest.mark.xfail(strict=True, reason="doc-4 real bug: a false Dependencies error follows the -b error, __main__.py:447 returns 1")
+harness/e2e/test_decrypt_args.py:13:     r = wts("-a", "-k", "key")
+harness/e2e/test_decrypt_args.py:15:     assert "You must specify the backup file with -b and a key with -k" in out
+harness/e2e/test_decrypt_args.py:16:     assert "ERROR" in out.split("You must specify")[0].splitlines()[-1]
+harness/e2e/test_decrypt_args.py:17:     assert "Dependencies of decrypt_backup" not in out
+lines: 17, budget 120
+ok: brief matches the red run

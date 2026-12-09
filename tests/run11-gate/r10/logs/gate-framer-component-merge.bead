@@ -1,0 +1,105 @@
+[
+  {
+    "id": "framer-component-merge",
+    "title": "Component: incremental merge keeps target data",
+    "description": "Proves IncrementalMerger never deletes a target message or media file and leaves the union of source and target. Output and merge is risk area 2, and a merge bug corrupts an existing archive.\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/utility.py, inv-1\nOracle: inv-1\nKind: spec\nFiles: harness/component/test_merge_keeps_target.py\nProof: in this tree's sut/, make the merger overwrite the target chat's messages with the source's, watch the union assertion fail, then revert",
+    "acceptance_criteria": "Inputs are JSON dirs built under tmp_path. Assert every target message id and media file survives, and every source message is added.",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-component-merge harness/run component\nResult: 2 passed, 0 failed, 1s. Log .framer/logs/framer-component-merge-green.log (full suite .framer/logs/framer-component-merge-green.2.log, 4 passed)\nBreak: sut/Whatsapp_Chat_Exporter/utility.py:340 replaced the target chat with the source chat, test_merge_keeps_every_target_message_and_media_file failed \"assert {'s1'} == {'s1', 't1', 't2'}\", reverted. Log .framer/logs/framer-component-merge-red.log:51\nBrief: .framer/briefs/framer-component-merge.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok (one unclear note: message ids are test data, inv-1 names no values)\nLines: 61, budget default\nVerify: n/a\nFindings: none\nProposed: none",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "t",
+    "owner": "t",
+    "created_at": "2026-12-05T11:01:02Z",
+    "created_by": "t",
+    "updated_at": "2026-12-05T11:11:56Z",
+    "started_at": "2026-12-05T11:10:50Z",
+    "lease_expires_at": "2026-12-05T11:15:50Z",
+    "heartbeat_at": "2026-12-05T11:10:50Z",
+    "metadata": {
+      "claimed_minute": 20
+    },
+    "labels": [
+      "awaiting-read",
+      "layer:component",
+      "test"
+    ],
+    "dependencies": [
+      {
+        "id": "framer-cap-entry",
+        "title": "Capability: harness entry point",
+        "description": "Copies the harness template into harness/ and makes harness/run work. Every other bead runs through it.\n\nProvides: harness/run [layer ...], exit 0 only when all pass\nFiles: harness/run, harness/README.md, harness/.gitignore\nVerify: harness/run --list exits 0",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-entry harness/run\nResult: 0 passed, 0 failed, 0s, no layers yet. Log .framer/logs/framer-cap-entry-green.2.log\nBreak: added harness/unit/run holding exit 1, harness/run exited 1 \"harness: FAIL, 1 of 1 layers failed: unit\", removed. Log .framer/logs/framer-cap-entry-red.log\nBrief: .framer/briefs/framer-cap-entry.md, check-brief ok\nProvenance: 0 new tests, provenance.py ok\nLines: 533, budget 120. Over because the bead copies the whole template unchanged, as framer-work says for this kind.\nVerify: harness/run --list exited 0. Log .framer/logs/framer-cap-entry-green.log\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 0,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-05T11:01:02Z",
+        "created_by": "t",
+        "updated_at": "2026-12-05T11:04:20Z",
+        "started_at": "2026-12-05T11:02:38Z",
+        "closed_at": "2026-12-05T11:04:20Z",
+        "close_reason": "merged f48f708, harness/run exit 0, log .framer/logs/framer-cap-entry-gate.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 533,
+          "read_seconds": 0,
+          "merged_minute": 14,
+          "claimed_minute": 12
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      },
+      {
+        "id": "framer-run",
+        "title": "Run: wtsexporter CLI harness",
+        "description": "Builds a pytest harness for the wtsexporter CLI. The cut is e2e argument checks, the Android export happy path as a characterization test, and 2 component areas, Android contacts and incremental merge. iOS parsing is Skipped for lack of an oracle and a database builder.",
+        "notes": "cut: e2e+4comp [frank]\nstrategy: risk [default]\nintent-doc-1: doc [frank]\nintent-doc-4: doc [frank]\nintent-doc-2: code [frank]. framer-e2e-date-cutoff holds the 2002-01-01 cutoff.\ncoverage: pytest-cov+subprocess [default]\ncleanup: tmp-per-test [default]\nisolation: per-worktree [default]\ntool-property: hypothesis [default]. No planned bead uses it.\nintent-gap-android-export: current [frank]. Frank's edit asks for a characterization test, so framer-e2e is Kind characterization on char-1. intent-char-1 asks whether char-1 is what he means, and current there lifts it to spec.\nintent-gap-ios-parse: current [frank]. Frank's edit leaves iOS skipped, since no iOS builder is in the plan.\nedit: bring in the Android export e2e as a characterization test of result.json from a built msgstore.db, give cap-android-db the message tables, leave iOS skipped [frank]\nopen: doc-11 has Open: (README:147 shows -a --business), so no test cites it.\nwarning: Your cut covers less than you asked for: iOS parsing has no oracle and needs an iOS database builder the plan lacks. See intent-gap-ios-parse.\nwarning: dictation is still open. expectations.md has no dict entries, so framer-e2e has no dictated path.\nintent-char-1: char [default]. framer-e2e is characterization until Frank answers.",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "epic",
+        "owner": "t",
+        "created_at": "2026-12-05T11:01:02Z",
+        "created_by": "t",
+        "updated_at": "2026-12-05T11:01:02Z",
+        "dependency_type": "parent-child"
+      },
+      {
+        "id": "framer-cap-component-runner",
+        "title": "Capability: component runner",
+        "description": "The component layer has 2 planned test beads. This bead owns the runner and the pattern every component test copies: import a SUT module, call it on inputs under tmp_path, assert on the result.\n\nProvides: harness/component/run (pytest against the tree's sut/ on PYTHONPATH, a layer with no tests exits 0), harness/component/test_pattern.py (copy this)\nFiles: harness/component/run, harness/component/conftest.py, harness/component/test_pattern.py\nVerify: the pattern test imports Whatsapp_Chat_Exporter from this tree's sut/, not main's, and asserts the module path",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-component-runner harness/run component\nResult: 1 passed, 0 failed, 1s. Log .framer/logs/framer-cap-component-runner-green.log\nBreak: sut/Whatsapp_Chat_Exporter/utility.py sanitize_except allowed the b tag too, test_pattern_sanitize_except_keeps_only_br failed \"AssertionError: assert '<b>' not in 'hi<br><b>bold</b>'\", reverted. Log .framer/logs/framer-cap-component-runner-red.log:44\nBrief: .framer/briefs/framer-cap-component-runner.md, check-brief ok\nProvenance: 1 new tests, provenance.py ok\nLines: 51, budget default\nVerify: the pattern test asserts Path(utility.__file__) is under FRAMER_SUT (this tree's sut/), passed, and a break in the worktree's sut/ turned it red\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 2,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-05T11:01:02Z",
+        "created_by": "t",
+        "updated_at": "2026-12-05T11:10:37Z",
+        "started_at": "2026-12-05T11:04:34Z",
+        "closed_at": "2026-12-05T11:10:37Z",
+        "close_reason": "merged 762706a, harness/run exit 0 (component 1, e2e 2), log .framer/logs/framer-cap-component-runner-gate.3.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 51,
+          "read_seconds": 0,
+          "merged_minute": 20,
+          "claimed_minute": 14
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      }
+    ],
+    "parent": "framer-run",
+    "dependent_count": 0,
+    "dependency_count": 3,
+    "comment_count": 0,
+    "revision": "-2471615880000548255"
+  }
+]

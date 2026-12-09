@@ -1,0 +1,40 @@
+def contacts(db, data, enrich_from_vcards):
+    """
+    Process WhatsApp contacts from the database.
+
+    Args:
+        db: Database connection
+        data: Data store object
+        enrich_from_vcards: Path to vCard file for contact enrichment
+
+    Returns:
+        bool: False if no contacts found, True otherwise
+    """
+    c = db.cursor()
+    c.execute("SELECT count() FROM wa_contacts")
+    total_row_number = c.fetchone()[0]
+
+    if total_row_number == 0:
+        if enrich_from_vcards is not None:
+            logging.info(
+                "No contacts profiles found in the default database, contacts will be imported from the specified vCard file.")
+        else:
+            logging.warning(
+                "No contacts profiles found in the default database, consider using --enrich-from-vcards for adopting names from exported contacts from Google")
+        return False
+    else:
+        logging.info(f"Processed {total_row_number} contacts")
+
+    c.execute("SELECT jid, COALESCE(display_name, wa_name) as display_name, status FROM wa_contacts;")
+    
+    with tqdm(total=total_row_number, desc="Processing contacts", unit="contact", leave=False) as pbar:
+        while (row := _fetch_row_safely(c)) is not None:
+            current_chat = data.add_chat(row["jid"], ChatStore(Device.ANDROID, row["display_name"]))
+            if row["status"] is not None:
+                current_chat.status = row["status"]
+            pbar.update(1)
+        total_time = pbar.format_dict['elapsed']
+    logging.info(f"Processed {total_row_number} contacts in {convert_time_unit(total_time)}")
+
+    return True
+

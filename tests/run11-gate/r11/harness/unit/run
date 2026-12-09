@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# unit layer
+# Tool: pytest 9.2.0 from $FRAMER_ROOT/.venv, plus hypothesis from requirements.txt
+# Tests go in: harness/unit/
+# File names: test_<topic>.py. Copy test_pattern.py and change only the data, the call and the asserts.
+# Run one file: FRAMER_BEAD=<id> harness/run unit, or pytest -c harness/unit/pytest.ini harness/unit/test_<topic>.py under the same venv
+# Setup comes from: none needed. Import the SUT package, which harness/run puts first on PYTHONPATH from this tree's sut/
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="<entry id> real bug: ...")
+set -euo pipefail
+PY="$FRAMER_ROOT/.venv/bin/python"
+here=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# Install pinned test-only packages into the shared venv only when missing.
+"$PY" -c 'import hypothesis' 2>/dev/null || "$PY" -m pip install -q -r "$here/requirements.txt"
+set +e
+"$PY" -m pytest -c "$here/pytest.ini" --rootdir "$here" --junitxml "$HARNESS_JUNIT" "$here"
+rc=$?
+# Exit 5 means pytest collected no tests. A layer with no tests passes.
+[ "$rc" -eq 5 ] && exit 0
+exit "$rc"

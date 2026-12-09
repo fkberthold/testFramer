@@ -1,0 +1,13 @@
+[
+  {
+    "id": "framer-e2e-option-checks",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "pulled",
+      "test"
+    ],
+    "description": "Proves 6 documented option rules each stop with their message and exit 2. The cut left it out because the device and decrypt checks carry the conflicts, and these rules already work.\n\nDriver: hotspot sut/Whatsapp_Chat_Exporter/__main__.py, doc-5, doc-6, doc-7, doc-8, doc-9, doc-14\nOracle: doc-5, doc-6, doc-7, doc-8, doc-9, doc-14\nKind: spec\nFiles: harness/e2e/test_option_checks.py\nProof: change one expected message to a wrong string and watch that case fail\nReserve: rank 1, estimate 12 min",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-option-checks harness/run e2e\nResult: 6 passed, 0 failed, 2s. Whole suite 12 passed. Log .framer/logs/framer-e2e-option-checks-green.log, .framer/logs/framer-e2e-option-checks-green.2.log\nBreak: doc-6 expected message changed to end in \"!\", test_option_rule_stops_with_message[doc-6] failed \"1 failed, 10 passed\", reverted. Log .framer/logs/framer-e2e-option-checks-red.log:47\nBrief: .framer/briefs/framer-e2e-option-checks.md, check-brief ok\nProvenance: 1 new test (6 cases), provenance.py ok\nLines: 31, budget see run.env LINE_BUDGET\nVerify: n/a\nFindings: none\nProposed: none\n[claude] correction: Lines: 31, budget 120"
+  }
+]

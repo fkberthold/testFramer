@@ -1,0 +1,3 @@
+dup-check: main's footprint from 15 of 17 tests on main
+redundant: harness/e2e/test_survivor_main_validate_args_1.py::test_one_device_passes_device_checks adds no unique kill and no line or branch main's 15 tests don't run
+ok: harness/e2e/test_survivor_main_validate_args_1.py::test_import_alone_passes_device_checks adds 1 lines, 1 branches and 1 kills over main

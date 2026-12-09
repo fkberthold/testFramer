@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Tally", "version": "0.1.0" },
+  "paths": {
+    "/split": {
+      "get": {
+        "operationId": "split",
+        "parameters": [
+          { "name": "total", "in": "query", "required": true,
+            "schema": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" } },
+          { "name": "people", "in": "query", "required": true,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "The shares, which add up to the total",
+            "content": { "application/json": { "schema": {
+              "type": "object", "required": ["shares"],
+              "properties": { "shares": { "type": "array", "items": { "type": "string" } } }
+            } } }
+          },
+          "400": {
+            "description": "Bad input",
+            "content": { "application/json": { "schema": {
+              "type": "object", "required": ["error"],
+              "properties": { "error": { "type": "string" } }
+            } } }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Tool output from check.sh.
+.venv/
+sut/__pycache__/
+sut/.schemathesis/
+sut/reports/
+sut/.hypothesis/

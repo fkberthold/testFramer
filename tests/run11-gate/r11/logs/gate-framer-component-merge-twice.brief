@@ -1,0 +1,13 @@
+--- key lines
+harness/component/test_merge_twice.py:30:         {jid: _chat({"m1": _msg("m1", 1700000000, "old")})}), encoding="utf-8")
+harness/component/test_merge_twice.py:31:     (source / "result.json").write_text(json.dumps(
+harness/component/test_merge_twice.py:32:         {jid: _chat({"m2": _msg("m2", 1700000060, "new")})}), encoding="utf-8")
+harness/component/test_merge_twice.py:34:     merger = IncrementalMerger(2, False)
+harness/component/test_merge_twice.py:35:     merger.merge(str(source), str(target), "media")
+harness/component/test_merge_twice.py:36:     after_first = (target / "result.json").read_bytes()
+harness/component/test_merge_twice.py:37:     merger.merge(str(source), str(target), "media")
+harness/component/test_merge_twice.py:38:     after_second = (target / "result.json").read_bytes()
+harness/component/test_merge_twice.py:40:     assert len(json.loads(after_first)[jid]["messages"]) == 2
+harness/component/test_merge_twice.py:41:     assert after_second == after_first
+lines: 41, budget 120
+ok: brief matches the red run

@@ -1,0 +1,2 @@
+unclear: harness/e2e/test_import_sanitize.py:9 test_import_keeps_only_link_and_break: doc-9 names no value, so its words can't be held to <script>alert(1)</script>, hialert(1)<br><a href="https://example.com/x">link</a>, onclick
+ok: 1 new tests carry provenance and an assertion

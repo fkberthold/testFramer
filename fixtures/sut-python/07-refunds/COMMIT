@@ -1,0 +1,7 @@
+author: Kiosk Dev <dev@kiosk.invalid>
+date: 2025-04-03T10:17:00-04:00
+
+Add refunds
+
+A refund returns the total to the account and the items to stock.
+Refunding the same order twice is rejected.

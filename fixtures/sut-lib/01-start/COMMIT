@@ -1,0 +1,7 @@
+author: Rangeset Dev <dev@rangeset.invalid>
+date: 2025-05-06T10:14:00-04:00
+
+Start rangeset with normalize and contains
+
+Ranges are half-open. normalize sorts them, drops empty ones and merges
+the rest, and the set operations will build on it.

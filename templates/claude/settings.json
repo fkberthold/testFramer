@@ -1,0 +1,20 @@
+{
+  "model": "opus",
+  "effortLevel": "medium",
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false,
+    "superpowers@superpowers-marketplace": false
+  },
+  "claudeMdExcludes": [
+    "**/sut/**",
+    "**/.claude/CLAUDE.md"
+  ],
+  "disableClaudeAiConnectors": true,
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "deny": [
+      "mcp__mempalace",
+      "mcp__glamoroustoolkit"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+author: Kiosk Dev <dev@kiosk.invalid>
+date: 2025-03-03T09:12:00-05:00
+
+Start kiosk service with products and a health check
+
+FastAPI on SQLite. An empty database gets demo products on first start.

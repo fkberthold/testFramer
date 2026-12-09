@@ -1,0 +1,7 @@
+--- key lines
+harness/e2e/test_option_checks.py:8:     ("doc-6", ["--headline", "Hi"], "--headline must contain '??' for replacement."),
+harness/e2e/test_option_checks.py:29:     r = wts("-a", *args)
+harness/e2e/test_option_checks.py:30:     assert r.code == 2, r.stderr
+harness/e2e/test_option_checks.py:31:     assert "error: " + msg in r.stderr
+lines: 31, budget 120
+ok: brief matches the red run

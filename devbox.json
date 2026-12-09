@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.2/.schema/devbox.schema.json",
+  "packages": [
+    "bats@latest",
+    "shellcheck@latest",
+    "jq@latest",
+    "yq-go@latest",
+    "parallel@latest"
+  ],
+  "shell": {
+    "init_hook": [],
+    "scripts": {
+      "test": [
+        "n=${FRAMER_TEST_JOBS:-$(nproc)}; [ \"$n\" -le 16 ] || n=16; bats --jobs \"$n\" -r tests skills"
+      ],
+      "lint": [
+        "tests/lint.sh"
+      ],
+      "test-serial": [
+        "bats -r tests skills"
+      ]
+    }
+  }
+}

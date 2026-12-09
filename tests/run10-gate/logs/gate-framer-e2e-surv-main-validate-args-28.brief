@@ -1,0 +1,6 @@
+--- key lines
+harness/e2e/test_survivor_main_validate_args_28.py:17:     assert r.code == 2, r.stderr
+harness/e2e/test_survivor_main_validate_args_28.py:18:     assert IMPORT_ERROR in r.stderr
+harness/e2e/test_survivor_main_validate_args_28.py:19:     assert "JSON file not found." not in r.stderr
+lines: 19, budget 120
+ok: brief matches the red run

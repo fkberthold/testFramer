@@ -1,0 +1,2 @@
+dup-check: main's footprint from 3 of 3 tests on main
+ok: harness/e2e/test_pattern.py::test_include_with_letters_is_refused adds 328 lines, 23 branches and 7 kills over main

@@ -1,0 +1,2 @@
+kill-check: framer-unit-readable-bytes is not a survivor bead, nothing to check
+kill-check: ran 6 of 6 mutants on bead/framer-unit-readable-bytes's new tests, 6 of them live on their lines. kills: 6 of 6 mutants run, 12s, budget 150s. 0 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-unit-readable-bytes/kills/

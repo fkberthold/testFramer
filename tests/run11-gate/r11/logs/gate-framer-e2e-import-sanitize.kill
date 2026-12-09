@@ -1,0 +1,3 @@
+kill-check: framer-e2e-import-sanitize is not a survivor bead, nothing to check
+kill-check: ran 71 of 721 mutants on bead/framer-e2e-import-sanitize's new tests, 721 of them live on their lines. kills: 71 of 721 mutants run, 152s, budget 150s. 28 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-e2e-import-sanitize/kills/
+kill-check: 28 survivors die under bead/framer-e2e-import-sanitize

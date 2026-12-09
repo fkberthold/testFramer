@@ -1,0 +1,13 @@
+--- key lines
+harness/unit/run:13: "$PY" -c 'import hypothesis' 2>/dev/null || "$PY" -m pip install -q -r "$here/requirements.txt"
+harness/unit/run:15: "$PY" -m pytest -c "$here/pytest.ini" --rootdir "$here" --junitxml "$HARNESS_JUNIT" "$here"
+harness/unit/run:18: [ "$rc" -eq 5 ] && exit 0
+harness/unit/test_pattern.py:16:     assert readable_to_bytes("1MB") == 1048576
+harness/unit/test_pattern.py:19: @given(st.integers(min_value=0, max_value=10**12))
+harness/unit/test_pattern.py:28:     assert readable_to_bytes(str(n)) == n
+template: harness/unit/pytest.ini has no template
+template: harness/unit/requirements.txt has no template
+template: harness/unit/run has no template
+template: harness/unit/test_pattern.py has no template
+lines: 52, budget 120
+ok: brief matches the red run

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "framer-cap-unit-runner",
+    "title": "Capability: unit layer runner",
+    "description": "Runs the unit layer with pytest from the repo .venv, where the SUT is installed, and gives its test beads one shape to copy. Each test bead copies the pattern, so Frank reads every test in the layer the same way. It also installs hypothesis, the tool-property default, from harness/unit/requirements.txt.\n\nProvides: harness/unit/run, harness/unit/test_pattern.py (copy this): one plain test and one hypothesis property\nFiles: harness/unit/run, harness/unit/pytest.ini, harness/unit/requirements.txt, harness/unit/test_pattern.py\nVerify: harness/unit/run exits 0 with no test files, as harness/README.md requires of a layer with no tests",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-unit-runner harness/run unit\nResult: 2 passed, 0 failed, 1s. Log .framer/logs/framer-cap-unit-runner-green.log, whole suite .framer/logs/framer-cap-unit-runner-green.2.log\nBreak: sut/Whatsapp_Chat_Exporter/utility.py:110 set 'MB' to 1000**2, test_one_megabyte_is_1048576_bytes failed \"AssertionError: assert 1000000 == 1048576\", reverted. Log .framer/logs/framer-cap-unit-runner-red.log:35\nBrief: .framer/briefs/framer-cap-unit-runner.md, check-brief ok\nProvenance: 2 new tests, provenance.py ok (property test marked unclear: it compares to its input, not a literal)\nLines: 52, budget 120\nVerify: with test_pattern.py moved out, harness/run unit printed \"PASS unit 0 tests\" and exit 0. Log .framer/logs/framer-cap-unit-runner-verify.log:3. That run also installed hypothesis 6.170.29 into the shared .venv.\nFindings: none\nProposed: none",
+    "status": "in_progress",
+    "priority": 0,
+    "issue_type": "task",
+    "assignee": "t",
+    "owner": "t",
+    "created_at": "2026-12-06T20:08:10Z",
+    "created_by": "t",
+    "updated_at": "2026-12-06T20:15:28Z",
+    "started_at": "2026-12-06T20:13:49Z",
+    "lease_expires_at": "2026-12-06T20:18:49Z",
+    "heartbeat_at": "2026-12-06T20:13:49Z",
+    "metadata": {
+      "claimed_minute": 9
+    },
+    "labels": [
+      "awaiting-read",
+      "capability"
+    ],
+    "dependencies": [
+      {
+        "id": "framer-cap-entry",
+        "title": "Capability: harness entry point",
+        "description": "Copies the harness template into harness/ so harness/run finds and runs every layer. Every other bead builds on it.\n\nProvides: harness/run [layer ...], exit 0 only when all pass\nFiles: harness/run, harness/README.md, harness/.gitignore\nVerify: harness/run --list exits 0",
+        "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-entry harness/run\nResult: 0 layers, exit 0, --list exit 0. Log .framer/logs/framer-cap-entry-green.2.log\nBreak: added harness/unit/run holding exit 1, layer unit failed \"harness: FAIL, 1 of 1 layers failed: unit\", reverted. Log .framer/logs/framer-cap-entry-red.log\nBrief: .framer/briefs/framer-cap-entry.md, check-brief ok\nProvenance: 0 new tests, provenance.py ok\nLines: 533, budget 120. Over because the bead copies the whole template unchanged.\nVerify: harness/run --list exited 0. Log .framer/logs/framer-cap-entry-green.log\nFindings: none\nProposed: none",
+        "status": "closed",
+        "priority": 1,
+        "issue_type": "task",
+        "assignee": "t",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:13:39Z",
+        "started_at": "2026-12-06T20:11:39Z",
+        "closed_at": "2026-12-06T20:13:39Z",
+        "close_reason": "merged 5f2a653, harness/run exit 0, log .framer/logs/framer-cap-entry-gate.log",
+        "metadata": {
+          "read_depth": "auto",
+          "read_lines": 533,
+          "read_seconds": 0,
+          "merged_minute": 9,
+          "claimed_minute": 7
+        },
+        "labels": [
+          "capability"
+        ],
+        "dependency_type": "blocks"
+      },
+      {
+        "id": "framer-run",
+        "title": "Run: wtsexporter Android export harness",
+        "description": "Builds a pytest harness for the wtsexporter CLI. The cut is e2e plus component and unit tests on the Android path, from a test-built msgstore.db. iOS and backup decryption are skipped.",
+        "notes": "cut: e2e+android [frank]\nstrategy: risk [default]\nintent-doc-1: doc [frank]\nintent-doc-2: code [frank]\nintent-doc-3: code [frank]\nintent-char-1: local [frank]\nintent-char-2: char [default]\ncoverage: pytest-cov+subprocess [default]\ncleanup: tmp_path-per-test [default]\nisolation: shared [default]\ntool-property: hypothesis [default]\nstandup: none, the SUT is already installed in .venv by pip install -e \".[all]\" [claude]\ndictation: no dict entries yet, so no framer-e2e bead. The Android export test runs on char-2 until Frank dictates or answers intent-char-2 [claude]\ngaps: the mutation run finished, 681 of 6125 killed. gaps.tsv lists 20 no-tests rows, all in android_handler.py. The contacts warning test cites lines 41 and 44. The export test covers lines 86 to 91 without citing them. Survivors in __main__.py (482) are left to the survivor refill [claude]",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "epic",
+        "owner": "t",
+        "created_at": "2026-12-06T20:08:10Z",
+        "created_by": "t",
+        "updated_at": "2026-12-06T20:08:10Z",
+        "dependency_type": "parent-child"
+      }
+    ],
+    "parent": "framer-run",
+    "dependent_count": 2,
+    "dependency_count": 2,
+    "comment_count": 0,
+    "revision": "-8834208749261560452"
+  }
+]

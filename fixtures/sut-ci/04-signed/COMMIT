@@ -1,0 +1,8 @@
+author: Tally Sync <sync@tally.invalid>
+date: 2025-04-21T16:30:00-04:00
+
+Sign uploads with the service key
+
+The sync service checks an HMAC of each upload. The key lives in the
+repository's secrets, and CI passes it to the tests, which check one
+signature the service published.

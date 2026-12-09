@@ -1,0 +1,11 @@
+# Installed packages and tool output from check.sh.
+.venv/
+sut/py/.venv/
+sut/py/uv.lock.bak
+sut/**/__pycache__/
+sut/**/.pytest_cache/
+sut/**/test-results/
+sut/java/target/
+sut/dotnet/bin/
+sut/dotnet/obj/
+sut/dotnet/TestResults/

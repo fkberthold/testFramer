@@ -1,0 +1,3 @@
+xfail: harness/e2e/test_device_type.py:9 test_two_device_types_are_refused: strict expected failure, pins a real bug
+backed: harness/e2e/test_device_type.py:9 test_two_device_types_are_refused: doc-1 names 2, You must define only one device type.
+ok: 1 new tests carry provenance and an assertion

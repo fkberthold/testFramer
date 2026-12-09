@@ -1,0 +1,7 @@
+author: Tally Dev <dev@tally.invalid>
+date: 2025-05-20T15:45:00-04:00
+
+Add word statistics for reports
+
+share gives the fraction of all words that one word makes up. shorten
+fits a word to a report column. mean_length averages word lengths.

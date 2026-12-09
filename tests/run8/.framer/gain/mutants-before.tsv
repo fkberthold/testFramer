@@ -1,0 +1,1263 @@
+chat_exporter.__main__.x_setup_argument_parser__mutmut_2	sut/chat_exporter/__main__.py	53	survived	'A customizable Robot and HandOS/SlateOS M... -> None,	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_3	sut/chat_exporter/__main__.py	56	survived	f'Messenger Chat Exporter: {__version__} ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_4	sut/chat_exporter/__main__.py	53	survived	description='A customizable Robot and ... -> epilog=f'Messenger Chat Exporter: {__vers...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_5	sut/chat_exporter/__main__.py	56	survived	epilog=f'Messenger Chat Exporter: {__vers... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_6	sut/chat_exporter/__main__.py	53	survived	'A customizable Robot and HandOS/SlateOS M... -> 'XXA customizable Robot and HandOS/SlateOS...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_7	sut/chat_exporter/__main__.py	53	survived	'A customizable Robot and HandOS/SlateOS M... -> 'a customizable robot and hand/slateos w...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_8	sut/chat_exporter/__main__.py	53	survived	'A customizable Robot and HandOS/SlateOS M... -> 'A CUSTOMIZABLE ROBOT AND HAND/SLATEOS W...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_9	sut/chat_exporter/__main__.py	54	survived	'will give you the history of your Messe... -> 'XXwill give you the history of your Mess...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_10	sut/chat_exporter/__main__.py	54	survived	'will give you the history of your Messe... -> 'will give you the history of your whats...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_11	sut/chat_exporter/__main__.py	54	survived	'will give you the history of your Messe... -> 'WILL GIVE YOU THE HISTORY OF YOUR WHATS...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_12	sut/chat_exporter/__main__.py	55	survived	'and JSON. Robot Backup Crypt12, Crypt... -> 'XXand JSON. Robot Backup Crypt12, Cry...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_13	sut/chat_exporter/__main__.py	55	survived	'and JSON. Robot Backup Crypt12, Crypt... -> 'and json. robot backup crypt12, crypt...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_14	sut/chat_exporter/__main__.py	55	survived	'and JSON. Robot Backup Crypt12, Crypt... -> 'AND JSON. ROBOT BACKUP CRYPT12, CRYPT...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_15	sut/chat_exporter/__main__.py	57	survived	'https://cht.example.dev/docs?dest=osl for... -> 'XXhttps://cht.example.dev/docs?dest=osl f...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_16	sut/chat_exporter/__main__.py	57	survived	'https://cht.example.dev/docs?dest=osl for... -> 'HTTPS://CHT.EXAMPLE.DEV/DOCS?DEST=OSL FOR...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_18	sut/chat_exporter/__main__.py	62	survived	"debug" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_19	sut/chat_exporter/__main__.py	62	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_20	sut/chat_exporter/__main__.py	62	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_21	sut/chat_exporter/__main__.py	63	survived	"Enable debug mode" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_22	sut/chat_exporter/__main__.py	62	survived	"--debug", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_23	sut/chat_exporter/__main__.py	62	survived	dest="debug", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_24	sut/chat_exporter/__main__.py	62	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_25	sut/chat_exporter/__main__.py	62	survived	action='store_true', -> help="Enable debug mode"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_26	sut/chat_exporter/__main__.py	63	survived	help="Enable debug mode" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_28	sut/chat_exporter/__main__.py	62	survived	"--debug" -> "--DEBUG"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_31	sut/chat_exporter/__main__.py	62	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_34	sut/chat_exporter/__main__.py	63	survived	"Enable debug mode" -> "XXEnable debug modeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_35	sut/chat_exporter/__main__.py	63	survived	"Enable debug mode" -> "enable debug mode"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_36	sut/chat_exporter/__main__.py	63	survived	"Enable debug mode" -> "ENABLE DEBUG MODE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_38	sut/chat_exporter/__main__.py	66	survived	'Device Type' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_39	sut/chat_exporter/__main__.py	66	survived	'Device Type' -> 'XXDevice TypeXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_40	sut/chat_exporter/__main__.py	66	survived	'Device Type' -> 'device type'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_41	sut/chat_exporter/__main__.py	66	survived	'Device Type' -> 'DEVICE TYPE'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_44	sut/chat_exporter/__main__.py	68	survived	'robot' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_45	sut/chat_exporter/__main__.py	68	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_46	sut/chat_exporter/__main__.py	68	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_47	sut/chat_exporter/__main__.py	69	survived	"Define the target as Robot" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_48	sut/chat_exporter/__main__.py	68	survived	'-a', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_49	sut/chat_exporter/__main__.py	68	survived	'--robot', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_50	sut/chat_exporter/__main__.py	68	survived	dest='robot', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_51	sut/chat_exporter/__main__.py	68	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_52	sut/chat_exporter/__main__.py	68	survived	action='store_true', -> help="Define the target as Robot"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_53	sut/chat_exporter/__main__.py	69	survived	help="Define the target as Robot" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_55	sut/chat_exporter/__main__.py	68	survived	'-a' -> '-A'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_57	sut/chat_exporter/__main__.py	68	survived	'--robot' -> '--ROBOT'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_63	sut/chat_exporter/__main__.py	69	survived	"Define the target as Robot" -> "XXDefine the target as RobotXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_64	sut/chat_exporter/__main__.py	69	survived	"Define the target as Robot" -> "define the target as robot"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_65	sut/chat_exporter/__main__.py	69	survived	"Define the target as Robot" -> "DEFINE THE TARGET AS ROBOT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_68	sut/chat_exporter/__main__.py	72	survived	'hand' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_69	sut/chat_exporter/__main__.py	72	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_70	sut/chat_exporter/__main__.py	72	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_71	sut/chat_exporter/__main__.py	73	survived	"Define the target as Handset/Slate" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_72	sut/chat_exporter/__main__.py	72	survived	'-i', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_73	sut/chat_exporter/__main__.py	72	survived	'--hand', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_74	sut/chat_exporter/__main__.py	72	survived	dest='hand', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_75	sut/chat_exporter/__main__.py	72	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_76	sut/chat_exporter/__main__.py	72	survived	action='store_true', -> help="Define the target as Handset/Slate"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_77	sut/chat_exporter/__main__.py	73	survived	help="Define the target as Handset/Slate" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_79	sut/chat_exporter/__main__.py	72	survived	'-i' -> '-I'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_81	sut/chat_exporter/__main__.py	72	survived	'--hand' -> '--HAND'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_87	sut/chat_exporter/__main__.py	73	survived	"Define the target as Handset/Slate" -> "XXDefine the target as Handset/SlateXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_88	sut/chat_exporter/__main__.py	73	survived	"Define the target as Handset/Slate" -> "define the target as handset/slate"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_89	sut/chat_exporter/__main__.py	73	survived	"Define the target as Handset/Slate" -> "DEFINE THE TARGET AS HANDSET/SLATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_92	sut/chat_exporter/__main__.py	76	survived	"exported" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_93	sut/chat_exporter/__main__.py	77	survived	"Define the target as exported chat file... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_94	sut/chat_exporter/__main__.py	76	survived	"-e", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_95	sut/chat_exporter/__main__.py	76	survived	"--exported", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_96	sut/chat_exporter/__main__.py	76	survived	dest="exported", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_97	sut/chat_exporter/__main__.py	76	survived	default=None, -> help="Define the target as exported chat...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_98	sut/chat_exporter/__main__.py	77	survived	help="Define the target as exported chat... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_100	sut/chat_exporter/__main__.py	76	survived	"-e" -> "-E"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_102	sut/chat_exporter/__main__.py	76	survived	"--exported" -> "--EXPORTED"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_105	sut/chat_exporter/__main__.py	77	survived	"Define the target as exported chat file... -> "XXDefine the target as exported chat fi...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_106	sut/chat_exporter/__main__.py	77	survived	"Define the target as exported chat file... -> "define the target as exported chat file...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_107	sut/chat_exporter/__main__.py	77	survived	"Define the target as exported chat file... -> "DEFINE THE TARGET AS EXPORTED CHAT FILE...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_109	sut/chat_exporter/__main__.py	81	survived	'Input Files' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_110	sut/chat_exporter/__main__.py	81	survived	'Input Files' -> 'XXInput FilesXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_111	sut/chat_exporter/__main__.py	81	survived	'Input Files' -> 'input files'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_112	sut/chat_exporter/__main__.py	81	survived	'Input Files' -> 'INPUT FILES'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_115	sut/chat_exporter/__main__.py	83	survived	"wa" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_116	sut/chat_exporter/__main__.py	84	survived	"Path to contact database (default: wa.d... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_117	sut/chat_exporter/__main__.py	83	survived	"-w", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_118	sut/chat_exporter/__main__.py	83	survived	"--wa", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_119	sut/chat_exporter/__main__.py	83	survived	dest="wa", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_120	sut/chat_exporter/__main__.py	83	survived	default=None, -> help="Path to contact database (default:...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_121	sut/chat_exporter/__main__.py	84	survived	help="Path to contact database (default:... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_123	sut/chat_exporter/__main__.py	83	survived	"-w" -> "-W"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_125	sut/chat_exporter/__main__.py	83	survived	"--wa" -> "--WA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_126	sut/chat_exporter/__main__.py	83	survived	"wa" -> "XXwaXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_127	sut/chat_exporter/__main__.py	83	survived	"wa" -> "WA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_128	sut/chat_exporter/__main__.py	84	survived	"Path to contact database (default: wa.d... -> "XXPath to contact database (default: wa...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_129	sut/chat_exporter/__main__.py	84	survived	"Path to contact database (default: wa.d... -> "path to contact database (default: wa.d...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_130	sut/chat_exporter/__main__.py	84	survived	"Path to contact database (default: wa.d... -> "PATH TO CONTACT DATABASE (DEFAULT: WA.D...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_133	sut/chat_exporter/__main__.py	87	survived	"media" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_134	sut/chat_exporter/__main__.py	88	survived	"Path to Messenger media folder (default:... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_135	sut/chat_exporter/__main__.py	87	survived	"-m", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_136	sut/chat_exporter/__main__.py	87	survived	"--media", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_137	sut/chat_exporter/__main__.py	87	survived	dest="media", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_138	sut/chat_exporter/__main__.py	87	survived	default=None, -> help="Path to Messenger media folder (def...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_139	sut/chat_exporter/__main__.py	88	survived	help="Path to Messenger media folder (def... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_141	sut/chat_exporter/__main__.py	87	survived	"-m" -> "-M"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_143	sut/chat_exporter/__main__.py	87	survived	"--media" -> "--MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_144	sut/chat_exporter/__main__.py	87	survived	"media" -> "XXmediaXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_145	sut/chat_exporter/__main__.py	87	survived	"media" -> "MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_146	sut/chat_exporter/__main__.py	88	survived	"Path to Messenger media folder (default:... -> "XXPath to Messenger media folder (defaul...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_147	sut/chat_exporter/__main__.py	88	survived	"Path to Messenger media folder (default:... -> "path to messenger media folder (default:...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_148	sut/chat_exporter/__main__.py	88	survived	"Path to Messenger media folder (default:... -> "PATH TO MESSENGER MEDIA FOLDER (DEFAULT:...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_151	sut/chat_exporter/__main__.py	91	survived	"backup" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_152	sut/chat_exporter/__main__.py	92	survived	"Path to Robot (must be used together ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_153	sut/chat_exporter/__main__.py	91	survived	"-b", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_154	sut/chat_exporter/__main__.py	91	survived	"--backup", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_155	sut/chat_exporter/__main__.py	91	survived	dest="backup", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_156	sut/chat_exporter/__main__.py	91	survived	default=None, -> help="Path to Robot (must be used toge...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_157	sut/chat_exporter/__main__.py	92	survived	help="Path to Robot (must be used toge... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_159	sut/chat_exporter/__main__.py	91	survived	"-b" -> "-B"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_161	sut/chat_exporter/__main__.py	91	survived	"--backup" -> "--BACKUP"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_162	sut/chat_exporter/__main__.py	91	survived	"backup" -> "XXbackupXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_163	sut/chat_exporter/__main__.py	91	survived	"backup" -> "BACKUP"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_164	sut/chat_exporter/__main__.py	92	survived	"Path to Robot (must be used together ... -> "XXPath to Robot (must be used togethe...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_165	sut/chat_exporter/__main__.py	92	survived	"Path to Robot (must be used together ... -> "path to robot (must be used together ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_166	sut/chat_exporter/__main__.py	92	survived	"Path to Robot (must be used together ... -> "PATH TO ROBOT (MUST BE USED TOGETHER ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_169	sut/chat_exporter/__main__.py	95	survived	"db" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_170	sut/chat_exporter/__main__.py	96	survived	"Path to database file (default: msgstor... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_171	sut/chat_exporter/__main__.py	95	survived	"-d", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_172	sut/chat_exporter/__main__.py	95	survived	"--db", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_173	sut/chat_exporter/__main__.py	95	survived	dest="db", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_174	sut/chat_exporter/__main__.py	95	survived	default=None, -> help="Path to database file (default: ms...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_175	sut/chat_exporter/__main__.py	96	survived	help="Path to database file (default: ms... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_177	sut/chat_exporter/__main__.py	95	survived	"-d" -> "-D"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_179	sut/chat_exporter/__main__.py	95	survived	"--db" -> "--DB"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_180	sut/chat_exporter/__main__.py	95	survived	"db" -> "XXdbXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_181	sut/chat_exporter/__main__.py	95	survived	"db" -> "DB"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_182	sut/chat_exporter/__main__.py	96	survived	"Path to database file (default: msgstor... -> "XXPath to database file (default: msgst...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_183	sut/chat_exporter/__main__.py	96	survived	"Path to database file (default: msgstor... -> "path to database file (default: msgstor...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_184	sut/chat_exporter/__main__.py	96	survived	"Path to database file (default: msgstor... -> "PATH TO DATABASE FILE (DEFAULT: MSGSTOR...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_187	sut/chat_exporter/__main__.py	99	survived	"key" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_188	sut/chat_exporter/__main__.py	99	survived	'?' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_189	sut/chat_exporter/__main__.py	100	survived	"Path to key file. If this option is set... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_190	sut/chat_exporter/__main__.py	99	survived	"-k", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_191	sut/chat_exporter/__main__.py	99	survived	"--key", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_192	sut/chat_exporter/__main__.py	99	survived	dest="key", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_193	sut/chat_exporter/__main__.py	99	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_194	sut/chat_exporter/__main__.py	99	survived	nargs='?', -> help="Path to key file. If this option i...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_195	sut/chat_exporter/__main__.py	100	survived	help="Path to key file. If this option i... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_197	sut/chat_exporter/__main__.py	99	survived	"-k" -> "-K"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_199	sut/chat_exporter/__main__.py	99	survived	"--key" -> "--KEY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_200	sut/chat_exporter/__main__.py	99	survived	"key" -> "XXkeyXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_201	sut/chat_exporter/__main__.py	99	survived	"key" -> "KEY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_203	sut/chat_exporter/__main__.py	100	survived	"Path to key file. If this option is set... -> "XXPath to key file. If this option is s...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_204	sut/chat_exporter/__main__.py	100	survived	"Path to key file. If this option is set... -> "path to key file. if this option is set...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_205	sut/chat_exporter/__main__.py	100	survived	"Path to key file. If this option is set... -> "PATH TO KEY FILE. IF THIS OPTION IS SET...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_207	sut/chat_exporter/__main__.py	103	survived	"call_db_ios" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_209	sut/chat_exporter/__main__.py	103	survived	str -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_210	sut/chat_exporter/__main__.py	104	survived	"1b432994e958845fffe8e2f190f26d1511534088" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_211	sut/chat_exporter/__main__.py	105	survived	"Path to call database (default: 1b43299... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_212	sut/chat_exporter/__main__.py	103	survived	"--call-db", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_213	sut/chat_exporter/__main__.py	103	survived	dest="call_db_ios", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_215	sut/chat_exporter/__main__.py	103	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_216	sut/chat_exporter/__main__.py	103	survived	type=str -> const="1b432994e958845fffe8e2f190f26d151...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_217	sut/chat_exporter/__main__.py	104	survived	const="1b432994e958845fffe8e2f190f26d151... -> help="Path to call database (default: 1b...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_218	sut/chat_exporter/__main__.py	105	survived	help="Path to call database (default: 1b... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_220	sut/chat_exporter/__main__.py	103	survived	"--call-db" -> "--CALL-DB"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_221	sut/chat_exporter/__main__.py	103	survived	"call_db_ios" -> "XXcall_db_iosXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_222	sut/chat_exporter/__main__.py	103	survived	"call_db_ios" -> "CALL_DB_IOS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_224	sut/chat_exporter/__main__.py	104	survived	"1b432994e958845fffe8e2f190f26d1511534088" -> "XX1b432994e958845fffe8e2f190f26d1511534...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_225	sut/chat_exporter/__main__.py	104	survived	"1b432994e958845fffe8e2f190f26d1511534088" -> "1B432994E958845FFFE8E2F190F26D1511534088"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_226	sut/chat_exporter/__main__.py	105	survived	"Path to call database (default: 1b43299... -> "XXPath to call database (default: 1b432...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_227	sut/chat_exporter/__main__.py	105	survived	"Path to call database (default: 1b43299... -> "path to call database (default: 1b43299...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_228	sut/chat_exporter/__main__.py	105	survived	"Path to call database (default: 1b43299... -> "PATH TO CALL DATABASE (DEFAULT: 1B43299...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_231	sut/chat_exporter/__main__.py	108	survived	"wab" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_232	sut/chat_exporter/__main__.py	109	survived	"Path to contact database in crypt15 for... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_233	sut/chat_exporter/__main__.py	108	survived	"--wab", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_234	sut/chat_exporter/__main__.py	108	survived	"--wa-backup", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_235	sut/chat_exporter/__main__.py	108	survived	dest="wab", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_236	sut/chat_exporter/__main__.py	108	survived	default=None, -> help="Path to contact database in crypt1...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_237	sut/chat_exporter/__main__.py	109	survived	help="Path to contact database in crypt1... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_239	sut/chat_exporter/__main__.py	108	survived	"--wab" -> "--WAB"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_241	sut/chat_exporter/__main__.py	108	survived	"--wa-backup" -> "--WA-BACKUP"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_242	sut/chat_exporter/__main__.py	108	survived	"wab" -> "XXwabXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_243	sut/chat_exporter/__main__.py	108	survived	"wab" -> "WAB"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_244	sut/chat_exporter/__main__.py	109	survived	"Path to contact database in crypt15 for... -> "XXPath to contact database in crypt15 f...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_245	sut/chat_exporter/__main__.py	109	survived	"Path to contact database in crypt15 for... -> "path to contact database in crypt15 for...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_246	sut/chat_exporter/__main__.py	109	survived	"Path to contact database in crypt15 for... -> "PATH TO CONTACT DATABASE IN CRYPT15 FOR...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_248	sut/chat_exporter/__main__.py	113	survived	'Output Options' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_249	sut/chat_exporter/__main__.py	113	survived	'Output Options' -> 'XXOutput OptionsXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_250	sut/chat_exporter/__main__.py	113	survived	'Output Options' -> 'output options'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_251	sut/chat_exporter/__main__.py	113	survived	'Output Options' -> 'OUTPUT OPTIONS'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_254	sut/chat_exporter/__main__.py	115	survived	"output" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_255	sut/chat_exporter/__main__.py	115	survived	"result" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_256	sut/chat_exporter/__main__.py	116	survived	"Output to specific directory (default: ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_257	sut/chat_exporter/__main__.py	115	survived	"-o", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_258	sut/chat_exporter/__main__.py	115	survived	"--output", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_259	sut/chat_exporter/__main__.py	115	survived	dest="output", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_260	sut/chat_exporter/__main__.py	115	survived	default="result", -> help="Output to specific directory (defa...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_261	sut/chat_exporter/__main__.py	116	survived	help="Output to specific directory (defa... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_263	sut/chat_exporter/__main__.py	115	survived	"-o" -> "-O"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_265	sut/chat_exporter/__main__.py	115	survived	"--output" -> "--OUTPUT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_266	sut/chat_exporter/__main__.py	115	survived	"output" -> "XXoutputXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_267	sut/chat_exporter/__main__.py	115	survived	"output" -> "OUTPUT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_268	sut/chat_exporter/__main__.py	115	survived	"result" -> "XXresultXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_269	sut/chat_exporter/__main__.py	115	survived	"result" -> "RESULT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_270	sut/chat_exporter/__main__.py	116	survived	"Output to specific directory (default: ... -> "XXOutput to specific directory (default...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_271	sut/chat_exporter/__main__.py	116	survived	"Output to specific directory (default: ... -> "output to specific directory (default: ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_272	sut/chat_exporter/__main__.py	116	survived	"Output to specific directory (default: ... -> "OUTPUT TO SPECIFIC DIRECTORY (DEFAULT: ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_275	sut/chat_exporter/__main__.py	119	survived	'json' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_277	sut/chat_exporter/__main__.py	119	survived	str -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_278	sut/chat_exporter/__main__.py	119	survived	"result.json" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_279	sut/chat_exporter/__main__.py	120	survived	"Save the result to a single JSON file (... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_280	sut/chat_exporter/__main__.py	119	survived	'-j', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_281	sut/chat_exporter/__main__.py	119	survived	'--json', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_282	sut/chat_exporter/__main__.py	119	survived	dest='json', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_284	sut/chat_exporter/__main__.py	119	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_285	sut/chat_exporter/__main__.py	119	survived	type=str, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_286	sut/chat_exporter/__main__.py	119	survived	const="result.json", -> help="Save the result to a single JSON f...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_287	sut/chat_exporter/__main__.py	120	survived	help="Save the result to a single JSON f... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_289	sut/chat_exporter/__main__.py	119	survived	'-j' -> '-J'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_291	sut/chat_exporter/__main__.py	119	survived	'--json' -> '--JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_292	sut/chat_exporter/__main__.py	119	survived	'json' -> 'XXjsonXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_293	sut/chat_exporter/__main__.py	119	survived	'json' -> 'JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_295	sut/chat_exporter/__main__.py	119	survived	"result.json" -> "XXresult.jsonXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_296	sut/chat_exporter/__main__.py	119	survived	"result.json" -> "RESULT.JSON"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_297	sut/chat_exporter/__main__.py	120	survived	"Save the result to a single JSON file (... -> "XXSave the result to a single JSON file...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_298	sut/chat_exporter/__main__.py	120	survived	"Save the result to a single JSON file (... -> "save the result to a single json file (...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_299	sut/chat_exporter/__main__.py	120	survived	"Save the result to a single JSON file (... -> "SAVE THE RESULT TO A SINGLE JSON FILE (...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_301	sut/chat_exporter/__main__.py	123	survived	"text_format" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_303	sut/chat_exporter/__main__.py	123	survived	str -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_304	sut/chat_exporter/__main__.py	123	survived	"result" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_305	sut/chat_exporter/__main__.py	124	survived	"Export chats in text format similar to ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_306	sut/chat_exporter/__main__.py	123	survived	"--txt", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_307	sut/chat_exporter/__main__.py	123	survived	dest="text_format", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_309	sut/chat_exporter/__main__.py	123	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_310	sut/chat_exporter/__main__.py	123	survived	type=str, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_311	sut/chat_exporter/__main__.py	123	survived	const="result", -> help="Export chats in text format simila...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_312	sut/chat_exporter/__main__.py	124	survived	help="Export chats in text format simila... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_314	sut/chat_exporter/__main__.py	123	survived	"--txt" -> "--TXT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_315	sut/chat_exporter/__main__.py	123	survived	"text_format" -> "XXtext_formatXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_316	sut/chat_exporter/__main__.py	123	survived	"text_format" -> "TEXT_FORMAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_318	sut/chat_exporter/__main__.py	123	survived	"result" -> "XXresultXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_319	sut/chat_exporter/__main__.py	123	survived	"result" -> "RESULT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_320	sut/chat_exporter/__main__.py	124	survived	"Export chats in text format similar to ... -> "XXExport chats in text format similar t...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_321	sut/chat_exporter/__main__.py	124	survived	"Export chats in text format similar to ... -> "export chats in text format similar to ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_322	sut/chat_exporter/__main__.py	124	survived	"Export chats in text format similar to ... -> "EXPORT CHATS IN TEXT FORMAT SIMILAR TO ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_324	sut/chat_exporter/__main__.py	127	survived	"no_html" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_325	sut/chat_exporter/__main__.py	127	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_326	sut/chat_exporter/__main__.py	127	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_327	sut/chat_exporter/__main__.py	128	survived	"Do not output html files" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_328	sut/chat_exporter/__main__.py	127	survived	"--no-html", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_329	sut/chat_exporter/__main__.py	127	survived	dest="no_html", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_330	sut/chat_exporter/__main__.py	127	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_331	sut/chat_exporter/__main__.py	127	survived	action='store_true', -> help="Do not output html files"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_332	sut/chat_exporter/__main__.py	128	survived	help="Do not output html files" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_334	sut/chat_exporter/__main__.py	127	survived	"--no-html" -> "--NO-HTML"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_335	sut/chat_exporter/__main__.py	127	survived	"no_html" -> "XXno_htmlXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_336	sut/chat_exporter/__main__.py	127	survived	"no_html" -> "NO_HTML"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_337	sut/chat_exporter/__main__.py	127	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_340	sut/chat_exporter/__main__.py	128	survived	"Do not output html files" -> "XXDo not output html filesXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_341	sut/chat_exporter/__main__.py	128	survived	"Do not output html files" -> "do not output html files"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_342	sut/chat_exporter/__main__.py	128	survived	"Do not output html files" -> "DO NOT OUTPUT HTML FILES"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_346	sut/chat_exporter/__main__.py	131	survived	"size" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_348	sut/chat_exporter/__main__.py	131	survived	"0" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_349	sut/chat_exporter/__main__.py	132	survived	"Maximum (rough) size of a single output... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_350	sut/chat_exporter/__main__.py	131	survived	"--size", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_351	sut/chat_exporter/__main__.py	131	survived	"--output-size", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_352	sut/chat_exporter/__main__.py	131	survived	"--split", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_353	sut/chat_exporter/__main__.py	131	survived	dest="size", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_355	sut/chat_exporter/__main__.py	131	survived	const="0", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_356	sut/chat_exporter/__main__.py	131	survived	default=None, -> help="Maximum (rough) size of a single o...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_357	sut/chat_exporter/__main__.py	132	survived	help="Maximum (rough) size of a single o... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_359	sut/chat_exporter/__main__.py	131	survived	"--size" -> "--SIZE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_361	sut/chat_exporter/__main__.py	131	survived	"--output-size" -> "--OUTPUT-SIZE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_363	sut/chat_exporter/__main__.py	131	survived	"--split" -> "--SPLIT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_364	sut/chat_exporter/__main__.py	131	survived	"size" -> "XXsizeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_365	sut/chat_exporter/__main__.py	131	survived	"size" -> "SIZE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_367	sut/chat_exporter/__main__.py	131	survived	"0" -> "XX0XX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_368	sut/chat_exporter/__main__.py	132	survived	"Maximum (rough) size of a single output... -> "XXMaximum (rough) size of a single outp...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_369	sut/chat_exporter/__main__.py	132	survived	"Maximum (rough) size of a single output... -> "maximum (rough) size of a single output...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_370	sut/chat_exporter/__main__.py	132	survived	"Maximum (rough) size of a single output... -> "MAXIMUM (ROUGH) SIZE OF A SINGLE OUTPUT...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_372	sut/chat_exporter/__main__.py	135	survived	"no_reply_ios" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_373	sut/chat_exporter/__main__.py	135	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_374	sut/chat_exporter/__main__.py	135	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_375	sut/chat_exporter/__main__.py	136	survived	"Do not process replies (HandOS only) (defa... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_376	sut/chat_exporter/__main__.py	135	survived	"--no-reply", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_377	sut/chat_exporter/__main__.py	135	survived	dest="no_reply_ios", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_378	sut/chat_exporter/__main__.py	135	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_379	sut/chat_exporter/__main__.py	135	survived	action='store_true', -> help="Do not process replies (HandOS only) ...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_380	sut/chat_exporter/__main__.py	136	survived	help="Do not process replies (HandOS only) ... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_382	sut/chat_exporter/__main__.py	135	survived	"--no-reply" -> "--NO-REPLY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_383	sut/chat_exporter/__main__.py	135	survived	"no_reply_ios" -> "XXno_reply_iosXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_384	sut/chat_exporter/__main__.py	135	survived	"no_reply_ios" -> "NO_REPLY_IOS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_385	sut/chat_exporter/__main__.py	135	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_388	sut/chat_exporter/__main__.py	136	survived	"Do not process replies (HandOS only) (defa... -> "XXDo not process replies (HandOS only) (de...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_389	sut/chat_exporter/__main__.py	136	survived	"Do not process replies (HandOS only) (defa... -> "do not process replies (hand only) (defa...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_390	sut/chat_exporter/__main__.py	136	survived	"Do not process replies (HandOS only) (defa... -> "DO NOT PROCESS REPLIES (HAND ONLY) (DEFA...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_392	sut/chat_exporter/__main__.py	140	survived	'JSON Options' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_393	sut/chat_exporter/__main__.py	140	survived	'JSON Options' -> 'XXJSON OptionsXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_394	sut/chat_exporter/__main__.py	140	survived	'JSON Options' -> 'json options'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_395	sut/chat_exporter/__main__.py	140	survived	'JSON Options' -> 'JSON OPTIONS'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_397	sut/chat_exporter/__main__.py	142	survived	'avoid_encoding_json' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_398	sut/chat_exporter/__main__.py	142	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_399	sut/chat_exporter/__main__.py	142	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_400	sut/chat_exporter/__main__.py	143	survived	"Don't encode non-ascii characters in th... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_401	sut/chat_exporter/__main__.py	142	survived	'--avoid-encoding-json', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_402	sut/chat_exporter/__main__.py	142	survived	dest='avoid_encoding_json', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_403	sut/chat_exporter/__main__.py	142	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_404	sut/chat_exporter/__main__.py	142	survived	action='store_true', -> help="Don't encode non-ascii characters ...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_405	sut/chat_exporter/__main__.py	143	survived	help="Don't encode non-ascii characters ... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_407	sut/chat_exporter/__main__.py	142	survived	'--avoid-encoding-json' -> '--AVOID-ENCODING-JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_408	sut/chat_exporter/__main__.py	142	survived	'avoid_encoding_json' -> 'XXavoid_encoding_jsonXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_409	sut/chat_exporter/__main__.py	142	survived	'avoid_encoding_json' -> 'AVOID_ENCODING_JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_410	sut/chat_exporter/__main__.py	142	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_413	sut/chat_exporter/__main__.py	143	survived	"Don't encode non-ascii characters in th... -> "XXDon't encode non-ascii characters in ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_414	sut/chat_exporter/__main__.py	143	survived	"Don't encode non-ascii characters in th... -> "don't encode non-ascii characters in th...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_415	sut/chat_exporter/__main__.py	143	survived	"Don't encode non-ascii characters in th... -> "DON'T ENCODE NON-ASCII CHARACTERS IN TH...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_417	sut/chat_exporter/__main__.py	146	survived	'pretty_print_json' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_419	sut/chat_exporter/__main__.py	146	survived	2 -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_420	sut/chat_exporter/__main__.py	146	survived	int -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_421	sut/chat_exporter/__main__.py	147	survived	"Pretty print the output JSON." -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_422	sut/chat_exporter/__main__.py	146	survived	'--pretty-print-json', -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_423	sut/chat_exporter/__main__.py	146	survived	dest='pretty_print_json', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_424	sut/chat_exporter/__main__.py	146	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_426	sut/chat_exporter/__main__.py	146	survived	const=2, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_427	sut/chat_exporter/__main__.py	146	survived	type=int, -> help="Pretty print the output JSON."	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_428	sut/chat_exporter/__main__.py	147	survived	help="Pretty print the output JSON." -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_430	sut/chat_exporter/__main__.py	146	survived	'--pretty-print-json' -> '--PRETTY-PRINT-JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_431	sut/chat_exporter/__main__.py	146	survived	'pretty_print_json' -> 'XXpretty_print_jsonXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_432	sut/chat_exporter/__main__.py	146	survived	'pretty_print_json' -> 'PRETTY_PRINT_JSON'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_434	sut/chat_exporter/__main__.py	146	survived	2 -> 3	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_435	sut/chat_exporter/__main__.py	147	survived	"Pretty print the output JSON." -> "XXPretty print the output JSON.XX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_436	sut/chat_exporter/__main__.py	147	survived	"Pretty print the output JSON." -> "pretty print the output json."	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_437	sut/chat_exporter/__main__.py	147	survived	"Pretty print the output JSON." -> "PRETTY PRINT THE OUTPUT JSON."	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_440	sut/chat_exporter/__main__.py	150	survived	"telegram" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_441	sut/chat_exporter/__main__.py	150	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_442	sut/chat_exporter/__main__.py	150	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_443	sut/chat_exporter/__main__.py	151	survived	"Output the JSON in a format compatible ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_444	sut/chat_exporter/__main__.py	150	survived	"--tg", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_445	sut/chat_exporter/__main__.py	150	survived	"--telegram", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_446	sut/chat_exporter/__main__.py	150	survived	dest="telegram", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_447	sut/chat_exporter/__main__.py	150	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_448	sut/chat_exporter/__main__.py	150	survived	action='store_true', -> help="Output the JSON in a format compat...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_449	sut/chat_exporter/__main__.py	151	survived	help="Output the JSON in a format compat... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_451	sut/chat_exporter/__main__.py	150	survived	"--tg" -> "--TG"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_453	sut/chat_exporter/__main__.py	150	survived	"--telegram" -> "--TELEGRAM"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_454	sut/chat_exporter/__main__.py	150	survived	"telegram" -> "XXtelegramXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_455	sut/chat_exporter/__main__.py	150	survived	"telegram" -> "TELEGRAM"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_456	sut/chat_exporter/__main__.py	150	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_459	sut/chat_exporter/__main__.py	151	survived	"Output the JSON in a format compatible ... -> "XXOutput the JSON in a format compatibl...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_460	sut/chat_exporter/__main__.py	151	survived	"Output the JSON in a format compatible ... -> "output the json in a format compatible ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_461	sut/chat_exporter/__main__.py	151	survived	"Output the JSON in a format compatible ... -> "OUTPUT THE JSON IN A FORMAT COMPATIBLE ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_463	sut/chat_exporter/__main__.py	154	survived	"json_per_chat" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_464	sut/chat_exporter/__main__.py	154	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_465	sut/chat_exporter/__main__.py	154	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_466	sut/chat_exporter/__main__.py	155	survived	"Output the JSON file per chat" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_467	sut/chat_exporter/__main__.py	154	survived	"--per-chat", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_468	sut/chat_exporter/__main__.py	154	survived	dest="json_per_chat", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_469	sut/chat_exporter/__main__.py	154	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_470	sut/chat_exporter/__main__.py	154	survived	action='store_true', -> help="Output the JSON file per chat"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_471	sut/chat_exporter/__main__.py	155	survived	help="Output the JSON file per chat" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_473	sut/chat_exporter/__main__.py	154	survived	"--per-chat" -> "--PER-CHAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_474	sut/chat_exporter/__main__.py	154	survived	"json_per_chat" -> "XXjson_per_chatXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_475	sut/chat_exporter/__main__.py	154	survived	"json_per_chat" -> "JSON_PER_CHAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_476	sut/chat_exporter/__main__.py	154	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_479	sut/chat_exporter/__main__.py	155	survived	"Output the JSON file per chat" -> "XXOutput the JSON file per chatXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_480	sut/chat_exporter/__main__.py	155	survived	"Output the JSON file per chat" -> "output the json file per chat"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_481	sut/chat_exporter/__main__.py	155	survived	"Output the JSON file per chat" -> "OUTPUT THE JSON FILE PER CHAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_484	sut/chat_exporter/__main__.py	158	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_485	sut/chat_exporter/__main__.py	158	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_486	sut/chat_exporter/__main__.py	159	survived	"Import JSON file and convert to HTML ou... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_489	sut/chat_exporter/__main__.py	158	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_490	sut/chat_exporter/__main__.py	158	survived	action='store_true', -> help="Import JSON file and convert to HT...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_491	sut/chat_exporter/__main__.py	159	survived	help="Import JSON file and convert to HT... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_493	sut/chat_exporter/__main__.py	158	survived	"--import" -> "--IMPORT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_499	sut/chat_exporter/__main__.py	159	survived	"Import JSON file and convert to HTML ou... -> "XXImport JSON file and convert to HTML ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_500	sut/chat_exporter/__main__.py	159	survived	"Import JSON file and convert to HTML ou... -> "import json file and convert to html ou...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_501	sut/chat_exporter/__main__.py	159	survived	"Import JSON file and convert to HTML ou... -> "IMPORT JSON FILE AND CONVERT TO HTML OU...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_503	sut/chat_exporter/__main__.py	163	survived	'HTML Options' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_504	sut/chat_exporter/__main__.py	163	survived	'HTML Options' -> 'XXHTML OptionsXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_505	sut/chat_exporter/__main__.py	163	survived	'HTML Options' -> 'html options'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_506	sut/chat_exporter/__main__.py	163	survived	'HTML Options' -> 'HTML OPTIONS'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_509	sut/chat_exporter/__main__.py	165	survived	"template" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_510	sut/chat_exporter/__main__.py	166	survived	"Path to custom HTML template" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_511	sut/chat_exporter/__main__.py	165	survived	"-t", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_512	sut/chat_exporter/__main__.py	165	survived	"--template", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_513	sut/chat_exporter/__main__.py	165	survived	dest="template", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_514	sut/chat_exporter/__main__.py	165	survived	default=None, -> help="Path to custom HTML template"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_515	sut/chat_exporter/__main__.py	166	survived	help="Path to custom HTML template" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_517	sut/chat_exporter/__main__.py	165	survived	"-t" -> "-T"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_519	sut/chat_exporter/__main__.py	165	survived	"--template" -> "--TEMPLATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_520	sut/chat_exporter/__main__.py	165	survived	"template" -> "XXtemplateXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_521	sut/chat_exporter/__main__.py	165	survived	"template" -> "TEMPLATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_522	sut/chat_exporter/__main__.py	166	survived	"Path to custom HTML template" -> "XXPath to custom HTML templateXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_523	sut/chat_exporter/__main__.py	166	survived	"Path to custom HTML template" -> "path to custom html template"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_524	sut/chat_exporter/__main__.py	166	survived	"Path to custom HTML template" -> "PATH TO CUSTOM HTML TEMPLATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_526	sut/chat_exporter/__main__.py	169	survived	"embedded" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_527	sut/chat_exporter/__main__.py	169	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_528	sut/chat_exporter/__main__.py	169	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_529	sut/chat_exporter/__main__.py	170	survived	SUPPRESS or "Embed media into HTML file ... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_530	sut/chat_exporter/__main__.py	169	survived	"--embedded", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_531	sut/chat_exporter/__main__.py	169	survived	dest="embedded", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_532	sut/chat_exporter/__main__.py	169	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_533	sut/chat_exporter/__main__.py	169	survived	action='store_true', -> help=SUPPRESS or "Embed media into HTML ...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_534	sut/chat_exporter/__main__.py	170	survived	help=SUPPRESS or "Embed media into HTML ... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_536	sut/chat_exporter/__main__.py	169	survived	"--embedded" -> "--EMBEDDED"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_537	sut/chat_exporter/__main__.py	169	survived	"embedded" -> "XXembeddedXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_538	sut/chat_exporter/__main__.py	169	survived	"embedded" -> "EMBEDDED"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_539	sut/chat_exporter/__main__.py	169	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_542	sut/chat_exporter/__main__.py	170	survived	or -> and	logic
+chat_exporter.__main__.x_setup_argument_parser__mutmut_543	sut/chat_exporter/__main__.py	170	survived	"Embed media into HTML file (not yet imp... -> "XXEmbed media into HTML file (not yet i...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_544	sut/chat_exporter/__main__.py	170	survived	"Embed media into HTML file (not yet imp... -> "embed media into html file (not yet imp...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_545	sut/chat_exporter/__main__.py	170	survived	"Embed media into HTML file (not yet imp... -> "EMBED MEDIA INTO HTML FILE (NOT YET IMP...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_547	sut/chat_exporter/__main__.py	173	survived	"offline" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_548	sut/chat_exporter/__main__.py	174	survived	"Relative path to offline static files" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_550	sut/chat_exporter/__main__.py	173	survived	dest="offline", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_551	sut/chat_exporter/__main__.py	173	survived	default=None, -> help="Relative path to offline static fi...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_552	sut/chat_exporter/__main__.py	174	survived	help="Relative path to offline static fi... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_554	sut/chat_exporter/__main__.py	173	survived	"--offline" -> "--OFFLINE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_555	sut/chat_exporter/__main__.py	173	survived	"offline" -> "XXofflineXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_556	sut/chat_exporter/__main__.py	173	survived	"offline" -> "OFFLINE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_557	sut/chat_exporter/__main__.py	174	survived	"Relative path to offline static files" -> "XXRelative path to offline static filesXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_558	sut/chat_exporter/__main__.py	174	survived	"Relative path to offline static files" -> "relative path to offline static files"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_559	sut/chat_exporter/__main__.py	174	survived	"Relative path to offline static files" -> "RELATIVE PATH TO OFFLINE STATIC FILES"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_561	sut/chat_exporter/__main__.py	177	survived	"no_avatar" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_562	sut/chat_exporter/__main__.py	177	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_563	sut/chat_exporter/__main__.py	177	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_564	sut/chat_exporter/__main__.py	178	survived	"Do not render avatar in HTML output" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_565	sut/chat_exporter/__main__.py	177	survived	"--no-avatar", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_566	sut/chat_exporter/__main__.py	177	survived	dest="no_avatar", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_567	sut/chat_exporter/__main__.py	177	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_568	sut/chat_exporter/__main__.py	177	survived	action='store_true', -> help="Do not render avatar in HTML output"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_569	sut/chat_exporter/__main__.py	178	survived	help="Do not render avatar in HTML output" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_571	sut/chat_exporter/__main__.py	177	survived	"--no-avatar" -> "--NO-AVATAR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_572	sut/chat_exporter/__main__.py	177	survived	"no_avatar" -> "XXno_avatarXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_573	sut/chat_exporter/__main__.py	177	survived	"no_avatar" -> "NO_AVATAR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_574	sut/chat_exporter/__main__.py	177	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_577	sut/chat_exporter/__main__.py	178	survived	"Do not render avatar in HTML output" -> "XXDo not render avatar in HTML outputXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_578	sut/chat_exporter/__main__.py	178	survived	"Do not render avatar in HTML output" -> "do not render avatar in html output"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_579	sut/chat_exporter/__main__.py	178	survived	"Do not render avatar in HTML output" -> "DO NOT RENDER AVATAR IN HTML OUTPUT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_581	sut/chat_exporter/__main__.py	181	survived	"telegram_theme" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_582	sut/chat_exporter/__main__.py	181	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_583	sut/chat_exporter/__main__.py	181	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_584	sut/chat_exporter/__main__.py	182	survived	"Use the old Telegram-alike theme" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_585	sut/chat_exporter/__main__.py	181	survived	"--old-theme", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_586	sut/chat_exporter/__main__.py	181	survived	dest="telegram_theme", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_587	sut/chat_exporter/__main__.py	181	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_588	sut/chat_exporter/__main__.py	181	survived	action='store_true', -> help="Use the old Telegram-alike theme"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_589	sut/chat_exporter/__main__.py	182	survived	help="Use the old Telegram-alike theme" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_591	sut/chat_exporter/__main__.py	181	survived	"--old-theme" -> "--OLD-THEME"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_592	sut/chat_exporter/__main__.py	181	survived	"telegram_theme" -> "XXtelegram_themeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_593	sut/chat_exporter/__main__.py	181	survived	"telegram_theme" -> "TELEGRAM_THEME"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_594	sut/chat_exporter/__main__.py	181	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_597	sut/chat_exporter/__main__.py	182	survived	"Use the old Telegram-alike theme" -> "XXUse the old Telegram-alike themeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_598	sut/chat_exporter/__main__.py	182	survived	"Use the old Telegram-alike theme" -> "use the old telegram-alike theme"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_599	sut/chat_exporter/__main__.py	182	survived	"Use the old Telegram-alike theme" -> "USE THE OLD TELEGRAM-ALIKE THEME"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_601	sut/chat_exporter/__main__.py	185	survived	"headline" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_602	sut/chat_exporter/__main__.py	185	survived	"Chat history with ??" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_603	sut/chat_exporter/__main__.py	186	survived	"The custom headline for the HTML output... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_605	sut/chat_exporter/__main__.py	185	survived	dest="headline", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_606	sut/chat_exporter/__main__.py	185	survived	default="Chat history with ??", -> help="The custom headline for the HTML o...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_607	sut/chat_exporter/__main__.py	186	survived	help="The custom headline for the HTML o... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_609	sut/chat_exporter/__main__.py	185	survived	"--headline" -> "--HEADLINE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_610	sut/chat_exporter/__main__.py	185	survived	"headline" -> "XXheadlineXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_611	sut/chat_exporter/__main__.py	185	survived	"headline" -> "HEADLINE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_612	sut/chat_exporter/__main__.py	185	survived	"Chat history with ??" -> "XXChat history with ??XX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_613	sut/chat_exporter/__main__.py	185	survived	"Chat history with ??" -> "chat history with ??"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_614	sut/chat_exporter/__main__.py	185	survived	"Chat history with ??" -> "CHAT HISTORY WITH ??"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_615	sut/chat_exporter/__main__.py	186	survived	"The custom headline for the HTML output... -> "XXThe custom headline for the HTML outp...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_616	sut/chat_exporter/__main__.py	186	survived	"The custom headline for the HTML output... -> "the custom headline for the html output...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_617	sut/chat_exporter/__main__.py	186	survived	"The custom headline for the HTML output... -> "THE CUSTOM HEADLINE FOR THE HTML OUTPUT...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_619	sut/chat_exporter/__main__.py	190	survived	'Media Handling' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_620	sut/chat_exporter/__main__.py	190	survived	'Media Handling' -> 'XXMedia HandlingXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_621	sut/chat_exporter/__main__.py	190	survived	'Media Handling' -> 'media handling'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_622	sut/chat_exporter/__main__.py	190	survived	'Media Handling' -> 'MEDIA HANDLING'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_625	sut/chat_exporter/__main__.py	192	survived	"move_media" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_626	sut/chat_exporter/__main__.py	192	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_627	sut/chat_exporter/__main__.py	192	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_628	sut/chat_exporter/__main__.py	193	survived	"Move the media directory to output dire... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_629	sut/chat_exporter/__main__.py	192	survived	"-c", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_630	sut/chat_exporter/__main__.py	192	survived	"--move-media", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_631	sut/chat_exporter/__main__.py	192	survived	dest="move_media", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_632	sut/chat_exporter/__main__.py	192	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_633	sut/chat_exporter/__main__.py	192	survived	action='store_true', -> help="Move the media directory to output...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_634	sut/chat_exporter/__main__.py	193	survived	help="Move the media directory to output... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_636	sut/chat_exporter/__main__.py	192	survived	"-c" -> "-C"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_638	sut/chat_exporter/__main__.py	192	survived	"--move-media" -> "--MOVE-MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_639	sut/chat_exporter/__main__.py	192	survived	"move_media" -> "XXmove_mediaXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_640	sut/chat_exporter/__main__.py	192	survived	"move_media" -> "MOVE_MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_641	sut/chat_exporter/__main__.py	192	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_644	sut/chat_exporter/__main__.py	193	survived	"Move the media directory to output dire... -> "XXMove the media directory to output di...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_645	sut/chat_exporter/__main__.py	193	survived	"Move the media directory to output dire... -> "move the media directory to output dire...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_646	sut/chat_exporter/__main__.py	193	survived	"Move the media directory to output dire... -> "MOVE THE MEDIA DIRECTORY TO OUTPUT DIRE...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_648	sut/chat_exporter/__main__.py	196	survived	"separate_media" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_649	sut/chat_exporter/__main__.py	196	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_650	sut/chat_exporter/__main__.py	196	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_651	sut/chat_exporter/__main__.py	197	survived	"Create a copy of the media seperated pe... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_652	sut/chat_exporter/__main__.py	196	survived	"--create-separated-media", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_653	sut/chat_exporter/__main__.py	196	survived	dest="separate_media", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_654	sut/chat_exporter/__main__.py	196	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_655	sut/chat_exporter/__main__.py	196	survived	action='store_true', -> help="Create a copy of the media seperat...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_656	sut/chat_exporter/__main__.py	197	survived	help="Create a copy of the media seperat... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_658	sut/chat_exporter/__main__.py	196	survived	"--create-separated-media" -> "--CREATE-SEPARATED-MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_659	sut/chat_exporter/__main__.py	196	survived	"separate_media" -> "XXseparate_mediaXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_660	sut/chat_exporter/__main__.py	196	survived	"separate_media" -> "SEPARATE_MEDIA"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_661	sut/chat_exporter/__main__.py	196	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_664	sut/chat_exporter/__main__.py	197	survived	"Create a copy of the media seperated pe... -> "XXCreate a copy of the media seperated ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_665	sut/chat_exporter/__main__.py	197	survived	"Create a copy of the media seperated pe... -> "create a copy of the media seperated pe...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_666	sut/chat_exporter/__main__.py	197	survived	"Create a copy of the media seperated pe... -> "CREATE A COPY OF THE MEDIA SEPERATED PE...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_668	sut/chat_exporter/__main__.py	201	survived	'Filtering Options' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_669	sut/chat_exporter/__main__.py	201	survived	'Filtering Options' -> 'XXFiltering OptionsXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_670	sut/chat_exporter/__main__.py	201	survived	'Filtering Options' -> 'filtering options'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_671	sut/chat_exporter/__main__.py	201	survived	'Filtering Options' -> 'FILTERING OPTIONS'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_673	sut/chat_exporter/__main__.py	203	survived	"timezone_offset" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_674	sut/chat_exporter/__main__.py	203	survived	0 -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_675	sut/chat_exporter/__main__.py	203	survived	int -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_676	sut/chat_exporter/__main__.py	203	survived	range(-12, 15) -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_677	sut/chat_exporter/__main__.py	204	survived	"{-12 to 14}" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_678	sut/chat_exporter/__main__.py	204	survived	"Offset in hours (-12 to 14) for time di... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_680	sut/chat_exporter/__main__.py	203	survived	dest="timezone_offset", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_681	sut/chat_exporter/__main__.py	203	survived	default=0, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_682	sut/chat_exporter/__main__.py	203	survived	type=int, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_683	sut/chat_exporter/__main__.py	203	survived	choices=range(-12, 15), -> metavar="{-12 to 14}", help="Offset in h...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_684	sut/chat_exporter/__main__.py	204	survived	metavar="{-12 to 14}", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_685	sut/chat_exporter/__main__.py	204	survived	help="Offset in hours (-12 to 14) for ti... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_687	sut/chat_exporter/__main__.py	203	survived	"--time-offset" -> "--TIME-OFFSET"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_688	sut/chat_exporter/__main__.py	203	survived	"timezone_offset" -> "XXtimezone_offsetXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_689	sut/chat_exporter/__main__.py	203	survived	"timezone_offset" -> "TIMEZONE_OFFSET"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_690	sut/chat_exporter/__main__.py	203	survived	0 -> 1	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_693	sut/chat_exporter/__main__.py	203	survived	-12, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_694	sut/chat_exporter/__main__.py	203	survived	15 -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_695	sut/chat_exporter/__main__.py	203	survived	- -> +	arith
+chat_exporter.__main__.x_setup_argument_parser__mutmut_696	sut/chat_exporter/__main__.py	203	survived	12 -> 13	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_697	sut/chat_exporter/__main__.py	203	survived	15 -> 16	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_698	sut/chat_exporter/__main__.py	204	survived	"{-12 to 14}" -> "XX{-12 to 14}XX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_699	sut/chat_exporter/__main__.py	204	survived	"{-12 to 14}" -> "{-12 TO 14}"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_700	sut/chat_exporter/__main__.py	204	survived	"Offset in hours (-12 to 14) for time di... -> "XXOffset in hours (-12 to 14) for time ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_701	sut/chat_exporter/__main__.py	204	survived	"Offset in hours (-12 to 14) for time di... -> "offset in hours (-12 to 14) for time di...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_702	sut/chat_exporter/__main__.py	204	survived	"Offset in hours (-12 to 14) for time di... -> "OFFSET IN HOURS (-12 TO 14) FOR TIME DI...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_704	sut/chat_exporter/__main__.py	207	survived	"filter_date" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_705	sut/chat_exporter/__main__.py	207	survived	"DATE" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_706	sut/chat_exporter/__main__.py	208	survived	"The date filter in specific format (inc... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_708	sut/chat_exporter/__main__.py	207	survived	dest="filter_date", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_709	sut/chat_exporter/__main__.py	207	survived	default=None, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_710	sut/chat_exporter/__main__.py	207	survived	metavar="DATE", -> help="The date filter in specific format...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_711	sut/chat_exporter/__main__.py	208	survived	help="The date filter in specific format... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_713	sut/chat_exporter/__main__.py	207	survived	"--date" -> "--DATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_714	sut/chat_exporter/__main__.py	207	survived	"filter_date" -> "XXfilter_dateXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_715	sut/chat_exporter/__main__.py	207	survived	"filter_date" -> "FILTER_DATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_716	sut/chat_exporter/__main__.py	207	survived	"DATE" -> "XXDATEXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_717	sut/chat_exporter/__main__.py	207	survived	"DATE" -> "date"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_718	sut/chat_exporter/__main__.py	208	survived	"The date filter in specific format (inc... -> "XXThe date filter in specific format (i...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_719	sut/chat_exporter/__main__.py	208	survived	"The date filter in specific format (inc... -> "the date filter in specific format (inc...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_720	sut/chat_exporter/__main__.py	208	survived	"The date filter in specific format (inc... -> "THE DATE FILTER IN SPECIFIC FORMAT (INC...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_722	sut/chat_exporter/__main__.py	211	survived	"filter_date_format" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_723	sut/chat_exporter/__main__.py	211	survived	"%Y-%m-%d %H:%M" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_724	sut/chat_exporter/__main__.py	211	survived	"FORMAT" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_725	sut/chat_exporter/__main__.py	212	survived	"The date format for the date filter" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_727	sut/chat_exporter/__main__.py	211	survived	dest="filter_date_format", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_728	sut/chat_exporter/__main__.py	211	survived	default="%Y-%m-%d %H:%M", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_729	sut/chat_exporter/__main__.py	211	survived	metavar="FORMAT", -> help="The date format for the date filter"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_730	sut/chat_exporter/__main__.py	212	survived	help="The date format for the date filter" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_732	sut/chat_exporter/__main__.py	211	survived	"--date-format" -> "--DATE-FORMAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_733	sut/chat_exporter/__main__.py	211	survived	"filter_date_format" -> "XXfilter_date_formatXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_734	sut/chat_exporter/__main__.py	211	survived	"filter_date_format" -> "FILTER_DATE_FORMAT"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_735	sut/chat_exporter/__main__.py	211	survived	"%Y-%m-%d %H:%M" -> "XX%Y-%m-%d %H:%MXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_736	sut/chat_exporter/__main__.py	211	survived	"%Y-%m-%d %H:%M" -> "%y-%m-%d %h:%m"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_737	sut/chat_exporter/__main__.py	211	survived	"%Y-%m-%d %H:%M" -> "%Y-%M-%D %H:%M"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_738	sut/chat_exporter/__main__.py	211	survived	"FORMAT" -> "XXFORMATXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_739	sut/chat_exporter/__main__.py	211	survived	"FORMAT" -> "format"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_740	sut/chat_exporter/__main__.py	212	survived	"The date format for the date filter" -> "XXThe date format for the date filterXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_741	sut/chat_exporter/__main__.py	212	survived	"The date format for the date filter" -> "the date format for the date filter"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_742	sut/chat_exporter/__main__.py	212	survived	"The date format for the date filter" -> "THE DATE FORMAT FOR THE DATE FILTER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_744	sut/chat_exporter/__main__.py	215	survived	"filter_chat_include" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_745	sut/chat_exporter/__main__.py	215	survived	'*' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_746	sut/chat_exporter/__main__.py	215	survived	"phone number" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_747	sut/chat_exporter/__main__.py	216	survived	"Include chats that match the supplied p... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_748	sut/chat_exporter/__main__.py	215	survived	"--include", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_749	sut/chat_exporter/__main__.py	215	survived	dest="filter_chat_include", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_750	sut/chat_exporter/__main__.py	215	survived	nargs='*', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_751	sut/chat_exporter/__main__.py	215	survived	metavar="phone number", -> help="Include chats that match the suppl...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_752	sut/chat_exporter/__main__.py	216	survived	help="Include chats that match the suppl... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_754	sut/chat_exporter/__main__.py	215	survived	"--include" -> "--INCLUDE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_755	sut/chat_exporter/__main__.py	215	survived	"filter_chat_include" -> "XXfilter_chat_includeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_756	sut/chat_exporter/__main__.py	215	survived	"filter_chat_include" -> "FILTER_CHAT_INCLUDE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_758	sut/chat_exporter/__main__.py	215	survived	"phone number" -> "XXphone numberXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_759	sut/chat_exporter/__main__.py	215	survived	"phone number" -> "PHONE NUMBER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_760	sut/chat_exporter/__main__.py	216	survived	"Include chats that match the supplied p... -> "XXInclude chats that match the supplied...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_761	sut/chat_exporter/__main__.py	216	survived	"Include chats that match the supplied p... -> "include chats that match the supplied p...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_762	sut/chat_exporter/__main__.py	216	survived	"Include chats that match the supplied p... -> "INCLUDE CHATS THAT MATCH THE SUPPLIED P...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_764	sut/chat_exporter/__main__.py	219	survived	"filter_chat_exclude" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_765	sut/chat_exporter/__main__.py	219	survived	'*' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_766	sut/chat_exporter/__main__.py	219	survived	"phone number" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_767	sut/chat_exporter/__main__.py	220	survived	"Exclude chats that match the supplied p... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_768	sut/chat_exporter/__main__.py	219	survived	"--exclude", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_769	sut/chat_exporter/__main__.py	219	survived	dest="filter_chat_exclude", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_770	sut/chat_exporter/__main__.py	219	survived	nargs='*', -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_771	sut/chat_exporter/__main__.py	219	survived	metavar="phone number", -> help="Exclude chats that match the suppl...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_772	sut/chat_exporter/__main__.py	220	survived	help="Exclude chats that match the suppl... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_774	sut/chat_exporter/__main__.py	219	survived	"--exclude" -> "--EXCLUDE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_775	sut/chat_exporter/__main__.py	219	survived	"filter_chat_exclude" -> "XXfilter_chat_excludeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_776	sut/chat_exporter/__main__.py	219	survived	"filter_chat_exclude" -> "FILTER_CHAT_EXCLUDE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_778	sut/chat_exporter/__main__.py	219	survived	"phone number" -> "XXphone numberXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_779	sut/chat_exporter/__main__.py	219	survived	"phone number" -> "PHONE NUMBER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_780	sut/chat_exporter/__main__.py	220	survived	"Exclude chats that match the supplied p... -> "XXExclude chats that match the supplied...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_781	sut/chat_exporter/__main__.py	220	survived	"Exclude chats that match the supplied p... -> "exclude chats that match the supplied p...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_782	sut/chat_exporter/__main__.py	220	survived	"Exclude chats that match the supplied p... -> "EXCLUDE CHATS THAT MATCH THE SUPPLIED P...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_784	sut/chat_exporter/__main__.py	223	survived	"filter_empty" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_785	sut/chat_exporter/__main__.py	223	survived	True -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_786	sut/chat_exporter/__main__.py	223	survived	'store_false' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_787	sut/chat_exporter/__main__.py	224	survived	("By default, the exporter will not rend... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_788	sut/chat_exporter/__main__.py	223	survived	"--dont-filter-empty", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_789	sut/chat_exporter/__main__.py	223	survived	dest="filter_empty", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_790	sut/chat_exporter/__main__.py	223	survived	default=True, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_791	sut/chat_exporter/__main__.py	223	survived	action='store_false', -> help=("By default, the exporter will not...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_792	sut/chat_exporter/__main__.py	224	survived	help=("By default, the exporter will not... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_794	sut/chat_exporter/__main__.py	223	survived	"--dont-filter-empty" -> "--DONT-FILTER-EMPTY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_795	sut/chat_exporter/__main__.py	223	survived	"filter_empty" -> "XXfilter_emptyXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_796	sut/chat_exporter/__main__.py	223	survived	"filter_empty" -> "FILTER_EMPTY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_797	sut/chat_exporter/__main__.py	223	survived	True -> False	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_800	sut/chat_exporter/__main__.py	224	survived	"By default, the exporter will not rende... -> "XXBy default, the exporter will not ren...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_801	sut/chat_exporter/__main__.py	224	survived	"By default, the exporter will not rende... -> "by default, the exporter will not rende...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_802	sut/chat_exporter/__main__.py	224	survived	"By default, the exporter will not rende... -> "BY DEFAULT, THE EXPORTER WILL NOT RENDE...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_803	sut/chat_exporter/__main__.py	225	survived	"Setting this flag will cause the export... -> "XXSetting this flag will cause the expo...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_804	sut/chat_exporter/__main__.py	225	survived	"Setting this flag will cause the export... -> "setting this flag will cause the export...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_805	sut/chat_exporter/__main__.py	225	survived	"Setting this flag will cause the export... -> "SETTING THIS FLAG WILL CAUSE THE EXPORT...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_806	sut/chat_exporter/__main__.py	226	survived	"This is useful if chat(s) are missing f... -> "XXThis is useful if chat(s) are missing...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_807	sut/chat_exporter/__main__.py	226	survived	"This is useful if chat(s) are missing f... -> "this is useful if chat(s) are missing f...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_808	sut/chat_exporter/__main__.py	226	survived	"This is useful if chat(s) are missing f... -> "THIS IS USEFUL IF CHAT(S) ARE MISSING F...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_810	sut/chat_exporter/__main__.py	230	survived	'Contact Enrichment' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_811	sut/chat_exporter/__main__.py	230	survived	'Contact Enrichment' -> 'XXContact EnrichmentXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_812	sut/chat_exporter/__main__.py	230	survived	'Contact Enrichment' -> 'contact enrichment'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_813	sut/chat_exporter/__main__.py	230	survived	'Contact Enrichment' -> 'CONTACT ENRICHMENT'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_815	sut/chat_exporter/__main__.py	232	survived	"enrich_from_vcards" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_816	sut/chat_exporter/__main__.py	233	survived	"Path to an exported vcf file from Googl... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_818	sut/chat_exporter/__main__.py	232	survived	dest="enrich_from_vcards", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_819	sut/chat_exporter/__main__.py	232	survived	default=None, -> help="Path to an exported vcf file from ...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_820	sut/chat_exporter/__main__.py	233	survived	help="Path to an exported vcf file from ... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_822	sut/chat_exporter/__main__.py	232	survived	"--enrich-from-vcards" -> "--ENRICH-FROM-VCARDS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_823	sut/chat_exporter/__main__.py	232	survived	"enrich_from_vcards" -> "XXenrich_from_vcardsXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_824	sut/chat_exporter/__main__.py	232	survived	"enrich_from_vcards" -> "ENRICH_FROM_VCARDS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_825	sut/chat_exporter/__main__.py	233	survived	"Path to an exported vcf file from Googl... -> "XXPath to an exported vcf file from Goo...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_826	sut/chat_exporter/__main__.py	233	survived	"Path to an exported vcf file from Googl... -> "path to an exported vcf file from googl...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_827	sut/chat_exporter/__main__.py	233	survived	"Path to an exported vcf file from Googl... -> "PATH TO AN EXPORTED VCF FILE FROM GOOGL...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_829	sut/chat_exporter/__main__.py	236	survived	"default_country_code" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_830	sut/chat_exporter/__main__.py	237	survived	"Use with --enrich-from-vcards. When num... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_832	sut/chat_exporter/__main__.py	236	survived	dest="default_country_code", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_833	sut/chat_exporter/__main__.py	236	survived	default=None, -> help="Use with --enrich-from-vcards. Whe...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_834	sut/chat_exporter/__main__.py	237	survived	help="Use with --enrich-from-vcards. Whe... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_836	sut/chat_exporter/__main__.py	236	survived	"--default-country-code" -> "--DEFAULT-COUNTRY-CODE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_837	sut/chat_exporter/__main__.py	236	survived	"default_country_code" -> "XXdefault_country_codeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_838	sut/chat_exporter/__main__.py	236	survived	"default_country_code" -> "DEFAULT_COUNTRY_CODE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_839	sut/chat_exporter/__main__.py	237	survived	"Use with --enrich-from-vcards. When num... -> "XXUse with --enrich-from-vcards. When n...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_840	sut/chat_exporter/__main__.py	237	survived	"Use with --enrich-from-vcards. When num... -> "use with --enrich-from-vcards. when num...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_841	sut/chat_exporter/__main__.py	237	survived	"Use with --enrich-from-vcards. When num... -> "USE WITH --ENRICH-FROM-VCARDS. WHEN NUM...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_843	sut/chat_exporter/__main__.py	241	survived	'Incremental Merging' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_844	sut/chat_exporter/__main__.py	241	survived	'Incremental Merging' -> 'XXIncremental MergingXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_845	sut/chat_exporter/__main__.py	241	survived	'Incremental Merging' -> 'incremental merging'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_846	sut/chat_exporter/__main__.py	241	survived	'Incremental Merging' -> 'INCREMENTAL MERGING'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_848	sut/chat_exporter/__main__.py	244	survived	"incremental_merge" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_849	sut/chat_exporter/__main__.py	245	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_850	sut/chat_exporter/__main__.py	246	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_851	sut/chat_exporter/__main__.py	247	survived	("Performs an incremental merge of two e... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_852	sut/chat_exporter/__main__.py	243	survived	"--incremental-merge" -> dest="incremental_merge"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_853	sut/chat_exporter/__main__.py	244	survived	dest="incremental_merge" -> default=False	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_854	sut/chat_exporter/__main__.py	245	survived	default=False -> action='store_true'	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_855	sut/chat_exporter/__main__.py	246	survived	action='store_true', -> help=("Performs an incremental merge of ...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_856	sut/chat_exporter/__main__.py	247	survived	help=("Performs an incremental merge of ... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_858	sut/chat_exporter/__main__.py	243	survived	"--incremental-merge" -> "--INCREMENTAL-MERGE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_859	sut/chat_exporter/__main__.py	244	survived	"incremental_merge" -> "XXincremental_mergeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_860	sut/chat_exporter/__main__.py	244	survived	"incremental_merge" -> "INCREMENTAL_MERGE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_861	sut/chat_exporter/__main__.py	245	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_864	sut/chat_exporter/__main__.py	247	survived	"Performs an incremental merge of two ex... -> "XXPerforms an incremental merge of two ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_865	sut/chat_exporter/__main__.py	247	survived	"Performs an incremental merge of two ex... -> "performs an incremental merge of two ex...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_866	sut/chat_exporter/__main__.py	247	survived	"Performs an incremental merge of two ex... -> "PERFORMS AN INCREMENTAL MERGE OF TWO EX...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_867	sut/chat_exporter/__main__.py	248	survived	"Requires setting both --source-dir and ... -> "XXRequires setting both --source-dir an...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_868	sut/chat_exporter/__main__.py	248	survived	"Requires setting both --source-dir and ... -> "requires setting both --source-dir and ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_869	sut/chat_exporter/__main__.py	248	survived	"Requires setting both --source-dir and ... -> "REQUIRES SETTING BOTH --SOURCE-DIR AND ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_870	sut/chat_exporter/__main__.py	249	survived	"The chats (JSON files only) and media f... -> "XXThe chats (JSON files only) and media...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_871	sut/chat_exporter/__main__.py	249	survived	"The chats (JSON files only) and media f... -> "the chats (json files only) and media f...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_872	sut/chat_exporter/__main__.py	249	survived	"The chats (JSON files only) and media f... -> "THE CHATS (JSON FILES ONLY) AND MEDIA F...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_873	sut/chat_exporter/__main__.py	250	survived	"No chat messages or media will be delet... -> "XXNo chat messages or media will be del...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_874	sut/chat_exporter/__main__.py	250	survived	"No chat messages or media will be delet... -> "no chat messages or media will be delet...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_875	sut/chat_exporter/__main__.py	250	survived	"No chat messages or media will be delet... -> "NO CHAT MESSAGES OR MEDIA WILL BE DELET...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_876	sut/chat_exporter/__main__.py	251	survived	"This enables chat messages and media to... -> "XXThis enables chat messages and media ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_877	sut/chat_exporter/__main__.py	251	survived	"This enables chat messages and media to... -> "this enables chat messages and media to...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_878	sut/chat_exporter/__main__.py	251	survived	"This enables chat messages and media to... -> "THIS ENABLES CHAT MESSAGES AND MEDIA TO...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_880	sut/chat_exporter/__main__.py	256	survived	"source_dir" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_881	sut/chat_exporter/__main__.py	258	survived	"Sets the source directory. Used for per... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_883	sut/chat_exporter/__main__.py	256	survived	dest="source_dir" -> default=None	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_884	sut/chat_exporter/__main__.py	257	survived	default=None, -> help="Sets the source directory. Used fo...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_885	sut/chat_exporter/__main__.py	258	survived	help="Sets the source directory. Used fo... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_887	sut/chat_exporter/__main__.py	255	survived	"--source-dir" -> "--SOURCE-DIR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_888	sut/chat_exporter/__main__.py	256	survived	"source_dir" -> "XXsource_dirXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_889	sut/chat_exporter/__main__.py	256	survived	"source_dir" -> "SOURCE_DIR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_890	sut/chat_exporter/__main__.py	258	survived	"Sets the source directory. Used for per... -> "XXSets the source directory. Used for p...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_891	sut/chat_exporter/__main__.py	258	survived	"Sets the source directory. Used for per... -> "sets the source directory. used for per...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_892	sut/chat_exporter/__main__.py	258	survived	"Sets the source directory. Used for per... -> "SETS THE SOURCE DIRECTORY. USED FOR PER...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_894	sut/chat_exporter/__main__.py	262	survived	"target_dir" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_895	sut/chat_exporter/__main__.py	264	survived	"Sets the target directory. Used for per... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_897	sut/chat_exporter/__main__.py	262	survived	dest="target_dir" -> default=None	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_898	sut/chat_exporter/__main__.py	263	survived	default=None, -> help="Sets the target directory. Used fo...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_899	sut/chat_exporter/__main__.py	264	survived	help="Sets the target directory. Used fo... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_901	sut/chat_exporter/__main__.py	261	survived	"--target-dir" -> "--TARGET-DIR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_902	sut/chat_exporter/__main__.py	262	survived	"target_dir" -> "XXtarget_dirXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_903	sut/chat_exporter/__main__.py	262	survived	"target_dir" -> "TARGET_DIR"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_904	sut/chat_exporter/__main__.py	264	survived	"Sets the target directory. Used for per... -> "XXSets the target directory. Used for p...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_905	sut/chat_exporter/__main__.py	264	survived	"Sets the target directory. Used for per... -> "sets the target directory. used for per...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_906	sut/chat_exporter/__main__.py	264	survived	"Sets the target directory. Used for per... -> "SETS THE TARGET DIRECTORY. USED FOR PER...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_908	sut/chat_exporter/__main__.py	268	survived	'Miscellaneous' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_909	sut/chat_exporter/__main__.py	268	survived	'Miscellaneous' -> 'XXMiscellaneousXX'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_910	sut/chat_exporter/__main__.py	268	survived	'Miscellaneous' -> 'miscellaneous'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_911	sut/chat_exporter/__main__.py	268	survived	'Miscellaneous' -> 'MISCELLANEOUS'	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_914	sut/chat_exporter/__main__.py	270	survived	"showkey" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_915	sut/chat_exporter/__main__.py	270	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_916	sut/chat_exporter/__main__.py	270	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_917	sut/chat_exporter/__main__.py	271	survived	"Show the HEX key used to decrypt the da... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_918	sut/chat_exporter/__main__.py	270	survived	"-s", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_919	sut/chat_exporter/__main__.py	270	survived	"--showkey", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_920	sut/chat_exporter/__main__.py	270	survived	dest="showkey", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_921	sut/chat_exporter/__main__.py	270	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_922	sut/chat_exporter/__main__.py	270	survived	action='store_true', -> help="Show the HEX key used to decrypt t...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_923	sut/chat_exporter/__main__.py	271	survived	help="Show the HEX key used to decrypt t... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_925	sut/chat_exporter/__main__.py	270	survived	"-s" -> "-S"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_927	sut/chat_exporter/__main__.py	270	survived	"--showkey" -> "--SHOWKEY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_928	sut/chat_exporter/__main__.py	270	survived	"showkey" -> "XXshowkeyXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_929	sut/chat_exporter/__main__.py	270	survived	"showkey" -> "SHOWKEY"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_930	sut/chat_exporter/__main__.py	270	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_933	sut/chat_exporter/__main__.py	271	survived	"Show the HEX key used to decrypt the da... -> "XXShow the HEX key used to decrypt the ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_934	sut/chat_exporter/__main__.py	271	survived	"Show the HEX key used to decrypt the da... -> "show the hex key used to decrypt the da...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_935	sut/chat_exporter/__main__.py	271	survived	"Show the HEX key used to decrypt the da... -> "SHOW THE HEX KEY USED TO DECRYPT THE DA...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_937	sut/chat_exporter/__main__.py	274	survived	"check_update" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_938	sut/chat_exporter/__main__.py	274	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_939	sut/chat_exporter/__main__.py	274	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_940	sut/chat_exporter/__main__.py	275	survived	"Check for updates (require Internet acc... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_942	sut/chat_exporter/__main__.py	274	survived	dest="check_update", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_943	sut/chat_exporter/__main__.py	274	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_944	sut/chat_exporter/__main__.py	274	survived	action='store_true', -> help="Check for updates (require Interne...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_945	sut/chat_exporter/__main__.py	275	survived	help="Check for updates (require Interne... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_947	sut/chat_exporter/__main__.py	274	survived	"--check-update" -> "--CHECK-UPDATE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_953	sut/chat_exporter/__main__.py	275	survived	"Check for updates (require Internet acc... -> "XXCheck for updates (require Internet a...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_954	sut/chat_exporter/__main__.py	275	survived	"Check for updates (require Internet acc... -> "check for updates (require internet acc...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_955	sut/chat_exporter/__main__.py	275	survived	"Check for updates (require Internet acc... -> "CHECK FOR UPDATES (REQUIRE INTERNET ACC...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_957	sut/chat_exporter/__main__.py	278	survived	"check_update_pre" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_958	sut/chat_exporter/__main__.py	278	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_959	sut/chat_exporter/__main__.py	278	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_960	sut/chat_exporter/__main__.py	279	survived	"Check for updates including pre-release... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_962	sut/chat_exporter/__main__.py	278	survived	dest="check_update_pre", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_963	sut/chat_exporter/__main__.py	278	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_964	sut/chat_exporter/__main__.py	278	survived	action='store_true', -> help="Check for updates including pre-re...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_965	sut/chat_exporter/__main__.py	279	survived	help="Check for updates including pre-re... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_967	sut/chat_exporter/__main__.py	278	survived	"--check-update-pre" -> "--CHECK-UPDATE-PRE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_973	sut/chat_exporter/__main__.py	279	survived	"Check for updates including pre-release... -> "XXCheck for updates including pre-relea...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_974	sut/chat_exporter/__main__.py	279	survived	"Check for updates including pre-release... -> "check for updates including pre-release...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_975	sut/chat_exporter/__main__.py	279	survived	"Check for updates including pre-release... -> "CHECK FOR UPDATES INCLUDING PRE-RELEASE...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_977	sut/chat_exporter/__main__.py	282	survived	"assume_first_as_me" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_978	sut/chat_exporter/__main__.py	282	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_979	sut/chat_exporter/__main__.py	282	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_980	sut/chat_exporter/__main__.py	283	survived	"Assume the first message in a chat as s... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_981	sut/chat_exporter/__main__.py	282	survived	"--assume-first-as-me", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_982	sut/chat_exporter/__main__.py	282	survived	dest="assume_first_as_me", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_983	sut/chat_exporter/__main__.py	282	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_984	sut/chat_exporter/__main__.py	282	survived	action='store_true', -> help="Assume the first message in a chat...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_985	sut/chat_exporter/__main__.py	283	survived	help="Assume the first message in a chat... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_987	sut/chat_exporter/__main__.py	282	survived	"--assume-first-as-me" -> "--ASSUME-FIRST-AS-ME"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_988	sut/chat_exporter/__main__.py	282	survived	"assume_first_as_me" -> "XXassume_first_as_meXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_989	sut/chat_exporter/__main__.py	282	survived	"assume_first_as_me" -> "ASSUME_FIRST_AS_ME"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_990	sut/chat_exporter/__main__.py	282	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_993	sut/chat_exporter/__main__.py	283	survived	"Assume the first message in a chat as s... -> "XXAssume the first message in a chat as...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_994	sut/chat_exporter/__main__.py	283	survived	"Assume the first message in a chat as s... -> "assume the first message in a chat as s...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_995	sut/chat_exporter/__main__.py	283	survived	"Assume the first message in a chat as s... -> "ASSUME THE FIRST MESSAGE IN A CHAT AS S...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_997	sut/chat_exporter/__main__.py	286	survived	"business" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_998	sut/chat_exporter/__main__.py	286	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_999	sut/chat_exporter/__main__.py	286	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1000	sut/chat_exporter/__main__.py	287	survived	"Use Messenger Business default files (iO... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1001	sut/chat_exporter/__main__.py	286	survived	"--business", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1002	sut/chat_exporter/__main__.py	286	survived	dest="business", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1003	sut/chat_exporter/__main__.py	286	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1004	sut/chat_exporter/__main__.py	286	survived	action='store_true', -> help="Use Messenger Business default file...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1005	sut/chat_exporter/__main__.py	287	survived	help="Use Messenger Business default file... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1007	sut/chat_exporter/__main__.py	286	survived	"--business" -> "--BUSINESS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1008	sut/chat_exporter/__main__.py	286	survived	"business" -> "XXbusinessXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1009	sut/chat_exporter/__main__.py	286	survived	"business" -> "BUSINESS"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1010	sut/chat_exporter/__main__.py	286	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1013	sut/chat_exporter/__main__.py	287	survived	"Use Messenger Business default files (iO... -> "XXUse Messenger Business default files (...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1014	sut/chat_exporter/__main__.py	287	survived	"Use Messenger Business default files (iO... -> "use messenger business default files (io...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1015	sut/chat_exporter/__main__.py	287	survived	"Use Messenger Business default files (iO... -> "USE MESSENGER BUSINESS DEFAULT FILES (IO...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1017	sut/chat_exporter/__main__.py	290	survived	"decrypt_chunk_size" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1018	sut/chat_exporter/__main__.py	290	survived	1 * 1024 * 1024 -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1019	sut/chat_exporter/__main__.py	290	survived	int -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1020	sut/chat_exporter/__main__.py	291	survived	"Specify the chunk size for decrypting i... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1022	sut/chat_exporter/__main__.py	290	survived	dest="decrypt_chunk_size", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1023	sut/chat_exporter/__main__.py	290	survived	default=1 * 1024 * 1024, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1024	sut/chat_exporter/__main__.py	290	survived	type=int, -> help="Specify the chunk size for decrypt...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1025	sut/chat_exporter/__main__.py	291	survived	help="Specify the chunk size for decrypt... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1027	sut/chat_exporter/__main__.py	290	survived	"--decrypt-chunk-size" -> "--DECRYPT-CHUNK-SIZE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1028	sut/chat_exporter/__main__.py	290	survived	"decrypt_chunk_size" -> "XXdecrypt_chunk_sizeXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1029	sut/chat_exporter/__main__.py	290	survived	"decrypt_chunk_size" -> "DECRYPT_CHUNK_SIZE"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1030	sut/chat_exporter/__main__.py	290	survived	* -> /	arith
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1031	sut/chat_exporter/__main__.py	290	survived	* -> /	arith
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1032	sut/chat_exporter/__main__.py	290	survived	1 -> 2	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1033	sut/chat_exporter/__main__.py	290	survived	1024 -> 1025	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1034	sut/chat_exporter/__main__.py	290	survived	1024 -> 1025	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1035	sut/chat_exporter/__main__.py	291	survived	"Specify the chunk size for decrypting i... -> "XXSpecify the chunk size for decrypting...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1036	sut/chat_exporter/__main__.py	291	survived	"Specify the chunk size for decrypting i... -> "specify the chunk size for decrypting i...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1037	sut/chat_exporter/__main__.py	291	survived	"Specify the chunk size for decrypting i... -> "SPECIFY THE CHUNK SIZE FOR DECRYPTING I...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1039	sut/chat_exporter/__main__.py	294	survived	"max_bruteforce_worker" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1040	sut/chat_exporter/__main__.py	294	survived	4 -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1041	sut/chat_exporter/__main__.py	294	survived	int -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1042	sut/chat_exporter/__main__.py	295	survived	"Specify the maximum number of worker fo... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1044	sut/chat_exporter/__main__.py	294	survived	dest="max_bruteforce_worker", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1045	sut/chat_exporter/__main__.py	294	survived	default=4, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1046	sut/chat_exporter/__main__.py	294	survived	type=int, -> help="Specify the maximum number of work...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1047	sut/chat_exporter/__main__.py	295	survived	help="Specify the maximum number of work... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1049	sut/chat_exporter/__main__.py	294	survived	"--max-bruteforce-worker" -> "--MAX-BRUTEFORCE-WORKER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1050	sut/chat_exporter/__main__.py	294	survived	"max_bruteforce_worker" -> "XXmax_bruteforce_workerXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1051	sut/chat_exporter/__main__.py	294	survived	"max_bruteforce_worker" -> "MAX_BRUTEFORCE_WORKER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1052	sut/chat_exporter/__main__.py	294	survived	4 -> 5	boundary
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1053	sut/chat_exporter/__main__.py	295	survived	"Specify the maximum number of worker fo... -> "XXSpecify the maximum number of worker ...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1054	sut/chat_exporter/__main__.py	295	survived	"Specify the maximum number of worker fo... -> "specify the maximum number of worker fo...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1055	sut/chat_exporter/__main__.py	295	survived	"Specify the maximum number of worker fo... -> "SPECIFY THE MAXIMUM NUMBER OF WORKER FO...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1057	sut/chat_exporter/__main__.py	298	survived	"no_banner" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1058	sut/chat_exporter/__main__.py	298	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1059	sut/chat_exporter/__main__.py	298	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1060	sut/chat_exporter/__main__.py	299	survived	"Do not show the banner" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1061	sut/chat_exporter/__main__.py	298	survived	"--no-banner", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1062	sut/chat_exporter/__main__.py	298	survived	dest="no_banner", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1063	sut/chat_exporter/__main__.py	298	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1064	sut/chat_exporter/__main__.py	298	survived	action='store_true', -> help="Do not show the banner"	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1065	sut/chat_exporter/__main__.py	299	survived	help="Do not show the banner" -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1067	sut/chat_exporter/__main__.py	298	survived	"--no-banner" -> "--NO-BANNER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1070	sut/chat_exporter/__main__.py	298	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1073	sut/chat_exporter/__main__.py	299	survived	"Do not show the banner" -> "XXDo not show the bannerXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1074	sut/chat_exporter/__main__.py	299	survived	"Do not show the banner" -> "do not show the banner"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1075	sut/chat_exporter/__main__.py	299	survived	"Do not show the banner" -> "DO NOT SHOW THE BANNER"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1077	sut/chat_exporter/__main__.py	302	survived	"fix_dot_files" -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1078	sut/chat_exporter/__main__.py	302	survived	False -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1079	sut/chat_exporter/__main__.py	302	survived	'store_true' -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1080	sut/chat_exporter/__main__.py	303	survived	"Fix files with a dot at the end of thei... -> None	none
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1081	sut/chat_exporter/__main__.py	302	survived	"--fix-dot-files", -> ''	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1082	sut/chat_exporter/__main__.py	302	survived	dest="fix_dot_files", -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1083	sut/chat_exporter/__main__.py	302	survived	default=False, -> ''	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1084	sut/chat_exporter/__main__.py	302	survived	action='store_true', -> help="Fix files with a dot at the end of...	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1085	sut/chat_exporter/__main__.py	303	survived	help="Fix files with a dot at the end of... -> )	other
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1087	sut/chat_exporter/__main__.py	302	survived	"--fix-dot-files" -> "--FIX-DOT-FILES"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1088	sut/chat_exporter/__main__.py	302	survived	"fix_dot_files" -> "XXfix_dot_filesXX"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1089	sut/chat_exporter/__main__.py	302	survived	"fix_dot_files" -> "FIX_DOT_FILES"	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1090	sut/chat_exporter/__main__.py	302	survived	False -> True	negate
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1093	sut/chat_exporter/__main__.py	303	survived	"Fix files with a dot at the end of thei... -> "XXFix files with a dot at the end of th...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1094	sut/chat_exporter/__main__.py	303	survived	"Fix files with a dot at the end of thei... -> "fix files with a dot at the end of thei...	string
+chat_exporter.__main__.x_setup_argument_parser__mutmut_1095	sut/chat_exporter/__main__.py	303	survived	"Fix files with a dot at the end of thei... -> "FIX FILES WITH A DOT AT THE END OF THEI...	string
+chat_exporter.__main__.x_validate_args__mutmut_1	sut/chat_exporter/__main__.py	312	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_2	sut/chat_exporter/__main__.py	312	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_3	sut/chat_exporter/__main__.py	312	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_4	sut/chat_exporter/__main__.py	313	survived	"You must define only one device type." -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_5	sut/chat_exporter/__main__.py	313	survived	"You must define only one device type." -> "XXYou must define only one device type.XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_6	sut/chat_exporter/__main__.py	313	survived	"You must define only one device type." -> "you must define only one device type."	string
+chat_exporter.__main__.x_validate_args__mutmut_7	sut/chat_exporter/__main__.py	313	survived	"You must define only one device type." -> "YOU MUST DEFINE ONLY ONE DEVICE TYPE."	string
+chat_exporter.__main__.x_validate_args__mutmut_8	sut/chat_exporter/__main__.py	314	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_9	sut/chat_exporter/__main__.py	314	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_10	sut/chat_exporter/__main__.py	314	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_16	sut/chat_exporter/__main__.py	315	survived	"You must define the device type." -> "XXYou must define the device type.XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_19	sut/chat_exporter/__main__.py	316	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_20	sut/chat_exporter/__main__.py	316	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_21	sut/chat_exporter/__main__.py	316	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_22	sut/chat_exporter/__main__.py	316	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_23	sut/chat_exporter/__main__.py	318	survived	"You must either specify a JSON output f... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_24	sut/chat_exporter/__main__.py	318	survived	"You must either specify a JSON output f... -> "XXYou must either specify a JSON output...	string
+chat_exporter.__main__.x_validate_args__mutmut_25	sut/chat_exporter/__main__.py	318	survived	"You must either specify a JSON output f... -> "you must either specify a json output f...	string
+chat_exporter.__main__.x_validate_args__mutmut_26	sut/chat_exporter/__main__.py	318	survived	"You must either specify a JSON output f... -> "YOU MUST EITHER SPECIFY A JSON OUTPUT F...	string
+chat_exporter.__main__.x_validate_args__mutmut_27	sut/chat_exporter/__main__.py	319	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_28	sut/chat_exporter/__main__.py	319	survived	or -> and	logic
+chat_exporter.__main__.x_validate_args__mutmut_29	sut/chat_exporter/__main__.py	319	survived	or -> and	logic
+chat_exporter.__main__.x_validate_args__mutmut_30	sut/chat_exporter/__main__.py	319	survived	or -> and	logic
+chat_exporter.__main__.x_validate_args__mutmut_31	sut/chat_exporter/__main__.py	321	survived	"You can only use --import with -j and w... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_32	sut/chat_exporter/__main__.py	321	survived	"You can only use --import with -j and w... -> "XXYou can only use --import with -j and...	string
+chat_exporter.__main__.x_validate_args__mutmut_33	sut/chat_exporter/__main__.py	321	survived	"You can only use --import with -j and w... -> "you can only use --import with -j and w...	string
+chat_exporter.__main__.x_validate_args__mutmut_34	sut/chat_exporter/__main__.py	321	survived	"You can only use --import with -j and w... -> "YOU CAN ONLY USE --IMPORT WITH -J AND W...	string
+chat_exporter.__main__.x_validate_args__mutmut_35	sut/chat_exporter/__main__.py	322	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_36	sut/chat_exporter/__main__.py	322	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_37	sut/chat_exporter/__main__.py	322	survived	args.json -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_38	sut/chat_exporter/__main__.py	323	survived	"JSON file not found." -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_39	sut/chat_exporter/__main__.py	323	survived	"JSON file not found." -> "XXJSON file not found.XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_40	sut/chat_exporter/__main__.py	323	survived	"JSON file not found." -> "json file not found."	string
+chat_exporter.__main__.x_validate_args__mutmut_41	sut/chat_exporter/__main__.py	323	survived	"JSON file not found." -> "JSON FILE NOT FOUND."	string
+chat_exporter.__main__.x_validate_args__mutmut_42	sut/chat_exporter/__main__.py	324	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_43	sut/chat_exporter/__main__.py	324	survived	or -> and	logic
+chat_exporter.__main__.x_validate_args__mutmut_44	sut/chat_exporter/__main__.py	324	survived	'' -> not	negate
+chat_exporter.__main__.x_validate_args__mutmut_45	sut/chat_exporter/__main__.py	324	survived	'' -> not	negate
+chat_exporter.__main__.x_validate_args__mutmut_46	sut/chat_exporter/__main__.py	326	survived	"You must specify both --source-dir and ... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_47	sut/chat_exporter/__main__.py	326	survived	"You must specify both --source-dir and ... -> "XXYou must specify both --source-dir an...	string
+chat_exporter.__main__.x_validate_args__mutmut_48	sut/chat_exporter/__main__.py	326	survived	"You must specify both --source-dir and ... -> "you must specify both --source-dir and ...	string
+chat_exporter.__main__.x_validate_args__mutmut_49	sut/chat_exporter/__main__.py	326	survived	"You must specify both --source-dir and ... -> "YOU MUST SPECIFY BOTH --SOURCE-DIR AND ...	string
+chat_exporter.__main__.x_validate_args__mutmut_50	sut/chat_exporter/__main__.py	327	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_51	sut/chat_exporter/__main__.py	328	survived	"Messenger Business is only available on ... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_52	sut/chat_exporter/__main__.py	328	survived	"Messenger Business is only available on ... -> "XXMessenger Business is only available o...	string
+chat_exporter.__main__.x_validate_args__mutmut_53	sut/chat_exporter/__main__.py	328	survived	"Messenger Business is only available on ... -> "messenger business is only available on ...	string
+chat_exporter.__main__.x_validate_args__mutmut_54	sut/chat_exporter/__main__.py	328	survived	"Messenger Business is only available on ... -> "MESSENGER BUSINESS IS ONLY AVAILABLE ON ...	string
+chat_exporter.__main__.x_validate_args__mutmut_55	sut/chat_exporter/__main__.py	329	survived	"??" -> "XX??XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_56	sut/chat_exporter/__main__.py	329	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_57	sut/chat_exporter/__main__.py	330	survived	"--headline must contain '??' for replac... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_58	sut/chat_exporter/__main__.py	330	survived	"--headline must contain '??' for replac... -> "XX--headline must contain '??' for repl...	string
+chat_exporter.__main__.x_validate_args__mutmut_59	sut/chat_exporter/__main__.py	330	survived	"--headline must contain '??' for replac... -> "--HEADLINE MUST CONTAIN '??' FOR REPLAC...	string
+chat_exporter.__main__.x_validate_args__mutmut_60	sut/chat_exporter/__main__.py	333	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_61	sut/chat_exporter/__main__.py	333	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_62	sut/chat_exporter/__main__.py	334	survived	or -> and (not args.json.endswith(".json") and...	other
+chat_exporter.__main__.x_validate_args__mutmut_63	sut/chat_exporter/__main__.py	334	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_64	sut/chat_exporter/__main__.py	334	survived	".json" -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_65	sut/chat_exporter/__main__.py	334	survived	".json" -> "XX.jsonXX"	string
+chat_exporter.__main__.x_validate_args__mutmut_66	sut/chat_exporter/__main__.py	334	survived	".json" -> ".JSON"	string
+chat_exporter.__main__.x_validate_args__mutmut_67	sut/chat_exporter/__main__.py	334	survived	args.json -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_68	sut/chat_exporter/__main__.py	335	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_69	sut/chat_exporter/__main__.py	335	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_70	sut/chat_exporter/__main__.py	335	survived	".json" -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_71	sut/chat_exporter/__main__.py	335	survived	".json" -> "XX.jsonXX"	string
+chat_exporter.__main__.x_validate_args__mutmut_72	sut/chat_exporter/__main__.py	335	survived	".json" -> ".JSON"	string
+chat_exporter.__main__.x_validate_args__mutmut_73	sut/chat_exporter/__main__.py	335	survived	args.json -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_74	sut/chat_exporter/__main__.py	338	survived	"When --per-chat is enabled, the destina... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_75	sut/chat_exporter/__main__.py	338	survived	"When --per-chat is enabled, the destina... -> "XXWhen --per-chat is enabled, the desti...	string
+chat_exporter.__main__.x_validate_args__mutmut_76	sut/chat_exporter/__main__.py	338	survived	"When --per-chat is enabled, the destina... -> "when --per-chat is enabled, the destina...	string
+chat_exporter.__main__.x_validate_args__mutmut_77	sut/chat_exporter/__main__.py	338	survived	"When --per-chat is enabled, the destina... -> "WHEN --PER-CHAT IS ENABLED, THE DESTINA...	string
+chat_exporter.__main__.x_validate_args__mutmut_78	sut/chat_exporter/__main__.py	341	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_79	sut/chat_exporter/__main__.py	341	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_80	sut/chat_exporter/__main__.py	341	survived	'' -> not	negate
+chat_exporter.__main__.x_validate_args__mutmut_81	sut/chat_exporter/__main__.py	343	survived	"When --enrich-from-vcards is provided, ... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_82	sut/chat_exporter/__main__.py	343	survived	"When --enrich-from-vcards is provided, ... -> "XXWhen --enrich-from-vcards is provided...	string
+chat_exporter.__main__.x_validate_args__mutmut_83	sut/chat_exporter/__main__.py	343	survived	"When --enrich-from-vcards is provided, ... -> "when --enrich-from-vcards is provided, ...	string
+chat_exporter.__main__.x_validate_args__mutmut_84	sut/chat_exporter/__main__.py	343	survived	"When --enrich-from-vcards is provided, ... -> "WHEN --ENRICH-FROM-VCARDS IS PROVIDED, ...	string
+chat_exporter.__main__.x_validate_args__mutmut_85	sut/chat_exporter/__main__.py	346	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_86	sut/chat_exporter/__main__.py	348	survived	readable_to_bytes(args.size) -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_87	sut/chat_exporter/__main__.py	348	survived	args.size -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_88	sut/chat_exporter/__main__.py	351	survived	"The value for --split must be pure byte... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_89	sut/chat_exporter/__main__.py	351	survived	"The value for --split must be pure byte... -> "XXThe value for --split must be pure by...	string
+chat_exporter.__main__.x_validate_args__mutmut_90	sut/chat_exporter/__main__.py	351	survived	"The value for --split must be pure byte... -> "the value for --split must be pure byte...	string
+chat_exporter.__main__.x_validate_args__mutmut_91	sut/chat_exporter/__main__.py	351	survived	"The value for --split must be pure byte... -> "THE VALUE FOR --SPLIT MUST BE PURE BYTE...	string
+chat_exporter.__main__.x_validate_args__mutmut_92	sut/chat_exporter/__main__.py	355	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_93	sut/chat_exporter/__main__.py	356	survived	parser -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_94	sut/chat_exporter/__main__.py	356	survived	args -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_95	sut/chat_exporter/__main__.py	356	survived	parser, -> ''	other
+chat_exporter.__main__.x_validate_args__mutmut_96	sut/chat_exporter/__main__.py	356	survived	args -> ''	other
+chat_exporter.__main__.x_validate_args__mutmut_97	sut/chat_exporter/__main__.py	359	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_98	sut/chat_exporter/__main__.py	359	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_99	sut/chat_exporter/__main__.py	359	survived	'' -> not	negate
+chat_exporter.__main__.x_validate_args__mutmut_100	sut/chat_exporter/__main__.py	359	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_101	sut/chat_exporter/__main__.py	359	survived	"crypt15" -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_102	sut/chat_exporter/__main__.py	359	survived	"crypt15" -> "XXcrypt15XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_103	sut/chat_exporter/__main__.py	359	survived	"crypt15" -> "CRYPT15"	string
+chat_exporter.__main__.x_validate_args__mutmut_104	sut/chat_exporter/__main__.py	360	survived	getpass("Enter your encryption key: ") -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_105	sut/chat_exporter/__main__.py	360	survived	"Enter your encryption key: " -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_106	sut/chat_exporter/__main__.py	360	survived	"Enter your encryption key: " -> "XXEnter your encryption key: XX"	string
+chat_exporter.__main__.x_validate_args__mutmut_107	sut/chat_exporter/__main__.py	360	survived	"Enter your encryption key: " -> "enter your encryption key: "	string
+chat_exporter.__main__.x_validate_args__mutmut_108	sut/chat_exporter/__main__.py	360	survived	"Enter your encryption key: " -> "ENTER YOUR ENCRYPTION KEY: "	string
+chat_exporter.__main__.x_validate_args__mutmut_109	sut/chat_exporter/__main__.py	364	survived	"messenger_old.html" -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_110	sut/chat_exporter/__main__.py	364	survived	"messenger_old.html" -> "XXmessenger_old.htmlXX"	string
+chat_exporter.__main__.x_validate_args__mutmut_111	sut/chat_exporter/__main__.py	364	survived	"messenger_old.html" -> "MESSENGER_OLD.HTML"	string
+chat_exporter.__main__.x_validate_args__mutmut_112	sut/chat_exporter/__main__.py	367	survived	and -> or	logic
+chat_exporter.__main__.x_validate_args__mutmut_113	sut/chat_exporter/__main__.py	367	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_114	sut/chat_exporter/__main__.py	367	survived	not -> ''	negate
+chat_exporter.__main__.x_validate_args__mutmut_115	sut/chat_exporter/__main__.py	369	survived	"Chat inclusion and exclusion filters ca... -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_116	sut/chat_exporter/__main__.py	369	survived	"Chat inclusion and exclusion filters ca... -> "XXChat inclusion and exclusion filters ...	string
+chat_exporter.__main__.x_validate_args__mutmut_117	sut/chat_exporter/__main__.py	369	survived	"Chat inclusion and exclusion filters ca... -> "chat inclusion and exclusion filters ca...	string
+chat_exporter.__main__.x_validate_args__mutmut_118	sut/chat_exporter/__main__.py	369	survived	"Chat inclusion and exclusion filters ca... -> "CHAT INCLUSION AND EXCLUSION FILTERS CA...	string
+chat_exporter.__main__.x_validate_args__mutmut_119	sut/chat_exporter/__main__.py	371	survived	parser -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_120	sut/chat_exporter/__main__.py	371	survived	args.filter_chat_include -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_121	sut/chat_exporter/__main__.py	371	survived	parser, -> ''	other
+chat_exporter.__main__.x_validate_args__mutmut_122	sut/chat_exporter/__main__.py	371	survived	args.filter_chat_include -> ''	other
+chat_exporter.__main__.x_validate_args__mutmut_123	sut/chat_exporter/__main__.py	372	survived	parser -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_124	sut/chat_exporter/__main__.py	372	survived	args.filter_chat_exclude -> None	none
+chat_exporter.__main__.x_validate_args__mutmut_125	sut/chat_exporter/__main__.py	372	survived	parser, -> ''	other
+chat_exporter.__main__.x_validate_args__mutmut_126	sut/chat_exporter/__main__.py	372	survived	args.filter_chat_exclude -> ''	other
+chat_exporter.__main__.x_setup_logging__mutmut_2	sut/chat_exporter/__main__.py	742	survived	"" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_3	sut/chat_exporter/__main__.py	742	survived	"" -> "XXXX"	string
+chat_exporter.__main__.x_setup_logging__mutmut_4	sut/chat_exporter/__main__.py	743	survived	ClearLineFilter() -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_5	sut/chat_exporter/__main__.py	744	survived	"console" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_6	sut/chat_exporter/__main__.py	744	survived	"console" -> "XXconsoleXX"	string
+chat_exporter.__main__.x_setup_logging__mutmut_7	sut/chat_exporter/__main__.py	744	survived	"console" -> "CONSOLE"	string
+chat_exporter.__main__.x_setup_logging__mutmut_8	sut/chat_exporter/__main__.py	746	survived	[log_handler_stdout] -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_9	sut/chat_exporter/__main__.py	748	survived	== -> !=	negate
+chat_exporter.__main__.x_setup_logging__mutmut_10	sut/chat_exporter/__main__.py	749	survived	datetime.now().strftime("%Y%m%d-%H%M%S") -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_11	sut/chat_exporter/__main__.py	749	survived	"%Y%m%d-%H%M%S" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_12	sut/chat_exporter/__main__.py	749	survived	"%Y%m%d-%H%M%S" -> "XX%Y%m%d-%H%M%SXX"	string
+chat_exporter.__main__.x_setup_logging__mutmut_13	sut/chat_exporter/__main__.py	749	survived	"%Y%m%d-%H%M%S" -> "%y%m%d-%h%m%s"	string
+chat_exporter.__main__.x_setup_logging__mutmut_14	sut/chat_exporter/__main__.py	749	survived	"%Y%m%d-%H%M%S" -> "%Y%M%D-%H%M%S"	string
+chat_exporter.__main__.x_setup_logging__mutmut_15	sut/chat_exporter/__main__.py	750	survived	logging.FileHandler(f"chatexpoter-debug-{... -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_16	sut/chat_exporter/__main__.py	750	survived	f"chatexpoter-debug-{timestamp}.log" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_17	sut/chat_exporter/__main__.py	750	survived	"w" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_18	sut/chat_exporter/__main__.py	750	survived	f"chatexpoter-debug-{timestamp}.log", -> ''	string
+chat_exporter.__main__.x_setup_logging__mutmut_19	sut/chat_exporter/__main__.py	750	survived	mode="w" -> ''	other
+chat_exporter.__main__.x_setup_logging__mutmut_20	sut/chat_exporter/__main__.py	750	survived	"w" -> "XXwXX"	string
+chat_exporter.__main__.x_setup_logging__mutmut_21	sut/chat_exporter/__main__.py	750	survived	"w" -> "W"	string
+chat_exporter.__main__.x_setup_logging__mutmut_22	sut/chat_exporter/__main__.py	751	survived	"" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_23	sut/chat_exporter/__main__.py	751	survived	"" -> "XXXX"	string
+chat_exporter.__main__.x_setup_logging__mutmut_24	sut/chat_exporter/__main__.py	752	survived	ClearLineFilter() -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_25	sut/chat_exporter/__main__.py	753	survived	log_handler_file -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_26	sut/chat_exporter/__main__.py	756	survived	level -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_27	sut/chat_exporter/__main__.py	757	survived	"[%(levelname)s] %(message)s%(line_end)s" -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_28	sut/chat_exporter/__main__.py	758	survived	handlers -> None	none
+chat_exporter.__main__.x_setup_logging__mutmut_29	sut/chat_exporter/__main__.py	756	survived	level=level -> format="[%(levelname)s] %(message)s%(lin...	other
+chat_exporter.__main__.x_setup_logging__mutmut_30	sut/chat_exporter/__main__.py	757	survived	format="[%(levelname)s] %(message)s%(lin... -> handlers=handlers	other
+chat_exporter.__main__.x_setup_logging__mutmut_31	sut/chat_exporter/__main__.py	758	survived	handlers=handlers -> )	other
+chat_exporter.__main__.x_setup_logging__mutmut_32	sut/chat_exporter/__main__.py	757	survived	"[%(levelname)s] %(message)s%(line_end)s" -> "XX[%(levelname)s] %(message)s%(line_end...	string
+chat_exporter.__main__.x_setup_logging__mutmut_33	sut/chat_exporter/__main__.py	757	survived	"[%(levelname)s] %(message)s%(line_end)s" -> "[%(LEVELNAME)S] %(MESSAGE)S%(LINE_END)S"	string
+chat_exporter.__main__.x_main__mutmut_3	sut/chat_exporter/__main__.py	769	survived	not -> ''	negate
+chat_exporter.__main__.x_main__mutmut_4	sut/chat_exporter/__main__.py	773	survived	CHATEXPORTER_BANNER -> None	none
+chat_exporter.__main__.x_main__mutmut_5	sut/chat_exporter/__main__.py	776	survived	logging.DEBUG -> None	none
+chat_exporter.__main__.x_main__mutmut_6	sut/chat_exporter/__main__.py	777	survived	"Debug mode enabled." -> None	none
+chat_exporter.__main__.x_main__mutmut_7	sut/chat_exporter/__main__.py	777	survived	"Debug mode enabled." -> "XXDebug mode enabled.XX"	string
+chat_exporter.__main__.x_main__mutmut_8	sut/chat_exporter/__main__.py	777	survived	"Debug mode enabled." -> "debug mode enabled."	string
+chat_exporter.__main__.x_main__mutmut_9	sut/chat_exporter/__main__.py	777	survived	"Debug mode enabled." -> "DEBUG MODE ENABLED."	string
+chat_exporter.__main__.x_main__mutmut_10	sut/chat_exporter/__main__.py	779	survived	== -> !=	negate
+chat_exporter.__main__.x_main__mutmut_11	sut/chat_exporter/__main__.py	779	survived	"console" -> "XXconsoleXX"	string
+chat_exporter.__main__.x_main__mutmut_12	sut/chat_exporter/__main__.py	779	survived	"console" -> "CONSOLE"	string
+chat_exporter.__main__.x_main__mutmut_13	sut/chat_exporter/__main__.py	780	survived	logging.INFO -> None	none
+chat_exporter.__main__.x_main__mutmut_14	sut/chat_exporter/__main__.py	782	survived	logging.INFO -> None	none
+chat_exporter.__main__.x_main__mutmut_15	sut/chat_exporter/__main__.py	785	survived	or -> and	logic
+chat_exporter.__main__.x_main__mutmut_16	sut/chat_exporter/__main__.py	786	survived	check_update(args.check_update_pre) -> None	none
+chat_exporter.__main__.x_main__mutmut_17	sut/chat_exporter/__main__.py	786	survived	args.check_update_pre -> None	none
+chat_exporter.__main__.x_main__mutmut_22	sut/chat_exporter/__main__.py	792	survived	args.output -> None	none
+chat_exporter.__main__.x_main__mutmut_23	sut/chat_exporter/__main__.py	792	survived	True -> None	none
+chat_exporter.__main__.x_main__mutmut_24	sut/chat_exporter/__main__.py	792	survived	args.output, -> ''	other
+chat_exporter.__main__.x_main__mutmut_25	sut/chat_exporter/__main__.py	792	survived	exist_ok=True -> ''	other
+chat_exporter.__main__.x_main__mutmut_26	sut/chat_exporter/__main__.py	792	survived	True -> False	negate
+chat_exporter.__main__.x_main__mutmut_27	sut/chat_exporter/__main__.py	795	survived	ChatCollection() -> None	none
+chat_exporter.__main__.x_main__mutmut_28	sut/chat_exporter/__main__.py	798	survived	setup_contact_store(args) -> None	none
+chat_exporter.__main__.x_main__mutmut_29	sut/chat_exporter/__main__.py	798	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_30	sut/chat_exporter/__main__.py	802	survived	args.json -> None	none
+chat_exporter.__main__.x_main__mutmut_31	sut/chat_exporter/__main__.py	802	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_32	sut/chat_exporter/__main__.py	802	survived	args.json, -> ''	other
+chat_exporter.__main__.x_main__mutmut_33	sut/chat_exporter/__main__.py	802	survived	data -> ''	other
+chat_exporter.__main__.x_main__mutmut_34	sut/chat_exporter/__main__.py	804	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_35	sut/chat_exporter/__main__.py	805	survived	args.output -> None	none
+chat_exporter.__main__.x_main__mutmut_36	sut/chat_exporter/__main__.py	806	survived	args.template -> None	none
+chat_exporter.__main__.x_main__mutmut_37	sut/chat_exporter/__main__.py	807	survived	args.embedded -> None	none
+chat_exporter.__main__.x_main__mutmut_38	sut/chat_exporter/__main__.py	808	survived	args.offline -> None	none
+chat_exporter.__main__.x_main__mutmut_39	sut/chat_exporter/__main__.py	809	survived	args.size -> None	none
+chat_exporter.__main__.x_main__mutmut_40	sut/chat_exporter/__main__.py	810	survived	args.no_avatar -> None	none
+chat_exporter.__main__.x_main__mutmut_41	sut/chat_exporter/__main__.py	811	survived	args.telegram_theme -> None	none
+chat_exporter.__main__.x_main__mutmut_42	sut/chat_exporter/__main__.py	812	survived	args.headline -> None	none
+chat_exporter.__main__.x_main__mutmut_43	sut/chat_exporter/__main__.py	804	survived	data -> args.output	other
+chat_exporter.__main__.x_main__mutmut_44	sut/chat_exporter/__main__.py	805	survived	output -> template	other
+chat_exporter.__main__.x_main__mutmut_45	sut/chat_exporter/__main__.py	806	survived	template -> embedded	other
+chat_exporter.__main__.x_main__mutmut_46	sut/chat_exporter/__main__.py	807	survived	embedded -> offline	other
+chat_exporter.__main__.x_main__mutmut_47	sut/chat_exporter/__main__.py	808	survived	offline -> size	other
+chat_exporter.__main__.x_main__mutmut_48	sut/chat_exporter/__main__.py	809	survived	size -> no_avatar	other
+chat_exporter.__main__.x_main__mutmut_49	sut/chat_exporter/__main__.py	810	survived	no_avatar -> telegram_theme	other
+chat_exporter.__main__.x_main__mutmut_50	sut/chat_exporter/__main__.py	811	survived	telegram_theme, -> headline	other
+chat_exporter.__main__.x_main__mutmut_51	sut/chat_exporter/__main__.py	812	survived	args.headline -> )	other
+chat_exporter.__main__.x_main__mutmut_52	sut/chat_exporter/__main__.py	816	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_53	sut/chat_exporter/__main__.py	816	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_54	sut/chat_exporter/__main__.py	816	survived	args, -> ''	other
+chat_exporter.__main__.x_main__mutmut_55	sut/chat_exporter/__main__.py	816	survived	data -> ''	other
+chat_exporter.__main__.x_main__mutmut_56	sut/chat_exporter/__main__.py	821	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_57	sut/chat_exporter/__main__.py	822	survived	"Messenger" -> None	none
+chat_exporter.__main__.x_main__mutmut_58	sut/chat_exporter/__main__.py	822	survived	"Messenger" -> "XXMessengerXX"	string
+chat_exporter.__main__.x_main__mutmut_59	sut/chat_exporter/__main__.py	822	survived	"Messenger" -> "messenger"	string
+chat_exporter.__main__.x_main__mutmut_60	sut/chat_exporter/__main__.py	822	survived	"Messenger" -> "MESSENGER"	string
+chat_exporter.__main__.x_main__mutmut_61	sut/chat_exporter/__main__.py	825	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_62	sut/chat_exporter/__main__.py	826	survived	"msgstore.db" -> None	none
+chat_exporter.__main__.x_main__mutmut_63	sut/chat_exporter/__main__.py	826	survived	"msgstore.db" -> "XXmsgstore.dbXX"	string
+chat_exporter.__main__.x_main__mutmut_64	sut/chat_exporter/__main__.py	826	survived	"msgstore.db" -> "MSGSTORE.DB"	string
+chat_exporter.__main__.x_main__mutmut_65	sut/chat_exporter/__main__.py	827	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_66	sut/chat_exporter/__main__.py	828	survived	"wa.db" -> None	none
+chat_exporter.__main__.x_main__mutmut_67	sut/chat_exporter/__main__.py	828	survived	"wa.db" -> "XXwa.dbXX"	string
+chat_exporter.__main__.x_main__mutmut_68	sut/chat_exporter/__main__.py	828	survived	"wa.db" -> "WA.DB"	string
+chat_exporter.__main__.x_main__mutmut_69	sut/chat_exporter/__main__.py	831	survived	not -> ''	negate
+chat_exporter.__main__.x_main__mutmut_70	sut/chat_exporter/__main__.py	832	survived	decrypt_robot_backup(args) -> None	none
+chat_exporter.__main__.x_main__mutmut_71	sut/chat_exporter/__main__.py	832	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_72	sut/chat_exporter/__main__.py	833	survived	!= -> ==	negate
+chat_exporter.__main__.x_main__mutmut_73	sut/chat_exporter/__main__.py	833	survived	0 -> 1	boundary
+chat_exporter.__main__.x_main__mutmut_74	sut/chat_exporter/__main__.py	834	survived	error -> None	none
+chat_exporter.__main__.x_main__mutmut_75	sut/chat_exporter/__main__.py	841	survived	identifiers -> None	none
+chat_exporter.__main__.x_main__mutmut_76	sut/chat_exporter/__main__.py	844	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_77	sut/chat_exporter/__main__.py	845	survived	identifiers.DOMAIN -> None	none
+chat_exporter.__main__.x_main__mutmut_78	sut/chat_exporter/__main__.py	848	survived	not -> ''	negate
+chat_exporter.__main__.x_main__mutmut_79	sut/chat_exporter/__main__.py	849	survived	not -> ''	negate
+chat_exporter.__main__.x_main__mutmut_80	sut/chat_exporter/__main__.py	849	survived	args.media -> None	none
+chat_exporter.__main__.x_main__mutmut_81	sut/chat_exporter/__main__.py	851	survived	args.backup -> None	none
+chat_exporter.__main__.x_main__mutmut_82	sut/chat_exporter/__main__.py	851	survived	identifiers -> None	none
+chat_exporter.__main__.x_main__mutmut_83	sut/chat_exporter/__main__.py	851	survived	args.decrypt_chunk_size -> None	none
+chat_exporter.__main__.x_main__mutmut_84	sut/chat_exporter/__main__.py	851	survived	args.backup, -> ''	other
+chat_exporter.__main__.x_main__mutmut_85	sut/chat_exporter/__main__.py	851	survived	identifiers, -> ''	other
+chat_exporter.__main__.x_main__mutmut_86	sut/chat_exporter/__main__.py	851	survived	args.decrypt_chunk_size -> ''	other
+chat_exporter.__main__.x_main__mutmut_87	sut/chat_exporter/__main__.py	854	survived	f"Messenger directory already exists, ski... -> None	none
+chat_exporter.__main__.x_main__mutmut_88	sut/chat_exporter/__main__.py	857	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_89	sut/chat_exporter/__main__.py	858	survived	identifiers.MESSAGE -> None	none
+chat_exporter.__main__.x_main__mutmut_90	sut/chat_exporter/__main__.py	859	survived	'' -> not	negate
+chat_exporter.__main__.x_main__mutmut_91	sut/chat_exporter/__main__.py	860	survived	"ContactsV2.sqlite" -> None	none
+chat_exporter.__main__.x_main__mutmut_92	sut/chat_exporter/__main__.py	860	survived	"ContactsV2.sqlite" -> "XXContactsV2.sqliteXX"	string
+chat_exporter.__main__.x_main__mutmut_93	sut/chat_exporter/__main__.py	860	survived	"ContactsV2.sqlite" -> "contactsv2.sqlite"	string
+chat_exporter.__main__.x_main__mutmut_94	sut/chat_exporter/__main__.py	860	survived	"ContactsV2.sqlite" -> "CONTACTSV2.SQLITE"	string
+chat_exporter.__main__.x_main__mutmut_95	sut/chat_exporter/__main__.py	864	survived	args.source_dir -> None	none
+chat_exporter.__main__.x_main__mutmut_96	sut/chat_exporter/__main__.py	865	survived	args.target_dir -> None	none
+chat_exporter.__main__.x_main__mutmut_97	sut/chat_exporter/__main__.py	866	survived	args.media -> None	none
+chat_exporter.__main__.x_main__mutmut_98	sut/chat_exporter/__main__.py	867	survived	args.pretty_print_json -> None	none
+chat_exporter.__main__.x_main__mutmut_99	sut/chat_exporter/__main__.py	868	survived	args.avoid_encoding_json -> None	none
+chat_exporter.__main__.x_main__mutmut_100	sut/chat_exporter/__main__.py	864	survived	source_dir -> target_dir	other
+chat_exporter.__main__.x_main__mutmut_101	sut/chat_exporter/__main__.py	865	survived	target_dir -> media	other
+chat_exporter.__main__.x_main__mutmut_102	sut/chat_exporter/__main__.py	866	survived	media -> pretty_print_json	other
+chat_exporter.__main__.x_main__mutmut_103	sut/chat_exporter/__main__.py	867	survived	pretty_print_json, -> avoid_encoding_json	other
+chat_exporter.__main__.x_main__mutmut_104	sut/chat_exporter/__main__.py	868	survived	args.avoid_encoding_json -> )	other
+chat_exporter.__main__.x_main__mutmut_105	sut/chat_exporter/__main__.py	870	survived	f"Incremental merge completed successful... -> None	none
+chat_exporter.__main__.x_main__mutmut_106	sut/chat_exporter/__main__.py	873	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_107	sut/chat_exporter/__main__.py	873	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_108	sut/chat_exporter/__main__.py	873	survived	args, -> ''	other
+chat_exporter.__main__.x_main__mutmut_109	sut/chat_exporter/__main__.py	873	survived	data -> ''	other
+chat_exporter.__main__.x_main__mutmut_110	sut/chat_exporter/__main__.py	876	survived	and -> or	logic
+chat_exporter.__main__.x_main__mutmut_111	sut/chat_exporter/__main__.py	876	survived	and -> or	logic
+chat_exporter.__main__.x_main__mutmut_112	sut/chat_exporter/__main__.py	876	survived	not -> ''	negate
+chat_exporter.__main__.x_main__mutmut_113	sut/chat_exporter/__main__.py	877	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_114	sut/chat_exporter/__main__.py	880	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_115	sut/chat_exporter/__main__.py	880	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_116	sut/chat_exporter/__main__.py	880	survived	args, -> ''	other
+chat_exporter.__main__.x_main__mutmut_117	sut/chat_exporter/__main__.py	880	survived	data -> ''	other
+chat_exporter.__main__.x_main__mutmut_118	sut/chat_exporter/__main__.py	883	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_119	sut/chat_exporter/__main__.py	883	survived	data -> None	none
+chat_exporter.__main__.x_main__mutmut_120	sut/chat_exporter/__main__.py	883	survived	args, -> ''	other
+chat_exporter.__main__.x_main__mutmut_121	sut/chat_exporter/__main__.py	883	survived	data -> ''	other
+chat_exporter.__main__.x_main__mutmut_122	sut/chat_exporter/__main__.py	886	survived	args -> None	none
+chat_exporter.__main__.x_main__mutmut_123	sut/chat_exporter/__main__.py	888	survived	"Everything is done!" -> None	none
+chat_exporter.__main__.x_main__mutmut_124	sut/chat_exporter/__main__.py	888	survived	"Everything is done!" -> "XXEverything is done!XX"	string
+chat_exporter.__main__.x_main__mutmut_125	sut/chat_exporter/__main__.py	888	survived	"Everything is done!" -> "everything is done!"	string
+chat_exporter.__main__.x_main__mutmut_126	sut/chat_exporter/__main__.py	888	survived	"Everything is done!" -> "EVERYTHING IS DONE!"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_1	sut/chat_exporter/utility.py	86	survived	< -> <=	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_2	sut/chat_exporter/utility.py	86	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_3	sut/chat_exporter/utility.py	88	survived	("B", "KB", "MB", "GB", "TB", "PB", "EB"... -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_4	sut/chat_exporter/utility.py	88	survived	"B" -> "XXBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_5	sut/chat_exporter/utility.py	88	survived	"B" -> "b"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_6	sut/chat_exporter/utility.py	88	survived	"KB" -> "XXKBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_7	sut/chat_exporter/utility.py	88	survived	"KB" -> "kb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_8	sut/chat_exporter/utility.py	88	survived	"MB" -> "XXMBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_9	sut/chat_exporter/utility.py	88	survived	"MB" -> "mb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_10	sut/chat_exporter/utility.py	88	survived	"GB" -> "XXGBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_11	sut/chat_exporter/utility.py	88	survived	"GB" -> "gb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_12	sut/chat_exporter/utility.py	88	survived	"TB" -> "XXTBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_13	sut/chat_exporter/utility.py	88	survived	"TB" -> "tb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_14	sut/chat_exporter/utility.py	88	survived	"PB" -> "XXPBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_15	sut/chat_exporter/utility.py	88	survived	"PB" -> "pb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_16	sut/chat_exporter/utility.py	88	survived	"EB" -> "XXEBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_17	sut/chat_exporter/utility.py	88	survived	"EB" -> "eb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_18	sut/chat_exporter/utility.py	88	survived	"ZB" -> "XXZBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_19	sut/chat_exporter/utility.py	88	survived	"ZB" -> "zb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_20	sut/chat_exporter/utility.py	88	survived	"YB" -> "XXYBXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_21	sut/chat_exporter/utility.py	88	survived	"YB" -> "yb"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_22	sut/chat_exporter/utility.py	89	survived	int(math.floor(math.log(size_bytes, 1024))) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_23	sut/chat_exporter/utility.py	89	survived	math.floor(math.log(size_bytes, 1024)) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_24	sut/chat_exporter/utility.py	89	survived	math.log(size_bytes, 1024) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_25	sut/chat_exporter/utility.py	89	survived	size_bytes -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_26	sut/chat_exporter/utility.py	89	survived	1024 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_27	sut/chat_exporter/utility.py	89	survived	size_bytes, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_28	sut/chat_exporter/utility.py	89	survived	1024 -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_29	sut/chat_exporter/utility.py	89	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_30	sut/chat_exporter/utility.py	90	survived	math.pow(1024, i) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_31	sut/chat_exporter/utility.py	90	survived	1024 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_32	sut/chat_exporter/utility.py	90	survived	i -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_33	sut/chat_exporter/utility.py	90	survived	1024, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_34	sut/chat_exporter/utility.py	90	survived	i -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_35	sut/chat_exporter/utility.py	90	survived	1024 -> 1025	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_36	sut/chat_exporter/utility.py	91	survived	round(size_bytes / p, 2) -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_37	sut/chat_exporter/utility.py	91	survived	size_bytes / p -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_38	sut/chat_exporter/utility.py	91	survived	2 -> None	none
+chat_exporter.utility.x_bytes_to_readable__mutmut_39	sut/chat_exporter/utility.py	91	survived	size_bytes / p, -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_40	sut/chat_exporter/utility.py	91	survived	2 -> ''	other
+chat_exporter.utility.x_bytes_to_readable__mutmut_41	sut/chat_exporter/utility.py	91	survived	/ -> *	arith
+chat_exporter.utility.x_bytes_to_readable__mutmut_42	sut/chat_exporter/utility.py	91	survived	2 -> 3	boundary
+chat_exporter.utility.x_bytes_to_readable__mutmut_43	sut/chat_exporter/utility.py	92	survived	% -> /	arith
+chat_exporter.utility.x_bytes_to_readable__mutmut_44	sut/chat_exporter/utility.py	92	survived	"%s %s" -> "XX%s %sXX"	string
+chat_exporter.utility.x_bytes_to_readable__mutmut_45	sut/chat_exporter/utility.py	92	survived	"%s %s" -> "%S %S"	string
+chat_exporter.utility.x_readable_to_bytes__mutmut_55	sut/chat_exporter/utility.py	124	survived	"Invalid size format for size_str. Expec... -> "XXInvalid size format for size_str. Exp...	string
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_1	sut/chat_exporter/utility.py	269	survived	pretty_print_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_2	sut/chat_exporter/utility.py	270	survived	avoid_encoding_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_2	sut/chat_exporter/utility.py	284	survived	source_dir -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_7	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_8	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "XXNo JSON files found in the source dir...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_9	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "no json files found in the source direc...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_10	sut/chat_exporter/utility.py	286	survived	"No JSON files found in the source direc... -> "NO JSON FILES FOUND IN THE SOURCE DIREC...	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_11	sut/chat_exporter/utility.py	287	survived	1 -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_12	sut/chat_exporter/utility.py	287	survived	1 -> 2	boundary
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_13	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_14	sut/chat_exporter/utility.py	289	survived	json_files -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_15	sut/chat_exporter/utility.py	289	survived	"JSON files found:", -> ''	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_16	sut/chat_exporter/utility.py	289	survived	json_files -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_17	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "XXJSON files found:XX"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_18	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "json files found:"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_19	sut/chat_exporter/utility.py	289	survived	"JSON files found:" -> "JSON FILES FOUND:"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_copy_new_file__mutmut_1	sut/chat_exporter/utility.py	301	survived	f"Copying '{json_file}' to target direct... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_chat_stores__mutmut_3	sut/chat_exporter/utility.py	342	survived	chat -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_1	sut/chat_exporter/utility.py	366	survived	merged_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_2	sut/chat_exporter/utility.py	366	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_4	sut/chat_exporter/utility.py	366	survived	sort_keys=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_5	sut/chat_exporter/utility.py	366	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_7	sut/chat_exporter/utility.py	366	survived	original_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_8	sut/chat_exporter/utility.py	366	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_10	sut/chat_exporter/utility.py	366	survived	sort_keys=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_11	sut/chat_exporter/utility.py	366	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_9	sut/chat_exporter/utility.py	379	survived	self.pretty_print_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_10	sut/chat_exporter/utility.py	380	survived	not self.avoid_encoding_json -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_13	sut/chat_exporter/utility.py	379	survived	indent=self.pretty_print_json -> ensure_ascii=not self.avoid_encoding_json	other
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_14	sut/chat_exporter/utility.py	380	survived	ensure_ascii=not self.avoid_encoding_json, -> )	other
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_15	sut/chat_exporter/utility.py	380	survived	not -> ''	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_1	sut/chat_exporter/utility.py	391	survived	f"Merging '{json_file}' with existing fi... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_2	sut/chat_exporter/utility.py	391	survived	{"clear": True} -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_4	sut/chat_exporter/utility.py	391	survived	extra={"clear": True} -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_5	sut/chat_exporter/utility.py	391	survived	"clear" -> "XXclearXX"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_6	sut/chat_exporter/utility.py	391	survived	"clear" -> "CLEAR"	string
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_7	sut/chat_exporter/utility.py	391	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_23	sut/chat_exporter/utility.py	402	survived	merged_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_24	sut/chat_exporter/utility.py	402	survived	target_data -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_27	sut/chat_exporter/utility.py	403	survived	f"Changes detected in '{json_file}', upd... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_32	sut/chat_exporter/utility.py	406	survived	f"No changes detected in '{json_file}', ... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_2	sut/chat_exporter/utility.py	418	survived	not -> ''	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_3	sut/chat_exporter/utility.py	418	survived	target_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_5	sut/chat_exporter/utility.py	418	survived	> -> >=	boundary
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_5	sut/chat_exporter/utility.py	428	survived	media_dir -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_9	sut/chat_exporter/utility.py	429	survived	target_dir, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_10	sut/chat_exporter/utility.py	429	survived	media_dir -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_11	sut/chat_exporter/utility.py	431	survived	f"Merging media directories. Source: {so... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_13	sut/chat_exporter/utility.py	433	survived	source_media_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_14	sut/chat_exporter/utility.py	436	survived	source_media_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_23	sut/chat_exporter/utility.py	438	survived	target_media_path, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_24	sut/chat_exporter/utility.py	438	survived	relative_path -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_25	sut/chat_exporter/utility.py	439	survived	target_root -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_26	sut/chat_exporter/utility.py	439	survived	True -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_27	sut/chat_exporter/utility.py	439	survived	target_root, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_28	sut/chat_exporter/utility.py	439	survived	exist_ok=True -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_29	sut/chat_exporter/utility.py	439	survived	True -> False	negate
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_34	sut/chat_exporter/utility.py	442	survived	file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_38	sut/chat_exporter/utility.py	443	survived	target_root, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_39	sut/chat_exporter/utility.py	443	survived	file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_44	sut/chat_exporter/utility.py	446	survived	f"Copying '{source_file}' to '{target_fi... -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_45	sut/chat_exporter/utility.py	447	survived	source_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_46	sut/chat_exporter/utility.py	447	survived	target_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_47	sut/chat_exporter/utility.py	447	survived	source_file, -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_48	sut/chat_exporter/utility.py	447	survived	target_file -> ''	other
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_2	sut/chat_exporter/utility.py	457	survived	source_dir -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_3	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_4	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "XXStarting incremental merge process...XX"	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_5	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "starting incremental merge process..."	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_6	sut/chat_exporter/utility.py	459	survived	"Starting incremental merge process..." -> "STARTING INCREMENTAL MERGE PROCESS..."	string
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_18	sut/chat_exporter/utility.py	464	survived	target_path -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_22	sut/chat_exporter/utility.py	465	survived	json_file -> None	none
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_29	sut/chat_exporter/utility.py	467	survived	json_file -> None	none
+chat_exporter.utility.x_incremental_merge__mutmut_2	sut/chat_exporter/utility.py	482	survived	pretty_print_json -> None	none
+chat_exporter.utility.x_incremental_merge__mutmut_3	sut/chat_exporter/utility.py	482	survived	avoid_encoding_json -> None	none
+chat_exporter.utility.x_get_file_name__mutmut_42	sut/chat_exporter/utility.py	510	survived	"/" -> "XX/XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_43	sut/chat_exporter/utility.py	510	survived	"-" -> "XX-XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_44	sut/chat_exporter/utility.py	510	survived	"\\" -> "XX\\XX"	string
+chat_exporter.utility.x_get_file_name__mutmut_45	sut/chat_exporter/utility.py	510	survived	"-" -> "XX-XX"	string
+chat_exporter.utility.x__get_group_condition__mutmut_8	sut/chat_exporter/utility.py	551	survived	"Only robot and hand are supported for ... -> "XXOnly robot and hand are supported fo...	string
+chat_exporter.utility.x_get_chat_condition__mutmut_8	sut/chat_exporter/utility.py	585	survived	"There must be at least two elements in ... -> "XXThere must be at least two elements i...	string
+chat_exporter.utility.x_get_chat_condition__mutmut_11	sut/chat_exporter/utility.py	588	survived	None -> ""	string
+chat_exporter.utility.x_get_chat_condition__mutmut_42	sut/chat_exporter/utility.py	604	survived	and -> or	logic
+chat_exporter.utility.x_get_chat_condition__mutmut_43	sut/chat_exporter/utility.py	604	survived	> -> >=	boundary
+chat_exporter.utility.x_get_status_location__mutmut_11	sut/chat_exporter/utility.py	747	survived	static_folder -> None	none
+chat_exporter.utility.x_get_status_location__mutmut_21	sut/chat_exporter/utility.py	750	survived	w3css_path -> None	none
+chat_exporter.utility.x_safe_name__mutmut_1	sut/chat_exporter/utility.py	869	survived	text.decode("utf-8", "ignore") -> None	none
+chat_exporter.utility.x_safe_name__mutmut_2	sut/chat_exporter/utility.py	869	survived	"utf-8" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_3	sut/chat_exporter/utility.py	869	survived	"ignore" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_4	sut/chat_exporter/utility.py	869	survived	"utf-8", -> ''	string
+chat_exporter.utility.x_safe_name__mutmut_5	sut/chat_exporter/utility.py	869	survived	"ignore" -> ''	string
+chat_exporter.utility.x_safe_name__mutmut_6	sut/chat_exporter/utility.py	869	survived	"utf-8" -> "XXutf-8XX"	string
+chat_exporter.utility.x_safe_name__mutmut_7	sut/chat_exporter/utility.py	869	survived	"utf-8" -> "UTF-8"	string
+chat_exporter.utility.x_safe_name__mutmut_8	sut/chat_exporter/utility.py	869	survived	"ignore" -> "XXignoreXX"	string
+chat_exporter.utility.x_safe_name__mutmut_9	sut/chat_exporter/utility.py	869	survived	"ignore" -> "IGNORE"	string
+chat_exporter.utility.x_safe_name__mutmut_11	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> None	none
+chat_exporter.utility.x_safe_name__mutmut_12	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> "XXvalue must be a string or bytesXX"	string
+chat_exporter.utility.x_safe_name__mutmut_13	sut/chat_exporter/utility.py	871	survived	"value must be a string or bytes" -> "VALUE MUST BE A STRING OR BYTES"	string
+chat_exporter.utility.x_safe_name__mutmut_24	sut/chat_exporter/utility.py	873	survived	"-_ ." -> "XX-_ .XX"	string

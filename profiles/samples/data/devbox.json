@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.2/.schema/devbox.schema.json",
+  "packages": [
+    "postgresql@18.6",
+    "sqlite@3.53.3"
+  ],
+  "env": {
+    "PGPORT": "5544",
+    "PGUSER": "postgres"
+  },
+  "shell": {
+    "init_hook": [],
+    "scripts": {}
+  }
+}

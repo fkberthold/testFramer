@@ -1,0 +1,11 @@
+[
+  {
+    "id": "framer-cap-e2e-runner",
+    "labels": [
+      "awaiting-read",
+      "capability"
+    ],
+    "description": "The e2e layer has 4 planned test beads and 1 reserve bead, all of which run wtsexporter. This bead owns the layer runner and the one CLI invoker, so no test calls the binary itself.\n\nProvides: harness/e2e/run (pytest, a layer with no tests exits 0), harness/support/invoke/ wts(*args) runs wtsexporter --no-banner in a fresh temp dir and returns exit code, stdout, stderr and the files written, harness/e2e/test_pattern.py (copy this)\nFiles: harness/e2e/run, harness/e2e/conftest.py, harness/e2e/test_pattern.py, harness/support/invoke/\nVerify: the pattern test runs `wtsexporter --help` and checks exit 0 and the usage line, and a second case checks that the temp dir holds no file the run did not write\nBudget: 180",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-cap-e2e-runner harness/run e2e\nResult: 2 passed, 0 failed, 1s. Log .framer/logs/framer-cap-e2e-runner-green.log (whole suite .framer/logs/framer-cap-e2e-runner-green.2.log)\nBreak: harness/support/invoke/invoke.py:40 listed every file in the run dir, test_run_dir_holds_only_what_the_run_wrote failed \"assert ['note.txt'] == []\", reverted. Log .framer/logs/framer-cap-e2e-runner-red.log:38\nBrief: .framer/briefs/framer-cap-e2e-runner.md, check-brief ok\nProvenance: 2 new tests, provenance.py ok\nLines: 103, budget 180\nVerify: pattern test runs wtsexporter --help (exit 0, usage line) and checks the run dir holds only the copied input. e2e/run with an empty dir exits 0 (pytest 5 mapped to 0).\nFindings: none. Pattern Driver is hotspot __main__.py since stakes.md is empty [claude]\nProposed: none"
+  }
+]

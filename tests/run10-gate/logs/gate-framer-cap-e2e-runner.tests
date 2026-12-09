@@ -1,0 +1,3 @@
+char: harness/e2e/test_pattern.py:4 test_help_prints_usage: Driver hotspot sut/Whatsapp_Chat_Exporter/__main__.py
+char: harness/e2e/test_pattern.py:17 test_run_dir_holds_only_what_the_run_wrote: Driver hotspot sut/Whatsapp_Chat_Exporter/__main__.py
+ok: 2 new tests carry provenance and an assertion

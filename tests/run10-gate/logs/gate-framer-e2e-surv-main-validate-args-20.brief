@@ -1,0 +1,9 @@
+--- key lines
+harness/e2e/test_survivor_main_validate_args_20.py:8: @pytest.mark.parametrize("output", [["-j", "out.json"], ["--txt", "out"]], ids=["json", "txt"])
+harness/e2e/test_survivor_main_validate_args_20.py:17:     r = wts("-a", "--no-html", *output, "--headline", "x")
+harness/e2e/test_survivor_main_validate_args_20.py:18:     assert r.code == 2, r.stderr
+harness/e2e/test_survivor_main_validate_args_20.py:19:     assert LATER in r.stderr
+harness/e2e/test_survivor_main_validate_args_20.py:20:     assert OUTPUT_ERROR not in r.stderr
+harness/e2e/test_survivor_main_validate_args_20.py:21:     assert IMPORT_ERROR not in r.stderr
+lines: 21, budget 120
+ok: brief matches the red run

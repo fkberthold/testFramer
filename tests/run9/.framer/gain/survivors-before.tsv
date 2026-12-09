@@ -1,0 +1,286 @@
+# id	file	line	change	class	equivalent	why
+chat_exporter.data_model.xǁTimingǁ__init____mutmut_1	sut/chat_exporter/data_model.py	20	timezone_offset -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_4	sut/chat_exporter/data_model.py	195	"Name must be a string or None" -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_5	sut/chat_exporter/data_model.py	195	"Name must be a string or None" -> "XXName must be a string or NoneXX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_6	sut/chat_exporter/data_model.py	195	"Name must be a string or None" -> "name must be a string or none"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_7	sut/chat_exporter/data_model.py	195	"Name must be a string or None" -> "NAME MUST BE A STRING OR NONE"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_12	sut/chat_exporter/data_model.py	201	== -> !=	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_13	sut/chat_exporter/data_model.py	202	os.path.join(media, "Media/Profile/Photo... -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_14	sut/chat_exporter/data_model.py	202	media -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_15	sut/chat_exporter/data_model.py	202	"Media/Profile/Photo.jpg" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_16	sut/chat_exporter/data_model.py	202	media, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_17	sut/chat_exporter/data_model.py	202	"Media/Profile/Photo.jpg" -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_18	sut/chat_exporter/data_model.py	202	"Media/Profile/Photo.jpg" -> "XXMedia/Profile/Photo.jpgXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_19	sut/chat_exporter/data_model.py	202	"Media/Profile/Photo.jpg" -> "media/profile/photo.jpg"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_20	sut/chat_exporter/data_model.py	202	"Media/Profile/Photo.jpg" -> "MEDIA/PROFILE/PHOTO.JPG"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_21	sut/chat_exporter/data_model.py	203	== -> !=	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_22	sut/chat_exporter/data_model.py	204	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_23	sut/chat_exporter/data_model.py	206	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_24	sut/chat_exporter/data_model.py	208	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_25	sut/chat_exporter/data_model.py	209	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_26	sut/chat_exporter/data_model.py	210	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁ__init____mutmut_27	sut/chat_exporter/data_model.py	211	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_2	sut/chat_exporter/data_model.py	221	"message must be a Message object" -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_3	sut/chat_exporter/data_model.py	221	"message must be a Message object" -> "XXmessage must be a Message objectXX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_4	sut/chat_exporter/data_model.py	221	"message must be a Message object" -> "message must be a message object"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁadd_message__mutmut_5	sut/chat_exporter/data_model.py	221	"message must be a Message object" -> "MESSAGE MUST BE A MESSAGE OBJECT"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_12	sut/chat_exporter/data_model.py	248	and -> or	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_18	sut/chat_exporter/data_model.py	248	"messages" -> "XXmessagesXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_19	sut/chat_exporter/data_model.py	248	"messages" -> "MESSAGES"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_20	sut/chat_exporter/data_model.py	248	"type" -> "XXtypeXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_21	sut/chat_exporter/data_model.py	248	"type" -> "TYPE"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_22	sut/chat_exporter/data_model.py	248	"name" -> "XXnameXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_23	sut/chat_exporter/data_model.py	248	"name" -> "NAME"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_31	sut/chat_exporter/data_model.py	250	{} -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁfrom_json__mutmut_33	sut/chat_exporter/data_model.py	250	{} -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_2	sut/chat_exporter/data_model.py	279	"Can only merge with another ChatStore o... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_3	sut/chat_exporter/data_model.py	279	"Can only merge with another ChatStore o... -> "XXCan only merge with another ChatStore...	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_4	sut/chat_exporter/data_model.py	279	"Can only merge with another ChatStore o... -> "can only merge with another chatstore o...	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_5	sut/chat_exporter/data_model.py	279	"Can only merge with another ChatStore o... -> "CAN ONLY MERGE WITH ANOTHER CHATSTORE O...	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_7	sut/chat_exporter/data_model.py	282	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_9	sut/chat_exporter/data_model.py	283	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_11	sut/chat_exporter/data_model.py	284	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_13	sut/chat_exporter/data_model.py	285	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_14	sut/chat_exporter/data_model.py	286	other.their_avatar_thumb or self.their_a... -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_15	sut/chat_exporter/data_model.py	286	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_16	sut/chat_exporter/data_model.py	287	other.status or self.status -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁChatStoreǁmerge_with__mutmut_17	sut/chat_exporter/data_model.py	287	or -> and	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_4	sut/chat_exporter/data_model.py	327	timestamp > 9999999999 -> (timestamp > 9999999999) and False	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_6	sut/chat_exporter/data_model.py	327	/ -> *	behavior	no	arith change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_7	sut/chat_exporter/data_model.py	327	1000 -> 1001	behavior	no	boundary change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_8	sut/chat_exporter/data_model.py	327	> -> >=	behavior	no	boundary change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_9	sut/chat_exporter/data_model.py	327	9999999999 -> 10000000000	behavior	no	boundary change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_10	sut/chat_exporter/data_model.py	330	timezone_offset.format_timestamp(self.ti... -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_11	sut/chat_exporter/data_model.py	330	self.timestamp -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_12	sut/chat_exporter/data_model.py	330	"%H:%M" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_13	sut/chat_exporter/data_model.py	330	self.timestamp, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_14	sut/chat_exporter/data_model.py	330	"%H:%M" -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_15	sut/chat_exporter/data_model.py	330	"%H:%M" -> "XX%H:%MXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_16	sut/chat_exporter/data_model.py	330	"%H:%M" -> "%h:%m"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_18	sut/chat_exporter/data_model.py	334	"Time must be a string or number" -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_19	sut/chat_exporter/data_model.py	334	"Time must be a string or number" -> "XXTime must be a string or numberXX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_20	sut/chat_exporter/data_model.py	334	"Time must be a string or number" -> "time must be a string or number"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_21	sut/chat_exporter/data_model.py	334	"Time must be a string or number" -> "TIME MUST BE A STRING OR NUMBER"	wording-only	no	changes only report text the docs don't give
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_22	sut/chat_exporter/data_model.py	336	False -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_23	sut/chat_exporter/data_model.py	336	False -> True	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_25	sut/chat_exporter/data_model.py	338	False -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_26	sut/chat_exporter/data_model.py	338	False -> True	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_27	sut/chat_exporter/data_model.py	339	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_29	sut/chat_exporter/data_model.py	341	False -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_30	sut/chat_exporter/data_model.py	341	False -> True	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_32	sut/chat_exporter/data_model.py	343	message_type -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_33	sut/chat_exporter/data_model.py	345	timezone_offset.format_timestamp( -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_34	sut/chat_exporter/data_model.py	346	received_timestamp -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_35	sut/chat_exporter/data_model.py	346	"%Y/%m/%d %H:%M" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_36	sut/chat_exporter/data_model.py	346	received_timestamp, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_37	sut/chat_exporter/data_model.py	346	"%Y/%m/%d %H:%M" -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_38	sut/chat_exporter/data_model.py	346	"%Y/%m/%d %H:%M" -> "XX%Y/%m/%d %H:%MXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_39	sut/chat_exporter/data_model.py	346	"%Y/%m/%d %H:%M" -> "%y/%m/%d %h:%m"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_40	sut/chat_exporter/data_model.py	346	"%Y/%m/%d %H:%M" -> "%Y/%M/%D %H:%M"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_41	sut/chat_exporter/data_model.py	348	received_timestamp -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_43	sut/chat_exporter/data_model.py	352	timezone_offset.format_timestamp( -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_44	sut/chat_exporter/data_model.py	353	read_timestamp -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_45	sut/chat_exporter/data_model.py	353	"%Y/%m/%d %H:%M" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_46	sut/chat_exporter/data_model.py	353	read_timestamp, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_47	sut/chat_exporter/data_model.py	353	"%Y/%m/%d %H:%M" -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_48	sut/chat_exporter/data_model.py	353	"%Y/%m/%d %H:%M" -> "XX%Y/%m/%d %H:%MXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_49	sut/chat_exporter/data_model.py	353	"%Y/%m/%d %H:%M" -> "%y/%m/%d %h:%m"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_50	sut/chat_exporter/data_model.py	353	"%Y/%m/%d %H:%M" -> "%Y/%M/%D %H:%M"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_51	sut/chat_exporter/data_model.py	355	read_timestamp -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_57	sut/chat_exporter/data_model.py	364	False -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁ__init____mutmut_58	sut/chat_exporter/data_model.py	364	False -> True	behavior	no	negate change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_6	sut/chat_exporter/data_model.py	381	data.get("message_type") -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_7	sut/chat_exporter/data_model.py	382	data.get("received_timestamp") -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_8	sut/chat_exporter/data_model.py	383	data.get("read_timestamp") -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_13	sut/chat_exporter/data_model.py	381	message_type=data.get("message_type" -> received_timestamp=data.get("received_ti...	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_14	sut/chat_exporter/data_model.py	382	received_timestamp=data.get("received_ti... -> read_timestamp=data.get("read_timestamp")	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_15	sut/chat_exporter/data_model.py	383	read_timestamp=data.get("read_timestamp" -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_24	sut/chat_exporter/data_model.py	381	"message_type" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_25	sut/chat_exporter/data_model.py	381	"message_type" -> "XXmessage_typeXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_26	sut/chat_exporter/data_model.py	381	"message_type" -> "MESSAGE_TYPE"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_27	sut/chat_exporter/data_model.py	382	"received_timestamp" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_28	sut/chat_exporter/data_model.py	382	"received_timestamp" -> "XXreceived_timestampXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_29	sut/chat_exporter/data_model.py	382	"received_timestamp" -> "RECEIVED_TIMESTAMP"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_30	sut/chat_exporter/data_model.py	383	"read_timestamp" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_31	sut/chat_exporter/data_model.py	383	"read_timestamp" -> "XXread_timestampXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_32	sut/chat_exporter/data_model.py	383	"read_timestamp" -> "READ_TIMESTAMP"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_34	sut/chat_exporter/data_model.py	385	"from_me" -> "XXfrom_meXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_35	sut/chat_exporter/data_model.py	385	"from_me" -> "FROM_ME"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_36	sut/chat_exporter/data_model.py	385	"timestamp" -> "XXtimestampXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_37	sut/chat_exporter/data_model.py	385	"timestamp" -> "TIMESTAMP"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_38	sut/chat_exporter/data_model.py	385	"time" -> "XXtimeXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_39	sut/chat_exporter/data_model.py	385	"time" -> "TIME"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_40	sut/chat_exporter/data_model.py	385	"key_id" -> "XXkey_idXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_41	sut/chat_exporter/data_model.py	385	"key_id" -> "KEY_ID"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_42	sut/chat_exporter/data_model.py	385	"message_type" -> "XXmessage_typeXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_43	sut/chat_exporter/data_model.py	385	"message_type" -> "MESSAGE_TYPE"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_44	sut/chat_exporter/data_model.py	386	"received_timestamp" -> "XXreceived_timestampXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_45	sut/chat_exporter/data_model.py	386	"received_timestamp" -> "RECEIVED_TIMESTAMP"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_46	sut/chat_exporter/data_model.py	386	"read_timestamp" -> "XXread_timestampXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_47	sut/chat_exporter/data_model.py	386	"read_timestamp" -> "READ_TIMESTAMP"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_48	sut/chat_exporter/data_model.py	388	and -> or	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_60	sut/chat_exporter/data_model.py	390	and -> or	behavior	no	logic change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_61	sut/chat_exporter/data_model.py	391	Markup(_bleach_clean( -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_62	sut/chat_exporter/data_model.py	391	_bleach_clean( -> None)	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_63	sut/chat_exporter/data_model.py	392	message.data -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_64	sut/chat_exporter/data_model.py	393	["br", "a"] -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_65	sut/chat_exporter/data_model.py	394	{"a": ["href"]} -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_66	sut/chat_exporter/data_model.py	395	True -> None	behavior	no	none change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_67	sut/chat_exporter/data_model.py	392	message.data -> tags=["br", "a"]	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_68	sut/chat_exporter/data_model.py	393	tags=["br", "a"] -> attributes={"a": ["href"]}	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_69	sut/chat_exporter/data_model.py	394	attributes={"a": ["href"]} -> strip=True	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_70	sut/chat_exporter/data_model.py	395	strip=True, -> ))	behavior	no	other change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_71	sut/chat_exporter/data_model.py	393	"br" -> "XXbrXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_72	sut/chat_exporter/data_model.py	393	"br" -> "BR"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_73	sut/chat_exporter/data_model.py	393	"a" -> "XXaXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_74	sut/chat_exporter/data_model.py	393	"a" -> "A"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_75	sut/chat_exporter/data_model.py	394	"a" -> "XXaXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_76	sut/chat_exporter/data_model.py	394	"a" -> "A"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_77	sut/chat_exporter/data_model.py	394	"href" -> "XXhrefXX"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_78	sut/chat_exporter/data_model.py	394	"href" -> "HREF"	behavior	no	string change the tests run but don't check
+chat_exporter.data_model.xǁMessageǁfrom_json__mutmut_79	sut/chat_exporter/data_model.py	395	True -> False	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_1	sut/chat_exporter/utility.py	86	< -> <=	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_2	sut/chat_exporter/utility.py	86	1024 -> 1025	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_3	sut/chat_exporter/utility.py	88	("B", "KB", "MB", "GB", "TB", "PB", "EB"... -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_4	sut/chat_exporter/utility.py	88	"B" -> "XXBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_5	sut/chat_exporter/utility.py	88	"B" -> "b"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_6	sut/chat_exporter/utility.py	88	"KB" -> "XXKBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_7	sut/chat_exporter/utility.py	88	"KB" -> "kb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_8	sut/chat_exporter/utility.py	88	"MB" -> "XXMBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_9	sut/chat_exporter/utility.py	88	"MB" -> "mb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_10	sut/chat_exporter/utility.py	88	"GB" -> "XXGBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_11	sut/chat_exporter/utility.py	88	"GB" -> "gb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_12	sut/chat_exporter/utility.py	88	"TB" -> "XXTBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_13	sut/chat_exporter/utility.py	88	"TB" -> "tb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_14	sut/chat_exporter/utility.py	88	"PB" -> "XXPBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_15	sut/chat_exporter/utility.py	88	"PB" -> "pb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_16	sut/chat_exporter/utility.py	88	"EB" -> "XXEBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_17	sut/chat_exporter/utility.py	88	"EB" -> "eb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_18	sut/chat_exporter/utility.py	88	"ZB" -> "XXZBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_19	sut/chat_exporter/utility.py	88	"ZB" -> "zb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_20	sut/chat_exporter/utility.py	88	"YB" -> "XXYBXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_21	sut/chat_exporter/utility.py	88	"YB" -> "yb"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_22	sut/chat_exporter/utility.py	89	int(math.floor(math.log(size_bytes, 1024))) -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_23	sut/chat_exporter/utility.py	89	math.floor(math.log(size_bytes, 1024)) -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_24	sut/chat_exporter/utility.py	89	math.log(size_bytes, 1024) -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_25	sut/chat_exporter/utility.py	89	size_bytes -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_26	sut/chat_exporter/utility.py	89	1024 -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_27	sut/chat_exporter/utility.py	89	size_bytes, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_28	sut/chat_exporter/utility.py	89	1024 -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_29	sut/chat_exporter/utility.py	89	1024 -> 1025	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_30	sut/chat_exporter/utility.py	90	math.pow(1024, i) -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_31	sut/chat_exporter/utility.py	90	1024 -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_32	sut/chat_exporter/utility.py	90	i -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_33	sut/chat_exporter/utility.py	90	1024, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_34	sut/chat_exporter/utility.py	90	i -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_35	sut/chat_exporter/utility.py	90	1024 -> 1025	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_36	sut/chat_exporter/utility.py	91	round(size_bytes / p, 2) -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_37	sut/chat_exporter/utility.py	91	size_bytes / p -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_38	sut/chat_exporter/utility.py	91	2 -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_39	sut/chat_exporter/utility.py	91	size_bytes / p, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_40	sut/chat_exporter/utility.py	91	2 -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_41	sut/chat_exporter/utility.py	91	/ -> *	behavior	no	arith change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_42	sut/chat_exporter/utility.py	91	2 -> 3	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_43	sut/chat_exporter/utility.py	92	% -> /	behavior	no	arith change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_44	sut/chat_exporter/utility.py	92	"%s %s" -> "XX%s %sXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_bytes_to_readable__mutmut_45	sut/chat_exporter/utility.py	92	"%s %s" -> "%S %S"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_readable_to_bytes__mutmut_55	sut/chat_exporter/utility.py	124	"Invalid size format for size_str. Expec... -> "XXInvalid size format for size_str. Exp...	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_1	sut/chat_exporter/utility.py	269	pretty_print_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ__init____mutmut_2	sut/chat_exporter/utility.py	270	avoid_encoding_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_2	sut/chat_exporter/utility.py	284	source_dir -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_7	sut/chat_exporter/utility.py	286	"No JSON files found in the source direc... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_8	sut/chat_exporter/utility.py	286	"No JSON files found in the source direc... -> "XXNo JSON files found in the source dir...	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_9	sut/chat_exporter/utility.py	286	"No JSON files found in the source direc... -> "no json files found in the source direc...	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_10	sut/chat_exporter/utility.py	286	"No JSON files found in the source direc... -> "NO JSON FILES FOUND IN THE SOURCE DIREC...	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_11	sut/chat_exporter/utility.py	287	1 -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_12	sut/chat_exporter/utility.py	287	1 -> 2	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_13	sut/chat_exporter/utility.py	289	"JSON files found:" -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_14	sut/chat_exporter/utility.py	289	json_files -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_15	sut/chat_exporter/utility.py	289	"JSON files found:", -> ''	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_16	sut/chat_exporter/utility.py	289	json_files -> ''	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_17	sut/chat_exporter/utility.py	289	"JSON files found:" -> "XXJSON files found:XX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_18	sut/chat_exporter/utility.py	289	"JSON files found:" -> "json files found:"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_get_json_files__mutmut_19	sut/chat_exporter/utility.py	289	"JSON files found:" -> "JSON FILES FOUND:"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_copy_new_file__mutmut_1	sut/chat_exporter/utility.py	301	f"Copying '{json_file}' to target direct... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_chat_stores__mutmut_3	sut/chat_exporter/utility.py	342	chat -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_1	sut/chat_exporter/utility.py	366	merged_data -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_2	sut/chat_exporter/utility.py	366	True -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_4	sut/chat_exporter/utility.py	366	sort_keys=True -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_5	sut/chat_exporter/utility.py	366	True -> False	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_7	sut/chat_exporter/utility.py	366	original_data -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_8	sut/chat_exporter/utility.py	366	True -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_10	sut/chat_exporter/utility.py	366	sort_keys=True -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_has_changes__mutmut_11	sut/chat_exporter/utility.py	366	True -> False	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_9	sut/chat_exporter/utility.py	379	self.pretty_print_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_10	sut/chat_exporter/utility.py	380	not self.avoid_encoding_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_13	sut/chat_exporter/utility.py	379	indent=self.pretty_print_json -> ensure_ascii=not self.avoid_encoding_json	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_14	sut/chat_exporter/utility.py	380	ensure_ascii=not self.avoid_encoding_json, -> )	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_save_merged_data__mutmut_15	sut/chat_exporter/utility.py	380	not -> ''	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_1	sut/chat_exporter/utility.py	391	f"Merging '{json_file}' with existing fi... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_2	sut/chat_exporter/utility.py	391	{"clear": True} -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_4	sut/chat_exporter/utility.py	391	extra={"clear": True} -> ''	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_5	sut/chat_exporter/utility.py	391	"clear" -> "XXclearXX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_6	sut/chat_exporter/utility.py	391	"clear" -> "CLEAR"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_7	sut/chat_exporter/utility.py	391	True -> False	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_23	sut/chat_exporter/utility.py	402	merged_data -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_24	sut/chat_exporter/utility.py	402	target_data -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_27	sut/chat_exporter/utility.py	403	f"Changes detected in '{json_file}', upd... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_json_file__mutmut_32	sut/chat_exporter/utility.py	406	f"No changes detected in '{json_file}', ... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_2	sut/chat_exporter/utility.py	418	not -> ''	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_3	sut/chat_exporter/utility.py	418	target_file -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_should_copy_media_file__mutmut_5	sut/chat_exporter/utility.py	418	> -> >=	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_5	sut/chat_exporter/utility.py	428	media_dir -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_9	sut/chat_exporter/utility.py	429	target_dir, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_10	sut/chat_exporter/utility.py	429	media_dir -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_11	sut/chat_exporter/utility.py	431	f"Merging media directories. Source: {so... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_13	sut/chat_exporter/utility.py	433	source_media_path -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_14	sut/chat_exporter/utility.py	436	source_media_path -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_23	sut/chat_exporter/utility.py	438	target_media_path, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_24	sut/chat_exporter/utility.py	438	relative_path -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_25	sut/chat_exporter/utility.py	439	target_root -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_26	sut/chat_exporter/utility.py	439	True -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_27	sut/chat_exporter/utility.py	439	target_root, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_28	sut/chat_exporter/utility.py	439	exist_ok=True -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_29	sut/chat_exporter/utility.py	439	True -> False	behavior	no	negate change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_34	sut/chat_exporter/utility.py	442	file -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_38	sut/chat_exporter/utility.py	443	target_root, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_39	sut/chat_exporter/utility.py	443	file -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_44	sut/chat_exporter/utility.py	446	f"Copying '{source_file}' to '{target_fi... -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_45	sut/chat_exporter/utility.py	447	source_file -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_46	sut/chat_exporter/utility.py	447	target_file -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_47	sut/chat_exporter/utility.py	447	source_file, -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁ_merge_media_directories__mutmut_48	sut/chat_exporter/utility.py	447	target_file -> ''	behavior	no	other change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_2	sut/chat_exporter/utility.py	457	source_dir -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_3	sut/chat_exporter/utility.py	459	"Starting incremental merge process..." -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_4	sut/chat_exporter/utility.py	459	"Starting incremental merge process..." -> "XXStarting incremental merge process...XX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_5	sut/chat_exporter/utility.py	459	"Starting incremental merge process..." -> "starting incremental merge process..."	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_6	sut/chat_exporter/utility.py	459	"Starting incremental merge process..." -> "STARTING INCREMENTAL MERGE PROCESS..."	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_18	sut/chat_exporter/utility.py	464	target_path -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_22	sut/chat_exporter/utility.py	465	json_file -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.xǁIncrementalMergerǁmerge__mutmut_29	sut/chat_exporter/utility.py	467	json_file -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_incremental_merge__mutmut_2	sut/chat_exporter/utility.py	482	pretty_print_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_incremental_merge__mutmut_3	sut/chat_exporter/utility.py	482	avoid_encoding_json -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_get_file_name__mutmut_42	sut/chat_exporter/utility.py	510	"/" -> "XX/XX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_file_name__mutmut_43	sut/chat_exporter/utility.py	510	"-" -> "XX-XX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_file_name__mutmut_44	sut/chat_exporter/utility.py	510	"\\" -> "XX\\XX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_file_name__mutmut_45	sut/chat_exporter/utility.py	510	"-" -> "XX-XX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x__get_group_condition__mutmut_8	sut/chat_exporter/utility.py	551	"Only robot and ios are supported for ... -> "XXOnly robot and ios are supported fo...	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_chat_condition__mutmut_8	sut/chat_exporter/utility.py	585	"There must be at least two elements in ... -> "XXThere must be at least two elements i...	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_chat_condition__mutmut_11	sut/chat_exporter/utility.py	588	None -> ""	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_get_chat_condition__mutmut_42	sut/chat_exporter/utility.py	604	and -> or	behavior	no	logic change the tests run but don't check
+chat_exporter.utility.x_get_chat_condition__mutmut_43	sut/chat_exporter/utility.py	604	> -> >=	behavior	no	boundary change the tests run but don't check
+chat_exporter.utility.x_get_status_location__mutmut_11	sut/chat_exporter/utility.py	747	static_folder -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_get_status_location__mutmut_21	sut/chat_exporter/utility.py	750	w3css_path -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_1	sut/chat_exporter/utility.py	869	text.decode("utf-8", "ignore") -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_2	sut/chat_exporter/utility.py	869	"utf-8" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_3	sut/chat_exporter/utility.py	869	"ignore" -> None	behavior	no	none change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_4	sut/chat_exporter/utility.py	869	"utf-8", -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_5	sut/chat_exporter/utility.py	869	"ignore" -> ''	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_6	sut/chat_exporter/utility.py	869	"utf-8" -> "XXutf-8XX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_7	sut/chat_exporter/utility.py	869	"utf-8" -> "UTF-8"	behavior	likely	codec names ignore case, utf-8 and UTF-8 name one codec
+chat_exporter.utility.x_safe_name__mutmut_8	sut/chat_exporter/utility.py	869	"ignore" -> "XXignoreXX"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_9	sut/chat_exporter/utility.py	869	"ignore" -> "IGNORE"	behavior	no	string change the tests run but don't check
+chat_exporter.utility.x_safe_name__mutmut_11	sut/chat_exporter/utility.py	871	"value must be a string or bytes" -> None	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.x_safe_name__mutmut_12	sut/chat_exporter/utility.py	871	"value must be a string or bytes" -> "XXvalue must be a string or bytesXX"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.x_safe_name__mutmut_13	sut/chat_exporter/utility.py	871	"value must be a string or bytes" -> "VALUE MUST BE A STRING OR BYTES"	wording-only	no	changes only report text the docs don't give
+chat_exporter.utility.x_safe_name__mutmut_24	sut/chat_exporter/utility.py	873	"-_ ." -> "XX-_ .XX"	behavior	no	string change the tests run but don't check

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "framer-e2e-surv-main-validate-args-20",
+    "labels": [
+      "awaiting-read",
+      "layer:e2e",
+      "pulled",
+      "survivor",
+      "test"
+    ],
+    "description": "No test kills 4 survivors in `validate_args`: Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_20 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:316, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_21 changes `not -> ''` at sut/Whatsapp_Chat_Exporter/__main__.py:316, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_22 changes `not -> ''` at sut/Whatsapp_Chat_Exporter/__main__.py:316, Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_27 changes `and -> or` at sut/Whatsapp_Chat_Exporter/__main__.py:319. A test should assert what `validate_args` decides at sut/Whatsapp_Chat_Exporter/__main__.py:316, 319, so each of them fails it. The reserve ran dry at T+45, so the run made this bead from the survivors.\n\nAssert what a caller sees: a return value, an exit code, an exception, a file or the output. Don't assert log or message text unless the Oracle entry gives it.\n\nDriver: survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_20, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_21, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_22, survivor Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_27\nOracle: char-6\nKind: characterization\nFiles: harness/e2e/test_survivor_main_validate_args_20.py\nProof: apply each mutant and watch the new tests fail, then revert: Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_20 (sut/Whatsapp_Chat_Exporter/__main__.py:316, and -> or), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_21 (sut/Whatsapp_Chat_Exporter/__main__.py:316, not -> ''), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_22 (sut/Whatsapp_Chat_Exporter/__main__.py:316, not -> ''), Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_27 (sut/Whatsapp_Chat_Exporter/__main__.py:319, and -> or). framer.sh kill-check framer-e2e-surv-main-validate-args-20 runs them all against it at the gate and names any that survive.\nReserve: rank 1, estimate 10 min",
+    "notes": "[claude] evidence\nCommand: FRAMER_BEAD=framer-e2e-surv-main-validate-args-20 harness/run e2e\nResult: 22 passed, 0 failed, 2 skipped, 5s. Log .framer/logs/framer-e2e-surv-main-validate-args-20-green.log (whole suite PASS, .2.log)\nBreak: __main__.py:316 \"and not\" -> \"or not\", test_no_html_with_one_output_passes_output_check[json] failed \"You must either specify a JSON output file\", reverted. Log .framer/logs/framer-e2e-surv-main-validate-args-20-red.log:57. Mutants 21, 22, 27 applied by hand also made e2e fail.\nBrief: .framer/briefs/framer-e2e-surv-main-validate-args-20.md, check-brief ok\nProvenance: 1 new test (2 params), provenance.py ok\nLines: 21, budget see run.env\nVerify: n/a\nFindings: none\nProposed: none"
+  }
+]

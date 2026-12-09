@@ -1,0 +1,39 @@
+# Docker images prewarm.sh pulls into the VM, one per line. A SUT names its
+# own tags, so these are guesses at the common ones. A pull that shares
+# layers with one of these still saves time.
+
+# Language bases for SUT Dockerfiles
+python:3.13-slim
+python:3.12-slim
+node:24-alpine
+node:22-alpine
+eclipse-temurin:21-jdk
+eclipse-temurin:21-jre
+maven:3.9-eclipse-temurin-21
+mcr.microsoft.com/dotnet/sdk:10.0
+mcr.microsoft.com/dotnet/aspnet:10.0
+mcr.microsoft.com/dotnet/sdk:8.0
+mcr.microsoft.com/dotnet/aspnet:8.0
+
+# Databases. postgres:15-alpine is the one the samples run.
+postgres:15-alpine
+postgres:16-alpine
+postgres:17-alpine
+mysql:8.4
+mariadb:11
+mongo:8
+redis:7-alpine
+# PostGIS, from the CI of the Scala rehearsal's SUT (profiles/scala.md)
+postgis/postgis:17-3.5
+
+# Brokers
+rabbitmq:4-management
+apache/kafka:4.1.0
+
+# Browsers
+selenium/standalone-chrome:latest
+
+# Test helpers. Testcontainers starts ryuk beside each test run.
+testcontainers/ryuk:0.14.0
+ghcr.io/shopify/toxiproxy:2.12.0
+busybox:1.37

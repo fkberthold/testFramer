@@ -1,0 +1,2 @@
+stop: characterization test in a high-risk area: harness/e2e/test_survivor_main_validate_args_28.py:8 test_import_with_one_conflicting_flag_is_refused (Whatsapp_Chat_Exporter/__main__.py is a risk module)
+route: live

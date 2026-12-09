@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tally</title>
+</head>
+<body>
+  <h1>Split a bill</h1>
+  <form id="split">
+    <label>Total <input id="total" value="10.00"></label>
+    <label>People <input id="people" value="3"></label>
+    <button type="submit">Split</button>
+  </form>
+  <ul id="shares"></ul>
+  <script>
+    // Splits whole cents so the shares differ by at most one cent.
+    document.getElementById("split").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const cents = Math.round(parseFloat(document.getElementById("total").value) * 100);
+      const people = parseInt(document.getElementById("people").value, 10);
+      const list = document.getElementById("shares");
+      list.replaceChildren();
+      for (let i = 0; i < people; i++) {
+        const share = Math.floor(cents / people) + (i < cents % people ? 1 : 0);
+        const item = document.createElement("li");
+        item.textContent = (share / 100).toFixed(2);
+        list.append(item);
+      }
+    });
+  </script>
+</body>
+</html>

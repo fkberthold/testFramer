@@ -1,0 +1,8 @@
+author: Colsum Ops <ops@colsum.invalid>
+date: 2025-07-10T07:55:00-05:00
+
+Exit 1 when -skip-bad skips a value
+
+The nightly sales report used -skip-bad and summed a broken export for a
+week before anyone noticed. A skipped value now fails the run. The total
+still prints.

@@ -1,0 +1,3 @@
+stop: strict expected failure, pins a real bug: harness/unit/test_size_parse.py:44 test_readable_to_bytes_bare_decimal_raises_value_error
+stop: spec test its oracle doesn't back: harness/unit/test_size_parse.py:20 test_readable_to_bytes_one_mb_is_binary_megabyte (asserts 1048576, which docstring sut/Whatsapp_Chat_Exporter/utility.py:96 doesn't name)
+stop: oracle unclear: harness/unit/test_size_parse.py:9 test_readable_to_bytes_digit_string_is_int (the assertions hold no value to compare with inv-1. the assertions hold no value to compare with docstring sut/Whatsapp_Chat_Exporter/utility.py:96)

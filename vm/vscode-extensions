@@ -1,0 +1,4 @@
+# VS Code extensions pre-warm installs into the VM's VS Code server, one ID
+# per line. Remote-SSH runs these in the VM, so a window on a VM working repo
+# has them with the network off. Pylance and debugpy come with ms-python.python.
+ms-python.python

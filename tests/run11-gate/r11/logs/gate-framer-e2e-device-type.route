@@ -1,0 +1,2 @@
+stop: strict expected failure, pins a real bug: harness/e2e/test_device_type.py:9 test_two_device_types_are_refused
+route: live

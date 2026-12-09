@@ -1,0 +1,3 @@
+stop: oracle unclear: harness/component/test_android_contacts.py:18 test_empty_wa_db_warns_enrich_from_vcards (the assertions hold no value to compare with doc-10. the assertions hold no value to compare with docstring sut/Whatsapp_Chat_Exporter/android_handler.py:23)
+stop: oracle unclear: harness/component/test_android_contacts.py:41 test_filled_wa_db_loads_names (the assertions hold no value to compare with doc-10. the assertions hold no value to compare with docstring sut/Whatsapp_Chat_Exporter/android_handler.py:23)
+route: live

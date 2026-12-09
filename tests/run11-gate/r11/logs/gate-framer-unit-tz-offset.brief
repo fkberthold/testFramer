@@ -1,0 +1,11 @@
+--- key lines
+harness/unit/test_tz_offset.py:12:     strict=True,
+harness/unit/test_tz_offset.py:13:     reason="char-1 real bug: intent-char-1 pick local wants -5 in New York, "
+harness/unit/test_tz_offset.py:24:     env = dict(os.environ, TZ="America/New_York")
+harness/unit/test_tz_offset.py:25:     out = subprocess.run(
+harness/unit/test_tz_offset.py:26:         [sys.executable, "-c",
+harness/unit/test_tz_offset.py:27:          "from Whatsapp_Chat_Exporter.utility import CURRENT_TZ_OFFSET as o; print(o)"],
+harness/unit/test_tz_offset.py:32:     assert local in (-5, -4)
+harness/unit/test_tz_offset.py:33:     assert float(out) == local
+lines: 33, budget 120
+ok: brief matches the red run

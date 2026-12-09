@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.2/.schema/devbox.schema.json",
+  "packages": [
+    "nodejs@24",
+    "playwright-test@1.63.0"
+  ],
+  "shell": {
+    "init_hook": [
+      "export PLAYWRIGHT_BROWSERS_PATH=$(grep -o '/nix/store/[^/]*-playwright-browsers' \"$(command -v playwright)\" | head -n 1)"
+    ],
+    "scripts": {}
+  }
+}

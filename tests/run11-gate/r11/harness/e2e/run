@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# e2e layer
+# Tool: pytest, from the main checkout's .venv where the SUT is installed
+# Tests go in: harness/e2e/
+# File names: test_*.py, one behavior per file. Copy test_pattern.py.
+# Run one file: FRAMER_BEAD=<id> harness/run e2e, or from the tree root:
+#   "$FRAMER_ROOT/.venv/bin/python" -m pytest -c harness/e2e/pytest.ini harness/e2e/test_<name>.py
+# Setup comes from: run_cli (harness/support/invoke) starts the CLI as a subprocess
+#   with os.environ, so it runs this tree's sut/. Output goes in pytest's tmp_path.
+#   Android databases come from harness/support/androiddb (build_android).
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="doc-N real bug: ...")
+set -euo pipefail
+py="${FRAMER_ROOT:?}/.venv/bin/python"
+set +e
+"$py" -m pytest -c "$HARNESS_DIR/e2e/pytest.ini" --rootdir "$HARNESS_DIR/e2e" \
+  -p no:cacheprovider --junitxml "$HARNESS_JUNIT" "$HARNESS_DIR/e2e"
+rc=$?
+set -e
+# pytest exits 5 when it collects no tests. A layer with no tests passes.
+[[ $rc -eq 5 ]] && exit 0
+exit $rc

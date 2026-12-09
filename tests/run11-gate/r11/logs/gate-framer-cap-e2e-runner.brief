@@ -1,0 +1,13 @@
+--- key lines
+harness/e2e/run:15: "$py" -m pytest -c "$HARNESS_DIR/e2e/pytest.ini" --rootdir "$HARNESS_DIR/e2e" \
+harness/e2e/run:16:   -p no:cacheprovider --junitxml "$HARNESS_JUNIT" "$HARNESS_DIR/e2e"
+harness/e2e/run:21: exit $rc
+harness/e2e/test_pattern.py:3: from invoke import run_cli
+harness/e2e/test_pattern.py:14:     r = run_cli(["-a", "--include", "852abc"], cwd=tmp_path)
+harness/e2e/test_pattern.py:15:     assert r.exit_code == 2
+harness/e2e/test_pattern.py:16:     assert "Enter a phone number in the chat filter." in r.stderr
+template: harness/e2e/pytest.ini has no template
+template: harness/e2e/run has no template
+template: harness/e2e/test_pattern.py has no template
+lines: 41, budget 120
+ok: brief matches the red run

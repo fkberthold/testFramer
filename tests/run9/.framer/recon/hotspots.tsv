@@ -1,0 +1,3 @@
+# rank	path	fixes	untested	churn	recent	last
+2	sut/chat_exporter/utility.py	7	36	40	3	2026-10-12
+3	sut/chat_exporter/data_model.py	7	23	26	3	2026-10-12

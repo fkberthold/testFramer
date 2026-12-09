@@ -1,0 +1,3 @@
+kill-check: framer-component-merge-twice is not a survivor bead, nothing to check
+kill-check: ran 111 of 117 mutants on bead/framer-component-merge-twice's new tests, 117 of them live on their lines. kills: 111 of 117 mutants run, 151s, budget 150s. 35 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-component-merge-twice/kills/
+kill-check: 35 survivors die under bead/framer-component-merge-twice

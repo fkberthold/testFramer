@@ -1,0 +1,3 @@
+kill-check: framer-cap-e2e-runner is not a survivor bead, nothing to check
+kill-check: ran 95 of 504 mutants on bead/framer-cap-e2e-runner's new tests, 504 of them live on their lines. kills: 95 of 504 mutants run, 151s, budget 150s. 7 kills. Logs /home/framer/repos/test-wce-11/.framer/logs/kill/framer-cap-e2e-runner/kills/
+kill-check: 7 survivors die under bead/framer-cap-e2e-runner

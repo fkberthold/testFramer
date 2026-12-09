@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "x-framer/1",
+  "title": "The rig's extension to the mutation testing report schema",
+  "description": "Upstream mutants allow extra keys, so the rig puts its own under x-framer, on the report and on each mutant. Readers that don't know it skip it. TREE.md explains each field.",
+  "definitions": {
+    "report": {
+      "type": "object",
+      "properties": {
+        "version": {"const": "1"},
+        "side": {"enum": ["before", "harness", "after", null]},
+        "tool": {"type": "string"},
+        "killsMeasured": {"type": "boolean"}
+      },
+      "required": ["version", "side", "tool", "killsMeasured"],
+      "additionalProperties": false
+    },
+    "mutant": {
+      "type": "object",
+      "properties": {
+        "class": {"enum": ["behavior", "documented-message", "wording-only", "equivalent", null]},
+        "triage": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "properties": {"class": {"type": "string"}, "equivalent": {"type": "string"}, "why": {"type": "string"}},
+              "required": ["class", "equivalent", "why"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "killedByAll": {"type": "boolean"},
+        "outcome": {"type": "string"}
+      },
+      "required": ["class", "triage", "killedByAll", "outcome"],
+      "additionalProperties": false
+    }
+  }
+}

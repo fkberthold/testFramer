@@ -1,0 +1,5 @@
+kill-check: 1 more survivor dies under bead/framer-e2e-surv-main-validate-args-28
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_28 by test_survivor_main_validate_args_28::test_import_with_one_conflicting_flag_is_refused[exported]
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_29 by test_survivor_main_validate_args_28::test_import_with_one_conflicting_flag_is_refused[ios]
+killed Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_30 by test_survivor_main_validate_args_28::test_import_with_one_conflicting_flag_is_refused[android]
+survived Whatsapp_Chat_Exporter.__main__.x_validate_args__mutmut_23: only tests already on main kill it (test_option_checks::test_option_rule_stops_with_message[doc-5]), not the new test, see .framer/logs/kill/framer-e2e-surv-main-validate-args-28.log

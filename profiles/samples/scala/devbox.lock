@@ -1,0 +1,131 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-06T15:06:19Z",
+      "resolved": "github:NixOS/nixpkgs/4fe25e12eb9f4c744966dd3de5a05246cf098601?lastModified=1793977579&narHash=sha256-WrSODdZFVIs%2FHh2NzC0bY%2BROByi0bATg8WfePX8dPj8%3D"
+    },
+    "jdk-headless@21.0.12.1+1": {
+      "last_modified": "2026-10-02T22:55:44Z",
+      "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#jdk21_headless",
+      "source": "devbox-search",
+      "version": "21.0.12.1+1",
+      "systems": {
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/hcfvjnm2l2i40ir44mc60cwafvibnx80-openjdk-headless-21.0.12.1+1",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/70xh9vdpld4ba1sdd8cmbwcrz91di2gy-openjdk-headless-21.0.12.1+1-debug"
+            }
+          ],
+          "store_path": "/nix/store/hcfvjnm2l2i40ir44mc60cwafvibnx80-openjdk-headless-21.0.12.1+1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/wppd2j6g64i2mw646g1bzns2ca0xwjz4-openjdk-headless-21.0.12.1+1",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/bayqi1hxk728vbyapmwrnvf101z6m920-openjdk-headless-21.0.12.1+1-debug"
+            }
+          ],
+          "store_path": "/nix/store/wppd2j6g64i2mw646g1bzns2ca0xwjz4-openjdk-headless-21.0.12.1+1"
+        }
+      }
+    },
+    "mill@latest": {
+      "last_modified": "2026-10-02T22:55:44Z",
+      "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#mill",
+      "source": "devbox-search",
+      "version": "1.1.8",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/5vz8pra25lsiii5dcxx4j19fyw04f0br-mill-1.1.8",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/5vz8pra25lsiii5dcxx4j19fyw04f0br-mill-1.1.8"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/58j0zjci1jyd971my5sv4gjfzz3hbry9-mill-1.1.8",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/58j0zjci1jyd971my5sv4gjfzz3hbry9-mill-1.1.8"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/nzpis03yjfnsnw88v9r79jcfqzrqficx-mill-1.1.8",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/nzpis03yjfnsnw88v9r79jcfqzrqficx-mill-1.1.8"
+        }
+      }
+    },
+    "sbt@1.12.13": {
+      "last_modified": "2026-08-12T11:28:58Z",
+      "resolved": "github:NixOS/nixpkgs/044bfe75bfe4c7bbe043dc17b5e42ea823b84a09#sbt",
+      "source": "devbox-search",
+      "version": "1.12.13",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/kl7735zkb66kcn4slx0jfqpzxrfd0lr3-sbt-1.12.13",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/kl7735zkb66kcn4slx0jfqpzxrfd0lr3-sbt-1.12.13"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/9j5g2ip4gryqm36fa1x5r8hsa416bhn3-sbt-1.12.13",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/9j5g2ip4gryqm36fa1x5r8hsa416bhn3-sbt-1.12.13"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/fydj4cag7jjsnzwga34wvpi19xcbda5m-sbt-1.12.13",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/fydj4cag7jjsnzwga34wvpi19xcbda5m-sbt-1.12.13"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/b9v3ywsa3wi6978h1hwwax87bxw5jaz9-sbt-1.12.13",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/b9v3ywsa3wi6978h1hwwax87bxw5jaz9-sbt-1.12.13"
+        }
+      }
+    }
+  }
+}
