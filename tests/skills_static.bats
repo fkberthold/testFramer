@@ -11,6 +11,11 @@ bats_require_minimum_version 1.5.0
 # check's message, not a line number, so an edit elsewhere can't hide it.
 KNOWN_PATHS='^skills/framer-work/SKILL\.md:[0-9]+: \.framer/templates/harness/'
 KNOWN_DENIED='^profiles/samples/java/sut/(target|build)/'
+# The public repo's README links its own Pages site and repo. Their URLs hold
+# the owner's GitHub handle, a listed word. The user allowed that one word in
+# README.md alone (2026-12-09). The pattern names the word's hash, so another
+# listed word in README.md, or the handle in any other file, still fails.
+KNOWN_HANDLE='^README\.md:[0-9]+: names a company or person on the denied list \(hash 3590285168\)$'
 
 setup() {
   REPO="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
@@ -341,7 +346,7 @@ echo a; echo b
 # --- Names -----------------------------------------------------------------
 
 @test "names: no rig file names a company or person on the list" {
-  real denied-names "$KNOWN_DENIED"
+  real denied-names "$KNOWN_DENIED|$KNOWN_HANDLE"
 }
 
 @test "names: the hash is 32-bit FNV-1a" {
@@ -357,6 +362,25 @@ echo a; echo b
   n=$(plant templates/framer/stakes.md '# quuxcorp')
   planted denied-names "docs/notes/x.md:1: names a company or person on the denied list"
   has "templates/framer/stakes.md:$n: names a company or person"
+}
+
+@test "names: every listed word is reported with its hash, two on one line too" {
+  q=$("$LINT" hash-words <<<quuxcorp)
+  z=$("$LINT" hash-words <<<zorbinc)
+  FRAMER_DENIED_HASHES="$q $z"
+  export FRAMER_DENIED_HASHES
+  mkdir -p "$C/docs/notes"
+  printf 'For quuxcorp.\nFor QuuxCorp and Zorbinc.\n' > "$C/docs/notes/x.md"
+  planted denied-names "docs/notes/x.md:1: names a company or person on the denied list (hash $q)"
+  has "docs/notes/x.md:2: names a company or person on the denied list (hash $q)"
+  has "docs/notes/x.md:2: names a company or person on the denied list (hash $z)"
+}
+
+@test "names: the README exception passes the handle in README.md alone" {
+  grep -qE "$KNOWN_HANDLE" <<<'README.md:7: names a company or person on the denied list (hash 3590285168)'
+  ! grep -qE "$KNOWN_HANDLE" <<<'docs/manual.md:7: names a company or person on the denied list (hash 3590285168)'
+  ! grep -qE "$KNOWN_HANDLE" <<<'docs/README.md:7: names a company or person on the denied list (hash 3590285168)'
+  ! grep -qE "$KNOWN_HANDLE" <<<'README.md:7: names a company or person on the denied list (hash 1961984351)'
 }
 
 # --- Regressions: these failed once, keep them fixed ---

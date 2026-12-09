@@ -481,6 +481,8 @@ check_prose() {
 # FNV-1a hashes of lowercase words, so the file itself names no one. To add a
 # word: printf '%s\n' word | tests/skills_static.sh hash-words
 # FRAMER_DENIED_HASHES replaces the list, so a test can plant a harmless word.
+# Each listed word prints its own line with its hash, so a known exception
+# can let one word through in one file and still catch the rest.
 DENIED_HASHES=${FRAMER_DENIED_HASHES:-"1961984351 1396567498 2757105984 3943317175 3590285168"}
 
 fnv_awk='
@@ -510,7 +512,9 @@ check_denied_names() {
       { l = tolower($0)
         while (match(l, /[a-z]+/)) {
           w = substr(l, RSTART, RLENGTH); l = substr(l, RSTART + RLENGTH)
-          if (length(w) >= 4 && (fnv(w) in bad)) { print f ":" NR ": names a company or person on the denied list"; exit }
+          if (length(w) < 4) continue
+          h = fnv(w)
+          if (h in bad) print f ":" NR ": names a company or person on the denied list (hash " h ")"
         } }' "$f"
   done
 }
