@@ -1,0 +1,53 @@
+Bead: framer-unit-surv-simple-bonds-bond-price-breakup-1
+Command: FRAMER_BEAD=framer-unit-surv-simple-bonds-bond-price-breakup-1 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..d03d74c 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -150,7 +150,7 @@ def bond_coupon_periods(settle=None, mat=1, freq=2, daycount=None,
+         return result
+ 
+ 
+-def bond_price_breakup(settle=None, cpn=0, mat=1, yld=0, freq=2,
++def bond_price_breakup(settle=None, cpn=0, mat=1, yld=0, freq=3,
+                        comp_freq=None, face=100, redeem=None,
+                        daycount=None, return_dataframe=False):
+     r"""Compute clean/dirty price & accrued_interest of coupon bond using YTM
+--- output
+harness: bead framer-unit-surv-simple-bonds-bond-price-breakup-1, layers unit
+FAIL  unit       4 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-surv-simple-bonds-bond-price-breakup-1
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_defaults_give_one_year_zero_coupon_semiannual ______________
+
+rel = 1e-08
+
+    def test_defaults_give_one_year_zero_coupon_semiannual(rel):
+        """Left out, cpn is 0, mat is 1 year and freq is 2.
+    
+        Driver: survivor bond_pricing.simple_bonds.x_bond_price_breakup__mutmut_1, survivor bond_pricing.simple_bonds.x_bond_price_breakup__mutmut_2, survivor bond_pricing.simple_bonds.x_bond_price_breakup__mutmut_4
+        Proves: bond_price_breakup(yld=0.1) prices a 1 year zero at 100/1.05^2 with no accrued
+        Oracle: char-6, docstring sut/bond_pricing/simple_bonds.py:153, definition bond price as discounted cash flows, independent calc
+        Reference: Fabozzi, Bond Markets, Analysis and Strategies, ch 2, price of a bond on a coupon date
+        Kind: characterization
+        """
+        got = bond_price_breakup(yld=0.1)
+>       assert float(got['DirtyPrice']) == pytest.approx(annual_bond_price(0, 1, 0.1, 2), rel=rel)
+E       assert 90.63139874458727 == 90.70294784580499 ± 9.1e-07
+E         
+E         comparison failed
+E         Obtained: 90.63139874458727
+E         Expected: 90.70294784580499 ± 9.1e-07
+
+harness/unit/test_survivor_simple_bonds_bond_price_breakup_1.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_simple_bonds_bond_price_breakup_1.py::test_defaults_give_one_year_zero_coupon_semiannual
+1 failed, 3 passed in 0.39s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

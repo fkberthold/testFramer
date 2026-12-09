@@ -1,0 +1,487 @@
+{
+ "nodes": [
+  {
+   "id": "framer-run",
+   "title": "Run: bond_pricing library harness",
+   "type": "epic",
+   "priority": 2,
+   "description": "Builds a pytest and hypothesis harness for the bond_pricing library in three layers. The cut is e2e round-trip properties, two component beads for the mode switches (no-scipy solver and ISDA 30/360 against ACT/365) and unit value tests against the docstrings, Excel and closed forms. Five checked-decision beads from writer.py hold the functions whose results no test checks.",
+   "notes": "cut: e2e+comp+unit. Stake 4 asks that every decision path be checked, and the no-scipy solver at 12% and the ISDA day count switch are the biggest untested paths. ISDA date mode is in scope, so test 30/360 against ACT/365 fixed, Excel basis 3. [user]\nstrategy: risk [default]\nisolation: shared [default]\ncoverage: pytest-cov [default]\ntool-e2e: hypothesis [default]\ntool-component: pytest [default]\ntool-unit: pytest [default]\nintent-doc-9: doc, pin as strict xfail real bug [user]\nintent-doc-10: code, dates only when settle is given [user] (recorded as doc-27)\nintent-char-1: value, zero-yield duration is the cash-weighted mean time, today's nan is a strict xfail real bug [user]\nintent-char-2: zero, pv=0 gives instalment 0 and periods 0, today's values are strict xfail real bugs [user]\nopen: char-3 (unknown daycount raises AssertionError) has no intent pick and no planned test. It waits in the Skipped bead [claude]\nsurvivors skipped as wording only: simple_bonds.py:53 and :55 change the error text of the unknown daycount assert, no behavior [claude]\nwarning: Your cut covers less than you asked for: the no-scipy bead tests my_irr, bracket_root and bisection directly, but the switch at utils.py:43 that falls back to them stays untested. Reaching it means hiding scipy, and the rules forbid blocking a declared dependency.\nwarning: Stake 3 (every pricing, yield, duration and annuity function checked against Excel or a closed form) is not fully planned: zero_curve_bond_price, make_zero_price_fun, nelson_siegel_zero_rate, equiv_rate's crash-only probe, npv's probes and key_rates wait for the refill or sit in Skipped, because the graph is capped at 20 beads.",
+   "key": "run"
+  },
+  {
+   "id": "framer-cap-entry",
+   "title": "Capability: harness entry point",
+   "labels": [
+    "capability"
+   ],
+   "priority": 0,
+   "description": "Copies the harness template into harness/ so harness/run finds and runs each layer and exits 0 only when all pass. Every other bead builds on it, so it goes first.\n\nProvides: harness/run [layer ...], exit 0 only when every present layer passes, --list and --free-port\nFiles: harness/run, harness/README.md, harness/.gitignore\nVerify: harness/run --list exits 0 with no layers, and harness/run exits 0",
+   "key": "entry"
+  },
+  {
+   "id": "framer-cap-unit-runner",
+   "title": "Capability: unit layer runner and pattern test",
+   "labels": [
+    "capability"
+   ],
+   "priority": 0,
+   "description": "The unit layer holds 6 planned test beads and 2 reserve beads, so one bead owns its pytest runner and the one pattern test they all copy. The pattern imports bond_pricing from the tree's sut/, checks one doc-1 value (pvaf(0.1, 10) = 6.14456711) by a closed form computed in the test, and shows the strict xfail marker with an entry id and \"real bug\".\n\nProvides: harness/unit/run (pytest over harness/unit/, JUnit to $HARNESS_JUNIT, exit 0 with no tests), harness/unit/conftest.py (no setup, only the shared tolerance rel=1e-8), harness/unit/test_pattern.py (copy this)\nFiles: harness/unit/run, harness/unit/conftest.py, harness/unit/test_pattern.py, harness/unit/.gitignore\nVerify: harness/run unit exits 0 with only the pattern test, and exits 0 with the pattern moved away, as harness/README.md says a layer with no tests must. Breaking pvaf in the tree's sut/ makes it FAIL.",
+   "key": "unitrun"
+  },
+  {
+   "id": "framer-cap-e2e-runner",
+   "title": "Capability: e2e property runner and bond input generators",
+   "labels": [
+    "capability"
+   ],
+   "priority": 2,
+   "description": "The e2e layer is hypothesis property tests over the public functions, with 2 test beads, so one bead owns the runner, the pinned hypothesis install and the generators both use. The generators draw valid bonds and cash flows: rates from -0.5% to 30% including 0, years mode and date mode, freq 1, 2, 4 and 12, and settlement on and off coupon dates, so the round trips reach the edge cases of stake 5.\n\nProvides: harness/e2e/run (installs harness/e2e/requirements.txt, runs pytest with hypothesis, exit 0 with no tests), harness/e2e/requirements.txt (hypothesis pinned), harness/support/generators/ (years_bond(), dated_bond(), rate(min, max), cash_flows(), annuity() strategies, defaults draw the plain case), harness/e2e/test_pattern.py (copy this)\nFiles: harness/e2e/run, harness/e2e/requirements.txt, harness/e2e/conftest.py, harness/e2e/test_pattern.py, harness/e2e/.gitignore, harness/support/generators/\nVerify: a 200-draw check in the pattern: every dated_bond() and years_bond() draw prices to a finite bond_price, and the draws include yield 0, freq 12 and a settle on a coupon date. harness/run e2e exits 0 with no tests.\nBudget: 220",
+   "key": "e2erun"
+  },
+  {
+   "id": "framer-cap-component-runner",
+   "title": "Capability: component runner and day count mode fixture",
+   "labels": [
+    "capability"
+   ],
+   "priority": 2,
+   "description": "Two component beads test the mode switches, so one bead owns the runner and the fixture that puts simple_bonds into its ACT/365 fallback mode. The fixture swaps the module's daycounters, default_daycounter and no_isda for what _make_simple_day_counter() returns and restores them after. It never uninstalls or hides isda_daycounters or scipy.\n\nProvides: harness/component/run (pytest over harness/component/, exit 0 with no tests), harness/component/conftest.py fixture simple_daycount (yields the module in ACT/365 mode, restores ISDA after), harness/component/test_pattern.py (copy this)\nFiles: harness/component/run, harness/component/conftest.py, harness/component/test_pattern.py, harness/component/.gitignore\nVerify: inside simple_daycount, simple_bonds.daycounters has only the key 'simple' and no_isda is True. After it, daycounters has 'thirty360' again and the doc-11 price 94.33211716 holds.\nBudget: 160",
+   "key": "comprun"
+  },
+  {
+   "id": "framer-unit-bond-edges",
+   "title": "Unit: bond edge cases, coupon-date settle, zero-yield duration, coupon dates",
+   "labels": [
+    "test",
+    "layer:unit"
+   ],
+   "priority": 0,
+   "description": "Proves stake 5 for bonds: settlement on a coupon date gives accrued 0 (doc-13, the 0.6.3 fix), bond_yield gives nan when the solver fails and 0.09000592 for the doc-14 bond, coupon dates come back only with a settle date (doc-27, the user's intent-doc-10 pick), and duration at a zero yield is the cash-weighted mean time (the user's intent-char-1 pick). It is the first test, after 2 merges.\n\nDriver: stake 5, doc-13, doc-14, pick intent-char-1, pick intent-doc-10\nOracle: doc-13, doc-14, doc-27, char-1\nKind: spec\nFiles: harness/unit/test_bond_edges.py\nProof: set the ex-interest comparison at simple_bonds.py:67-70 the other way, and the coupon-date accrued test fails. Change the nan return in bond_yield to 0, and the nan test fails.",
+   "acceptance_criteria": "Zero-yield bond_duration expects sum(t*cf)/sum(cf) computed in the test, marked strict xfail with \"char-1 real bug\" in the reason, since today it gives nan. Every other case passes on main.",
+   "key": "bondedge"
+  },
+  {
+   "id": "framer-unit-annuity-values",
+   "title": "Unit: annuity values against Excel and the docstrings",
+   "labels": [
+    "test",
+    "layer:unit"
+   ],
+   "priority": 2,
+   "description": "Proves stake 3 and stake 5 for annuities: annuity_pv matches Excel PV(10%,15,-500) = 3803.03975315, annuity_instalment gives 110 and 121 for immediate and deferred start (issue 8), the perpetuity rate is 0.1 and 0.11111111 (issue 11), annuity_fv ignores immediate_start (issue 9), and annuity_periods gives 7.60608 and 15. Each value is also computed in the test by the closed form. User's intent-char-2 pick says pv=0 gives instalment 0 and periods 0.\n\nDriver: stake 3, stake 5, doc-4, doc-5, doc-6, doc-7, doc-8, pick intent-char-2\nOracle: doc-4, doc-5, doc-6, doc-7, doc-8, char-2\nKind: spec\nFiles: harness/unit/test_annuity_values.py\nProof: drop the immediate_start adjustment in annuity_instalment, and the 110 case fails. Change the perpetuity branch's rate to instalment/pv*2, and the 0.1 case fails.",
+   "acceptance_criteria": "pv=0 cases expect 0 and are marked strict xfail with \"char-2 real bug\" in the reason, since today pv or 1 at present_value.py:436 gives 0.576 and 0.0105. Every other case passes on main.",
+   "key": "annval"
+  },
+  {
+   "id": "framer-unit-rate-values",
+   "title": "Unit: pvaf, fvaf, npv and equiv_rate values against closed forms",
+   "labels": [
+    "test",
+    "layer:unit"
+   ],
+   "priority": 2,
+   "description": "Proves stake 3 for the discounting primitives every other function builds on: pvaf and fvaf at 10% over 10 periods and at r=0, npv with comp_freq, immediate_start and cf_t, and equiv_rate across 1, 2, 12, 365 and inf. It also kills the surviving mutants in pvaf and fvaf, which no test catches today.\n\nDriver: stake 3, doc-1, doc-2, doc-3, survivor bond_pricing.present_value.x_pvaf__mutmut_5, survivor bond_pricing.present_value.x_fvaf__mutmut_5\nOracle: doc-1, doc-2, doc-3\nKind: spec\nFiles: harness/unit/test_rate_values.py\nProof: apply x_pvaf__mutmut_5 and x_fvaf__mutmut_5 in the tree's sut/, see the tests fail, revert.",
+   "key": "rateval"
+  },
+  {
+   "id": "framer-e2e-price-yield",
+   "title": "E2E: price to yield round trip, years and date mode",
+   "labels": [
+    "test",
+    "layer:e2e"
+   ],
+   "priority": 2,
+   "description": "Proves stake 4's first round trip: bond_yield of the price bond_price gives returns the input yield, for each freq, in years mode and in ISDA date mode, including yield 0 and settlement on a coupon date. Hypothesis draws the bonds, so a branch that only some bonds take is still reached.\n\nDriver: stake 4, inv-1\nOracle: inv-1, doc-14\nKind: spec\nFiles: harness/e2e/test_price_yield.py\nProof: change the accrued-interest sign in bond_price, so price and yield stop inverting on off-coupon settle dates, and hypothesis finds a failing bond.",
+   "key": "pyld"
+  },
+  {
+   "id": "framer-e2e-cashflow-roundtrips",
+   "title": "E2E: NPV to IRR, annuity inverses, rate conversion and par to zero round trips",
+   "labels": [
+    "test",
+    "layer:e2e"
+   ],
+   "priority": 2,
+   "description": "Proves the rest of stake 4: npv at irr's rate is 0, annuity_pv, annuity_instalment, annuity_periods and annuity_rate invert each other with immediate_start and terminal_payment, equiv_rate from a to b and back returns the rate, and par_yld_to_zero then zero_to_par returns the par yields.\n\nDriver: stake 4, inv-2, inv-3, inv-4\nOracle: inv-2, inv-3, inv-4\nKind: spec\nFiles: harness/e2e/test_cashflow_roundtrips.py\nProof: drop the terminal_payment term in annuity_pv, and the annuity inverse fails. Change 1+r to 1+2r in one direction of equiv_rate, and the conversion round trip fails.\nBudget: 180",
+   "key": "cfrt"
+  },
+  {
+   "id": "framer-component-noscipy-solver",
+   "title": "Component: no-scipy root finder my_irr, bracket_root and bisection",
+   "labels": [
+    "test",
+    "layer:component"
+   ],
+   "priority": 2,
+   "description": "Proves stake 6 for the no-scipy fallback, the least covered module at 12% of 68 statements: my_irr finds the same root scipy's newton finds for npv, bond and annuity functions, returns nan when no root is in the bracket, and bisection stops within its tolerance. It calls the fallback functions directly, so scipy stays installed.\n\nDriver: stake 6, hole sut/bond_pricing/no_scipy_workarounds.py:28-110\nOracle: doc-17, inv-2\nKind: spec\nFiles: harness/component/test_noscipy_solver.py\nProof: flip the sign test in bisection so it keeps the wrong half, and the root tests fail. Make my_irr return guess, and the nan case fails.",
+   "key": "noscipy"
+  },
+  {
+   "id": "framer-component-isda-daycount",
+   "title": "Component: ISDA 30/360 against ACT/365 day counts",
+   "labels": [
+    "test",
+    "layer:component"
+   ],
+   "priority": 2,
+   "description": "Proves stake 6 for the day count switch, which the user put in scope: with isda_daycounters the default is 30/360, so the doc-11 bond gives price 94.33211716, accrued 2.311111 and duration 6.67870867. Under the simple_daycount fixture it is ACT/365 fixed, Excel basis 3, with accrued 8 times the actual days over 365, computed in the test, and the README's warning.\n\nDriver: stake 6, doc-11, doc-12\nOracle: doc-11, doc-12\nKind: spec\nFiles: harness/component/test_isda_daycount.py\nProof: make the default daycount actual365 at simple_bonds.py:500, and the 30/360 accrued test fails. Divide by 360 in SimpleDayCount, and the ACT/365 test fails.",
+   "key": "isda"
+  },
+  {
+   "id": "framer-unit-chk-present-value-annuity-instalment-breakup",
+   "title": "Checked decisions: present_value.py annuity_instalment_breakup, 1 probe",
+   "priority": 2,
+   "labels": [
+    "test",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Proves stake 5 and doc-9 for annuity_instalment_breakup, whose result no test checks today. The user picked doc for intent-doc-9: the breakup's Instalment must equal annuity_instalment with the same pv, fv and terminal_payment, as Excel's PPMT and IPMT split the PMT that takes fv. Today the code passes only pv, so that case is a known bug.\n\nchecked.py found these in `annuity_instalment_breakup` (sut/bond_pricing/present_value.py:612): 1 decision up to 1 tests run and none check, 2 only a crash checks. Write tests that hold `annuity_instalment_breakup` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/present_value.py:annuity_instalment_breakup:705:5:arm:F: Line 705 `if return_dataframe`: forcing it true where the tests take it false fails none of the 1 tests that take it. Take the false way and check an outcome that differs between the two ways. Path: any call of `annuity_instalment_breakup`. Reached by 1 test, as sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment_breakup.\n- survivor bond_pricing.present_value.x_annuity_instalment_breakup__mutmut_1: changes `0 -> 1` at sut/bond_pricing/present_value.py:614, and no test fails.\n- survivor bond_pricing.present_value.x_annuity_instalment_breakup__mutmut_5: changes `1 -> 2` at sut/bond_pricing/present_value.py:615, and no test fails.\n\nDoc: docstring sut/bond_pricing/present_value.py:617\n> Break up instalment into principal and interest parts\n> Parameters\n> ----------\n> rate : float or sequence of floats\n> per period discount rate in decimal\n> n_periods : float or sequence of floats\n> number of periods of annuity\n> pv : float or sequence of floats\n> desired present value of annuity\n> fv : float or sequence of floats\n> desired future value of annuity\n> If pv and fv are given, discounted value of fv is added to pv\n> terminal_payment : float or sequence of floats\n> baloon payment at the end of the annuity\n> immediate_start : bool or sequence of bool\n> If True, cash flows start immediately\n> ...\nDoc: doc-9 (docstring sut/bond_pricing/present_value.py:629)\n> annuity_instalment_breakup takes fv (\"If pv and fv are given, discounted value of fv is added to pv\") and terminal_payment, so its Instalment matches annuity_instalment called with the same pv, fv and terminal_payment.\nDoc: sut/README.md:44\n> - Implied interest rate (`annuity_rate`) - Number of periods to achieve given present value or terminal value (`annuity_periods`). - Periodic instalment to achieve given present value or terminal value (`annuity_instalment`). - Breakup of instalment into principal and interest (`annuity_instalment_breakup`)\n\nDriver: probe sut/bond_pricing/present_value.py:annuity_instalment_breakup:705:5:arm:F, survivor bond_pricing.present_value.x_annuity_instalment_breakup__mutmut_1, survivor bond_pricing.present_value.x_annuity_instalment_breakup__mutmut_5, pick intent-doc-9\nOracle: doc-9\nKind: spec\nFiles: harness/unit/checked_present-value-annuity-instalment-breakup/\nProof: framer.sh kill-check framer-unit-chk-present-value-annuity-instalment-breakup turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 1 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test. The fv and terminal_payment case expects 766.67 (annuity_instalment with pv=1000, fv=500, terminal_payment=100 at 10% over 2) and is marked strict xfail with \"doc-9 real bug\" in the reason.",
+   "key": "breakup"
+  },
+  {
+   "id": "framer-unit-chk-present-value-annuity-rate",
+   "title": "Checked decisions: present_value.py annuity_rate, 3 probes",
+   "priority": 2,
+   "labels": [
+    "test",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Proves stake 6 for annuity_rate: its fv branch at line 583 has no test that takes it, and three probes are caught only by a crash. Kill both survivors.\n\nchecked.py found these in `annuity_rate` (sut/bond_pricing/present_value.py:537): 1 decision up to 1 tests run and none check, 3 only a crash checks, 2 no test reaches. Write tests that hold `annuity_rate` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/present_value.py:annuity_rate:583:5:arm:T: Line 583 `if fv is None`: forcing it false where the tests take it true fails none of the 1 tests that take it. Take the true way and check an outcome that differs between the two ways. Path: any call of `annuity_rate`. Reached by 1 test, as sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate.\n- probe sut/bond_pricing/present_value.py:annuity_rate:583:5:arm:F: Line 583 `if fv is None`: no test takes it false. Take the false way and check what it gives. Path: any call of `annuity_rate`.\n- probe sut/bond_pricing/present_value.py:annuity_rate:584:14:cond:F: Line 584 `pv`, an operand of `or`: no test takes it false. Take the false way and check what it gives. Path: `fv is None` is true (line 583).\n- survivor bond_pricing.present_value.x_annuity_rate__mutmut_1: changes `1 -> 2` at sut/bond_pricing/present_value.py:537, and no test fails.\n- survivor bond_pricing.present_value.x_annuity_rate__mutmut_7: changes `'' -> not` at sut/bond_pricing/present_value.py:583, and no test fails.\n\nDoc: docstring sut/bond_pricing/present_value.py:540\n> Discount rate to get desired PV or FV of annuity\n> Parameters\n> ----------\n> n_periods : float or sequence of floats\n> number of periods of annuity\n> instalment : float or sequence of floats\n> instalment per period\n> pv : float or sequence of floats\n> desired present value of annuity\n> fv : float or sequence of floats\n> desired future value of annuity\n> If pv and fv are given, discounted value of fv is added to pv\n> terminal_payment : float or sequence of floats\n> baloon payment at the end of the annuity\n> immediate_start : bool or sequence of bool\n> If True, cash flows start immediately\n> ...\n\nDriver: probe sut/bond_pricing/present_value.py:annuity_rate:583:5:arm:T, probe sut/bond_pricing/present_value.py:annuity_rate:583:5:arm:F, probe sut/bond_pricing/present_value.py:annuity_rate:584:14:cond:F, survivor bond_pricing.present_value.x_annuity_rate__mutmut_1, survivor bond_pricing.present_value.x_annuity_rate__mutmut_7\nOracle: doc-16\nKind: spec\nFiles: harness/unit/checked_present-value-annuity-rate/\nProof: framer.sh kill-check framer-unit-chk-present-value-annuity-rate turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 3 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "rate"
+  },
+  {
+   "id": "framer-unit-chk-simple-bonds-bond-coupon-periods",
+   "title": "Checked decisions: simple_bonds.py bond_coupon_periods, 2 probes",
+   "priority": 2,
+   "labels": [
+    "test",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Proves stake 6 for coupon period counting, the base of every dated bond price: bond_coupon_periods and its unvectorized form _bond_coupon_periods_0 have 8 probes no assert checks and 4 survivors, including the coupon-day branch doc-13 is about. Merged from two writer groups, since one test file holds both.\n\nchecked.py found these in `bond_coupon_periods` (sut/bond_pricing/simple_bonds.py:82): 1 only a crash checks, 1 no test reaches. Write tests that hold `bond_coupon_periods` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/simple_bonds.py:bond_coupon_periods:147:5:arm:T: Line 147 `if return_dataframe`: no test takes it true. Take the true way and check what it gives. Path: any call of `bond_coupon_periods`.\n- survivor bond_pricing.simple_bonds.x_bond_coupon_periods__mutmut_1: changes `1 -> 2` at sut/bond_pricing/simple_bonds.py:82, and no test fails.\n- survivor bond_pricing.simple_bonds.x_bond_coupon_periods__mutmut_2: changes `2 -> 3` at sut/bond_pricing/simple_bonds.py:82, and no test fails.\n\nDoc: docstring sut/bond_pricing/simple_bonds.py:84\n> Compute no of coupon, coupon dates and fractions\n> Parameters\n> ----------\n> settle : date or None\n> The settlement date. None means maturity is in years.\n> mat : int or date\n> Maturity date or if settle is None, maturity in years\n> freq : int\n> Coupon frequency\n> daycount : daycounter\n> This class has day_count and year_fraction methods\n> return_dataframe : bool\n> whether to return pandas DataFrame instead of dict\n> Returns\n> -------\n> dict\n> ...\n\nDriver: probe sut/bond_pricing/simple_bonds.py:bond_coupon_periods:147:5:arm:T, survivor bond_pricing.simple_bonds.x_bond_coupon_periods__mutmut_1, survivor bond_pricing.simple_bonds.x_bond_coupon_periods__mutmut_2, probe sut/bond_pricing/simple_bonds.py:_bond_coupon_periods_0:49:9:arm:F, survivor bond_pricing.simple_bonds.x__bond_coupon_periods_0__mutmut_1, survivor bond_pricing.simple_bonds.x__bond_coupon_periods_0__mutmut_2\nOracle: doc-20, doc-19\nKind: spec\nFiles: harness/unit/checked_simple-bonds-bond-coupon-periods/\nProof: framer.sh kill-check framer-unit-chk-simple-bonds-bond-coupon-periods turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nBudget: 160\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 2 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "coupon"
+  },
+  {
+   "id": "framer-unit-chk-utils-newton-wrapper",
+   "title": "Checked decisions: utils.py newton_wrapper, 2 probes",
+   "priority": 2,
+   "labels": [
+    "test",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Proves stake 6 for newton_wrapper, the solver every yield and IRR goes through: its not-converged branch should give nan with a warning, and its converged branch the root. Kill both survivors.\n\nchecked.py found these in `newton_wrapper` (sut/bond_pricing/utils.py:15): 1 decision up to 1 tests run and none check, 1 only a crash checks, 1 no test reaches. Write tests that hold `newton_wrapper` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/utils.py:newton_wrapper:51:9:arm:F: Line 51 `if warn`: forcing it true where the tests take it false fails none of the 1 tests that take it. Take the false way and check an outcome that differs between the two ways. Path: `status.converged` is false (line 48). Reached by 1 test, as sut/bond_pricing/utils.py::bond_pricing.utils.newton_wrapper.\n- probe sut/bond_pricing/utils.py:newton_wrapper:51:9:arm:T: Line 51 `if warn`: no test takes it true. Take the true way and check what it gives. Path: `status.converged` is false (line 48).\n- survivor bond_pricing.utils.x_newton_wrapper__mutmut_1: changes `True -> False` at sut/bond_pricing/utils.py:15, and no test fails.\n- survivor bond_pricing.utils.x_newton_wrapper__mutmut_5: changes `f -> None` at sut/bond_pricing/utils.py:46, and no test fails.\n\nDoc: docstring sut/bond_pricing/utils.py:16\n> Wrapper for `scipy.optimize.newton` to return root or `nan`\n> Parameters\n> ----------\n> f : callable\n> The function whose zero is to be found\n> guess : float\n> An initial estimate of the zero somewhere near the actual zero.\n> warn : bool, Optional\n> If true, a warning is issued when returning nan.\n> This happens when `scipy.optimize.newton` does not converge.\n> Returns\n> -------\n> float\n> The root if found, numpy.nan otherwise.\n> Examples\n> --------\n> ...\n\nDriver: probe sut/bond_pricing/utils.py:newton_wrapper:51:9:arm:F, probe sut/bond_pricing/utils.py:newton_wrapper:51:9:arm:T, survivor bond_pricing.utils.x_newton_wrapper__mutmut_1, survivor bond_pricing.utils.x_newton_wrapper__mutmut_5\nOracle: doc-17\nKind: spec\nFiles: harness/unit/checked_utils-newton-wrapper/\nProof: framer.sh kill-check framer-unit-chk-utils-newton-wrapper turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 2 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "newton"
+  },
+  {
+   "id": "framer-unit-chk-zero-curve-bond-price-par-yld-to-zero",
+   "title": "Checked decisions: zero_curve_bond_price.py par_yld_to_zero, 1 probe",
+   "priority": 2,
+   "labels": [
+    "test",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Proves stake 4 and stake 6 for par_yld_to_zero: its return_dataframe branch is untaken by any checking test. The bootstrapped zeros must reprice each par bond to 100, a closed form the test computes.\n\nchecked.py found these in `par_yld_to_zero` (sut/bond_pricing/zero_curve_bond_price.py:10): 1 decision up to 2 tests run and none check. Write tests that hold `par_yld_to_zero` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/zero_curve_bond_price.py:par_yld_to_zero:69:5:arm:F: Line 69 `if return_dataframe`: forcing it true where the tests take it false fails none of the 2 tests that take it. Take the false way and check an outcome that differs between the two ways. Path: any call of `par_yld_to_zero`. Reached by 2 tests, as sut/bond_pricing/key_rates.py::bond_pricing.key_rates.key_rate_shifted_zero_curve.\n- survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_1: changes `1 -> 2` at sut/bond_pricing/zero_curve_bond_price.py:10, and no test fails.\n- survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_2: changes `False -> True` at sut/bond_pricing/zero_curve_bond_price.py:10, and no test fails.\n\nDoc: docstring sut/bond_pricing/zero_curve_bond_price.py:11\n> Bootstrap a complete par bond yield curve to zero\n> Parameters\n> ----------\n> par : sequence of floats\n> The par bond yields for various maturities in decimal\n> Maturities are spaced 1/freq years apart\n> freq : int, optional\n> The coupon frequency (equals compounding frequency)\n> return_dataframe : bool, optional\n> whether to return pandas DataFrame instead of dict\n> Returns\n> -------\n> dict or DataFrame:\n> Examples\n> --------\n> >>> par_yld_to_zero(\n> ...\nDoc: sut/README.md:28\n> * Zero curve construction - bootstrap zero yields from par yields (`par_yld_to_zero`) or vice versa (`zero_to_par`) - compute zero rates from Nelson Siegel parameters (`nelson_siegel_zero_rate`) - construct zero prices from par or zero yields at selected knot points using a cubic spline or assuming a flat yield curve (`make_zero_price_fun`)\n\nDriver: probe sut/bond_pricing/zero_curve_bond_price.py:par_yld_to_zero:69:5:arm:F, survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_1, survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_2, stake 4\nOracle: doc-15, inv-4\nKind: spec\nFiles: harness/unit/checked_zero-curve-bond-price-par-yld-to-zero/\nProof: framer.sh kill-check framer-unit-chk-zero-curve-bond-price-par-yld-to-zero turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.",
+   "acceptance_criteria": "Each of the 1 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "parzero"
+  },
+  {
+   "id": "framer-unit-chk-zero-curve-bond-price-zero-to-par",
+   "title": "Checked decisions: zero_curve_bond_price.py zero_to_par, survivors",
+   "priority": 2,
+   "labels": [
+    "reserve",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Reserve. zero_to_par, the other half of stake 4's par to zero round trip, has 3 probes and 1 survivor unchecked. The cut left it out because the e2e round trip already reaches it, and the graph is capped at 20 beads. Pulled first since a stake names it.\n\nchecked.py found these in `zero_to_par` (sut/bond_pricing/zero_curve_bond_price.py:75): 3 only a crash checks. Write tests that hold `zero_to_par` to its doc, so each probe below fails one of them by an assert, and kill 1 surviving mutant on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- survivor bond_pricing.zero_curve_bond_price.x_zero_to_par__mutmut_1: changes `1 -> 2` at sut/bond_pricing/zero_curve_bond_price.py:75, and no test fails.\n\nDoc: docstring sut/bond_pricing/zero_curve_bond_price.py:76\n> Convert zero yield curve into par curve\n> Parameters\n> ----------\n> zero_prices : sequence of floats, optional\n> The zero prices for various maturities in decimal\n> Either zero_prices or zero_yields must be provided\n> If both are provided, zero_yields is ignored\n> Maturities are spaced 1/freq years apart\n> zero_yields : sequence of floats, optional\n> The zero yields for various maturities in decimal\n> Maturities are spaced 1/freq years apart\n> freq : int, optional\n> The coupon frequency (equals compounding frequency)\n> Returns\n> -------\n> par : array of floats\n> ...\nDoc: sut/README.md:28\n> * Zero curve construction - bootstrap zero yields from par yields (`par_yld_to_zero`) or vice versa (`zero_to_par`) - compute zero rates from Nelson Siegel parameters (`nelson_siegel_zero_rate`) - construct zero prices from par or zero yields at selected knot points using a cubic spline or assuming a flat yield curve (`make_zero_price_fun`)\n\nDriver: survivor bond_pricing.zero_curve_bond_price.x_zero_to_par__mutmut_1\nOracle: doc-24\nKind: spec\nFiles: harness/unit/checked_zero-curve-bond-price-zero-to-par/\nProof: framer.sh kill-check framer-unit-chk-zero-curve-bond-price-zero-to-par turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nReserve: rank 1, estimate 12 min\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 0 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "zpar"
+  },
+  {
+   "id": "framer-unit-chk-present-value-duration",
+   "title": "Checked decisions: present_value.py duration, 1 probe",
+   "priority": 2,
+   "labels": [
+    "reserve",
+    "writer",
+    "layer:unit"
+   ],
+   "description": "Reserve. present_value.duration, a stake 3 duration function, has 4 probes and 2 survivors unchecked. The cut left it out to keep the graph at 20 beads, and bond-level duration is covered by the bond edge and ISDA beads.\n\nchecked.py found these in `duration` (sut/bond_pricing/present_value.py:185): 3 only a crash checks, 1 no test reaches. Write tests that hold `duration` to its doc, so each probe below fails one of them by an assert, and kill 2 surviving mutants on its lines. The run made this bead from checked decisions at T+0.\n\nKept only if: each new test fails with its probe on, by an assert or an expected exception (pytest.raises), never a crash, and passes on main or strict-xfails with the Oracle entry, \"real bug\" and the SUT line. The expected value comes from the doc passage below or an independent calculation in the test (a hand-worked example, or the doc's formula computed separately), never from running the SUT. When the doc names the metric with no value, cite its standard definition, as Oracle: <entry>, definition <name>, independent calc, with a Reference: line, and compute it in the test by the textbook formula or a reference library the SUT doesn't call for it. A probe no doc or definition can settle stops the bead with needs-user.\n\nProbes:\n- probe sut/bond_pricing/present_value.py:duration.one_duration:225:9:arm:F: Line 225 `if cf_t is None`: no test takes it false. Take the false way and check what it gives. Path: `duration` calls the nested `one_duration` (line 224).\n- survivor bond_pricing.present_value.x_duration__mutmut_10: changes `/ -> *` at sut/bond_pricing/present_value.py:226, and no test fails.\n- survivor bond_pricing.present_value.x_duration__mutmut_14: changes `/ -> *` at sut/bond_pricing/present_value.py:227, and no test fails.\n\nDoc: docstring sut/bond_pricing/present_value.py:187\n> Duration of arbitrary sequence of cash flows\n> Parameters\n> ----------\n> cf : sequence of floats\n> array of cash flows\n> rate : float or sequence of floats\n> discount rate\n> cf_freq : float or sequence of floats, optional\n> cash flow frequency (for example, 2 for semi-annual)\n> comp_freq : float or sequence of floats, optional\n> compounding frequency (for example, 2 for semi-annual)\n> cf_t : float or sequence of floats or None, optional\n> The timing of cash flows.\n> If None, equally spaced cash flows are assumed\n> immediate_start : bool or sequence of bool, optional\n> If True, cash flows start immediately\n> ...\n\nDriver: probe sut/bond_pricing/present_value.py:duration.one_duration:225:9:arm:F, survivor bond_pricing.present_value.x_duration__mutmut_10, survivor bond_pricing.present_value.x_duration__mutmut_14\nOracle: doc-26\nKind: spec\nFiles: harness/unit/checked_present-value-duration/\nProof: framer.sh kill-check framer-unit-chk-present-value-duration turns each probe on in a copy of sut/ (writer.py check) and runs the new tests. Each probe must fail one of them by an assert, and each must pass or strict-xfail on main, and the kill check runs the survivors too.\nReserve: rank 2, estimate 12 min\nDropped probes: checked.py now marks the rest of this group checked, so they are no longer targets.",
+   "acceptance_criteria": "Each of the 1 open probes fails a new test by an assert with it on, and every new test passes or strict-xfails on main. writer.py check says so at the gate. Each listed survivor fails a new test.",
+   "key": "dur"
+  },
+  {
+   "id": "framer-unit-skipped-rest",
+   "title": "Skipped: remaining checked-decision groups, key_rates and char-3",
+   "labels": [
+    "test",
+    "layer:unit"
+   ],
+   "status": "deferred",
+   "priority": 3,
+   "description": "Skipped. Twelve writer.py groups wait for the refill as workers free up: make_zero_price_fun (5 crash-only probes), equiv_rate, pvaf and fvaf probes, zero_curve_bond_price and its breakup, npv (3 probes), annuity_pv, annuity_fv, annuity_instalment (4 unreached probes), bond_price and nelson_siegel_zero_rate. key_rates.py at 54% line coverage has no planned bead. char-3, the AssertionError for an unknown daycount, has no intent pick and the stakes don't name it. utils.dict_to_dataframe has no doc passage, so a test would copy the code. The graph cap of 20 beads is why. With another hour, the refill takes these in writer.py's order, then a key_rates shift test.",
+   "key": "skip"
+  }
+ ],
+ "edges": [
+  {
+   "from_key": "entry",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "unitrun",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "unitrun",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "e2erun",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "e2erun",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "comprun",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "comprun",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "bondedge",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "bondedge",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "bondedge",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "annval",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "annval",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "annval",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "rateval",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "rateval",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "rateval",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "pyld",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "pyld",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "pyld",
+   "to_key": "e2erun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "cfrt",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "cfrt",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "cfrt",
+   "to_key": "e2erun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "noscipy",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "noscipy",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "noscipy",
+   "to_key": "comprun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "isda",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "isda",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "isda",
+   "to_key": "comprun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "breakup",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "breakup",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "breakup",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "rate",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "rate",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "rate",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "coupon",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "coupon",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "coupon",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "newton",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "newton",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "newton",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "parzero",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "parzero",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "parzero",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "zpar",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "zpar",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "zpar",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "dur",
+   "to_key": "run",
+   "type": "parent-child"
+  },
+  {
+   "from_key": "dur",
+   "to_key": "entry",
+   "type": "blocks"
+  },
+  {
+   "from_key": "dur",
+   "to_key": "unitrun",
+   "type": "blocks"
+  },
+  {
+   "from_key": "skip",
+   "to_key": "run",
+   "type": "parent-child"
+  }
+ ]
+}

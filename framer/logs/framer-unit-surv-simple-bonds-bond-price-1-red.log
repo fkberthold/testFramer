@@ -1,0 +1,63 @@
+Bead: framer-unit-surv-simple-bonds-bond-price-1
+Command: FRAMER_BEAD=framer-unit-surv-simple-bonds-bond-price-1 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..b06c618 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -267,7 +267,7 @@ def bond_price_breakup(settle=None, cpn=0, mat=1, yld=0, freq=2,
+         return result
+ 
+ 
+-def bond_price(settle=None, cpn=0, mat=1,
++def bond_price(settle=None, cpn=0, mat=2,
+                yld=0, freq=2, comp_freq=None,
+                face=100, redeem=None, daycount=None):
+     """ Compute clean price of coupon bond using YTM
+--- output
+harness: bead framer-unit-surv-simple-bonds-bond-price-1, layers unit
+FAIL  unit       10 tests, 2 failed, 1 skipped 2s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+E         Expected: 90.70294784580499 ± 9.1e-07
+
+harness/unit/test_survivor_simple_bonds_bond_price_1.py:23: AssertionError
+__________________________ test_default_yield_is_zero __________________________
+
+rel = 1e-08
+
+    def test_default_yield_is_zero(rel):
+        """Leaving out yld prices at a zero yield, so price is face plus all coupons.
+    
+        Driver: survivor bond_pricing.simple_bonds.x_bond_price__mutmut_3
+        Proves: bond_price(cpn=0.1) is 100 + 2 * 5 = 110
+        Oracle: char-8, docstring sut/bond_pricing/simple_bonds.py:270, definition present value of a bond, independent calc
+        Reference: Fabozzi, Bond Markets, Analysis and Strategies, ch. 2 bond pricing formula
+        Kind: characterization
+        """
+>       assert float(bond_price(cpn=0.1)) == pytest.approx(semiannual_price(0.1, 0, 1), rel=rel)
+E       assert 120.0 == 110.0 ± 1.1e-06
+E         
+E         comparison failed
+E         Obtained: 120.0
+E         Expected: 110.0 ± 1.1e-06
+
+harness/unit/test_survivor_simple_bonds_bond_price_1.py:35: AssertionError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-surv-simple-bonds-bond-price-1/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-surv-simple-bonds-bond-price-1/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_simple_bonds_bond_price_1.py::test_default_coupon_and_maturity_are_zero_and_one_year
+FAILED harness/unit/test_survivor_simple_bonds_bond_price_1.py::test_default_yield_is_zero
+2 failed, 7 passed, 1 xfailed, 2 warnings in 0.75s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

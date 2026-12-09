@@ -1,0 +1,18 @@
+Bead: framer-cap-entry
+Command: FRAMER_BEAD=framer-cap-entry harness/run
+Exit: 1
+--- break
+diff --git a/harness/unit/run b/harness/unit/run
+new file mode 100755
+index 0000000..ecdbef9
+--- /dev/null
++++ b/harness/unit/run
+@@ -0,0 +1,2 @@
++#!/bin/sh
++exit 1
+--- output
+harness: bead framer-cap-entry, layers unit
+FAIL  unit                                    0s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

@@ -1,0 +1,63 @@
+Bead: framer-unit-surv-key-rates-make-krs-1
+Command: FRAMER_BEAD=framer-unit-surv-key-rates-make-krs-1 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/key_rates.py b/sut/bond_pricing/key_rates.py
+index e3237ba..b80c04c 100644
+--- a/sut/bond_pricing/key_rates.py
++++ b/sut/bond_pricing/key_rates.py
+@@ -77,7 +77,7 @@ def make_KRS(freq=2, krs_points=standard_krs_points):
+     --------
+ 
+     """
+-    KRS = pd.DataFrame(index=_mat_sequence(krs_points[-1], freq))
++    KRS = pd.DataFrame(index=_mat_sequence(krs_points[+1], freq))
+     for krs in list(krs_points) + ['all', 'none']:
+         KRS[krs] = key_rate_shift(krs, freq=freq, krs_points=krs_points)
+     return KRS
+--- output
+harness: bead framer-unit-surv-key-rates-make-krs-1, layers unit
+FAIL  unit       3 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+              ^^^^^^^^^^
+
+harness/unit/test_survivor_key_rates_make_krs_1.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/bond_pricing/key_rates.py:82: in make_KRS
+    KRS[krs] = key_rate_shift(krs, freq=freq, krs_points=krs_points)
+    ^^^^^^^^
+../../../.venv/lib/python3.13/site-packages/pandas/core/frame.py:4659: in __setitem__
+    self._set_item(key, value)
+../../../.venv/lib/python3.13/site-packages/pandas/core/frame.py:4895: in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv/lib/python3.13/site-packages/pandas/core/frame.py:6406: in _sanitize_column
+    com.require_length_match(value, self.index)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = array([1.        , 1.        , 1.        , 1.        , 0.83333333,
+       0.66666667, 0.5       , 0.33333333, 0.166666...  , 0.        , 0.        , 0.        , 0.        ,
+       0.        , 0.        , 0.        , 0.        , 0.        ])
+index = Index([0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0], dtype='float64')
+
+    def require_length_match(data: Any, index: Index) -> None:
+        """
+        Check the length of data matches the length of the index.
+        """
+        if len(data) != len(index):
+>           raise ValueError(
+                "Length of values "
+                f"({len(data)}) "
+                "does not match length of index "
+                f"({len(index)})"
+            )
+E           ValueError: Length of values (60) does not match length of index (10)
+
+../../../.venv/lib/python3.13/site-packages/pandas/core/common.py:612: ValueError
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_key_rates_make_krs_1.py::test_make_krs_default_table
+1 failed, 2 passed in 0.55s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

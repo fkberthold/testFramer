@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-surv-simple-bonds-bond-price-1 <run>/.framer/wt/framer-unit-surv-simple-bonds-bond-price-1/harness/run
+harness: bead framer-unit-surv-simple-bonds-bond-price-1, layers unit component e2e
+PASS  unit       24 tests, 1 skipped          2s
+PASS  component  7 tests                      1s
+PASS  e2e        3 tests                      3s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

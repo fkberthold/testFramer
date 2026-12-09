@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-rate-values <run>/.framer/wt/framer-unit-rate-values/harness/run
+harness: bead framer-unit-rate-values, layers unit component e2e
+PASS  unit       11 tests                     1s
+PASS  component  7 tests                      1s
+PASS  e2e        3 tests                      3s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

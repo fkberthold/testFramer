@@ -1,0 +1,2 @@
+# target	kind	why
+sut/bond_pricing/utils.py:dict_to_dataframe	no oracle	no doc passage: no docstring, entry or doc prose names it, so a test would take its expected value from the code

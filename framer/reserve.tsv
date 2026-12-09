@@ -1,0 +1,13 @@
+# Estimates are half the planner's guess and half this run's median, 13 min per merged test bead over 31.
+rank	id	state	estimate	title	reason
+1	framer-unit-surv-no-scipy-workarounds-my-irr-0-12	merged	12	Survivors (characterization): no_scipy_workarounds.py my_irr_0, 4 mutants	
+1	framer-unit-surv-no-scipy-workarounds-bracket-root-37	merged	12	Untested (characterization): no_scipy_workarounds.py bracket_root, 4 mutants	
+1	framer-unit-surv-simple-bonds-bond-price-1	merged	12	Survivors (characterization): simple_bonds.py bond_price, 4 mutants	
+1	framer-unit-surv-simple-bonds-bond-price-breakup-1	merged	12	Survivors (characterization): simple_bonds.py bond_price_breakup, 4 mutants	
+1	framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1	merged	12	Untested (characterization): no_scipy_workarounds.py warn, 4 mutants	
+1	framer-unit-chk-zero-curve-bond-price-zero-to-par	merged	13	Checked decisions: zero_curve_bond_price.py zero_to_par, survivors	
+2	framer-unit-surv-simple-bonds-bond-duration-1	started	12	Survivors (characterization): simple_bonds.py bond_duration, 4 mutants	
+2	framer-unit-surv-no-scipy-workarounds-my-irr-0-4	merged	12	Untested (characterization): no_scipy_workarounds.py my_irr_0, 4 mutants	
+2	framer-unit-surv-simple-bonds-make-simple-day-counter-1	merged	12	Survivors (characterization): simple_bonds.py _make_simple_day_counter, 4 mutants	
+2	framer-unit-surv-key-rates-make-krs-1	merged	12	Untested (characterization): key_rates.py make_KRS, 4 mutants	
+2	framer-unit-chk-present-value-duration	merged	13	Checked decisions: present_value.py duration, 1 probe	

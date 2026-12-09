@@ -1,0 +1,3 @@
+Command: env FRAMER_BEAD=framer-cap-entry <run>/.framer/wt/framer-cap-entry/harness/run
+harness: bead framer-cap-entry, no layers yet. See harness/README.md to add one.
+Exit: 0

@@ -1,0 +1,54 @@
+Bead: framer-unit-chk-present-value-duration
+Command: FRAMER_BEAD=framer-unit-chk-present-value-duration harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..3355f36 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -223,7 +223,7 @@ def duration(cf, rate, cf_freq=1, comp_freq=1, cf_t=None,
+ 
+     def one_duration(rate, cf_freq, comp_freq, immediate_start):
+         if cf_t is None:
+-            start = 0 if immediate_start else 1/cf_freq
++            start = 0 if immediate_start else 1*cf_freq
+             stop = start + len(cf) / cf_freq
+             cf_ta = np.arange(start=start, step=1/cf_freq, stop=stop)
+         else:
+--- output
+harness: bead framer-unit-chk-present-value-duration, layers unit
+FAIL  unit       6 tests, 1 failed, 1 skipped 1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-present-value-duration
+.F.x..                                                                   [100%]
+=================================== FAILURES ===================================
+___________ test_duration_semiannual_cash_flows_space_by_half_years ____________
+
+rel = 1e-08
+
+    def test_duration_semiannual_cash_flows_space_by_half_years(rel):
+        """With cf_freq 2 and no cf_t, the flows fall at 0.5, 1.0 and 1.5 years.
+    
+        Driver: survivor bond_pricing.present_value.x_duration__mutmut_10, survivor bond_pricing.present_value.x_duration__mutmut_14
+        Proves: duration of [3, 3, 103] semi-annual at 6% is the Macaulay duration at 0.5, 1, 1.5
+        Oracle: doc-26, docstring sut/bond_pricing/present_value.py:187, definition Macaulay duration, independent calc
+        Reference: Macaulay 1938, NBER, and Fabozzi, Bond Markets, Analysis and Strategies, ch. 4
+        Kind: spec
+        """
+        cf = [3, 3, 103]
+        got = float(duration(cf=cf, rate=0.06, cf_freq=2, comp_freq=2))
+>       assert got == pytest.approx(macaulay(cf, [0.5, 1.0, 1.5], 0.06, 2), rel=rel)
+E       assert 2.956734847770761 == 1.456734847770761 ± 1.5e-08
+E         
+E         comparison failed
+E         Obtained: 2.956734847770761
+E         Expected: 1.456734847770761 ± 1.5e-08
+
+harness/unit/checked_present-value-duration/test_duration.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/checked_present-value-duration/test_duration.py::test_duration_semiannual_cash_flows_space_by_half_years
+1 failed, 4 passed, 1 xfailed in 0.59s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

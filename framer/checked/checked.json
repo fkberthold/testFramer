@@ -1,0 +1,7489 @@
+{
+ "secs": 25.1,
+ "budget": 30.0,
+ "jobs": 10,
+ "fork": true,
+ "mem_mb": 1024,
+ "files": [
+  "sut/bond_pricing/simple_bonds.py",
+  "sut/bond_pricing/present_value.py",
+  "sut/bond_pricing/zero_curve_bond_price.py",
+  "sut/bond_pricing/utils.py"
+ ],
+ "bad_files": [],
+ "left_out": [],
+ "render": {},
+ "record_notes": [],
+ "no_sut_tests": false,
+ "runs": 251,
+ "unfinished": 0,
+ "const": null,
+ "kinds": [
+  "fn",
+  "arm",
+  "cond"
+ ],
+ "worker_loaded": [
+  "bond_pricing.simple_bonds",
+  "bond_pricing.present_value",
+  "bond_pricing.zero_curve_bond_price",
+  "bond_pricing.utils"
+ ],
+ "worker_failed": [],
+ "generated": "2026-12-09T20:45:19",
+ "tests": {
+  "sut": 29,
+  "harness": 90,
+  "baseline_bad": []
+ },
+ "groups": [
+  {
+   "name": "sut",
+   "side": "sut",
+   "tests": 29
+  },
+  {
+   "name": "harness/component",
+   "side": "harness",
+   "tests": 10
+  },
+  {
+   "name": "harness/e2e",
+   "side": "harness",
+   "tests": 11
+  },
+  {
+   "name": "harness/unit",
+   "side": "harness",
+   "tests": 69
+  }
+ ],
+ "probes": 181,
+ "totals": {
+  "before": {
+   "fn": {
+    "checked": 86,
+    "deliberate": 46,
+    "incidental": 40,
+    "unchecked": 0,
+    "not_reached": 8,
+    "not_measured": 0,
+    "reached": 86,
+    "total": 94,
+    "pct": 100.0,
+    "deliberate_pct": 53.5
+   },
+   "arm": {
+    "checked": 41,
+    "deliberate": 19,
+    "incidental": 22,
+    "unchecked": 5,
+    "not_reached": 21,
+    "not_measured": 0,
+    "reached": 46,
+    "total": 67,
+    "pct": 89.1,
+    "deliberate_pct": 41.3
+   },
+   "cond": {
+    "checked": 7,
+    "deliberate": 3,
+    "incidental": 4,
+    "unchecked": 0,
+    "not_reached": 13,
+    "not_measured": 0,
+    "reached": 7,
+    "total": 20,
+    "pct": 100.0,
+    "deliberate_pct": 42.9
+   },
+   "all": {
+    "checked": 134,
+    "deliberate": 68,
+    "incidental": 66,
+    "unchecked": 5,
+    "not_reached": 42,
+    "not_measured": 0,
+    "reached": 139,
+    "total": 181,
+    "pct": 96.4,
+    "deliberate_pct": 48.9
+   }
+  },
+  "after": {
+   "fn": {
+    "checked": 92,
+    "deliberate": 62,
+    "incidental": 30,
+    "unchecked": 0,
+    "not_reached": 2,
+    "not_measured": 0,
+    "reached": 92,
+    "total": 94,
+    "pct": 100.0,
+    "deliberate_pct": 67.4
+   },
+   "arm": {
+    "checked": 48,
+    "deliberate": 34,
+    "incidental": 14,
+    "unchecked": 4,
+    "not_reached": 15,
+    "not_measured": 0,
+    "reached": 52,
+    "total": 67,
+    "pct": 92.3,
+    "deliberate_pct": 65.4
+   },
+   "cond": {
+    "checked": 8,
+    "deliberate": 3,
+    "incidental": 5,
+    "unchecked": 3,
+    "not_reached": 9,
+    "not_measured": 0,
+    "reached": 11,
+    "total": 20,
+    "pct": 72.7,
+    "deliberate_pct": 27.3
+   },
+   "all": {
+    "checked": 148,
+    "deliberate": 99,
+    "incidental": 49,
+    "unchecked": 7,
+    "not_reached": 26,
+    "not_measured": 0,
+    "reached": 155,
+    "total": 181,
+    "pct": 95.5,
+    "deliberate_pct": 63.9
+   }
+  }
+ },
+ "functions_total": {
+  "before": {
+   "checked": 43,
+   "deliberate": 7,
+   "incidental": 36,
+   "unchecked": 0,
+   "not_reached": 4,
+   "not_measured": 0,
+   "reached": 43,
+   "total": 47,
+   "pct": 100.0,
+   "deliberate_pct": 16.3
+  },
+  "after": {
+   "checked": 46,
+   "deliberate": 19,
+   "incidental": 27,
+   "unchecked": 0,
+   "not_reached": 1,
+   "not_measured": 0,
+   "reached": 46,
+   "total": 47,
+   "pct": 100.0,
+   "deliberate_pct": 41.3
+  }
+ },
+ "modules": {
+  "sut/bond_pricing/simple_bonds.py": {
+   "before": {
+    "fn": {
+     "checked": 14,
+     "deliberate": 8,
+     "incidental": 6,
+     "unchecked": 0,
+     "not_reached": 8,
+     "not_measured": 0,
+     "reached": 14,
+     "total": 22,
+     "pct": 100.0,
+     "deliberate_pct": 57.1
+    },
+    "arm": {
+     "checked": 10,
+     "deliberate": 6,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 10,
+     "total": 13,
+     "pct": 100.0,
+     "deliberate_pct": 60.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 24,
+     "deliberate": 14,
+     "incidental": 10,
+     "unchecked": 0,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 24,
+     "total": 35,
+     "pct": 100.0,
+     "deliberate_pct": 58.3
+    }
+   },
+   "after": {
+    "fn": {
+     "checked": 20,
+     "deliberate": 15,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 20,
+     "total": 22,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    },
+    "arm": {
+     "checked": 12,
+     "deliberate": 8,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 12,
+     "total": 13,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 32,
+     "deliberate": 23,
+     "incidental": 9,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 32,
+     "total": 35,
+     "pct": 100.0,
+     "deliberate_pct": 71.9
+    }
+   }
+  },
+  "sut/bond_pricing/present_value.py": {
+   "before": {
+    "fn": {
+     "checked": 36,
+     "deliberate": 18,
+     "incidental": 18,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 36,
+     "total": 36,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    },
+    "arm": {
+     "checked": 15,
+     "deliberate": 9,
+     "incidental": 6,
+     "unchecked": 2,
+     "not_reached": 5,
+     "not_measured": 0,
+     "reached": 17,
+     "total": 22,
+     "pct": 88.2,
+     "deliberate_pct": 52.9
+    },
+    "cond": {
+     "checked": 3,
+     "deliberate": 3,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 9,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 12,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "all": {
+     "checked": 54,
+     "deliberate": 30,
+     "incidental": 24,
+     "unchecked": 2,
+     "not_reached": 14,
+     "not_measured": 0,
+     "reached": 56,
+     "total": 70,
+     "pct": 96.4,
+     "deliberate_pct": 53.6
+    }
+   },
+   "after": {
+    "fn": {
+     "checked": 36,
+     "deliberate": 23,
+     "incidental": 13,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 36,
+     "total": 36,
+     "pct": 100.0,
+     "deliberate_pct": 63.9
+    },
+    "arm": {
+     "checked": 17,
+     "deliberate": 11,
+     "incidental": 6,
+     "unchecked": 2,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 19,
+     "total": 22,
+     "pct": 89.5,
+     "deliberate_pct": 57.9
+    },
+    "cond": {
+     "checked": 3,
+     "deliberate": 3,
+     "incidental": 0,
+     "unchecked": 3,
+     "not_reached": 6,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 12,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "all": {
+     "checked": 56,
+     "deliberate": 37,
+     "incidental": 19,
+     "unchecked": 5,
+     "not_reached": 9,
+     "not_measured": 0,
+     "reached": 61,
+     "total": 70,
+     "pct": 91.8,
+     "deliberate_pct": 60.7
+    }
+   }
+  },
+  "sut/bond_pricing/zero_curve_bond_price.py": {
+   "before": {
+    "fn": {
+     "checked": 28,
+     "deliberate": 13,
+     "incidental": 15,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 28,
+     "total": 28,
+     "pct": 100.0,
+     "deliberate_pct": 46.4
+    },
+    "arm": {
+     "checked": 14,
+     "deliberate": 2,
+     "incidental": 12,
+     "unchecked": 2,
+     "not_reached": 12,
+     "not_measured": 0,
+     "reached": 16,
+     "total": 28,
+     "pct": 87.5,
+     "deliberate_pct": 12.5
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 42,
+     "deliberate": 15,
+     "incidental": 27,
+     "unchecked": 2,
+     "not_reached": 12,
+     "not_measured": 0,
+     "reached": 44,
+     "total": 56,
+     "pct": 95.5,
+     "deliberate_pct": 34.1
+    }
+   },
+   "after": {
+    "fn": {
+     "checked": 28,
+     "deliberate": 17,
+     "incidental": 11,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 28,
+     "total": 28,
+     "pct": 100.0,
+     "deliberate_pct": 60.7
+    },
+    "arm": {
+     "checked": 17,
+     "deliberate": 13,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 17,
+     "total": 28,
+     "pct": 100.0,
+     "deliberate_pct": 76.5
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 45,
+     "deliberate": 30,
+     "incidental": 15,
+     "unchecked": 0,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 45,
+     "total": 56,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    }
+   }
+  },
+  "sut/bond_pricing/utils.py": {
+   "before": {
+    "fn": {
+     "checked": 8,
+     "deliberate": 7,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 8,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 87.5
+    },
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 66.7,
+     "deliberate_pct": 66.7
+    },
+    "cond": {
+     "checked": 4,
+     "deliberate": 0,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "all": {
+     "checked": 14,
+     "deliberate": 9,
+     "incidental": 5,
+     "unchecked": 1,
+     "not_reached": 5,
+     "not_measured": 0,
+     "reached": 15,
+     "total": 20,
+     "pct": 93.3,
+     "deliberate_pct": 60.0
+    }
+   },
+   "after": {
+    "fn": {
+     "checked": 8,
+     "deliberate": 7,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 8,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 87.5
+    },
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 2,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "cond": {
+     "checked": 5,
+     "deliberate": 0,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "all": {
+     "checked": 15,
+     "deliberate": 9,
+     "incidental": 6,
+     "unchecked": 2,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 17,
+     "total": 20,
+     "pct": 88.2,
+     "deliberate_pct": 52.9
+    }
+   }
+  }
+ },
+ "areas": {
+  "core": {
+   "files": [
+    "sut/bond_pricing/present_value.py",
+    "sut/bond_pricing/simple_bonds.py",
+    "sut/bond_pricing/utils.py",
+    "sut/bond_pricing/zero_curve_bond_price.py"
+   ],
+   "before": {
+    "checked": 134,
+    "deliberate": 68,
+    "incidental": 66,
+    "unchecked": 5,
+    "not_reached": 42,
+    "not_measured": 0,
+    "reached": 139,
+    "total": 181,
+    "pct": 96.4,
+    "deliberate_pct": 48.9
+   },
+   "after": {
+    "checked": 148,
+    "deliberate": 99,
+    "incidental": 49,
+    "unchecked": 7,
+    "not_reached": 26,
+    "not_measured": 0,
+    "reached": 155,
+    "total": 181,
+    "pct": 95.5,
+    "deliberate_pct": 63.9
+   }
+  }
+ },
+ "functions": [
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_bond_coupon_periods_0",
+   "line": 26,
+   "end": 76,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 5,
+     "deliberate": 2,
+     "incidental": 3,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 7,
+     "pct": 100.0,
+     "deliberate_pct": 40.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 7,
+     "deliberate": 2,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 7,
+     "total": 9,
+     "pct": 100.0,
+     "deliberate_pct": 28.6
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 6,
+     "deliberate": 3,
+     "incidental": 3,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 7,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 8,
+     "deliberate": 3,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 8,
+     "total": 9,
+     "pct": 100.0,
+     "deliberate_pct": 37.5
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 10,
+     "reach_harness": 28,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 10,
+     "reach_harness": 28,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    }
+   },
+   "cells": [
+    {
+     "line": 26,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def _bond_coupon_periods_0",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 26,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def _bond_coupon_periods_0",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 32,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "settle is not None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 32,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "settle is not None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 39,
+     "kind": "arm",
+     "node": "while",
+     "side": "T",
+     "text": "edate(mature, -n * 12 / freq) <= settle",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 49,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "daycount is None",
+     "before": "not reached",
+     "after": "deliberate"
+    },
+    {
+     "line": 49,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "daycount is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 68,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "accrual_fraction == 1",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 68,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "accrual_fraction == 1",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "bond_coupon_periods",
+   "line": 82,
+   "end": 150,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 3,
+     "deliberate": 2,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 5,
+     "deliberate": 4,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 80.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 5,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 83.3
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 10,
+     "reach_harness": 27,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_coupon_periods",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_coupon_periods",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 10,
+     "reach_harness": 27,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_coupon_periods",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_coupon_periods",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 82,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def bond_coupon_periods",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 82,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def bond_coupon_periods",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 135,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "len(res.shape) > 1",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 135,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "len(res.shape) > 1",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 147,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "return_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 147,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "return_dataframe",
+     "before": "not reached",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "bond_price_breakup",
+   "line": 153,
+   "end": 267,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 19,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price_breakup",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price_breakup",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 19,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price_breakup",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price_breakup",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 153,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def bond_price_breakup",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 153,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def bond_price_breakup",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 264,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "return_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 264,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "return_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "bond_price",
+   "line": 270,
+   "end": 323,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 13,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price",
+     "by_after": "harness/unit/test_checked_simple_bonds_bond_price.py::test_docstring_years_mode_example",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 13,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_price",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 270,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def bond_price",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 270,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def bond_price",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "bond_duration",
+   "line": 326,
+   "end": 408,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_duration",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_duration",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_duration",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 326,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def bond_duration",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 326,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def bond_duration",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_bond_yield_0",
+   "line": 411,
+   "end": 422,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 411,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def _bond_yield_0",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 411,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def _bond_yield_0",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "bond_yield",
+   "line": 425,
+   "end": 475,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "by_after": "sut/bond_pricing/simple_bonds.py::bond_pricing.simple_bonds.bond_yield",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 425,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def bond_yield",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 425,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def bond_yield",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_import_isda_daycounters",
+   "line": 478,
+   "end": 499,
+   "area": "core",
+   "before": {
+    "fn": "not reached",
+    "fn_catch": null,
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 2,
+     "pct": null,
+     "deliberate_pct": null
+    }
+   },
+   "after": {
+    "fn": "not reached",
+    "fn_catch": null,
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 2,
+     "pct": null,
+     "deliberate_pct": null
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "not reached",
+     "after": "not reached",
+     "reach_sut": 0,
+     "reach_harness": 0,
+     "by_before": "",
+     "by_after": "",
+     "catch_before": "",
+     "catch_after": ""
+    },
+    "zero": {
+     "before": "not reached",
+     "after": "not reached",
+     "reach_sut": 0,
+     "reach_harness": 0,
+     "by_before": "",
+     "by_after": "",
+     "catch_before": "",
+     "catch_after": ""
+    }
+   },
+   "cells": [
+    {
+     "line": 478,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def _import_isda_daycounters",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 478,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def _import_isda_daycounters",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_make_simple_day_counter.SimpleDayCount.day_count",
+   "line": 516,
+   "end": 517,
+   "area": "core",
+   "before": {
+    "fn": "not reached",
+    "fn_catch": null,
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 2,
+     "pct": null,
+     "deliberate_pct": null
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 1,
+     "by_before": "",
+     "by_after": "harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py::test_simple_day_count_is_actual_days_and_act365",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 1,
+     "by_before": "",
+     "by_after": "harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py::test_simple_day_count_is_actual_days_and_act365",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 516,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def day_count",
+     "before": "not reached",
+     "after": "deliberate"
+    },
+    {
+     "line": 516,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def day_count",
+     "before": "not reached",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_make_simple_day_counter.SimpleDayCount.year_fraction",
+   "line": 519,
+   "end": 520,
+   "area": "core",
+   "before": {
+    "fn": "not reached",
+    "fn_catch": null,
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 2,
+     "pct": null,
+     "deliberate_pct": null
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 3,
+     "by_before": "",
+     "by_after": "harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py::test_simple_day_count_is_actual_days_and_act365",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 3,
+     "by_before": "",
+     "by_after": "harness/component/test_pattern.py::test_fallback_mode_has_only_simple_and_accrues_act365",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 519,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def year_fraction",
+     "before": "not reached",
+     "after": "deliberate"
+    },
+    {
+     "line": 519,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def year_fraction",
+     "before": "not reached",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/simple_bonds.py",
+   "qual": "_make_simple_day_counter",
+   "line": 502,
+   "end": 530,
+   "area": "core",
+   "before": {
+    "fn": "not reached",
+    "fn_catch": null,
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 2,
+     "pct": null,
+     "deliberate_pct": null
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 5,
+     "by_before": "",
+     "by_after": "harness/component/test_isda_daycount.py::test_simple_daycount_warns_isda_missing",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "not reached",
+     "after": "checked",
+     "reach_sut": 0,
+     "reach_harness": 5,
+     "by_before": "",
+     "by_after": "harness/component/test_pattern.py::test_fallback_mode_has_only_simple_and_accrues_act365",
+     "catch_before": "",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 502,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def _make_simple_day_counter",
+     "before": "not reached",
+     "after": "deliberate"
+    },
+    {
+     "line": 502,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def _make_simple_day_counter",
+     "before": "not reached",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "pvaf",
+   "line": 16,
+   "end": 46,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 8,
+     "reach_harness": 33,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "harness/unit/test_checked_present_value_pvaf.py::test_pvaf_ten_periods_at_ten_percent",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 8,
+     "reach_harness": 33,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 16,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def pvaf",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 16,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def pvaf",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "fvaf",
+   "line": 49,
+   "end": 76,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 8,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.fvaf",
+     "by_after": "harness/unit/test_checked_present_value_fvaf.py::test_fvaf_returns_documented_array",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 8,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.fvaf",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.fvaf",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 49,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def fvaf",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 49,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def fvaf",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "npv.one_npv",
+   "line": 123,
+   "end": 133,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 4,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 4,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 7,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 7,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 123,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_npv",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 123,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_npv",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 124,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "cf_t is None",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 124,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "cf_t is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 125,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "F",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 125,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "T",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "npv",
+   "line": 79,
+   "end": 138,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 7,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 7,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.npv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 79,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def npv",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 79,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def npv",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "equiv_rate",
+   "line": 141,
+   "end": 182,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 20,
+     "reach_harness": 53,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "harness/unit/test_checked_present_value_equiv_rate.py::test_equiv_rate_other_frequencies_to_annual",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 20,
+     "reach_harness": 53,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 141,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def equiv_rate",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 141,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def equiv_rate",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "duration.one_duration",
+   "line": 224,
+   "end": 233,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 3,
+     "deliberate": 2,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 5,
+     "deliberate": 3,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 60.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 4,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 66.7
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 224,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_duration",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 224,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_duration",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 225,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "cf_t is None",
+     "before": "not reached",
+     "after": "deliberate"
+    },
+    {
+     "line": 225,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "cf_t is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 226,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "F",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 226,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "T",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "duration",
+   "line": 185,
+   "end": 239,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.duration",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 185,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def duration",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 185,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def duration",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "irr.one_irr.f",
+   "line": 290,
+   "end": 292,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 290,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def f",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 290,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def f",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "irr.one_irr",
+   "line": 288,
+   "end": 293,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 288,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_irr",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 288,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_irr",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "irr",
+   "line": 242,
+   "end": 296,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 1,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 33.3
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 1,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 33.3
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.irr",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 242,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def irr",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 242,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def irr",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 285,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "np.sign(max(cf)) == np.sign(min(cf))",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 285,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "np.sign(max(cf)) == np.sign(min(cf))",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_pv",
+   "line": 299,
+   "end": 342,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 6,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "harness/unit/test_checked_present_value_annuity_pv.py::test_annuity_pv_documented_values",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 6,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_pv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 299,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_pv",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 299,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_pv",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_fv",
+   "line": 345,
+   "end": 386,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_fv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_fv",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_fv",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_fv",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 345,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_fv",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 345,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_fv",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_instalment",
+   "line": 389,
+   "end": 444,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 2,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 4,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 2,
+     "incidental": 2,
+     "unchecked": 1,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 8,
+     "pct": 80.0,
+     "deliberate_pct": 40.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 6,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 6,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 389,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_instalment",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 389,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_instalment",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 435,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "fv is None",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 435,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "fv is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 436,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "unchecked"
+    },
+    {
+     "line": 436,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 439,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 439,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_periods",
+   "line": 447,
+   "end": 534,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 2,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 4,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 2,
+     "incidental": 2,
+     "unchecked": 1,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 8,
+     "pct": 80.0,
+     "deliberate_pct": 40.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_periods",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_periods",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_periods",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_periods",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 447,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_periods",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 447,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_periods",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 495,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "fv is None",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 495,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "fv is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 496,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "unchecked"
+    },
+    {
+     "line": 496,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 499,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 499,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_rate.one_rate.f",
+   "line": 596,
+   "end": 601,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 596,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def f",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 596,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def f",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_rate.one_rate",
+   "line": 589,
+   "end": 603,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 5,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 83.3
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 5,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 100.0,
+     "deliberate_pct": 83.3
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 589,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_rate",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 589,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_rate",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 591,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "n_periods == np.inf",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 591,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "n_periods == np.inf",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 593,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "F",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 593,
+     "kind": "arm",
+     "node": "ifexp",
+     "side": "T",
+     "text": "immediate_start",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_rate",
+   "line": 537,
+   "end": 609,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 0.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 2,
+     "incidental": 1,
+     "unchecked": 1,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 8,
+     "pct": 75.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 2,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 0.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 4,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 2,
+     "incidental": 1,
+     "unchecked": 3,
+     "not_reached": 2,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 8,
+     "pct": 50.0,
+     "deliberate_pct": 33.3
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_rate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 537,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_rate",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 537,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_rate",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 583,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "fv is None",
+     "before": "not reached",
+     "after": "unchecked"
+    },
+    {
+     "line": 583,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "fv is None",
+     "before": "unchecked",
+     "after": "unchecked"
+    },
+    {
+     "line": 584,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 584,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 587,
+     "kind": "cond",
+     "node": "or",
+     "side": "F",
+     "text": "pv",
+     "before": "not reached",
+     "after": "unchecked"
+    },
+    {
+     "line": 587,
+     "kind": "cond",
+     "node": "or",
+     "side": "T",
+     "text": "pv",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/present_value.py",
+   "qual": "annuity_instalment_breakup",
+   "line": 612,
+   "end": 708,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 1,
+     "deliberate": 0,
+     "incidental": 1,
+     "unchecked": 1,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 50.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 1,
+     "incidental": 2,
+     "unchecked": 1,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 75.0,
+     "deliberate_pct": 25.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 75.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment_breakup",
+     "by_after": "harness/unit/checked_present-value-annuity-instalment-breakup/test_breakup.py::test_breakup_period_six_is_the_documented_dict",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment_breakup",
+     "by_after": "sut/bond_pricing/present_value.py::bond_pricing.present_value.annuity_instalment_breakup",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 612,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def annuity_instalment_breakup",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 612,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def annuity_instalment_breakup",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 705,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "return_dataframe",
+     "before": "unchecked",
+     "after": "deliberate"
+    },
+    {
+     "line": 705,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "return_dataframe",
+     "before": "incidental",
+     "after": "incidental"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "par_yld_to_zero",
+   "line": 10,
+   "end": 72,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 3,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 75.0,
+     "deliberate_pct": 75.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 10,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def par_yld_to_zero",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 10,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def par_yld_to_zero",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 69,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "return_dataframe",
+     "before": "unchecked",
+     "after": "deliberate"
+    },
+    {
+     "line": 69,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "return_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_to_par",
+   "line": 75,
+   "end": 130,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 1,
+     "incidental": 3,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 25.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 1,
+     "incidental": 3,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 25.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_to_par",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_to_par",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_to_par",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_to_par",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 75,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def zero_to_par",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 75,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def zero_to_par",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 119,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "zero_prices is None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 119,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "zero_prices is None",
+     "before": "incidental",
+     "after": "incidental"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "nelson_siegel_zero_rate",
+   "line": 133,
+   "end": 172,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 1,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 2,
+     "reach_harness": 1,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 133,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def nelson_siegel_zero_rate",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 133,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def nelson_siegel_zero_rate",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "make_zero_price_fun",
+   "line": 175,
+   "end": 265,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 10,
+     "deliberate": 0,
+     "incidental": 10,
+     "unchecked": 1,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 11,
+     "total": 22,
+     "pct": 90.9,
+     "deliberate_pct": 0.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 12,
+     "deliberate": 0,
+     "incidental": 12,
+     "unchecked": 1,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 13,
+     "total": 24,
+     "pct": 92.3,
+     "deliberate_pct": 0.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 11,
+     "deliberate": 9,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 11,
+     "total": 22,
+     "pct": 100.0,
+     "deliberate_pct": 81.8
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 13,
+     "deliberate": 11,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 11,
+     "not_measured": 0,
+     "reached": 13,
+     "total": 24,
+     "pct": 100.0,
+     "deliberate_pct": 84.6
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 6,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py::test_nelson_siegel_prices_discount_at_the_ns_rate",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 6,
+     "reach_harness": 3,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py::test_nelson_siegel_prices_discount_at_the_ns_rate",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 175,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def make_zero_price_fun",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 175,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def make_zero_price_fun",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 226,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "flat_curve is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 226,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "flat_curve is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 229,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "nelson_siegel is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 229,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "nelson_siegel is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 233,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "par_at_knots is not None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 233,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "par_at_knots is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 235,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "min(t) != 0",
+     "before": "unchecked",
+     "after": "deliberate"
+    },
+    {
+     "line": 235,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "min(t) != 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 237,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "min(t) < 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 237,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "min(t) < 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 241,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "max_maturity is None",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 241,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "max_maturity is None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 245,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "par_at_coupon_dates is not None",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 245,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "par_at_coupon_dates is not None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 248,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "zero_at_coupon_dates is None",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 248,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "zero_at_coupon_dates is None",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 251,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "min(t) != 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 251,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "min(t) != 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 253,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "min(t) < 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 253,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "min(t) < 0",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 257,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "max_maturity is None",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 257,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "max_maturity is None",
+     "before": "not reached",
+     "after": "not reached"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_curve_bond_price_breakup.one_dirty_price",
+   "line": 343,
+   "end": 349,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 4,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 4,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 343,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_dirty_price",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 343,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_dirty_price",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_curve_bond_price_breakup",
+   "line": 268,
+   "end": 367,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 1,
+     "deliberate": 1,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 1,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 3,
+     "deliberate": 3,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 4,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 4,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price_breakup",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price_breakup",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 4,
+     "reach_harness": 4,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price_breakup",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price_breakup",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 268,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def zero_curve_bond_price_breakup",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 268,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def zero_curve_bond_price_breakup",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 364,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "return_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 364,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "return_dataframe",
+     "before": "not reached",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_curve_bond_price",
+   "line": 370,
+   "end": 425,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "harness/unit/test_checked_zero_curve_bond_price_zero_curve_bond_pr_2.py::test_defaults_price_a_one_year_zero_coupon_bond",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_price",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 370,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def zero_curve_bond_price",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 370,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def zero_curve_bond_price",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_curve_bond_duration.one_duration",
+   "line": 478,
+   "end": 484,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 478,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_duration",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 478,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_duration",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "zero_curve_bond_duration",
+   "line": 428,
+   "end": 492,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.zero_curve_bond_duration",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 428,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def zero_curve_bond_duration",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 428,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def zero_curve_bond_duration",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "static_zero_spread.zero_price_fn_with_spread.f",
+   "line": 541,
+   "end": 545,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 541,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def f",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 541,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def f",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "static_zero_spread.zero_price_fn_with_spread",
+   "line": 540,
+   "end": 546,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    }
+   },
+   "cells": [
+    {
+     "line": 540,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def zero_price_fn_with_spread",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 540,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def zero_price_fn_with_spread",
+     "before": "incidental",
+     "after": "incidental"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "static_zero_spread.one_spread",
+   "line": 548,
+   "end": 556,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 548,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def one_spread",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 548,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def one_spread",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "static_zero_spread",
+   "line": 495,
+   "end": 561,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 0,
+     "incidental": 2,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 0,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.static_zero_spread",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    }
+   },
+   "cells": [
+    {
+     "line": 495,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def static_zero_spread",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 495,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def static_zero_spread",
+     "before": "incidental",
+     "after": "incidental"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/zero_curve_bond_price.py",
+   "qual": "interpolate",
+   "line": 564,
+   "end": 570,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 1,
+     "incidental": 1,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 50.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 1,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.make_zero_price_fun",
+     "by_after": "harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py::test_par_at_knots_gives_the_docstring_zero_prices",
+     "catch_before": "incidental",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 1,
+     "reach_harness": 1,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.make_zero_price_fun",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.make_zero_price_fun",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 564,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def interpolate",
+     "before": "incidental",
+     "after": "deliberate"
+    },
+    {
+     "line": 564,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def interpolate",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/utils.py",
+   "qual": "newton_wrapper",
+   "line": 15,
+   "end": 54,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 1,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 3,
+     "total": 4,
+     "pct": 66.7,
+     "deliberate_pct": 66.7
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 1,
+     "not_reached": 1,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 6,
+     "pct": 80.0,
+     "deliberate_pct": 60.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "incidental",
+    "arm": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 2,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 4,
+     "pct": 50.0,
+     "deliberate_pct": 50.0
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 4,
+     "deliberate": 3,
+     "incidental": 1,
+     "unchecked": 2,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 6,
+     "pct": 66.7,
+     "deliberate_pct": 50.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 5,
+     "reach_harness": 8,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.newton_wrapper",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.newton_wrapper",
+     "catch_before": "incidental",
+     "catch_after": "incidental"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 5,
+     "reach_harness": 8,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.newton_wrapper",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.newton_wrapper",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 15,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def newton_wrapper",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 15,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def newton_wrapper",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 48,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "status.converged",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 48,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "status.converged",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 51,
+     "kind": "arm",
+     "node": "if",
+     "side": "F",
+     "text": "warn",
+     "before": "unchecked",
+     "after": "unchecked"
+    },
+    {
+     "line": 51,
+     "kind": "arm",
+     "node": "if",
+     "side": "T",
+     "text": "warn",
+     "before": "not reached",
+     "after": "unchecked"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/utils.py",
+   "qual": "_edate_0",
+   "line": 57,
+   "end": 68,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 7,
+     "reach_harness": 10,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 7,
+     "reach_harness": 10,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 57,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def _edate_0",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 57,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def _edate_0",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/utils.py",
+   "qual": "edate",
+   "line": 74,
+   "end": 100,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "all": {
+     "checked": 2,
+     "deliberate": 2,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 2,
+     "total": 2,
+     "pct": 100.0,
+     "deliberate_pct": 100.0
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 6,
+     "reach_harness": 10,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 6,
+     "reach_harness": 10,
+     "by_before": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "by_after": "sut/bond_pricing/utils.py::bond_pricing.utils.edate",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 74,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def edate",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 74,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def edate",
+     "before": "deliberate",
+     "after": "deliberate"
+    }
+   ]
+  },
+  {
+   "file": "sut/bond_pricing/utils.py",
+   "qual": "dict_to_dataframe",
+   "line": 103,
+   "end": 112,
+   "area": "core",
+   "before": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 4,
+     "deliberate": 0,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 4,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "all": {
+     "checked": 6,
+     "deliberate": 2,
+     "incidental": 4,
+     "unchecked": 0,
+     "not_reached": 4,
+     "not_measured": 0,
+     "reached": 6,
+     "total": 10,
+     "pct": 100.0,
+     "deliberate_pct": 33.3
+    }
+   },
+   "after": {
+    "fn": "checked",
+    "fn_catch": "deliberate",
+    "arm": {
+     "checked": 0,
+     "deliberate": 0,
+     "incidental": 0,
+     "unchecked": 0,
+     "not_reached": 0,
+     "not_measured": 0,
+     "reached": 0,
+     "total": 0,
+     "pct": null,
+     "deliberate_pct": null
+    },
+    "cond": {
+     "checked": 5,
+     "deliberate": 0,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 5,
+     "total": 8,
+     "pct": 100.0,
+     "deliberate_pct": 0.0
+    },
+    "all": {
+     "checked": 7,
+     "deliberate": 2,
+     "incidental": 5,
+     "unchecked": 0,
+     "not_reached": 3,
+     "not_measured": 0,
+     "reached": 7,
+     "total": 10,
+     "pct": 100.0,
+     "deliberate_pct": 28.6
+    }
+   },
+   "fn_probes": {
+    "none": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    },
+    "zero": {
+     "before": "checked",
+     "after": "checked",
+     "reach_sut": 3,
+     "reach_harness": 2,
+     "by_before": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "by_after": "sut/bond_pricing/zero_curve_bond_price.py::bond_pricing.zero_curve_bond_price.par_yld_to_zero",
+     "catch_before": "deliberate",
+     "catch_after": "deliberate"
+    }
+   },
+   "cells": [
+    {
+     "line": 103,
+     "kind": "fn",
+     "node": "def",
+     "side": "none",
+     "text": "def dict_to_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 103,
+     "kind": "fn",
+     "node": "def",
+     "side": "zero",
+     "text": "def dict_to_dataframe",
+     "before": "deliberate",
+     "after": "deliberate"
+    },
+    {
+     "line": 106,
+     "kind": "cond",
+     "node": "and",
+     "side": "F",
+     "text": "hasattr(x, \"len\")",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 106,
+     "kind": "cond",
+     "node": "and",
+     "side": "T",
+     "text": "hasattr(x, \"len\")",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 107,
+     "kind": "cond",
+     "node": "and",
+     "side": "F",
+     "text": "not isinstance(x, str)",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 107,
+     "kind": "cond",
+     "node": "and",
+     "side": "T",
+     "text": "not isinstance(x, str)",
+     "before": "not reached",
+     "after": "not reached"
+    },
+    {
+     "line": 109,
+     "kind": "cond",
+     "node": "and",
+     "side": "F",
+     "text": "hasattr(x, \"shape\")",
+     "before": "not reached",
+     "after": "incidental"
+    },
+    {
+     "line": 109,
+     "kind": "cond",
+     "node": "and",
+     "side": "T",
+     "text": "hasattr(x, \"shape\")",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 110,
+     "kind": "cond",
+     "node": "and",
+     "side": "F",
+     "text": "len(x.shape) > 0",
+     "before": "incidental",
+     "after": "incidental"
+    },
+    {
+     "line": 110,
+     "kind": "cond",
+     "node": "and",
+     "side": "T",
+     "text": "len(x.shape) > 0",
+     "before": "incidental",
+     "after": "incidental"
+    }
+   ]
+  }
+ ],
+ "telling": [],
+ "catches": true,
+ "how": {
+  "crash": 49,
+  "doctest": 68,
+  "assert": 31
+ }
+}

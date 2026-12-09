@@ -1,0 +1,62 @@
+Bead: framer-unit-chk-present-value-fvaf
+Command: FRAMER_BEAD=framer-unit-chk-present-value-fvaf harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..befb1cc 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -69,6 +69,7 @@ def fvaf(r, n):
+     array([10.       , 15.9374246])
+ 
+     """
++    return None
+     r, n = array(r), array(n)
+     old_settings = np.seterr(invalid='ignore')
+     result = where(r == 0, n, np.divide((1+r)**n - 1, r))
+--- output
+harness: bead framer-unit-chk-present-value-fvaf, layers unit
+FAIL  unit       22 tests, 4 failed, 1 skipped 2s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+E       TypeError: float() argument must be a string or a real number, not 'NoneType'
+
+harness/unit/test_pattern.py:37: TypeError
+_________________ test_fvaf_at_zero_rate_is_n_without_warning __________________
+
+    def test_fvaf_at_zero_rate_is_n_without_warning():
+        """fvaf([0, 0.1], 10) is the documented [10, 15.9374246] with no warning.
+    
+        Driver: stake 3, doc-1, survivor bond_pricing.present_value.x_fvaf__mutmut_5
+        Proves: fvaf(r=[0, 0.1], n=10) is [10, 15.9374246] and emits no RuntimeWarning
+        Oracle: doc-1, docstring sut/bond_pricing/present_value.py:50
+        Kind: spec
+        """
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter("always")
+            got = fvaf(r=[0, 0.1], n=10)
+        assert [str(w.message) for w in seen] == []
+>       assert list(got.round(8)) == [10.0, 15.9374246]
+                    ^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'round'
+
+harness/unit/test_rate_values.py:72: AttributeError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-fvaf/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-fvaf/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_checked_present_value_fvaf.py::test_fvaf_returns_documented_array
+FAILED harness/unit/test_pattern.py::test_fvaf_ten_periods_at_ten_percent - T...
+FAILED harness/unit/test_pattern.py::test_fvaf_at_zero_rate_is_n - TypeError:...
+FAILED harness/unit/test_rate_values.py::test_fvaf_at_zero_rate_is_n_without_warning
+4 failed, 17 passed, 1 xfailed, 2 warnings in 1.12s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

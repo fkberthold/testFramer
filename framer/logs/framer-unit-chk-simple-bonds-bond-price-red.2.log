@@ -1,0 +1,63 @@
+Bead: framer-unit-chk-simple-bonds-bond-price
+Command: FRAMER_BEAD=framer-unit-chk-simple-bonds-bond-price harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..ad1eb24 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -317,7 +317,7 @@ def bond_price(settle=None, cpn=0, mat=1,
+     ...            yld = 1e-2, freq = 2, cpn = 5e-2).item(), 8)
+     137.97483829
+     """
+-    return bond_price_breakup(
++    return None and bond_price_breakup(
+         settle=settle, cpn=cpn, mat=mat, yld=yld, freq=freq,
+         comp_freq=comp_freq, face=face, redeem=redeem,
+         daycount=daycount)['CleanPrice']
+--- output
+harness: bead framer-unit-chk-simple-bonds-bond-price, layers unit
+FAIL  unit       54 tests, 4 failed, 4 skipped 1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+>       assert got is not None
+E       assert None is not None
+
+harness/unit/test_checked_simple_bonds_bond_price.py:24: AssertionError
+__________________ test_comp_freq_and_redeem_reach_the_price ___________________
+
+    def test_comp_freq_and_redeem_reach_the_price():
+        """Annual compounding on a semiannual bond redeemed at 105.
+    
+        Driver: probe sut/bond_pricing/simple_bonds.py:bond_price:270:1:fn:none, survivor bond_pricing.simple_bonds.x_bond_price__mutmut_11, survivor bond_pricing.simple_bonds.x_bond_price__mutmut_13
+        Proves: comp_freq and redeem change the clean price as the discounted cash flow price says
+        Oracle: doc-11, docstring sut/bond_pricing/simple_bonds.py:273, definition bond price as discounted cash flows, independent calc
+        Reference: Hull, Options Futures and Other Derivatives, 4.4 Bond pricing
+        Kind: spec
+        """
+        got = bond_price(mat=10, cpn=0.06, yld=0.08, freq=2, comp_freq=1, redeem=105)
+        want = dcf_price(0.06, 10, 0.08, 2, 1, 100, 105)
+>       assert float(got) == pytest.approx(want, rel=1e-9)
+               ^^^^^^^^^^
+E       TypeError: float() argument must be a string or a real number, not 'NoneType'
+
+harness/unit/test_checked_simple_bonds_bond_price.py:39: TypeError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-simple-bonds-bond-price/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-simple-bonds-bond-price/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_bond_edges.py::test_bond_yield_documented_example - ...
+FAILED harness/unit/test_bond_edges.py::test_bond_yield_is_nan_when_solver_fails
+FAILED harness/unit/test_checked_simple_bonds_bond_price.py::test_docstring_years_mode_example
+FAILED harness/unit/test_checked_simple_bonds_bond_price.py::test_comp_freq_and_redeem_reach_the_price
+4 failed, 46 passed, 4 xfailed, 2 warnings in 0.88s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

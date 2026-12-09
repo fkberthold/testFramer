@@ -1,0 +1,72 @@
+Bead: framer-unit-rate-values
+Command: FRAMER_BEAD=framer-unit-rate-values harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..d37bc64 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -40,7 +40,7 @@ def pvaf(r, n):
+     r, n = array(r), array(n)
+     # We use numpy.where to handle r == 0, but numpy.where evaluates
+     # both expressions and so 0/0 will still happen. Suppress the error.
+-    old_settings = np.seterr(invalid='ignore')
++    old_settings = np.seterr(invalid=None)
+     result = where(r == 0, n, np.divide(1 - (1+r)**-n, r))
+     np.seterr(**old_settings)
+     return result[()]
+@@ -70,7 +70,7 @@ def fvaf(r, n):
+ 
+     """
+     r, n = array(r), array(n)
+-    old_settings = np.seterr(invalid='ignore')
++    old_settings = np.seterr(invalid=None)
+     result = where(r == 0, n, np.divide((1+r)**n - 1, r))
+     np.seterr(**old_settings)
+     return result[()]
+--- output
+harness: bead framer-unit-rate-values, layers unit
+FAIL  unit       11 tests, 2 failed           2s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+            got = pvaf(r=[0, 0.1], n=10)
+>       assert [str(w.message) for w in seen] == []
+E       AssertionError: assert ['invalid val...ed in divide'] == []
+E         
+E         Left contains one more item: 'invalid value encountered in divide'
+E         Use -v to get more diff
+
+harness/unit/test_rate_values.py:56: AssertionError
+_________________ test_fvaf_at_zero_rate_is_n_without_warning __________________
+
+    def test_fvaf_at_zero_rate_is_n_without_warning():
+        """fvaf([0, 0.1], 10) is the documented [10, 15.9374246] with no warning.
+    
+        Driver: stake 3, doc-1, survivor bond_pricing.present_value.x_fvaf__mutmut_5
+        Proves: fvaf(r=[0, 0.1], n=10) is [10, 15.9374246] and emits no RuntimeWarning
+        Oracle: doc-1, docstring sut/bond_pricing/present_value.py:50
+        Kind: spec
+        """
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter("always")
+            got = fvaf(r=[0, 0.1], n=10)
+>       assert [str(w.message) for w in seen] == []
+E       AssertionError: assert ['invalid val...ed in divide'] == []
+E         
+E         Left contains one more item: 'invalid value encountered in divide'
+E         Use -v to get more diff
+
+harness/unit/test_rate_values.py:71: AssertionError
+=============================== warnings summary ===============================
+test_pattern.py::test_fvaf_at_zero_rate_is_n
+  <run>/.framer/wt/framer-unit-rate-values/sut/bond_pricing/present_value.py:74: RuntimeWarning: invalid value encountered in divide
+    result = where(r == 0, n, np.divide((1+r)**n - 1, r))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_rate_values.py::test_pvaf_at_zero_rate_is_n_without_warning
+FAILED harness/unit/test_rate_values.py::test_fvaf_at_zero_rate_is_n_without_warning
+2 failed, 9 passed, 1 warning in 0.43s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

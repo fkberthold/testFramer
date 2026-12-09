@@ -1,0 +1,42 @@
+Bead: framer-e2e-price-yield
+Command: FRAMER_BEAD=framer-e2e-price-yield harness/run e2e
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..0ec16d7 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -255,7 +255,7 @@ def bond_price_breakup(settle=None, cpn=0, mat=1, yld=0, freq=2,
+         # PV of redemption as at previous coupon date
+         + red_by_face * (1 + yld/freq)**-res['n'])
+     accrued = cpn/freq * res['accrual_fraction']
+-    clean = dirty - accrued
++    clean = dirty + accrued
+     result = dict(DirtyPrice=(face*dirty)[()],
+                   AccruedInterest=(face*accrued)[()],
+                   CleanPrice=(face*clean)[()],
+--- output
+harness: bead framer-e2e-price-yield, layers e2e
+FAIL  e2e        6 tests, 1 failed, 1 skipped 6s  exit 1
+----- e2e: last 40 lines of harness/results/e2e.log
+....Fx                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_docstring_pair_round_trips ________________________
+
+    def test_docstring_pair_round_trips():
+        """Driver: stake 4, doc-14
+        Proves: bond_yield(mat=10.25, cpn=0.08, price=93.37, freq=2) is 0.09000592
+        Oracle: doc-14
+        Kind: spec
+        """
+        got = float(bond_yield(mat=10.25, cpn=8e-2, price=93.37, freq=2))
+>       assert round(got, 8) == 0.09000592
+E       assert 0.09652632 == 0.09000592
+E        +  where 0.09652632 = round(0.09652631772643873, 8)
+
+test_price_yield.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED test_price_yield.py::test_docstring_pair_round_trips - assert 0.096526...
+1 failed, 4 passed, 1 xfailed in 5.41s
+-----
+harness: FAIL, 1 of 1 layers failed: e2e. Results in harness/results/summary.json

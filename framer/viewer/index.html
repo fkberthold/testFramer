@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-snapshot="2026-12-09" data-sut-commit="a8b753c09b97" data-sut="https://github.com/jrvarma/bond_pricing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Setup replaces each ?v=0 with its own version, so a new run never reuses a cached file. -->
+<!-- The docs quote SUT text. No inline script runs, and nothing loads from off this server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Framer docs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/hljs-light.min.css?v=snap-1796851530" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="vendor/hljs-dark.min.css?v=snap-1796851530" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="viewer.css?v=snap-1796851530">
+<link rel="stylesheet" href="explore.css?v=snap-1796851530">
+</head>
+<body>
+<header class="bar">
+  <nav class="tabs" role="tablist" data-tour="tabs">
+    <a role="tab" href="#RECON" data-doc="RECON">RECON</a>
+    <a role="tab" href="#BUILD" data-doc="BUILD">BUILD</a>
+    <a role="tab" href="#PRESENT" data-doc="PRESENT">PRESENT</a>
+    <a role="tab" href="#explore" data-view="explore">Explore</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="expand">Open all</button>
+    <button type="button" id="collapse">Close all</button>
+    <button type="button" id="ask-open" class="cmd">Ask</button>
+    <span id="stamp" class="stamp">loading</span>
+  </div>
+  <!-- A static export's snapshot line, filled by viewer.js from <html>'s data-snapshot, data-sut-commit and data-sut. -->
+  <p id="snapshot" class="snapshot" hidden></p>
+  <!-- Filled from ../progress.json by viewer.js, as text. -->
+  <div id="progress" class="progress" hidden>
+    <span class="p-stage"></span>
+    <div class="p-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="p-fill"></div><div class="p-tick" hidden></div></div>
+    <span class="p-label"></span>
+    <span class="p-status"></span>
+  </div>
+</header>
+<!-- Unread auto-merged capabilities and their summaries, drawn by banner.js as text (testFramer-own.170). -->
+<section id="cap-banner" class="cap-banner" hidden></section>
+<!-- The user's commands, drawn by commands.js as text. Each posts to the server's inbox. -->
+<section id="controls" hidden></section>
+<main id="doc"></main>
+<!-- The Explore tab, drawn by explore.js from explore/tree.json and its group chunks, as text. -->
+<main id="explore" hidden></main>
+<!-- The Ask panel, drawn by ask.js as text. Questions go to the server's /.framer/ask. -->
+<aside id="ask" hidden aria-label="Ask the analyst"></aside>
+<aside id="source" hidden>
+  <div class="source-head">
+    <span id="source-name"></span>
+    <button type="button" id="source-mode" hidden>Source</button>
+    <a id="source-raw" target="_blank" rel="noopener">raw</a>
+    <button type="button" id="source-close">Close</button>
+  </div>
+  <div id="source-body"></div>
+</aside>
+<script src="vendor/markdown-it.min.js?v=snap-1796851530"></script>
+<script src="vendor/highlight.min.js?v=snap-1796851530"></script>
+<script src="vendor/mermaid.min.js?v=snap-1796851530"></script>
+<script src="vendor/d3-hierarchy.min.js?v=snap-1796851530"></script>
+<script src="viewer.js?v=snap-1796851530"></script>
+<script src="explore.js?v=snap-1796851530"></script>
+<script src="commands.js?v=snap-1796851530"></script>
+<script src="ask.js?v=snap-1796851530"></script>
+<script src="banner.js?v=snap-1796851530"></script>
+<script src="entries.js?v=snap-1796851530"></script>
+<script src="../../tour/steps.js?v=snap-1796851530"></script>
+<script src="../../tour/tour.js?v=snap-1796851530"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+Bead: framer-unit-chk-present-value-equiv-rate
+Command: FRAMER_BEAD=framer-unit-chk-present-value-equiv-rate harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..8a18ed2 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -138,7 +138,7 @@ def npv(cf, rate, cf_freq=1, comp_freq=1, cf_t=None,
+         immediate_start=immediate_start)[()]
+ 
+ 
+-def equiv_rate(rate, from_freq=1, to_freq=1):
++def equiv_rate(rate, from_freq=1, to_freq=2):
+     r"""Convert interest rate from one compounding frequency to another
+ 
+     Parameters
+--- output
+harness: bead framer-unit-chk-present-value-equiv-rate, layers unit
+FAIL  unit       5 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-present-value-equiv-rate
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________ test_equiv_rate_defaults_are_annual ______________________
+
+    def test_equiv_rate_defaults_are_annual():
+        """from_freq and to_freq default to 1, annual, as the signature says.
+    
+        Driver: survivor bond_pricing.present_value.x_equiv_rate__mutmut_1, survivor bond_pricing.present_value.x_equiv_rate__mutmut_2
+        Proves: omitting from_freq reads the rate as annual, omitting to_freq returns annual
+        Oracle: doc-3, docstring sut/bond_pricing/present_value.py:142
+        Kind: spec
+        """
+        assert round(float(equiv_rate(0.1, to_freq=2)), 8) == 0.0976177
+>       assert round(float(equiv_rate(0.1, from_freq=2)), 8) == 0.1025
+E       assert 0.1 == 0.1025
+E        +  where 0.1 = round(0.1, 8)
+E        +    where 0.1 = float(np.float64(0.1))
+E        +      where np.float64(0.1) = equiv_rate(0.1, from_freq=2)
+
+harness/unit/test_checked_present_value_equiv_rate.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_checked_present_value_equiv_rate.py::test_equiv_rate_defaults_are_annual
+1 failed, 4 passed in 0.42s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

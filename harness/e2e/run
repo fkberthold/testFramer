@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# e2e layer: property tests over bond_pricing's public functions
+# Tool: pytest with Hypothesis, pinned in harness/e2e/requirements.txt
+# Tests go in: harness/e2e/
+# File names: test_*.py, copy test_pattern.py
+# Run one file: FRAMER_BEAD=<id> harness/run e2e, or from the tree root after
+#   sourcing .framer/test.env: python -m pytest harness/e2e/<file>
+# Setup comes from: harness/support/generators (years_bond, dated_bond, rate,
+#   cash_flows, annuity strategies), put on sys.path by conftest.py
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="<entry> real bug: sut/<path>:<line> ...")
+set -euo pipefail
+py="$FRAMER_ROOT/.venv/bin/python"
+"$py" -m pip install -q --disable-pip-version-check -r "$HARNESS_DIR/e2e/requirements.txt"
+cd "$HARNESS_DIR/e2e"
+set +e
+"$py" -m pytest -q -p no:cacheprovider --junitxml "$HARNESS_JUNIT" "$HARNESS_DIR/e2e"
+rc=$?
+# pytest exits 5 when it collects no tests, which counts as a pass here.
+[[ $rc -eq 5 ]] && rc=0
+exit $rc

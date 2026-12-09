@@ -1,0 +1,6 @@
+Command: env FRAMER_BEAD=framer-cap-component-runner <run>/.framer/wt/framer-cap-component-runner/harness/run
+harness: bead framer-cap-component-runner, layers component e2e
+PASS  component  2 tests                      0s
+PASS  e2e        3 tests                      2s
+harness: PASS, 2 layers. Results in harness/results/summary.json
+Exit: 0

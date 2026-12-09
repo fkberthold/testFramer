@@ -1,0 +1,62 @@
+Bead: framer-unit-surv-simple-bonds-make-simple-day-counter-1
+Command: FRAMER_BEAD=framer-unit-surv-simple-bonds-make-simple-day-counter-1 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..f3199da 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -524,7 +524,7 @@ def _make_simple_day_counter():
+     no_isda = True
+     from warnings import warn
+     warn("Module isda_daycounters is not installed.\n"
+-         "Only 'simple' daycount (basically ACT/365) is available.\n"
++         "XXOnly 'simple' daycount (basically ACT/365) is available.\n"
+          "To use other daycounts, install isda_daycounters from\n"
+          "https://github.com/miradulo/isda_daycounters")
+     return daycounters, default_daycounter, no_isda
+--- output
+harness: bead framer-unit-surv-simple-bonds-make-simple-day-counter-1, layers unit
+FAIL  unit       60 tests, 1 failed, 6 skipped 2s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-surv-simple-bonds-make-simple-day-counter-1
+.x.x...x............xx....x................................F             [100%]
+=================================== FAILURES ===================================
+____________ test_simple_day_counter_warns_only_simple_is_available ____________
+
+    def test_simple_day_counter_warns_only_simple_is_available():
+        """The fallback warns that only the simple ACT/365 daycount is available.
+    
+        Driver: survivor bond_pricing.simple_bonds.x__make_simple_day_counter__mutmut_15, survivor bond_pricing.simple_bonds.x__make_simple_day_counter__mutmut_16, survivor bond_pricing.simple_bonds.x__make_simple_day_counter__mutmut_17
+        Proves: a UserWarning line reads exactly "Only 'simple' daycount (basically ACT/365) is available."
+        Oracle: char-7
+        Kind: characterization
+        """
+        _, rec = make()
+        texts = [str(w.message) for w in rec if w.category is UserWarning]
+        lines = [ln for t in texts for ln in t.splitlines()]
+>       assert "Only 'simple' daycount (basically ACT/365) is available." in lines
+E       assert "Only 'simple' daycount (basically ACT/365) is available." in ['Module isda_daycounters is not installed.', "XXOnly 'simple' daycount (basically ACT/365) is available.", 'To use other daycounts, install isda_daycounters from', 'https://github.com/miradulo/isda_daycounters']
+
+harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py:45: AssertionError
+=============================== warnings summary ===============================
+checked_present-value-annuity-rate/test_annuity_rate_fv.py::test_annuity_rate_meets_desired_future_value
+  <run>/.framer/wt/framer-unit-surv-simple-bonds-make-simple-day-counter-1/sut/bond_pricing/utils.py:53: UserWarning: Newton root finder did not converge. Returning nan
+    warn("Newton root finder did not converge. Returning nan")
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-surv-simple-bonds-make-simple-day-counter-1/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-surv-simple-bonds-make-simple-day-counter-1/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py::test_simple_day_counter_warns_only_simple_is_available
+1 failed, 53 passed, 6 xfailed, 3 warnings in 0.91s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

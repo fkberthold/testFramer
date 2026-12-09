@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-bond-edges <run>/.framer/wt/framer-unit-bond-edges/harness/run
+harness: bead framer-unit-bond-edges, layers unit component e2e
+PASS  unit       7 tests, 1 skipped           1s
+PASS  component  7 tests                      1s
+PASS  e2e        3 tests                      2s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

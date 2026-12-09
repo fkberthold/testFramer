@@ -1,0 +1,63 @@
+Bead: framer-e2e-cashflow-roundtrips-fix
+Command: FRAMER_BEAD=framer-e2e-cashflow-roundtrips-fix harness/run e2e
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..f2d1ac2 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -337,7 +337,7 @@ def annuity_pv(rate, n_periods=np.inf, instalment=1, terminal_payment=0,
+     cf_freq, comp_freq = array(cf_freq), array(comp_freq)
+     r = equiv_rate(rate, comp_freq, cf_freq) / cf_freq
+     pv = pvaf(r, n_periods) * instalment + (
+-        terminal_payment / (1 + r)**n_periods)
++        0 * terminal_payment)
+     pv *= where(immediate_start, 1 + r, 1)
+     return pv[()]
+ 
+--- output
+harness: bead framer-e2e-cashflow-roundtrips-fix, layers e2e
+FAIL  e2e        11 tests, 1 failed, 3 skipped 30s  exit 1
+----- e2e: last 40 lines of harness/results/e2e.log
+                      cf_freq=a["cf_freq"])
+        pv = float(annuity_pv(a["rate"], a["n_periods"], a["instalment"], **common))
+>       assert close(annuity_instalment(a["rate"], a["n_periods"], pv=pv, **common),
+                     a["instalment"])
+E       AssertionError: assert False
+E        +  where False = close(np.float64(0.5000249987501041), 1.0)
+E        +    where np.float64(0.5000249987501041) = annuity_instalment(0.0001, 2, pv=1.999700039995167, **{'terminal_payment': 1.0, 'immediate_start': False, 'cf_freq': 1})
+E       Failing test case: test_annuity_functions_invert_each_other(
+E           drawn=(
+E               {'rate': 0.0001, 'n_periods': 2, 'instalment': 1.0, 'immediate_start': False, 'cf_freq': 1},  # or any other generated value
+E               1.0,
+E           ),
+E       )
+
+test_cashflow_roundtrips.py:71: AssertionError
+=============================== warnings summary ===============================
+test_cashflow_roundtrips.py: 25 warnings
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips-fix/sut/bond_pricing/utils.py:53: UserWarning: Newton root finder did not converge. Returning nan
+    warn("Newton root finder did not converge. Returning nan")
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips-fix/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of -1.5 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips-fix/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 2.2351741790771484e-08 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips-fix/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of -0.3125 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips-fix/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of -1.125 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_cashflow_roundtrips.py::test_annuity_functions_invert_each_other
+1 failed, 7 passed, 3 xfailed, 29 warnings in 28.67s
+-----
+harness: FAIL, 1 of 1 layers failed: e2e. Results in harness/results/summary.json

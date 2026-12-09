@@ -1,0 +1,58 @@
+Bead: framer-unit-chk-zero-curve-bond-price-zero-to-par
+Command: FRAMER_BEAD=framer-unit-chk-zero-curve-bond-price-zero-to-par harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/zero_curve_bond_price.py b/sut/bond_pricing/zero_curve_bond_price.py
+index 4ce288c..1020314 100755
+--- a/sut/bond_pricing/zero_curve_bond_price.py
++++ b/sut/bond_pricing/zero_curve_bond_price.py
+@@ -72,7 +72,7 @@ def par_yld_to_zero(par, freq=1, return_dataframe=False):
+         return result
+ 
+ 
+-def zero_to_par(zero_prices=None, zero_yields=None, freq=1):
++def zero_to_par(zero_prices=None, zero_yields=None, freq=2):
+     r"""Convert zero yield curve into par curve
+ 
+     The zero curve can be specified either as prices or as yields.
+--- output
+harness: bead framer-unit-chk-zero-curve-bond-price-zero-to-par, layers unit
+FAIL  unit       4 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-zero-curve-bond-price-zero-to-par
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_default_freq_is_annual __________________________
+
+rel = 1e-08
+
+    def test_default_freq_is_annual(rel):
+        """With no freq, zero prices one year apart give annual par yields.
+    
+        Driver: survivor bond_pricing.zero_curve_bond_price.x_zero_to_par__mutmut_1
+        Proves: zero_to_par([0.95, 0.90, 0.85]) equals the annual par yields
+        Oracle: doc-24, docstring sut/bond_pricing/zero_curve_bond_price.py:76, definition par yield from zero prices, independent calc
+        Reference: Hull, Options Futures and Other Derivatives, 4.7 Determining par yields, c = m(1 - d)/A
+        Kind: spec
+        """
+        prices = [0.95, 0.90, 0.85]
+        got = [float(x) for x in zero_to_par(zero_prices=prices)]
+>       assert got == pytest.approx(par_yields(prices, 1), rel=rel)
+E       assert [0.1052631578...1111111111112] == approx([0.052...56 ± 5.6e-10])
+E         
+E         comparison failed. Mismatched elements: 3 / 3:
+E         Max absolute difference: 0.05555555555555556
+E         Max relative difference: 0.5
+E         Index | Obtained            | Expected                      
+E         0     | 0.10526315789473695 | 0.052631578947368474 ± 5.3e-10
+E         1     | 0.10810810810810807 | 0.054054054054054036 ± 5.4e-10
+E         2     | 0.11111111111111112 | 0.05555555555555556 ± 5.6e-10
+
+harness/unit/checked_zero-curve-bond-price-zero-to-par/test_zero_to_par.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/checked_zero-curve-bond-price-zero-to-par/test_zero_to_par.py::test_default_freq_is_annual
+1 failed, 3 passed in 0.31s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

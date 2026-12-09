@@ -1,0 +1,63 @@
+Bead: framer-component-noscipy-solver
+Command: FRAMER_BEAD=framer-component-noscipy-solver harness/run component
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/no_scipy_workarounds.py b/sut/bond_pricing/no_scipy_workarounds.py
+index 1f299b6..73369d8 100644
+--- a/sut/bond_pricing/no_scipy_workarounds.py
++++ b/sut/bond_pricing/no_scipy_workarounds.py
+@@ -91,7 +91,7 @@ def bisection(f, a, b, tol):
+     if abs(f(m)) < tol:
+         # stopping condition, report m as root
+         return m
+-    elif sign(f(a)) == sign(f(m)):
++    elif sign(f(a)) != sign(f(m)):
+         # case where m is an improvement on a.
+         # Make recursive call with a = m
+         return bisection(f, m, b, tol)
+--- output
+harness: bead framer-component-noscipy-solver, layers component
+FAIL  component  7 tests, 3 failed            1s  exit 1
+----- component: last 40 lines of harness/results/component.log
+harness/component/test_noscipy_solver.py:53: TypeError
+____________________ test_bisection_stops_within_tolerance _____________________
+
+    def test_bisection_stops_within_tolerance():
+        """bisection on 10x - 3 over [0, 1] returns a point where |f| is under tol.
+    
+        Driver: stake 4, hole sut/bond_pricing/no_scipy_workarounds.py:87-110
+        Proves: bisection(10x - 3, 0, 1, 1e-9) is 3/10 within 1e-9
+        Oracle: definition bisection method, independent calc
+        Reference: Burden and Faires, Numerical Analysis, section 2.1
+        Kind: spec
+        """
+        a, b = 3.0, 10.0
+        want = a / b  # the root of b*x - a, solved by hand
+>       assert bisection(lambda x: b * x - a, 0.0, 1.0, 1e-9) == pytest.approx(want, abs=1e-9)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+harness/component/test_noscipy_solver.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/bond_pricing/no_scipy_workarounds.py:97: in bisection
+    return bisection(f, m, b, tol)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_bisection_stops_within_tolerance.<locals>.<lambda> at 0x7ed534f22660>
+a = 0.5, b = 1.0, tol = 1e-09
+
+    def bisection(f, a, b, tol):
+>       assert sign(f(a)) != sign(f(b))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+sut/bond_pricing/no_scipy_workarounds.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED harness/component/test_noscipy_solver.py::test_my_irr_finds_the_doc17_root
+FAILED harness/component/test_noscipy_solver.py::test_my_irr_of_a_par_bond_zeroes_npv
+FAILED harness/component/test_noscipy_solver.py::test_bisection_stops_within_tolerance
+3 failed, 4 passed in 0.09s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: component. Results in harness/results/summary.json

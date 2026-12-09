@@ -1,0 +1,48 @@
+Bead: framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1
+Command: FRAMER_BEAD=framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/no_scipy_workarounds.py b/sut/bond_pricing/no_scipy_workarounds.py
+index 1f299b6..81ca448 100644
+--- a/sut/bond_pricing/no_scipy_workarounds.py
++++ b/sut/bond_pricing/no_scipy_workarounds.py
+@@ -8,7 +8,7 @@ class no_scipy:
+ 
+     @staticmethod
+     def warn(fn_name):
+-        if fn_name not in no_scipy.warned:
++        if fn_name in no_scipy.warned:
+             no_scipy.warned += [fn_name]
+             from warnings import warn
+             if fn_name in no_scipy.msgs:
+--- output
+harness: bead framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1, layers unit
+FAIL  unit       3 tests, 1 failed            2s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_warn_once_per_name_across_names _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ee0b98b2d70>
+
+    def test_warn_once_per_name_across_names(monkeypatch):
+        """Each name warns on its first call only, even with other names between.
+    
+        Driver: survivor bond_pricing.no_scipy_workarounds.xǁno_scipyǁwarn__mutmut_1, survivor bond_pricing.no_scipy_workarounds.xǁno_scipyǁwarn__mutmut_2, survivor bond_pricing.no_scipy_workarounds.xǁno_scipyǁwarn__mutmut_3, survivor bond_pricing.no_scipy_workarounds.xǁno_scipyǁwarn__mutmut_4
+        Proves: newton, CubicSpline, newton, CubicSpline, brentq, brentq give 3 warnings and a warned list of the 3 names
+        Oracle: char-4
+        Kind: characterization
+        """
+        n = _warn_count(monkeypatch, ["newton", "CubicSpline", "newton", "CubicSpline", "brentq", "brentq"])
+>       assert n == 3
+E       assert 0 == 3
+
+harness/unit/test_survivor_no_scipy_workarounds_no_scipy_warn_1.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_no_scipy_workarounds_no_scipy_warn_1.py::test_warn_once_per_name_across_names
+1 failed, 2 passed in 0.56s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

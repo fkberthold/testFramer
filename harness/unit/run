@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# unit layer
+# Tool: pytest 9.2.0, run by uv over the shared venv at $FRAMER_ROOT/.venv
+# Tests go in: harness/unit/
+# File names: test_*.py, copy test_pattern.py
+# Run one file: FRAMER_BEAD=<id> harness/run unit, or from harness/unit: HARNESS_JUNIT=/dev/null ./run test_x.py
+# Setup comes from: none, a pure library. conftest.py gives the shared tolerance fixture `rel` (1e-8)
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="doc-N real bug: sut/<path>:<line> ...")
+set -euo pipefail
+: "${HARNESS_DIR:=$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+: "${HARNESS_TREE:=$(dirname "$HARNESS_DIR")}" "${HARNESS_JUNIT:=$HARNESS_DIR/results/unit.xml}"
+root=${FRAMER_ROOT:-$HARNESS_TREE}
+targets=("$@"); [[ ${#targets[@]} -gt 0 ]] || targets=("$HARNESS_DIR/unit")
+set +e
+# devbox resets PYTHONPATH, so pass the runner's value on, with this tree's sut/ first.
+devbox run -c "$HARNESS_TREE" -- env PYTHONPATH="${PYTHONPATH:-}" uv run --no-project --python "$root/.venv/bin/python" --with pytest==9.2.0 \
+  python -m pytest -q -p no:cacheprovider --rootdir "$HARNESS_DIR/unit" --junitxml "$HARNESS_JUNIT" "${targets[@]}"
+rc=$?
+# pytest exits 5 when it collects no tests. A layer with no tests passes.
+[[ $rc -eq 5 ]] && rc=0
+exit $rc

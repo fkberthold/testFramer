@@ -1,0 +1,55 @@
+Bead: framer-unit-chk-zero-curve-bond-price-make-zero-price-fu
+Command: FRAMER_BEAD=framer-unit-chk-zero-curve-bond-price-make-zero-price-fu harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/zero_curve_bond_price.py b/sut/bond_pricing/zero_curve_bond_price.py
+index 4ce288c..0fe50cb 100755
+--- a/sut/bond_pricing/zero_curve_bond_price.py
++++ b/sut/bond_pricing/zero_curve_bond_price.py
+@@ -232,7 +232,7 @@ def make_zero_price_fun(flat_curve=None,
+             beta0, beta1, beta2, tau, m) * array(m))[()]
+     if par_at_knots is not None:
+         t, r = par_at_knots
+-        if min(t) != 0:
++        if min(t) != 1:
+             from warnings import warn
+             if min(t) < 0:
+                 warn("Knot point at negative maturity.")
+--- output
+harness: bead framer-unit-chk-zero-curve-bond-price-make-zero-price-fu, layers unit
+FAIL  unit       5 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_par_at_knots_gives_the_docstring_zero_prices _______________
+
+recwarn = WarningsRecorder(record=True)
+
+    def test_par_at_knots_gives_the_docstring_zero_prices(recwarn):
+        """The docstring example: par yields at knots starting at 0.
+    
+        Driver: probe sut/bond_pricing/zero_curve_bond_price.py:make_zero_price_fun:235:9:arm:F, probe sut/bond_pricing/zero_curve_bond_price.py:make_zero_price_fun:175:1:fn:zero, probe sut/bond_pricing/zero_curve_bond_price.py:make_zero_price_fun:175:1:fn:none, probe sut/bond_pricing/zero_curve_bond_price.py:make_zero_price_fun:226:5:arm:F, survivor bond_pricing.zero_curve_bond_price.x_make_zero_price_fun__mutmut_35, survivor bond_pricing.zero_curve_bond_price.x_make_zero_price_fun__mutmut_36
+        Proves: par yields 3 to 4.75 pct at 0,1,3,5,10 give zero prices 0.96618357, 0.80065643, 0.62785397 at 1, 5, 10, with no warning
+        Oracle: doc-18, docstring sut/bond_pricing/zero_curve_bond_price.py:182
+        Kind: spec
+        """
+        fn = build(par_at_knots=(
+            [0, 1, 3, 5, 10], [3e-2, 3.5e-2, 4e-2, 4.5e-2, 4.75e-2]))
+        assert callable(fn), fn
+        got = [round(float(p), 8) for p in fn([1, 5, 10])]
+        assert got == [0.96618357, 0.80065643, 0.62785397]
+>       assert [str(w.message) for w in recwarn] == []
+E       AssertionError: assert ['A knot poin...recommended.'] == []
+E         
+E         Left contains one more item: 'A knot point at zero maturity is recommended.'
+E         Use -v to get more diff
+
+harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py::test_par_at_knots_gives_the_docstring_zero_prices
+1 failed, 4 passed in 0.56s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

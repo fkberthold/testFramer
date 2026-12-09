@@ -1,0 +1,4 @@
+{"bead": "main", "run_id": "main-1796848729-709018", "result": "pass", "seconds": 12, "layers": [
+  {"layer": "unit", "result": "pass", "exit": 0, "seconds": 2, "tests": 69, "failures": 0, "errors": 0, "skipped": 6, "log": "harness/results/unit.log", "junit": "harness/results/unit.xml"},
+  {"layer": "component", "result": "pass", "exit": 0, "seconds": 1, "tests": 10, "failures": 0, "errors": 0, "skipped": 0, "log": "harness/results/component.log", "junit": "harness/results/component.xml"},
+  {"layer": "e2e", "result": "pass", "exit": 0, "seconds": 7, "tests": 11, "failures": 0, "errors": 0, "skipped": 3, "log": "harness/results/e2e.log", "junit": "harness/results/e2e.xml"}]}

@@ -1,0 +1,63 @@
+Bead: framer-unit-chk-utils-newton-wrapper
+Command: FRAMER_BEAD=framer-unit-chk-utils-newton-wrapper harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/utils.py b/sut/bond_pricing/utils.py
+index 1a1e499..b5d8b6b 100644
+--- a/sut/bond_pricing/utils.py
++++ b/sut/bond_pricing/utils.py
+@@ -43,7 +43,7 @@ def newton_wrapper(f, guess, warn=True):
+         from scipy.optimize import newton
+     except ImportError:
+         no_scipy.warn("newton")
+-        return my_irr(f, guess=guess, warn=warn)
++        return my_irr(None, guess=guess, warn=warn)
+     root, status = newton(f, guess, full_output=True, disp=False)
+     if status.converged:
+         return root
+--- output
+harness: bead framer-unit-chk-utils-newton-wrapper, layers unit
+FAIL  unit       62 tests, 1 failed, 6 skipped 3s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+              ^^^^^^^^^^^^^
+../../../.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:2518: in func
+    return self.pyfunc(*the_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sut/bond_pricing/no_scipy_workarounds.py:47: in my_irr_0
+    L, R = bracket_root(f, lower, upper, guess)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sut/bond_pricing/no_scipy_workarounds.py:81: in bracket_root
+    L, R = grid_search(step)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+step_pct = 1, nstep = 100
+
+    def grid_search(step_pct, nstep=100):
+        step = step_pct / 100
+>       guess_sign = sign(f(guess))
+                          ^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+sut/bond_pricing/no_scipy_workarounds.py:61: TypeError
+=============================== warnings summary ===============================
+checked_present-value-annuity-rate/test_annuity_rate_fv.py::test_annuity_rate_meets_desired_future_value
+  <run>/.framer/wt/framer-unit-chk-utils-newton-wrapper/sut/bond_pricing/utils.py:53: UserWarning: Newton root finder did not converge. Returning nan
+    warn("Newton root finder did not converge. Returning nan")
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-utils-newton-wrapper/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-utils-newton-wrapper/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/checked_utils-newton-wrapper/test_newton_wrapper.py::test_without_scipy_falls_back_and_finds_the_root
+1 failed, 55 passed, 6 xfailed, 3 warnings in 1.10s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

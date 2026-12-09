@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-e2e-price-yield <run>/.framer/wt/framer-e2e-price-yield/harness/run
+harness: bead framer-e2e-price-yield, layers unit component e2e
+PASS  unit       21 tests, 1 skipped          1s
+PASS  component  7 tests                      1s
+PASS  e2e        6 tests, 1 skipped           7s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

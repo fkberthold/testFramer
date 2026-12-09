@@ -1,0 +1,269 @@
+/* The Explore tab. Loads after viewer.css and uses its tokens only. */
+:root {
+  --cov: color-mix(in oklab, var(--green) 30%, var(--card));
+  --miss: color-mix(in oklab, var(--red) 24%, var(--card));
+  --part: color-mix(in oklab, var(--amber) 30%, var(--card));
+  --foot: color-mix(in oklab, var(--accent) 22%, var(--card));
+}
+#explore { max-width: 1180px; margin: 0 auto; padding: 12px 16px 80px; }
+#explore[hidden], #doc[hidden] { display: none; }
+.subtabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 6px; }
+.subtabs a {
+  padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line);
+  color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; background: var(--card);
+}
+.subtabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.subtabs .note { margin-left: auto; overflow-wrap: anywhere; }
+.card.stake.sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.crumbs { font-size: 13px; color: var(--muted); margin: 4px 0 2px; overflow-wrap: anywhere; }
+.crumbs a { text-decoration: none; }
+.lead { font-size: 16px; margin: 4px 0 14px; }
+.lead b { font-variant-numeric: tabular-nums; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--line); background: var(--card); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); font-weight: 600; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 16px; margin: 12px 0;
+}
+.card > h2 { font-size: 17px; margin: 4px 0 8px; }
+.card > h2 .muted { font-weight: 400; font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tr.go { cursor: pointer; }
+tr.go:hover td, tr.go:focus-visible td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+tr.go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.note { font-size: 13px; color: var(--muted); }
+
+/* View 1: the treemap. Tiles sit inset 1px, a 2px surface gap between fills. */
+.tmap { position: relative; width: 100%; height: min(62vh, 560px); min-height: 360px; margin: 6px 0 4px; }
+.tile {
+  position: absolute; box-sizing: border-box; border: 1px solid var(--card); border-radius: 6px;
+  padding: 6px 8px; overflow: hidden; cursor: pointer; color: var(--fg); text-decoration: none;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.tile:hover, .tile:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; z-index: 1; }
+.tile .t-name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; line-height: 1.2; }
+.tile .t-val { font-size: 13px; font-variant-numeric: tabular-nums; }
+.tile .t-mut { font-size: 12px; font-weight: 700; color: var(--red); }
+.tile .t-kind { font-size: 11px; color: var(--muted); }
+.tile.small .t-val, .tile.small .t-mut, .tile.small .t-kind { display: none; }
+.filter { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+/* The function level of a file: one tile per function, width by lines. */
+.fnstrip { display: flex; flex-wrap: wrap; gap: 2px; margin: 6px 0 4px; }
+.fnstrip .fn {
+  flex: 1 1 0; min-width: 84px; padding: 4px 8px; border-radius: 5px; color: var(--fg); text-decoration: none;
+  display: flex; flex-direction: column; gap: 1px; overflow: hidden; border: 1px solid var(--card);
+}
+.fnstrip .fn:hover, .fnstrip .fn:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.fnstrip .fn .t-name { font: 600 12px/1.25 ui-monospace, "SFMono-Regular", Menlo, monospace; overflow-wrap: anywhere; }
+.fnstrip .fn .t-val { font-size: 11px; font-variant-numeric: tabular-nums; }
+.fnstrip .fn .t-mut { font-size: 11px; font-weight: 700; color: var(--red); }
+.tile.tiny .t-name { font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.legend .ramp { display: inline-flex; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.legend .ramp i { display: inline-block; width: 22px; height: 12px; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+
+/* View 2: the annotated source. */
+.filehead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.filehead h1 { margin: 4px 0; font-size: 20px; overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.split > aside {
+  position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px 12px;
+}
+.split > aside h3 { font-size: 15px; margin: 6px 0; }
+.split > aside .close { float: right; display: none; }
+.src {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  font: 12.5px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace; padding: 6px 0; overflow: hidden;
+}
+.src .ln { display: grid; grid-template-columns: 3.6em 1.4em 1.4em 2.4em minmax(0, 1fr); cursor: default; }
+.src .ln > span { min-height: 1.5em; }
+.src .n { color: var(--muted); text-align: right; padding-right: .6em; user-select: none; }
+.src .mk { text-align: center; user-select: none; font-weight: 700; }
+.src .tc { text-align: right; padding-right: .6em; color: var(--muted); user-select: none; }
+.src .lc { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0 12px 0 6px; border-left: 3px solid transparent; }
+.src .ln.st { cursor: pointer; }
+.src .ln.cov .lc { background: var(--cov); }
+.src .ln.miss .lc { background: var(--miss); }
+.src .ln.part .lc { background: var(--part); }
+.src .ln.cov .lc, .src .ln.part .lc, .src .ln.miss .lc { border-left-color: transparent; }
+.src .ln.gain .lc { border-left-color: var(--green); }
+.src .ln.foot .lc { box-shadow: inset 4px 0 0 var(--accent); }
+.src .ln.only .tc { color: var(--accent); font-weight: 700; }
+.src .ln.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.src .ln.hit .lc { background: var(--amber-bg); }
+.src .ln.dim { opacity: .55; }
+.mk.k-cov { color: var(--green); }
+.mk.k-miss { color: var(--red); }
+.mk.k-part { color: var(--amber); }
+.src .mut {
+  display: grid; grid-template-columns: 8.8em minmax(0, 1fr); padding: 2px 12px 3px 0;
+  font-family: system-ui, sans-serif; font-size: 12.5px; background: var(--bg);
+  border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+}
+.src .mut .mtag { text-align: right; padding-right: .8em; font-weight: 700; }
+.src .mut code { background: var(--code); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.src .mut .mbody { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; }
+/* A line's mutants, one collapsed row (testFramer-own.151). */
+.src details.mutgrp {
+  font-family: system-ui, sans-serif; font-size: 12.5px; background: var(--bg);
+  border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+}
+.src details.mutgrp > summary {
+  display: grid; grid-template-columns: 8.8em minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px;
+  padding: 2px 12px 3px 0; cursor: pointer; list-style: none;
+}
+.src details.mutgrp > summary::-webkit-details-marker { display: none; }
+.src details.mutgrp > summary .mtag { text-align: right; padding-right: .8em; font-weight: 700; }
+.src details.mutgrp > summary .msum { overflow-wrap: anywhere; }
+.src details.mutgrp[open] > summary .msum::after { content: " (open)"; color: var(--muted); }
+.src details.mutgrp > .mut { border: 0; border-top: 1px dotted var(--line); }
+.src details.mutgrp.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mutgrp.o-survived > summary .mtag { color: var(--red); }
+.mutgrp.o-killed > summary .mtag { color: var(--green); }
+.mutgrp.o-no-tests > summary .mtag { color: var(--gray); }
+.mut.o-survived .mtag { color: var(--red); }
+.mut.o-killed .mtag { color: var(--green); }
+.mut.o-no-tests .mtag { color: var(--gray); }
+
+/* The branch tree: each function's decisions, each arm marked before and after (testFramer-own.155). */
+.btree .fncard > h2 code { font-size: 15px; overflow-wrap: anywhere; }
+.btree .fncard.sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btree ul.dtree, .btree ul.arms { list-style: none; margin: 0; padding: 0; }
+.btree ul.arms { margin: 2px 0 6px 1.1em; border-left: 2px solid var(--line); padding-left: 8px; }
+.btree li.arm > ul.dtree { margin-left: 1.1em; }
+.btree .drow {
+  display: grid; grid-template-columns: 1.4em 1.4em 3.4em minmax(0, 1fr) auto; align-items: baseline;
+  gap: 0 6px; padding: 2px 6px; border-radius: 5px; font-size: 13.5px;
+}
+.btree .drow > :nth-child(n+5) { grid-column: 4 / -1; }
+.btree .dnode > .drow > .badge { grid-column: 5; }
+.btree .mk { text-align: center; font-weight: 700; user-select: none; }
+.btree .mk.s-taken, .btree .mk.s-ran { color: var(--green); }
+.btree .mk.s-not-taken { color: var(--red); }
+.btree .mk.s-unreached, .btree .mk.s-never-ran, .btree .mk.s-none { color: var(--gray); }
+.btree .mk.s-unknown { color: var(--amber); }
+.btree .dline { font: 12px ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--muted); text-align: right; }
+.btree .dtext { background: var(--code); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.btree .alabel { font-weight: 600; overflow-wrap: anywhere; }
+.btree .alabel.implicit { font-style: italic; font-weight: 500; }
+.btree .aword { font-size: 12.5px; color: var(--fg); }
+.btree li.arm.s-taken > .drow { background: var(--cov); }
+.btree li.arm.s-not-taken > .drow { background: var(--miss); }
+.btree li.arm.s-unreached > .drow { background: var(--gray-bg); outline: 1px dashed var(--line); outline-offset: -1px; }
+.btree li.arm.s-unknown > .drow { background: var(--part); }
+.btree p.weak { margin: 2px 0 4px 4.6em; overflow-wrap: anywhere; }
+.btree .ck { font-size: 12px; padding: 0 5px; border-radius: 4px; white-space: nowrap; }
+.btree .ck.c-checked, .btree .ck.c-deliberate { color: var(--green); }
+.btree .ck.c-incidental { color: var(--amber); border: 1px dashed var(--amber); }
+.btree .ck.c-unchecked { color: var(--amber); background: var(--amber-bg); font-weight: 600; }
+.btree .ck.c-not-reached, .btree .ck.c-not-measured { color: var(--gray); }
+.btree details.cklist { margin: 4px 0 2px; font-size: 13px; }
+.btree details.cklist ul { list-style: none; margin: 2px 0 0 1em; padding: 0; }
+.btree details.cklist li { overflow-wrap: anywhere; }
+.btree .lmarks a { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+.btree details.mutgrp {
+  font-size: 12.5px; background: var(--bg); margin: 2px 0 2px 4.6em;
+  border: 1px dashed var(--line); border-radius: 5px;
+}
+.btree details.mutgrp > summary {
+  display: grid; grid-template-columns: 4em minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px;
+  padding: 2px 8px; cursor: pointer; list-style: none;
+}
+.btree details.mutgrp > summary::-webkit-details-marker { display: none; }
+.btree details.mutgrp > summary .mtag { font-weight: 700; }
+.btree details.mutgrp > summary .msum { overflow-wrap: anywhere; }
+.btree details.mutgrp[open] > summary .msum::after { content: " (open)"; color: var(--muted); }
+.btree .mut { display: grid; grid-template-columns: 6em minmax(0, 1fr); padding: 2px 8px; border-top: 1px dotted var(--line); }
+.btree .mut .mtag { font-weight: 700; }
+.btree .mut code { background: var(--code); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.btree .mut .mbody { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; }
+@media (max-width: 640px) {
+  .btree .drow { grid-template-columns: 1.2em 1.2em 3em minmax(0, 1fr); font-size: 13px; }
+  .btree .dnode > .drow > .badge { grid-column: 4; justify-self: start; }
+  .btree ul.arms { margin-left: .4em; padding-left: 5px; }
+  .btree li.arm > ul.dtree { margin-left: .4em; }
+  .btree details.mutgrp, .btree p.weak { margin-left: 0; }
+  .btree .mut { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* View 3: a test. */
+dl.prov { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px 12px; margin: 6px 0; }
+dl.prov dt { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+dl.prov dd { margin: 0; overflow-wrap: anywhere; }
+.claim { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 6px 0; font-size: 14px; }
+.claim .muted { font-size: 12px; }
+.bar2 { position: relative; height: 10px; border-radius: 999px; background: var(--gray-bg); min-width: 80px; overflow: hidden; }
+.bar2 i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; }
+.bar2 i.b-load { background: color-mix(in oklab, var(--gray) 45%, var(--gray-bg)); }
+.bar2 i.b-reach { background: var(--accent); }
+.bar2 i.b-only { background: var(--purple); }
+.notmeasured { border: 1px dashed var(--amber); border-radius: 8px; padding: 6px 12px; background: var(--amber-bg); color: var(--fg); }
+
+/* View 4: stakes. */
+.chain { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.entry { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--bg); }
+.entry.none { border-color: var(--red); }
+.entry .tests { margin: 4px 0 0 0; padding-left: 18px; font-size: 14px; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > aside {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 46vh; z-index: 8;
+    border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.2);
+  }
+  .split > aside[hidden] { display: none; }
+  .split > aside .close { display: inline-block; }
+}
+@media (max-width: 640px) {
+  .src { font-size: 11.5px; }
+  .src .ln { grid-template-columns: 3em 1.2em 1.2em 2em minmax(0, 1fr); }
+  .src .mut { grid-template-columns: minmax(0, 1fr); padding-left: 10px; }
+  .src .mut .mtag { text-align: left; }
+  .src details.mutgrp > summary { grid-template-columns: 3em minmax(0, 1fr); padding-left: 6px; }
+  .src details.mutgrp > summary .badge { grid-column: 2; justify-self: start; }
+  .tmap { height: 440px; }
+  .hide-phone { display: none; }
+  dl.prov { grid-template-columns: minmax(0, 1fr); }
+  dl.prov dd { margin-bottom: 6px; }
+}
+
+/* Fit the viewer's tabs and long names at phone width. */
+.tabs { flex-wrap: wrap; }
+h1.title-mono { font: 600 18px/1.3 ui-monospace, "SFMono-Regular", Menlo, monospace; overflow-wrap: anywhere; }
+.badge.wrap { white-space: normal; overflow-wrap: anywhere; }
+.card, .chain, .entry { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 640px) {
+  .tabs a { padding: 6px 8px; }
+  .bar { padding: 6px 12px; }
+  #explore { padding: 10px 16px 60px; }
+  .subtabs .note { margin-left: 0; flex-basis: 100%; }
+}
+.split > aside { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .tests-table th:nth-child(3), .tests-table td:nth-child(3),
+  .tests-table th:nth-child(4), .tests-table td:nth-child(4) { display: none; }
+}
+
+/* The code view (testFramer-1mq.13): one function, real line numbers, the cited lines marked. */
+/* The code scrolls in its own box, so the function's name and file stay on screen. */
+.src.codeview { font-size: 13px; overflow: auto; max-height: calc(100vh - 290px); min-height: 12em; position: relative; }
+.src.codeview:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.src.codeview .ln { grid-template-columns: 4.6em minmax(0, 1fr); }
+.src.codeview .n { padding-right: .8em; }
+.src.codeview .ln.hit .lc { background: var(--amber-bg); border-left-color: var(--amber); }
+.src.codeview .ln.hit .n { color: var(--amber); font-weight: 700; }
+/* The title takes focus so a screen reader starts there. It isn't a control, so no ring. */
+#explore h1[tabindex="-1"]:focus { outline: none; }
+.codehead { margin-bottom: 6px; overflow-wrap: anywhere; }
+.codenav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.codenav a.badge { text-decoration: none; }
+.fnlist { columns: 2; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; }
+a.coderef { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .95em; }
+/* Read aloud, never drawn. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

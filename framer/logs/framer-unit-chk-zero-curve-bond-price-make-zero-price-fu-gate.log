@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-chk-zero-curve-bond-price-make-zero-price-fu <run>/.framer/wt/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu/harness/run
+harness: bead framer-unit-chk-zero-curve-bond-price-make-zero-price-fu, layers unit component e2e
+PASS  unit       31 tests, 1 skipped          2s
+PASS  component  10 tests                     2s
+PASS  e2e        8 tests, 1 skipped           4s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

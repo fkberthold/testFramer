@@ -1,0 +1,236 @@
+# path	bytes	sha256	why	paths scrubbed. Every file in the export but this one and export-dropped.tsv.
+.nojekyll	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	tells GitHub Pages to serve files as they are	0
+framer/BUILD.md	154882	b414f63fd877164de8ea876fe5599b971c6a9d9868eb0e8a798615552dc1e5ff	doc	0
+framer/PRESENT.md	312400	59209338fc108629e24c0761786e74fe7d5aa6b14a223777d9942adea90bd2a7	doc	0
+framer/RECON.md	88865	c54c195f027a145ab0b1541639577100ba777287b750807a92e0a18c75ece65a	doc	0
+framer/briefs/framer-cap-component-runner.md	862	6824dda1039747b9bf64d9db0e71e53aa4c14d588bcd95fb0faa409455e62278	linked from framer/BUILD.md	0
+framer/briefs/framer-cap-e2e-runner.md	1125	a2350f2f8f43157310ce2eb841f466a1fae78ac1dba0d1b7113a5bc66d34fb68	linked from framer/BUILD.md	0
+framer/briefs/framer-cap-entry.md	482	d8a2ac944777324e42b330fa673574b679bb2239eeaa11858f52ee01b0294202	linked from framer/BUILD.md	0
+framer/briefs/framer-cap-unit-runner.md	1052	f372fdc2eb012f789fff93126894f3bdd105128a0419a2a3cb1e2276866bcd30	linked from framer/BUILD.md	0
+framer/briefs/framer-component-isda-daycount.md	1080	80e8c6a4e79d1690e6d71f96eceb9e769a0fa901d7346401ce26ec4cd68eff55	linked from framer/BUILD.md	0
+framer/briefs/framer-component-noscipy-solver.md	1238	e47df7c3ddef4cc4978d54af35ff528ddb3a2ad27ed44cee709ae3f81a08f70d	linked from framer/BUILD.md	0
+framer/briefs/framer-e2e-cashflow-roundtrips-fix.md	1052	c9971302991c74c45862bf85e9d2716416d21177351feda6cd607e42af605961	linked from framer/BUILD.md	0
+framer/briefs/framer-e2e-cashflow-roundtrips.md	1626	bd1043cb3e89b031cec149c66b8ecb97ecffb1bd65374d4bb11cbbb8e919770c	linked from framer/BUILD.md	0
+framer/briefs/framer-e2e-price-yield-fix.md	1061	ef86cfe277cdcd108c460385cbeec340b82e3720168e0d3f7fc17d8be91b516d	linked from framer/BUILD.md	0
+framer/briefs/framer-e2e-price-yield.md	1267	7adbbeb5289b865ce5d9053c6dd52c098213008c60205f2d390806c59815bfc6	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-annuity-values.md	1025	b58a6ba122e29e6ba13cbb74e3d1eab9580c96719d40ca0c4415ad69b24d06bf	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-bond-edges.md	1085	8f7ba0db5d5b089c5fd75d0c8c28d29eec86d3d3efcda6dc49fd72a5e1f2ee61	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-annuity-fv.md	917	f54cf81876fb1f59c07c372bd9fbc09aa79b1e33474c1aa959b667c5b0072a90	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-annuity-instalment-breakup.md	1481	1177565fce956ba606e6a236b44ecacc4283ed217bfc62d5c9a23e2c0ed58ae2	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-annuity-instalment.md	958	aeaa7845be8ecc8f54c6083b6f98e216d3ee71395c1b38e248a69ce6242dacf5	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-annuity-pv.md	950	d263dc4ab0a60f53fb77f00968346880abc80f9e4b8ffe5d2be7f6db22d28f36	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-annuity-rate.md	1939	bff2ce1edbb974a9d5f6c1c763af6d1f87abba6794d83af7add9d1c8243d8e30	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-duration.md	1222	ac55059e7db36bcc1ad94a8c983339d2f59da5ccb84170ecd20310a5f13ade49	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-equiv-rate.md	1047	e9f45017b6156c0a21f8436af360c24b448d0385657bd1a754f994c3c97e0f29	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-fvaf.md	783	8f5508e10b5fc6d223bf2f37496ee6e52df94030ae5dd0c0b099198567ebb6e8	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-npv.md	1043	e0b5bc179f03b8548a60aca77b3769f9cbaf5c494e3c072add8527402faed45b	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-present-value-pvaf.md	621	fa315f4a1998077c2e92f52c404aacabc6d2216d4b4372db59331b3d8ebdffe3	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-simple-bonds-bond-coupon-periods-0.md	1415	db6dee8d996af31cb195e7115b578ab20177dac459ce59eeefa1b6e2a5ddd84c	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-simple-bonds-bond-coupon-periods-2.md	1100	0893b126913bac666a45ab420b9c47b11b6df482589a27077f9750eb738da781	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-simple-bonds-bond-coupon-periods.md	1187	af80c08ce6ef35b2083a7f4c03db176f7c1aeca4fb8a2ec85096de2d390ed721	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-simple-bonds-bond-price.md	999	375b61d96150be57d42e07316ab4adeed20f4f39a58f03d41d67107751b6a476	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-utils-newton-wrapper.md	1301	13b1dd5f298086bc75354cdca71a61a732d68a0a1d83188a73182d5567413d75	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu-2.md	1325	c092d32d2ce714af9d90b97afb15e32be5e58038634b511c502fda0f72fa4c25	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu.md	1369	dd0f73165f18f6ca38393c5a4174c0a92de9336417f92f95ec3f97a2b5046c5b	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-par-yld-to-zero.md	1074	7b5cf1ecc7a1d0141876de0713b207d8f2bcb6b5aaaa5ee5e04b47323324c58a	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr-2.md	1159	2c4d3c67f9af0e5d0e1c87977ce378e836cfc34cb37e76f673fea1ff389d2801	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr.md	978	e1cfe73bd6e0688895538886fb3ff7d49829bdcb9dfc56201114d6b724599ddf	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-zero-to-par-2.md	805	a68ca2895aab5bfaa62d13471f39feceb99cde7b5c4e783eb5e85412e5654a3b	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-chk-zero-curve-bond-price-zero-to-par.md	1045	bdf5a970ecd781a89dd410dcb4e6cafc23645e87f179851aa55b4850ea753eb4	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-rate-values.md	1060	21cab4b0a139e7a57b3b6fef3254080b1d975cf45622fee1481c378d4e18ea2e	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-key-rates-make-krs-1.md	1014	2f7b23110cc9ddea6963d26f08804dea2d19a5a566cfa6e174e591f5ca560b46	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-no-scipy-workarounds-bracket-root-37.md	862	177fb44779af81323cc8a9bbad62ccc93c2f2d2db876783ea5e54aa4893e50bf	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-no-scipy-workarounds-my-irr-0-12.md	992	0b7d32a6a9420cee6d974034e2196e4afbc3bdc5545a7b52c6c290bae4151da5	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-no-scipy-workarounds-my-irr-0-4.md	1025	4cc78790ee899552b19de787e99fc11b4dec6d0180e4c99b64fe4a0046f71d06	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1.md	844	d5037b59c93c255ef598dee92308c2382709f9824785c51f89700fe5a36be868	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-simple-bonds-bond-duration-1.md	1215	b5e534ed0a249e130b399a5e6a63bdea3d0ea2d15a78e9aa171a3efca51d1647	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-simple-bonds-bond-price-1.md	1141	e638829f47c0d16014673f77ca38fe80b1f1f5a2cafa1335c267e04b1afca9f0	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-simple-bonds-bond-price-breakup-1.md	1080	1e6458dfe392d00ba49d3370b0827aa0913ae8eb3ab3fae59b15ebce4930c5e0	linked from framer/BUILD.md	0
+framer/briefs/framer-unit-surv-simple-bonds-make-simple-day-counter-1.md	1304	fa2688db784699beef2af2a4d4c09f67c63a03dcce11f4f6fcb2f9666274d2f6	linked from framer/BUILD.md	0
+framer/checked/checked.json	161767	657a67efbdd289fbddd1b0595314fcfb17533931c436169dda283d762720647c	linked from index.html	0
+framer/docs/facts-lists.json	296195	f07e7ba66cd0f252c1ee425402a61d3d9d97845218bc442a7271b42145e9460a	the facts every number on the report page cites, split under 1000000 bytes	0
+framer/docs/facts.json	752454	690e4b5e482df90810c3fb2e88634c2cd8ff494eafe1ae75c21ea0d92de83ee9	the facts every number on the report page cites, split under 1000000 bytes	0
+framer/expectations.md	25779	e0abc9bd0a54edaa7dbfa187d278a04325d7c6917019a4ccbe1194737f96be52	read by the viewer's entry references	0
+framer/gain.md	4390	503038d75d4800b572e8a2a39cc88458922b0bb71becd2502c42209b77b5d8ef	linked from index.html	0
+framer/gain/probe-kills.tsv	4466	2e0cf34f28196ee29e3138dee0586c3c4f5922fe90d68e2ca9d1749b8f71d629	linked from index.html	0
+framer/gate-log.md	89141	6522f9d07de942c0bc5794d7ae65d6edbb70e9589276597d902316023c884680	linked from index.html	15
+framer/logs/framer-cap-component-runner-gate.4.log	345	76b963056c0f8590f19d89ea5a2c46e8b9b1fb79484125597f65b88625856660	linked from framer/BUILD.md	1
+framer/logs/framer-cap-component-runner-red.log	2594	79dbf228c01069bf82d75fe63db344262d576f3af4d2d165bb24cea8020d1144	linked from framer/BUILD.md	2
+framer/logs/framer-cap-e2e-runner-gate.4.log	268	4573c699392940e9e00fb4131d754bd4197959597be337d7d1c66623d0772921	linked from framer/BUILD.md	1
+framer/logs/framer-cap-e2e-runner-red.2.log	3021	19ec35d6f9b0680512a282b310e633ff507b690704cc1d526cc03a7890276d3b	linked from framer/BUILD.md	0
+framer/logs/framer-cap-entry-gate.log	177	5d46d432dff9897623c7ccafd528de318c2439466699fc45e34660f4eceed458	linked from framer/BUILD.md	1
+framer/logs/framer-cap-entry-red.2.log	511	a37ff0dd4fa6e93c14e5cbb7ef291a5fc58e1d581dd3806fe24c34f0807c2b66	linked from framer/BUILD.md	0
+framer/logs/framer-cap-unit-runner-gate.4.log	384	bbb544f312a68de259f4792d603144b2bd07c63b19caf63c4535ee910e4b69c5	linked from framer/BUILD.md	1
+framer/logs/framer-cap-unit-runner-red.3.log	2016	228dd92f3ec09ab08c6347a4cc7cac29ab9fb83925a8d0828fab6b258afea63b	linked from framer/BUILD.md	1
+framer/logs/framer-component-isda-daycount-gate.log	408	92e10b0fc48db59aa4a5fd0d5061eee32b9fa1d1b4238f7aa034441cd995b2a1	linked from framer/BUILD.md	1
+framer/logs/framer-component-isda-daycount-red.2.log	3083	3c14e1b9cac75d8ae3e04d84033a8b56d38e9165babf5f10a020580047a4a035	linked from framer/BUILD.md	1
+framer/logs/framer-component-noscipy-solver-gate.log	411	52410305994d590cb9eee16744a79824257af315e313466e4fd00bb24a853e95	linked from framer/BUILD.md	1
+framer/logs/framer-component-noscipy-solver-red.2.log	2886	6869baf9a6764d87c2253e2c3d3ece843b23ae351fcbd6633db4893feed579e3	linked from framer/BUILD.md	0
+framer/logs/framer-e2e-cashflow-roundtrips-fix-gate.log	420	3d26d9d570dc8db8af297bd89a0c91d96e4fa145fcaab2e1b4fefba524143c5f	linked from framer/BUILD.md	1
+framer/logs/framer-e2e-cashflow-roundtrips-fix-red.3.log	3477	96821c57419472b4c769ae833bf91b64cc59c5cbc45cd59f88de3e91758f70c1	linked from framer/BUILD.md	5
+framer/logs/framer-e2e-cashflow-roundtrips-gate.log	408	e4ec45a93eee65290967556a8e84614c459ae6734fcfd766803d939eb643f6ac	linked from framer/BUILD.md	1
+framer/logs/framer-e2e-cashflow-roundtrips-red.2.log	3594	36fbab517331ce8d34958906fbed81498795247e5073ca9c9b53395756f28551	linked from framer/BUILD.md	8
+framer/logs/framer-e2e-price-yield-fix-gate.log	396	a5dd24171b3a2fc7bdb7f78f47356623838789693d660d63a03df3da5aaa01dd	linked from framer/BUILD.md	1
+framer/logs/framer-e2e-price-yield-fix-red.3.log	3282	4ee1b5485ab260d25e9f48da56c034c63be009c2e80362a4be6d09e9be8ee041	linked from framer/BUILD.md	5
+framer/logs/framer-e2e-price-yield-gate.2.log	384	57a8da5b42325776aede21adcb5f0e5c45d5cb8d5202e1bc46245a78568be5a0	linked from framer/BUILD.md	1
+framer/logs/framer-e2e-price-yield-red.2.log	1921	7e9ee9c2fbf4525f29a280b4be8ee1cd13417fb01f2a5da0694e509bc1625404	linked from framer/BUILD.md	0
+framer/logs/framer-unit-annuity-values-gate.log	396	3e98fcfc3381b0eed02a22308addab02e370600b99ab5c1f8f511708f181462e	linked from framer/BUILD.md	1
+framer/logs/framer-unit-annuity-values-red.2.log	2623	d4246f0a240493737a30563e621ef10fd73827e82f09e65d5579ed1a94b33e78	linked from framer/BUILD.md	1
+framer/logs/framer-unit-bond-edges-gate.log	384	118f903d3a332b47011c41211cb65a94866c3a12da170de65832908de03619f3	linked from framer/BUILD.md	1
+framer/logs/framer-unit-bond-edges-red.2.log	3209	703e7dd0b477b267b80d21737a7c770360ee31f6d44b43cb8481d81e37ea57f7	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-present-value-annuity-fv-red.log	3442	32f32d9031d4cefcabd8525832c476d2afb4f38ef182573b19d5c7e73c941a28	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-present-value-annuity-instalment-breakup-gate.log	486	7eeb6e009e8ed190f396846e0cbd3c8cb4c47e3e0aaa369b332e6778f9e93ce6	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-annuity-instalment-breakup-red.2.log	3460	d25c127f2745f17ee3ef53d19513d28e1b13719179932c5b5265827cc1ac6955	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-present-value-annuity-instalment-red.log	3391	7be862e7289de69d0a958d6426cc917bc8ce818431c9e4cc982a55dad757c364	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-present-value-annuity-pv-gate.log	438	cfafa915ef87970e83905a1c06235d89d6d4ed5dba5573875398d6ef22a286e8	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-annuity-pv-red.log	3416	f44beafd8a9ea1fc79497bd1cb3f8c1d9301d9564f9ca0a40d12e090101b63eb	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-present-value-annuity-rate-gate.log	444	80f4cbff98e94f622897f2b7b9ae9cb083b03c4a950426566717aedcbae2549a	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-annuity-rate-red.2.log	1822	b2bfae45d5679c2294135080fc4e4a7e1ba8edd88df07ec0f26c4d611f32ff85	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-duration-gate.log	432	0e97f85ba0ab205de9d13e38f053b16584612daeef75bdfa05c3930971028f86	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-duration-red.log	2765	be6c6bf2a54aa1654d435fd207779aa5b3eb122fd67fc4d0bfc35d9381884da3	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-equiv-rate-gate.log	438	dca8f1e04dda9fbc9ce187100caad6332e1b67b1ab0d61d53926d61142e03f92	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-equiv-rate-red.log	2384	f2749124efa7c061e45c1271192819b4704bf53af0ce2b545576e674d8031b4c	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-fvaf-gate.log	420	c072308704fde554e452599b854fb453b8e822cbb104a99b8d119367e429812d	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-fvaf-red.2.log	3112	43a20acbcf861d23113fdcd2a7d4b95d7e239de4e5ec474da722ec911b06d23a	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-present-value-npv-red.log	3389	f168e5ef056d16da9e34c04cd3d2206ba4b0d7a6b34d6c059c82e009bd54ca97	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-present-value-pvaf-gate.log	420	5cc3fff58ec0e9195c088dbf7e0e1ac889096deedc9c8b863e2bec97348c0abb	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-present-value-pvaf-red.log	3148	4e39152855c34bf415c01f98e3ba90c57d767f45bf581ae0b505765cc2836e8c	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-simple-bonds-bond-coupon-periods-0-red.2.log	4252	19ed3f2b842e867d999dd9e372f1e29b5f803b7652475cfbea3a66726731499a	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-simple-bonds-bond-coupon-periods-2-red.2.log	3647	04b76703f9c7358911854bb6c86b6936feab516ac8e176454e12380654431043	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-simple-bonds-bond-coupon-periods-gate.log	462	ad37bdbf20eb3e4bb1af2d243cbdf30542266a34159e46b0efe002021c56f54a	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-simple-bonds-bond-coupon-periods-red.log	2752	bec3426a4b1a91b70606ce0f3aaeb2e19fc336ebaf07aa9b04781fa76a3b654f	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-simple-bonds-bond-price-gate.log	435	dc0bddd846f33a8e191643745e89747c57237a0a47195aea70533a6a0187a7a9	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-simple-bonds-bond-price-red.2.log	3550	30db4ef98e3bff63ba3aa0c7c47e7140928bcca35a153e7947a4c4810699c7ea	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-utils-newton-wrapper-gate.log	426	9c641993e74d3335c15509f816711e579f22995728b59abcbb7746ca79fe14a6	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-utils-newton-wrapper-red.3.log	3144	d9af23871269f0346691f03940966c75306d7865cd6ede71f3c57d8856dcfd00	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu-2-red.2.log	3930	4539d8ba81572c2a12d899a4373aacb338d14822b8b9ebee33f28b04dcc8e487	linked from framer/BUILD.md	2
+framer/logs/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu-gate.log	486	b4b4844be10c515f938c49082a93112d39d8cef6b6434df1a539c651ae7839a5	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-make-zero-price-fu-red.log	3225	88b2f21be05aeacf3c3f9b356956d1809f86ae259cc6e65bb9dd48100bcb0c23	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-par-yld-to-zero-gate.log	477	4207a38bfac22ff6cc1f0a48132fb52dedbaf92109a7481ce99a418880d77475	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-par-yld-to-zero-red.log	3344	50506dd9354ee08eb93fcbfb8ba8ae084f90512bd85bc42879b740e5bf144b97	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr-2-gate.log	492	a8e88841b7c72b275c131e2faf95490642147ba38741dadd565bf0536cf80b2b	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr-2-red.log	3698	64ff96513d601d616452e8cbe237870452094717dac1f1fbd2f8051f8c1b8f25	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr-gate.log	486	25a03d8c02677657ae731c4beaed2e07d6b3230346eda4c1a7d63e023eedb40e	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-curve-bond-pr-red.log	3604	be9841759251261a8cad7bb4cdd7f571bef11491806c25e0550bc487bf67d7f7	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-to-par-2-red.2.log	3673	e7404f047b9b3998daaf688716820c49ff65521244efd2fe6032f7c049e95bab	linked from framer/BUILD.md	3
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-to-par-gate.log	465	960e8e3a36f1c71dc821b5459ef9b110aa244b42375743ad667b39f34fd841e5	linked from framer/BUILD.md	1
+framer/logs/framer-unit-chk-zero-curve-bond-price-zero-to-par-red.log	3006	fd6fd5450d0b7196941d45338c8c371a3725c9bcdc0aecd177d029d1caf38a1b	linked from framer/BUILD.md	1
+framer/logs/framer-unit-rate-values-gate.log	387	45cf5c02a16bf464538cbea2e7a60ee6696586fa61805c38b93f74c31c7ed6d6	linked from framer/BUILD.md	1
+framer/logs/framer-unit-rate-values-red.log	3273	d1a792aea183d65d313dddb385f2043efeaa96ccb44dd2bd2bd7e14480cb8404	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-key-rates-make-krs-1-gate.log	429	35f6b4a258dfd2836536f5f3fb6d93e73a4428c89a68ad2f9b3f7baee03110b4	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-key-rates-make-krs-1-red.log	2911	383082c5bcae629c0a4185248482c7539a840d6590edf4b2b1d055caab522807	linked from framer/BUILD.md	0
+framer/logs/framer-unit-surv-no-scipy-workarounds-bracket-root-37-gate.log	477	626be91eae19e2266cc8ee3d9cfec77d32a59df78509c45913d854c7f7e8c16d	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-no-scipy-workarounds-bracket-root-37-red.log	3459	33d8ab435fa89bb58d334fc568f86b311c0fcb6cdef8be17717f3ef99c550f79	linked from framer/BUILD.md	3
+framer/logs/framer-unit-surv-no-scipy-workarounds-my-irr-0-12-gate.log	465	bdf85439e61d098cbc2f05f00bce4f3e90909815befe444b423a91626f20044e	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-no-scipy-workarounds-my-irr-0-12-red.log	3174	ece6b8148822d7f7126a08b03a96cce99c91fc4abd6f1998bc72e61bb1a7c7f7	linked from framer/BUILD.md	3
+framer/logs/framer-unit-surv-no-scipy-workarounds-my-irr-0-4-gate.log	462	354b399f9ffa66c31dd5be1a0420ee3ebceb39c416529977607ec80a1ce80b39	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-no-scipy-workarounds-my-irr-0-4-red.log	2351	d311ba38682913c3f2fa10c1760e15d92f446d5e9d00c3f52fcbae92555c2dfc	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1-gate.log	477	4674dbfa4125ba15134f3cee720d6c0d88803a92f8169555e5742101bc118327	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-no-scipy-workarounds-no-scipy-warn-1-red.log	2543	0ab801dd6513115df8c7cac00dabb026b4956adbaf6a14a26ae059c8bb62b5f2	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-simple-bonds-bond-duration-1-red.log	3551	4b0ada4244fff9a8b59ec6ba4f848dea6fff77addd0fafdf5a9fffed44858ade	linked from framer/BUILD.md	3
+framer/logs/framer-unit-surv-simple-bonds-bond-price-1-gate.log	444	35e14574645ef39a837d45405959b9fb858dfc56486b0289c3c73a161c98fd6b	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-simple-bonds-bond-price-1-red.log	3168	441f6938006d484409a376355eb1dcbcc8d3739f7420c0d9336603d0269f0b9e	linked from framer/BUILD.md	2
+framer/logs/framer-unit-surv-simple-bonds-bond-price-breakup-1-gate.log	468	5c3acc351fe1079701c7a2abcf144665115ad91a5d5289803a8b68b6d731fbe7	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-simple-bonds-bond-price-breakup-1-red.log	2883	748941df929cf363f608015d00b485c92fa7229193cc47e02908cc9a2c4a927a	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-simple-bonds-make-simple-day-counter-1-gate.log	483	74a0cf4dbe0b33d16db0971a650d76a2cb741e693480ef2cf0a9357eacf7ec07	linked from framer/BUILD.md	1
+framer/logs/framer-unit-surv-simple-bonds-make-simple-day-counter-1-red.2.log	4093	a2a851c46e4fc37e116391edb680bde6d8d6089df9bef5f36c19886b340c4cf8	linked from framer/BUILD.md	4
+framer/picks.md	17040	3df561ba047c2a42f9bd7a661d70f539b3404136502e2af1051d16a725c0b725	read by the viewer's entry references	0
+framer/plan.json	46309	2fedc4e2570d3084147ac8a3779b9929191ff615036066e943c4922caeff9f48	linked from index.html	0
+framer/recon/coverage.md	1493	5f7f3a4e6d1160e4c8c0a7644f7a7ffd0703215cf4005bc45942bc2eaa05d3a7	linked from framer/RECON.md	3
+framer/recon/docs.md	10301	5c4b330c6f33c98f7341e5fc2440b2296b21de927c706a86769cfafa881cd992	linked from framer/RECON.md	0
+framer/recon/hotspots.tsv	461	2be1859475baf59845c96bccb7a7ee71a91bab38959a48144eb9ef4b9254f607	linked from framer/RECON.md	0
+framer/recon/map.md	2651	3edb0947ce82b0294ac48095daf96b81e6bdb8e98c2856caad5ab10c324d1f6c	linked from framer/RECON.md	0
+framer/recon/mutation.md	1629	5cd2e8d7f823d94fcb15cc885d35cd59bc886b530ec83f2e3c1a2c0cd45739e9	linked from framer/RECON.md	0
+framer/recon/shape.md	786	6d01520a41af8a379895fb95b828ae0d4afa970d29eadf3c3ab13ca86551f4ea	linked from framer/RECON.md	0
+framer/recon/slow.md	126	0f76a17d446b12986a2cfa4eb72a789a784e4d6da417a47d13fcb8b37eb913de	linked from framer/RECON.md	0
+framer/recon/stakes.md	2464	35a486638ea26a95cc8ff7a55206c24df68afabf70e3a3b7ab18b200f95fa926	linked from framer/RECON.md	0
+framer/recon/standup.md	1237	ed442b5b77e0a9ac3a6366e881158366587a9d7d27d6f0659567f11c63d7a877	linked from framer/RECON.md	1
+framer/recon/surface.md	2404	d49e9764113cf88f32b4989f5cb59ec4158ec5d6723e474f2d7b5f44c7ad5c62	linked from framer/RECON.md	0
+framer/recon/tests.md	900	6bf24c75fa73d5b2fc4160f12d450b9ff6a4f0eccebe13af4adc055033173441	linked from framer/RECON.md	0
+framer/recon/tools.md	2080	61238d95e74eed9b13e19b825a40cfe2d3adae273aef19eec5089f5c584faf1d	linked from framer/RECON.md	0
+framer/report.md	1548	53d4ddf83cd5ac10410799c671c7cbcc21db27d13f3811e6005abac645ad6673	linked from framer/RECON.md	0
+framer/reserve.tsv	1589	29fdd0cff2b4be1eb3a087db57970f511c6142d9d82df52f47ef9f483ae34bed	linked from framer/BUILD.md	0
+framer/stakes.md	683	596971dc3296ca9a34df4198def68b54dd7621d873d48c87ddb3512e21e51510	linked from index.html	0
+framer/survivors.tsv	96433	62f3d1ecff4e3e300e422c895c91912a6309d7c39512f0fa466235e1f0afb483	linked from framer/PRESENT.md	0
+framer/viewer/VERSIONS	1367	14401d1f9ec47116329607c08fb7f70b469604878560f99787e0e1e9d443a7eb	viewer	0
+framer/viewer/ask.js	15418	e913264f08d721bd8fa811d52b5e486054f91e31db0325e5d3d6ab0aa70b8ef6	viewer	0
+framer/viewer/banner.js	3333	1bd98e0305a86f4799d3a7ffcc14439a333ab33ce0c12b49702d7e16e8da82d5	viewer	0
+framer/viewer/commands.js	28050	f452fd4fa1dc0da31c1a38690430d40fb702a53d785450d90553206d1e3206a4	viewer	0
+framer/viewer/entries.js	7500	7b16ceb49bff7ca4b8465bf84e37bf9d457aea818bc1512944445afcb063855d	viewer	0
+framer/viewer/explore.css	16688	7ea139f3b1190e21efa9ae5fb0cef9dd2dc2201df42dccf8e1019592ffc6c771	viewer	0
+framer/viewer/explore.js	88979	3b05455bc392ed94bf791cd7121e1a0053cb40e6f41d1e8763efbb9f18943a3f	viewer	0
+framer/viewer/explore/groups/g0-ecd82f6d25.json	1225096	d907d5501906473de3f69170943ca3562eda0dfcf1ca0fa67fb164602eb6b3c9	Explore chunk	0
+framer/viewer/explore/tree.json	408464	5635bf0e46ed268c5cd79f0eb4882675eaca3e05d6dbe54a2367147dd10587f3	Explore index	0
+framer/viewer/index.html	3888	82b2437f7c621a5143dded5c4291c4d6a04097608f419585f01387a4be78ee61	viewer	0
+framer/viewer/vendor/LICENSE.d3-hierarchy	731	e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee	viewer	0
+framer/viewer/vendor/LICENSE.highlightjs	1514	6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490	viewer	0
+framer/viewer/vendor/LICENSE.markdown-it	1073	792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473	viewer	0
+framer/viewer/vendor/LICENSE.mermaid	1089	ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80	viewer	0
+framer/viewer/vendor/d3-hierarchy.min.js	14828	a8771380454be89ec5ffe9a6396ba7c247081e348ae740dc9cb9629abd4c0e43	viewer	0
+framer/viewer/vendor/highlight.min.js	129254	8ab71eb09c51f501e5e25157d9cff100e46cc29bcbfc744d0b746d451fca7f53	viewer	0
+framer/viewer/vendor/hljs-dark.min.css	1315	9f208d022102b1d0c7aebfecd8e42ca7997d5de636649d2b31ea63093d809019	viewer	0
+framer/viewer/vendor/hljs-light.min.css	1309	3a9a5def8b9c311e5ae43abde85c63133185eed4f0d9f67fea4b00a8308cf066	viewer	0
+framer/viewer/vendor/markdown-it.min.js	100786	391f2aa638e75e6c7859d0a5c5650ef0956722a45998f17e05b83bc655778e1e	viewer	0
+framer/viewer/vendor/mermaid.min.js	5537838	336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3	viewer	0
+framer/viewer/viewer.css	14453	850ed908d185b1c6be8600ef0be6b0a6d126850dfa20b4fb65d6ed1608bccac3	viewer	0
+framer/viewer/viewer.js	42263	0d4a0a28b0ff3780973a0a88901a0cfe37263c194c60f05dc74b3544233ad5b1	viewer	0
+framer/writer-gaps.tsv	185	d50a8138a99ab32191eb68529795a9c692eb4bb451a74b9b405273758ee0f3dd	linked from index.html	0
+harness/README.md	11464	7c6f27006da26e8281d718672c5ec1673568a14483548dad6ca9eddce8d3f59c	the harness, the run's product	0
+harness/TRACE.md	185641	3e5f6a686153d64e8ef4056348d124f74614507ad413b2757e7ac1a904858ece	the harness, the run's product	0
+harness/component/conftest.py	865	4078581a22411a794340ec8014cfb0ddd68b5ba6dfc74a74f81d34c627c732af	the harness, the run's product	0
+harness/component/run	1321	30f6d8864e568b4d788c6599e03125c99874611b32548a5b8f08195e9a45beb9	the harness, the run's product	0
+harness/component/test_isda_daycount.py	2537	8359d6dc8fa0029802b6515f83692c0fe0be7253b020aca9dc319112e89866c4	the harness, the run's product	0
+harness/component/test_noscipy_solver.py	3347	39e5a832c7a872e3d077aa4faa3a60e57095c746d55d051862a29f10c877397a	the harness, the run's product	0
+harness/component/test_pattern.py	1978	d4061210de149c3aeafc92b206466ae02a07ffee0f90d40b10b059663c38ac98	the harness, the run's product	0
+harness/e2e/conftest.py	181	56b0b597f0f5c5811f8b8546a481685f7035dae529f73b06343fa40f2171c4d2	the harness, the run's product	0
+harness/e2e/requirements.txt	35	6be9701e94b2d989970accb2ee583e75699042e245e140091cfc5d3b5380adfc	the harness, the run's product	0
+harness/e2e/run	1001	2751251931aedccc5cfef016f77c3798b9501163185a29afd7382d3a30611cc8	the harness, the run's product	0
+harness/e2e/test_cashflow_roundtrips.py	4856	d4b3cd4b3d8e07a3156a38e4646c71060e9cf70a9859f539017cda39b38ed4c0	the harness, the run's product	0
+harness/e2e/test_pattern.py	1842	93a9c5c5e0461341a9fabdbc7df2ccc97766fef08fd7deca66be56a95e63537c	the harness, the run's product	0
+harness/e2e/test_price_yield.py	1793	8392f54bdc6812a18b7b0533891118845c25d96e16ffaea23ac8331db63ffcd1	the harness, the run's product	0
+harness/results/summary.json	684	1f9d0ecbc869d487abb1ac3d86885aaa30400f5b9e69b19b833df9571bf1c444	linked from framer/BUILD.md	0
+harness/run	10655	93c93676caa85cd225e9e1add749de4956ba202cd50e3ed0b7f37ef10022cb7d	the harness, the run's product	0
+harness/support/generators/__init__.py	2929	0d61b81263bd2248d99756f8ccd368bdd3f75ba70ff5bbbac19f02b786494eeb	the harness, the run's product	0
+harness/trace.tsv	68063	c992acdd44b3123540bd813f02fd94f34d259ac318539e0f22ed2845f07a5643	the harness, the run's product	0
+harness/unit/checked_present-value-annuity-instalment-breakup/test_breakup.py	3835	6e0263cf56e08944914f58bee178a5e90073ba851714993ce1c5f0f7eac42e70	the harness, the run's product	0
+harness/unit/checked_present-value-annuity-rate/test_annuity_rate_fv.py	1427	64b6b0195deae4ad6d497d9cca06925970e2316927ac9f5b95af772fd1794281	the harness, the run's product	0
+harness/unit/checked_present-value-duration/test_duration.py	3512	455bbcd07fba22263c1f9aa11107fa4f18b9f3a9952ae0617b44d89c2be48cba	the harness, the run's product	0
+harness/unit/checked_simple-bonds-bond-coupon-periods/test_bond_coupon_periods.py	3571	d6847d1710e492bb0b447389f549f81790fcfeb5555a849899aa7a34322ae392	the harness, the run's product	0
+harness/unit/checked_zero-curve-bond-price-par-yld-to-zero/test_par_yld_to_zero_defaults.py	1497	a554117cba6fa617c25b8bf1ea04193fd80a537071c539113c9466f9d00d752a	the harness, the run's product	0
+harness/unit/checked_zero-curve-bond-price-zero-to-par/test_zero_to_par.py	1915	74e79998daf104aecdb2c4939ed236724c71c9c86dd5bc6999866d1ee988fb26	the harness, the run's product	0
+harness/unit/conftest.py	346	f14819dff8596628a52b9e305764fc10d2da8ebf06b991fcd518163911e73ec2	the harness, the run's product	0
+harness/unit/run	1270	9944a87c374bcd63edc73494829eb5d7817e26eeada9472d6f7c6df096904038	the harness, the run's product	0
+harness/unit/test_annuity_values.py	5961	656fb0904b4047bd798f7ab61fe6e7357140d83d378092c6e20564ec2b51368e	the harness, the run's product	0
+harness/unit/test_bond_edges.py	3704	722d77d504426e4c23db34386c5755a09e8fdaae88c9b74419e3c2468ea5fcf5	the harness, the run's product	0
+harness/unit/test_checked_present_value_annuity_pv.py	1688	b546f2e43d4512684b134c257c8d6a28df1c9a5c5be5dea5a437418ab610c863	the harness, the run's product	0
+harness/unit/test_checked_present_value_equiv_rate.py	2383	d2eefacebac57ec3e210a0679e0d62a2ff09d4ad2166b7f092849fa503944e07	the harness, the run's product	0
+harness/unit/test_checked_present_value_fvaf.py	664	9d53548bc2f86e0325dec497f8fbe6c13a756a4fdbf9dc7af3dde9a34a7d5dd4	the harness, the run's product	0
+harness/unit/test_checked_present_value_pvaf.py	982	31575dd3c94fcb7480ad604049842b2da3f78b43712702a984145561592c6bc0	the harness, the run's product	0
+harness/unit/test_checked_simple_bonds_bond_price.py	1925	b220208b2afda551c16ef6f374cbe90b12f5c51effa623227c7b5698818e27b8	the harness, the run's product	0
+harness/unit/test_checked_zero_curve_bond_price_make_zero_price_fu.py	3652	745c376606fdcc83012a45af75e0b224d57ab233bef0c25bc7a7bb1bd849866c	the harness, the run's product	0
+harness/unit/test_checked_zero_curve_bond_price_zero_curve_bond_pr.py	2427	799c4ecd3e5d47faff3f1a97e71638bf4281b8304e75e98bdafcbe11ed2aa20b	the harness, the run's product	0
+harness/unit/test_checked_zero_curve_bond_price_zero_curve_bond_pr_2.py	2082	07339294d8264399f563aa9e6dce6a4fb020ae079d024c3ba446b3f98ce2a15a	the harness, the run's product	0
+harness/unit/test_pattern.py	1235	928572cd83479429fc97aa1aa5450e2b5a8333e8e7d50849ebeead45397f3a70	the harness, the run's product	0
+harness/unit/test_rate_values.py	4952	18caa5cef153fe9f11784587c67a027295b67409099e1ca8dc1e9a71e4b67273	the harness, the run's product	0
+harness/unit/test_survivor_key_rates_make_krs_1.py	1538	f77c1a1922bb1081151df68e6b940718c7b410e4c912a60fc54ba959ce245e7f	the harness, the run's product	0
+harness/unit/test_survivor_no_scipy_workarounds_bracket_root_37.py	868	31da9307f6403bdf15f84347e6828f3e09544b8d150f6bd31f33f2032c374193	the harness, the run's product	0
+harness/unit/test_survivor_no_scipy_workarounds_my_irr_0_12.py	1459	c8cd724287a970908c1755226d0ceed3f187efdb4a1f26b5c7a9ca3104ecada6	the harness, the run's product	0
+harness/unit/test_survivor_no_scipy_workarounds_my_irr_0_4.py	1398	965d948b00faca83516d05cf468ee35d1ac0981983f39bbda0c42d4acb2338b1	the harness, the run's product	0
+harness/unit/test_survivor_no_scipy_workarounds_no_scipy_warn_1.py	1207	2be2a258ef0f1e11c39c0f29cfd803055a2c5500958d1d41151ffe7fa60724c1	the harness, the run's product	0
+harness/unit/test_survivor_simple_bonds_bond_price_1.py	2314	968537ecf2061a567efcd2a897d23487b72343719538320dc40ebbf0388026e2	the harness, the run's product	0
+harness/unit/test_survivor_simple_bonds_bond_price_breakup_1.py	2086	9913da6930db6d7dec6c896d85bd27f44bccaa92a810b1d340088df0a7341b1e	the harness, the run's product	0
+harness/unit/test_survivor_simple_bonds_make_simple_day_counter_1.py	1890	e10d290eccc845ea88a6ded78e01f8c8365bed587da344d46a423f8d045757ce	the harness, the run's product	0
+index.html	88444	a44e8793cc16514b6777419c98b433b270bdd8aa566cc973ff5d71e84a6b0618	the report page, from facts and prose records (report.py)	0
+sut/CHANGELOG.md	1651	22b71443dd02316be704ddf01c06e538f4eca431389417d61c5132003ffbec93	linked from framer/RECON.md	0
+sut/LICENSE	35149	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986	the SUT's license, which covers the SUT files here	0
+sut/README.md	4225	7538014fb486b488f5a4d1c9b949eea784c58fdb039ed18a8a5b5b3dc3c8c9a5	linked from framer/RECON.md	0
+sut/bond_pricing/__init__.py	872	e47cfddaa68a2f5672d62ed111a06090d40d978b3e63a27eae36b076636fdf17	SUT source a code link cites	0
+sut/bond_pricing/key_rates.py	5825	07e7bbc81eb5681e47ef348f1740d3a646c85606e9035ea5623a59c667451967	SUT source a code link cites	0
+sut/bond_pricing/no_scipy_workarounds.py	3050	749d1435f880b4c1058975940b284a03ae28961502117288c1e400d88a6276eb	SUT source a code link cites	0
+sut/bond_pricing/present_value.py	24799	8e6db04793be6e63b3a76e8528922fede33df5d7c9537c05f9975132429f4c4b	SUT source a code link cites	0
+sut/bond_pricing/simple_bonds.py	18758	b0a18400d13b94710f97a2d873a95384f67036579ff13154bf7b7e87057a16e2	SUT source a code link cites	0
+sut/bond_pricing/utils.py	2888	9b23afd0bbf096726472acaabb22eb68699ee649bb690baadb76687937b1579d	SUT source a code link cites	0
+sut/bond_pricing/zero_curve_bond_price.py	19863	279bb06a1b265f682bd7ffafe72a9384bcac1798268c25f4d0cd03e93b1298cd	SUT source a code link cites	0
+tour/nav.js	1398	602c6253c82e6993ebb5c9812aabd872ff70422a695471eecf50d30ab5dcb798	marks the report page's side nav link for the section in view	0
+tour/steps.js	5884	9749a43bebc09435a6c2270012ca1fe371410cb01d2dcf134f631b204c9bcdcd	the guided tour's stops, from layouts/TOUR.json and facts	0
+tour/tour.js	13896	e1cbc7787affc178eff31ebb53885d378d014507d78ad9a8a83a27b07cf250fc	the guided tour, from the rig	0

@@ -1,0 +1,63 @@
+Bead: framer-e2e-cashflow-roundtrips
+Command: FRAMER_BEAD=framer-e2e-cashflow-roundtrips harness/run e2e
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..e5c2ed0 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -172,7 +172,7 @@ def equiv_rate(rate, from_freq=1, to_freq=1):
+     # we run np.seterr and np.divide to catch 0/0 errors
+     old_settings = np.seterr(invalid='ignore')
+     cc_rate = where(from_freq == np.inf, rate,
+-                    log1p(np.divide(rate, from_freq)) * from_freq)
++                    log1p(2 * np.divide(rate, from_freq)) * from_freq)
+     res = where(from_freq == to_freq,
+                 rate,
+                 where(to_freq == np.inf,
+--- output
+harness: bead framer-e2e-cashflow-roundtrips, layers e2e
+FAIL  e2e        8 tests, 1 failed, 1 skipped 2s  exit 1
+----- e2e: last 40 lines of harness/results/e2e.log
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 64.0 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of -9.5367431640625e-07 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 1.430511474609375e-06 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 3.0517578125e-05 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of -1.9073486328125e-05 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 1.1444091796875e-05 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 4.1961669921875e-05 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+test_cashflow_roundtrips.py::test_npv_at_irr_is_zero
+  <run>/.framer/wt/framer-e2e-cashflow-roundtrips/sut/bond_pricing/utils.py:47: RuntimeWarning: Tolerance of 7.62939453125e-06 reached.
+    root, status = newton(f, guess, full_output=True, disp=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_cashflow_roundtrips.py::test_equiv_rate_there_and_back_returns_the_rate
+1 failed, 6 passed, 1 xfailed, 57 warnings in 1.99s
+-----
+harness: FAIL, 1 of 1 layers failed: e2e. Results in harness/results/summary.json

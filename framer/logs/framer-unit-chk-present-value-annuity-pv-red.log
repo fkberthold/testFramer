@@ -1,0 +1,63 @@
+Bead: framer-unit-chk-present-value-annuity-pv
+Command: FRAMER_BEAD=framer-unit-chk-present-value-annuity-pv harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..f49d26b 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -296,7 +296,7 @@ def irr(cf, cf_freq=1, comp_freq=1, cf_t=None, r_guess=10e-2):
+         cf_freq=cf_freq, comp_freq=comp_freq, r_guess=r_guess)[()]
+ 
+ 
+-def annuity_pv(rate, n_periods=np.inf, instalment=1, terminal_payment=0,
++def annuity_pv(rate, n_periods=np.inf, instalment=2, terminal_payment=0,
+                immediate_start=False, cf_freq=1, comp_freq=1):
+     r"""Present value of annuity
+ 
+--- output
+harness: bead framer-unit-chk-present-value-annuity-pv, layers unit
+FAIL  unit       46 tests, 1 failed, 3 skipped 1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-present-value-annuity-pv
+............xx....x.F.........................                           [100%]
+=================================== FAILURES ===================================
+_____________ test_annuity_pv_default_instalment_is_one_per_period _____________
+
+rel = 1e-08
+
+    def test_annuity_pv_default_instalment_is_one_per_period(rel):
+        """With every default, annuity_pv is the PV of 1 per period, end of period.
+    
+        Driver: survivor bond_pricing.present_value.x_annuity_pv__mutmut_1, doc-4
+        Proves: annuity_pv(0.1, 15) with defaults is 3803.03975315 / 500 and the closed form for pmt 1
+        Oracle: doc-4, docstring sut/bond_pricing/present_value.py:301, definition present value of an ordinary annuity, independent calc
+        Reference: Brealey, Myers and Allen, Principles of Corporate Finance, annuity PV = C (1/r - 1/(r(1+r)^t))
+        Kind: spec
+        """
+        got = float(annuity_pv(rate=0.1, n_periods=15))
+>       assert got == pytest.approx(3803.03975315 / 500, rel=1e-9)
+E       assert 15.212159012616732 == 7.6060795062999995 ± 7.6e-09
+E         
+E         comparison failed
+E         Obtained: 15.212159012616732
+E         Expected: 7.6060795062999995 ± 7.6e-09
+
+harness/unit/test_checked_present_value_annuity_pv.py:36: AssertionError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-annuity-pv/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-annuity-pv/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_checked_present_value_annuity_pv.py::test_annuity_pv_default_instalment_is_one_per_period
+1 failed, 42 passed, 3 xfailed, 2 warnings in 0.94s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

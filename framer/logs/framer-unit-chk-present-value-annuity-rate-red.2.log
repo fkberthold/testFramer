@@ -1,0 +1,33 @@
+Bead: framer-unit-chk-present-value-annuity-rate
+Command: FRAMER_BEAD=framer-unit-chk-present-value-annuity-rate harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..d259064 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -598,7 +598,7 @@ def annuity_rate(n_periods=np.inf, instalment=1, pv=None, fv=None,
+                 r, n_periods=n_periods, instalment=instalment,
+                 terminal_payment=terminal_payment,
+                 immediate_start=immediate_start, cf_freq=cf_freq,
+-                comp_freq=comp_freq) - pv
++                comp_freq=comp_freq) - pv - fv / (1 + r) ** n_periods
+ 
+         return newton_wrapper(f, r_guess)
+ 
+--- output
+harness: bead framer-unit-chk-present-value-annuity-rate, layers unit
+FAIL  unit       3 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-present-value-annuity-rate
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_annuity_rate_meets_desired_future_value _________________
+[XPASS(strict)] doc-16 real bug: sut/bond_pricing/present_value.py:587 drops fv when it is given, so the rate ignores the desired future value
+=========================== short test summary info ============================
+FAILED harness/unit/checked_present-value-annuity-rate/test_annuity_rate_fv.py::test_annuity_rate_meets_desired_future_value
+1 failed, 2 passed in 0.53s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

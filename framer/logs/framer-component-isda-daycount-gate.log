@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-component-isda-daycount <run>/.framer/wt/framer-component-isda-daycount/harness/run
+harness: bead framer-component-isda-daycount, layers unit component e2e
+PASS  unit       21 tests, 1 skipped          2s
+PASS  component  10 tests                     1s
+PASS  e2e        3 tests                      2s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

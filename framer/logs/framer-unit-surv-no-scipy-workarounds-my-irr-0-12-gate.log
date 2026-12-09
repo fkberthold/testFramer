@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-surv-no-scipy-workarounds-my-irr-0-12 <run>/.framer/wt/framer-unit-surv-no-scipy-workarounds-my-irr-0-12/harness/run
+harness: bead framer-unit-surv-no-scipy-workarounds-my-irr-0-12, layers unit component e2e
+PASS  unit       60 tests, 6 skipped          2s
+PASS  component  10 tests                     1s
+PASS  e2e        10 tests, 2 skipped          8s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

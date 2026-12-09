@@ -1,0 +1,9 @@
+# rank	path	fixes	untested	churn	recent	last
+1	sut/setup.py	3	9	9	0	2023-12-20
+2	sut/bond_pricing/simple_bonds.py	3	6	6	1	2026-10-03
+3	sut/bond_pricing/zero_curve_bond_price.py	2	7	7	1	2026-10-03
+4	sut/bond_pricing/present_value.py	2	5	5	2	2026-10-03
+5	sut/bond_pricing/key_rates.py	1	2	2	1	2026-10-03
+6	sut/bond_pricing/no_scipy_workarounds.py	1	2	2	1	2026-10-03
+7	sut/bond_pricing/utils.py	0	4	4	0	2024-09-25
+8	sut/bond_pricing/__init__.py	0	3	3	0	2022-01-01

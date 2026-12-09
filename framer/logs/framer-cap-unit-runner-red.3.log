@@ -1,0 +1,49 @@
+Bead: framer-cap-unit-runner
+Command: FRAMER_BEAD=framer-cap-unit-runner harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..cb1cd83 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -71,7 +71,7 @@ def fvaf(r, n):
+     """
+     r, n = array(r), array(n)
+     old_settings = np.seterr(invalid='ignore')
+-    result = where(r == 0, n, np.divide((1+r)**n - 1, r))
++    result = where(r == 0, n, np.divide((1+r)**(n-1) - 1, r))
+     np.seterr(**old_settings)
+     return result[()]
+ 
+--- output
+harness: bead framer-cap-unit-runner, layers unit
+FAIL  unit       2 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-cap-unit-runner
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_fvaf_ten_periods_at_ten_percent _____________________
+
+rel = 1e-08
+
+    def test_fvaf_ten_periods_at_ten_percent(rel):
+        """fvaf(0.1, 10) is the documented 15.9374246 and the closed form.
+    
+        Driver: stake 3, doc-1
+        Proves: fvaf(r=0.1, n=10) equals 15.9374246 to 8 places and ((1+r)^n-1)/r
+        Oracle: doc-1, docstring sut/bond_pricing/present_value.py:50
+        Kind: spec
+        """
+        got = float(fvaf(r=0.1, n=10))
+>       assert round(got, 8) == 15.9374246
+E       assert 13.57947691 == 15.9374246
+E        +  where 13.57947691 = round(13.579476910000018, 8)
+
+harness/unit/test_pattern.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_pattern.py::test_fvaf_ten_periods_at_ten_percent - a...
+1 failed, 1 passed in 0.34s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

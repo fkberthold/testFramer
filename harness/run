@@ -1,0 +1,290 @@
+#!/usr/bin/env bash
+# Run every test layer present, or the ones named. See harness/README.md.
+# usage: harness/run [-v] [layer ...] | --list | --free-port [port] | -h
+set -uo pipefail
+
+LAYERS="unit component api e2e"
+
+HARNESS_DIR=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+HARNESS_TREE=$(dirname "$HARNESS_DIR")
+HARNESS_RESULTS="$HARNESS_DIR/results"
+FRAMER_BEAD=${FRAMER_BEAD:-main}
+HARNESS_RUN_ID="$FRAMER_BEAD-$(date +%s)-$$"
+export HARNESS_DIR HARNESS_TREE HARNESS_RESULTS FRAMER_BEAD HARNESS_RUN_ID
+timeout_s=${HARNESS_TIMEOUT:-900}
+tail_n=${HARNESS_TAIL:-40}
+
+usage() {
+  cat <<EOF
+usage: harness/run [-v] [layer ...]
+       harness/run --list
+       harness/run --free-port [port]
+Runs every layer present, cheapest first, or only the layers named.
+Layers: unit, component, api, e2e. A layer is present when harness/<layer>/run exists.
+  -v           stream each layer's output as it runs
+  --list       print the layers present
+  --free-port  print a TCP port nothing listens on, from port up or a random one
+Exit: 0 all passed, 1 something failed, 2 bad arguments.
+Results: harness/results/summary.json, plus <layer>.log and <layer>.xml.
+EOF
+}
+
+present() {
+  local l
+  for l in $LAYERS; do
+    [[ -f "$HARNESS_DIR/$l/run" ]] && echo "$l"
+  done
+}
+
+# A capability that starts a process takes its port from here, never a fixed
+# one, since recon's stand-up or another worktree may hold the usual port
+# (.92). It tries ports upward. A refused connection means no listener.
+free_port() {
+  local first=${1:-$((20000 + RANDOM % 40000))} p
+  if [[ ! $first =~ ^[0-9]+$ ]] || (( first < 1 || first > 65535 )); then
+    echo "usage: harness/run --free-port [port]" >&2
+    return 2
+  fi
+  for (( p = first; p < first + 200 && p <= 65535; p++ )); do
+    if ! (exec 3<> "/dev/tcp/127.0.0.1/$p") 2> /dev/null; then
+      echo "$p"
+      return 0
+    fi
+  done
+  echo "harness: ports $first to $((p - 1)) all answer" >&2
+  return 1
+}
+
+if [[ ${1:-} == --free-port ]]; then
+  [[ $# -le 2 ]] || { usage >&2; exit 2; }
+  free_port "${2:-}"
+  exit
+fi
+
+verbose=false
+wanted=()
+for arg in "$@"; do
+  case $arg in
+    -h|--help) usage; exit 0 ;;
+    --list) present; exit 0 ;;
+    -v) verbose=true ;;
+    -*) echo "harness: unknown option $arg" >&2; usage >&2; exit 2 ;;
+    *) wanted+=("$arg") ;;
+  esac
+done
+
+have=$(present | paste -sd' ' -)
+if [[ ${#wanted[@]} -eq 0 ]]; then
+  read -ra wanted <<<"$have"
+else
+  for l in "${wanted[@]}"; do
+    if [[ " $LAYERS " != *" $l "* ]]; then
+      echo "harness: unknown layer '$l'. Layer names are unit, component, api, e2e." >&2
+      exit 2
+    fi
+    if [[ " $have " != *" $l "* ]]; then
+      echo "harness: no $l layer. Layers present: ${have:-none}. See harness/README.md to add one." >&2
+      exit 2
+    fi
+  done
+fi
+
+mkdir -p "$HARNESS_RESULTS"
+rm -f "$HARNESS_RESULTS/summary.json"
+started=$(date +%s)
+
+# summary.json is written by hand so the runner needs nothing beyond bash and
+# coreutils. Every value is a fixed word, a number or a bead id, so none needs
+# escaping.
+write_summary() {
+  local result=$1 error=${2:-} sep="" row
+  {
+    printf '{"bead": "%s", "run_id": "%s", "result": "%s", "seconds": %d,' \
+      "$FRAMER_BEAD" "$HARNESS_RUN_ID" "$result" $(( $(date +%s) - started ))
+    [[ -n $error ]] && printf ' "error": "%s",' "$error"
+    printf ' "layers": ['
+    for row in "${rows[@]+"${rows[@]}"}"; do
+      printf '%s\n  %s' "$sep" "$row"
+      sep=","
+    done
+    printf ']}\n'
+  } > "$HARNESS_RESULTS/summary.json"
+}
+
+rows=()
+
+# Each worktree has its own sut/, and a bead's break goes there. The main
+# checkout holds the untracked shared state: recon's lists, and the venv or
+# other install that supplies the SUT's deps. FRAMER_ROOT names it and
+# FRAMER_SUT names this tree's sut/, so a layer reaches main's deps and this
+# tree's code. In run 7 the shared venv's editable install imported main's
+# sut/, so a worktree's break never reached its tests (.113).
+FRAMER_ROOT=$(git -C "$HARNESS_TREE" rev-parse --path-format=absolute --git-common-dir 2> /dev/null) &&
+  FRAMER_ROOT=$(dirname "$FRAMER_ROOT") || FRAMER_ROOT=$HARNESS_TREE
+export FRAMER_ROOT FRAMER_SUT=$HARNESS_TREE/sut
+
+# .framer/test.env holds the settings recon's stand-up used to run the SUT,
+# such as its database host. Capabilities export settings (SUT URL, ports,
+# credentials) for every layer through harness/support/<name>/env.sh. They're
+# sourced here so the values reach layers written in any language.
+export FRAMER_TREE=$HARNESS_TREE
+for envfile in "$HARNESS_TREE/.framer/test.env" "$HARNESS_DIR"/support/*/env.sh; do
+  [[ -f $envfile ]] || continue
+  rel=${envfile#"$HARNESS_TREE"/}
+  errfile="$HARNESS_RESULTS/env.err"
+  # An env.sh is written fast during a timed run, so an unset variable in one
+  # shouldn't abort the runner.
+  set +u
+  # shellcheck disable=SC1090
+  . "$envfile" 2> "$errfile"
+  rc=$?
+  set -u
+  if [[ $rc -ne 0 ]]; then
+    echo "harness: $rel failed with exit $rc, so no layer ran:" >&2
+    tail -n "$tail_n" "$errfile" >&2
+    write_summary fail "$rel exited $rc"
+    exit 1
+  fi
+  cat "$errfile" >&2
+  rm -f "$errfile"
+done
+
+# A Python SUT's import root goes first on PYTHONPATH, after every env.sh,
+# so it beats an editable install's .pth or finder in a shared venv, and any
+# path an env.sh set. A console script in that venv imports it too, since
+# the child inherits PYTHONPATH. src/ holds the packages in a src layout.
+if [[ -f $FRAMER_SUT/pyproject.toml || -f $FRAMER_SUT/setup.py || -f $FRAMER_SUT/setup.cfg ]]; then
+  sut_py=$FRAMER_SUT
+  for f in "$FRAMER_SUT"/src/*/__init__.py "$FRAMER_SUT"/src/*.py; do
+    [[ -f $f ]] && { sut_py=$FRAMER_SUT/src; break; }
+  done
+  export PYTHONPATH="$sut_py${PYTHONPATH:+:$PYTHONPATH}"
+  # Python trusts a cached .pyc whose source has the same mtime second and
+  # size. A one-line break such as `>=` to `<=`, made and reverted fast,
+  # matches both, and in a fixture run two gate runs ran reverted code. So
+  # drop the SUT's caches and write no new ones.
+  find "$FRAMER_SUT" -name __pycache__ -type d -prune -exec rm -rf {} + 2> /dev/null
+  export PYTHONDONTWRITEBYTECODE=1
+fi
+
+# Tests over recon's slow-test cap (.framer/slow.txt) run once in recon's
+# background slow run, and tests the user picked deselect for
+# (.framer/deselect.txt) never run. A layer that runs SUT tests leaves both
+# out, the way recon's sut-env.sh does: pytest through PYTEST_ADDOPTS,
+# another runner from FRAMER_SLOW and FRAMER_DESELECT. The lists aren't
+# tracked, so a worktree reads the root's.
+for listfile in "$FRAMER_ROOT/.framer/deselect.txt" "$FRAMER_ROOT/.framer/slow.txt"; do
+  [[ -s $listfile ]] || continue
+  if [[ $listfile == */slow.txt ]]; then export FRAMER_SLOW=$listfile; else export FRAMER_DESELECT=$listfile; fi
+  while IFS= read -r id || [[ -n $id ]]; do
+    [[ -n $id ]] || continue
+    case " ${PYTEST_ADDOPTS:-} " in
+      *" --deselect=$id "*) ;;
+      *) export PYTEST_ADDOPTS="${PYTEST_ADDOPTS:+$PYTEST_ADDOPTS }--deselect=$id" ;;
+    esac
+  done < "$listfile"
+done
+
+# A service can take seconds to accept connections after it starts, and a
+# test that runs first fails on setup. Each harness/support/<name>/ready.sh
+# exits 0 once its service answers. The runner retries it each second.
+ready_s=${HARNESS_READY_TIMEOUT:-60}
+for readyfile in "$HARNESS_DIR"/support/*/ready.sh; do
+  [[ -f $readyfile ]] || continue
+  rel=${readyfile#"$HARNESS_TREE"/}
+  errfile="$HARNESS_RESULTS/ready.err"
+  end=$(( $(date +%s) + ready_s ))
+  until bash "$readyfile" > "$errfile" 2>&1; do
+    if [[ $(date +%s) -ge $end ]]; then
+      echo "harness: $rel still failing after ${ready_s}s, so no layer ran:" >&2
+      tail -n "$tail_n" "$errfile" >&2
+      write_summary fail "$rel not ready after ${ready_s}s"
+      exit 1
+    fi
+    sleep 1
+  done
+  rm -f "$errfile"
+done
+
+if [[ ${#wanted[@]} -eq 0 ]]; then
+  echo "harness: bead $FRAMER_BEAD, no layers yet. See harness/README.md to add one."
+  write_summary pass
+  exit 0
+fi
+
+echo "harness: bead $FRAMER_BEAD, layers ${wanted[*]}"
+
+# Count JUnit elements rather than reading suite attributes, since tools nest
+# suites differently and summing attributes double counts.
+count() {
+  grep -oE "<$1([[:space:]>/]|\$)" "$2" | wc -l | tr -d ' '
+}
+
+failed=()
+for l in "${wanted[@]}"; do
+  # Skip a layer named twice.
+  [[ " ${done_layers:-} " == *" $l "* ]] && continue
+  done_layers="${done_layers:-} $l"
+
+  export HARNESS_LAYER=$l HARNESS_JUNIT="$HARNESS_RESULTS/$l.xml"
+  log="$HARNESS_RESULTS/$l.log"
+  rm -f "$log" "$HARNESS_JUNIT"
+  cmd=("$HARNESS_DIR/$l/run")
+  [[ -x "$HARNESS_DIR/$l/run" ]] || cmd=(bash "$HARNESS_DIR/$l/run")
+  command -v timeout >/dev/null && cmd=(timeout -k 10 "$timeout_s" "${cmd[@]}")
+
+  t0=$(date +%s)
+  if $verbose; then
+    (cd "$HARNESS_DIR/$l" && "${cmd[@]}") 2>&1 | tee "$log"
+    rc=${PIPESTATUS[0]}
+  else
+    (cd "$HARNESS_DIR/$l" && "${cmd[@]}") > "$log" 2>&1
+    rc=$?
+  fi
+  secs=$(( $(date +%s) - t0 ))
+
+  tests=null failures=null errors=null skipped=null junit=null counts=""
+  if [[ -s $HARNESS_JUNIT ]]; then
+    tests=$(count testcase "$HARNESS_JUNIT")
+    failures=$(count failure "$HARNESS_JUNIT")
+    errors=$(count error "$HARNESS_JUNIT")
+    skipped=$(count skipped "$HARNESS_JUNIT")
+    junit="\"harness/results/$l.xml\""
+    counts="$tests tests"
+    [[ $(( failures + errors )) -gt 0 ]] && counts="$counts, $(( failures + errors )) failed"
+    [[ $skipped -gt 0 ]] && counts="$counts, $skipped skipped"
+  fi
+
+  if [[ $rc -eq 124 && -n $(command -v timeout) ]]; then
+    result=timeout note="timeout after ${timeout_s}s"
+  elif [[ $rc -ne 0 ]]; then
+    result=fail note="exit $rc"
+  elif [[ $junit != null && $(( failures + errors )) -gt 0 ]]; then
+    result=fail note="exit 0, but the JUnit file lists failures"
+  else
+    result=pass note=""
+  fi
+
+  rows+=("{\"layer\": \"$l\", \"result\": \"$result\", \"exit\": $rc, \"seconds\": $secs, \"tests\": $tests, \"failures\": $failures, \"errors\": $errors, \"skipped\": $skipped, \"log\": \"harness/results/$l.log\", \"junit\": $junit}")
+
+  if [[ $result == pass ]]; then
+    printf 'PASS  %-10s %-28s %ss\n' "$l" "$counts" "$secs"
+  else
+    failed+=("$l")
+    printf 'FAIL  %-10s %-28s %ss  %s\n' "$l" "$counts" "$secs" "$note"
+    if ! $verbose; then
+      echo "----- $l: last $tail_n lines of harness/results/$l.log"
+      tail -n "$tail_n" "$log"
+      echo "-----"
+    fi
+  fi
+done
+
+if [[ ${#failed[@]} -eq 0 ]]; then
+  write_summary pass
+  echo "harness: PASS, ${#rows[@]} layers. Results in harness/results/summary.json"
+  exit 0
+fi
+write_summary fail
+echo "harness: FAIL, ${#failed[@]} of ${#rows[@]} layers failed: ${failed[*]}. Results in harness/results/summary.json"
+exit 1

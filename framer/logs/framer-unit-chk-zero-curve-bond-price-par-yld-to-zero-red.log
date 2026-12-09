@@ -1,0 +1,60 @@
+Bead: framer-unit-chk-zero-curve-bond-price-par-yld-to-zero
+Command: FRAMER_BEAD=framer-unit-chk-zero-curve-bond-price-par-yld-to-zero harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/zero_curve_bond_price.py b/sut/bond_pricing/zero_curve_bond_price.py
+index 4ce288c..85aecd6 100755
+--- a/sut/bond_pricing/zero_curve_bond_price.py
++++ b/sut/bond_pricing/zero_curve_bond_price.py
+@@ -7,7 +7,7 @@ from bond_pricing.utils import newton_wrapper, dict_to_dataframe
+ from bond_pricing.no_scipy_workarounds import no_scipy
+ 
+ 
+-def par_yld_to_zero(par, freq=1, return_dataframe=False):
++def par_yld_to_zero(par, freq=2, return_dataframe=False):
+     r"""Bootstrap a complete par bond yield curve to zero
+ 
+     Parameters
+--- output
+harness: bead framer-unit-chk-zero-curve-bond-price-par-yld-to-zero, layers unit
+FAIL  unit       3 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-chk-zero-curve-bond-price-par-yld-to-zero
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_defaults_give_annual_zeros_as_a_dict ___________________
+
+rel = 1e-08
+
+    def test_defaults_give_annual_zeros_as_a_dict(rel):
+        """With no freq or return_dataframe, the result is a dict of annual zeros.
+    
+        Driver: probe sut/bond_pricing/zero_curve_bond_price.py:par_yld_to_zero:69:5:arm:F, survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_1, survivor bond_pricing.zero_curve_bond_price.x_par_yld_to_zero__mutmut_2, stake 4
+        Proves: default call returns a dict whose zeros reprice each annual par bond to par
+        Oracle: doc-15, inv-4, docstring sut/bond_pricing/zero_curve_bond_price.py:11, definition par bond bootstrap, independent calc
+        Reference: Hull, Options Futures and Other Derivatives, 10th ed, section 4.5 bootstrap method
+        Kind: spec
+        """
+        got = par_yld_to_zero(PAR)
+        assert isinstance(got, dict)
+        assert set(got) == {"zero_yields", "zero_prices", "forward_rates"}
+        want = bootstrap_annual(PAR)
+>       assert list(got["zero_prices"]) == pytest.approx(want, rel=rel)
+E       assert [np.float64(0...194728079009)] == approx([0.980...85 ± 8.9e-09])
+E         
+E         comparison failed. Mismatched elements: 3 / 3:
+E         Max absolute difference: 0.05435923586338154
+E         Max relative difference: 0.057709424903043295
+E         Index | Obtained           | Expected                    
+E         0     | 0.9900990099009901 | 0.9803921568627451 ± 9.8e-09
+E         1     | 0.970589669804419  | 0.9423186750428326 ± 9.4e-09
+E         2     | 0.94194728079009   | 0.8875880449267085 ± 8.9e-09
+
+harness/unit/checked_zero-curve-bond-price-par-yld-to-zero/test_par_yld_to_zero_defaults.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/checked_zero-curve-bond-price-par-yld-to-zero/test_par_yld_to_zero_defaults.py::test_defaults_give_annual_zeros_as_a_dict
+1 failed, 2 passed in 0.50s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

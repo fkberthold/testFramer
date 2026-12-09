@@ -1,0 +1,63 @@
+Bead: framer-unit-chk-present-value-annuity-fv
+Command: FRAMER_BEAD=framer-unit-chk-present-value-annuity-fv harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/present_value.py b/sut/bond_pricing/present_value.py
+index ca71d39..274a41c 100644
+--- a/sut/bond_pricing/present_value.py
++++ b/sut/bond_pricing/present_value.py
+@@ -383,7 +383,7 @@ def annuity_fv(rate, n_periods=np.inf, instalment=1, terminal_payment=0,
+     cf_freq, comp_freq = array(cf_freq), array(comp_freq)
+     r = equiv_rate(rate, comp_freq, cf_freq)/cf_freq
+     tv = fvaf(r, n_periods) * instalment + terminal_payment
+-    return tv[()]
++    return None
+ 
+ 
+ def annuity_instalment(rate, n_periods=np.inf, pv=None, fv=None,
+--- output
+harness: bead framer-unit-chk-present-value-annuity-fv, layers unit
+FAIL  unit       54 tests, 3 failed, 4 skipped 1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+E         Obtained: None
+E         Expected: 15886.24084708 ± 1.0e-08
+
+harness/unit/test_checked_present_value_annuity_fv.py:20: AssertionError
+_________ test_annuity_fv_defaults_are_unit_instalment_paid_in_arrears _________
+
+    def test_annuity_fv_defaults_are_unit_instalment_paid_in_arrears():
+        """With defaults, instalment is 1 and the first flow is at period end.
+    
+        Driver: survivor bond_pricing.present_value.x_annuity_fv__mutmut_1, survivor bond_pricing.present_value.x_annuity_fv__mutmut_3
+        Proves: annuity_fv(0.1, 15) is the ordinary annuity FV of 1 per period
+        Oracle: doc-23, docstring sut/bond_pricing/present_value.py:347, definition future value of an ordinary annuity, independent calc
+        Reference: Brealey, Myers and Allen, Principles of Corporate Finance, ch. 2, FV of annuity = C((1+r)^t - 1)/r
+        Kind: spec
+        """
+>       assert annuity_fv(0.1, 15) == pytest.approx(fv_ordinary_annuity(0.1, 15, 1), rel=1e-12)
+E       assert None == 31.77248169415656 ± 3.2e-11
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 31.77248169415656 ± 3.2e-11
+
+harness/unit/test_checked_present_value_annuity_fv.py:32: AssertionError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-annuity-fv/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-chk-present-value-annuity-fv/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_annuity_values.py::test_annuity_fv_ignores_immediate_start
+FAILED harness/unit/test_checked_present_value_annuity_fv.py::test_annuity_fv_matches_documented_example
+FAILED harness/unit/test_checked_present_value_annuity_fv.py::test_annuity_fv_defaults_are_unit_instalment_paid_in_arrears
+3 failed, 47 passed, 4 xfailed, 2 warnings in 0.77s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

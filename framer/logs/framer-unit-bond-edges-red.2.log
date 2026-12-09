@@ -1,0 +1,63 @@
+Bead: framer-unit-bond-edges
+Command: FRAMER_BEAD=framer-unit-bond-edges harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/simple_bonds.py b/sut/bond_pricing/simple_bonds.py
+index 4e160bc..741a782 100755
+--- a/sut/bond_pricing/simple_bonds.py
++++ b/sut/bond_pricing/simple_bonds.py
+@@ -65,7 +65,7 @@ def _bond_coupon_periods_0(settle=None, mat=1, freq=2, daycount=None):
+         discounting_fraction = 1 - accrual_fraction
+         next_coupon = None
+         prev_coupon = None
+-    if accrual_fraction == 1:
++    if accrual_fraction != 1:
+         # We are on coupon date. Assume that bond is ex-interest
+         # Remove today's coupon
+         # This affects dirty price and accrued interest
+--- output
+harness: bead framer-unit-bond-edges, layers unit
+FAIL  unit       7 tests, 2 failed, 1 skipped 1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+        got = bond_price_breakup(settle="2012-01-01", mat="2022-01-01", cpn=0.08,
+                                 yld=0.088843, freq=1)
+>       assert float(got["AccruedInterest"]) == 0.0
+E       assert -8.0 == 0.0
+E        +  where -8.0 = float(np.float64(-8.0))
+
+harness/unit/test_bond_edges.py:27: AssertionError
+______________________ test_bond_yield_documented_example ______________________
+
+    def test_bond_yield_documented_example():
+        """bond_yield finds the documented yield of the 10.25 year bond.
+    
+        Driver: stake 3, doc-14
+        Proves: bond_yield(mat=10.25, cpn=0.08, price=93.37, freq=2) rounds to 0.09000592
+        Oracle: doc-14, docstring sut/bond_pricing/simple_bonds.py:427
+        Kind: spec
+        """
+>       assert round(float(bond_yield(mat=10.25, cpn=0.08, price=93.37, freq=2)), 8) == 0.09000592
+E       assert 0.08984075 == 0.09000592
+E        +  where 0.08984075 = round(0.08984074638954245, 8)
+E        +    where 0.08984074638954245 = float(np.float64(0.08984074638954245))
+E        +      where np.float64(0.08984074638954245) = bond_yield(mat=10.25, cpn=0.08, price=93.37, freq=2)
+
+harness/unit/test_bond_edges.py:40: AssertionError
+=============================== warnings summary ===============================
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-bond-edges/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: divide by zero encountered in scalar divide
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+test_bond_edges.py::test_zero_yield_duration_is_cash_weighted_mean_time
+  <run>/.framer/wt/framer-unit-bond-edges/sut/bond_pricing/simple_bonds.py:403: RuntimeWarning: invalid value encountered in scalar subtract
+    dur = (1+y)/y - (1+y + T*(c/R-y)) / (c*(F-1)/R + y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED harness/unit/test_bond_edges.py::test_coupon_date_settle_has_zero_accrued
+FAILED harness/unit/test_bond_edges.py::test_bond_yield_documented_example - ...
+2 failed, 4 passed, 1 xfailed, 2 warnings in 0.70s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json

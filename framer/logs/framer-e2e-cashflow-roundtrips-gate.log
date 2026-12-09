@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-e2e-cashflow-roundtrips <run>/.framer/wt/framer-e2e-cashflow-roundtrips/harness/run
+harness: bead framer-e2e-cashflow-roundtrips, layers unit component e2e
+PASS  unit       2 tests                      6s
+PASS  component  2 tests                      1s
+PASS  e2e        8 tests, 1 skipped           3s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

@@ -1,0 +1,7 @@
+Command: env FRAMER_BEAD=framer-unit-chk-present-value-annuity-pv <run>/.framer/wt/framer-unit-chk-present-value-annuity-pv/harness/run
+harness: bead framer-unit-chk-present-value-annuity-pv, layers unit component e2e
+PASS  unit       54 tests, 4 skipped          2s
+PASS  component  10 tests                     1s
+PASS  e2e        11 tests, 2 skipped          8s
+harness: PASS, 3 layers. Results in harness/results/summary.json
+Exit: 0

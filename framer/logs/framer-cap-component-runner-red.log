@@ -1,0 +1,55 @@
+Bead: framer-cap-component-runner
+Command: FRAMER_BEAD=framer-cap-component-runner harness/run component
+Exit: 1
+--- break
+diff --git a/harness/component/conftest.py b/harness/component/conftest.py
+index 34f4552..4e9eb55 100644
+--- a/harness/component/conftest.py
++++ b/harness/component/conftest.py
+@@ -21,5 +21,5 @@ def simple_daycount(monkeypatch):
+         warnings.simplefilter("ignore", UserWarning)
+         made = simple_bonds._make_simple_day_counter()
+     for name, value in zip(("daycounters", "default_daycounter", "no_isda"), made):
+-        monkeypatch.setattr(simple_bonds, name, value)
++        pass
+     yield simple_bonds
+--- output
+harness: bead framer-cap-component-runner, layers component
+FAIL  component  2 tests, 1 failed            2s  exit 1
+----- component: last 40 lines of harness/results/component.log
+Info: Running script "env" on <run>/.framer/wt/framer-cap-component-runner
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_fallback_mode_has_only_simple_and_accrues_act365 _____________
+
+simple_daycount = <module 'bond_pricing.simple_bonds' from '<run>/.framer/wt/framer-cap-component-runner/sut/bond_pricing/simple_bonds.py'>
+
+    def test_fallback_mode_has_only_simple_and_accrues_act365(simple_daycount):
+        """In fallback mode the module offers only 'simple' and accrues ACT/365.
+    
+        Driver: stake 3, doc-11
+        Proves: simple_daycount gives keys {'simple'}, no_isda True, accrued 8*105/365
+        Oracle: doc-11, docstring sut/bond_pricing/simple_bonds.py:503, definition ACT/365 Fixed, independent calc
+        Reference: ISDA 2006 Definitions section 4.16(d), Actual/365 (Fixed)
+        Kind: spec
+        """
+>       assert set(simple_daycount.daycounters) == {"simple"}
+E       AssertionError: assert {'actual/360'...tyE/360 ISDA'} == {'simple'}
+E         
+E         Extra items in the left set:
+E         'actual/365'
+E         'thirtyE/360 ISDA'
+E         'thirty/360'
+E         'thirtyE/360'
+E         'actual/actual'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+harness/component/test_pattern.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED harness/component/test_pattern.py::test_fallback_mode_has_only_simple_and_accrues_act365
+1 failed, 1 passed in 0.58s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: component. Results in harness/results/summary.json

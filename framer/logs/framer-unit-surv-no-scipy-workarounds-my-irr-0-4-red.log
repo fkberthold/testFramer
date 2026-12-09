@@ -1,0 +1,46 @@
+Bead: framer-unit-surv-no-scipy-workarounds-my-irr-0-4
+Command: FRAMER_BEAD=framer-unit-surv-no-scipy-workarounds-my-irr-0-4 harness/run unit
+Exit: 1
+--- break
+diff --git a/sut/bond_pricing/no_scipy_workarounds.py b/sut/bond_pricing/no_scipy_workarounds.py
+index 1f299b6..5dc8326 100644
+--- a/sut/bond_pricing/no_scipy_workarounds.py
++++ b/sut/bond_pricing/no_scipy_workarounds.py
+@@ -29,7 +29,7 @@ def my_irr_0(f, lower=None, upper=None, guess=None, warn=True,
+              toler=1e-6):
+     if not guess:
+         if lower and upper:
+-            guess = (lower + upper) / 2
++            guess = (lower + upper) * 2
+         elif lower:
+             guess = lower
+         elif upper:
+--- output
+harness: bead framer-unit-surv-no-scipy-workarounds-my-irr-0-4, layers unit
+FAIL  unit       5 tests, 1 failed            1s  exit 1
+----- unit: last 40 lines of harness/results/unit.log
+Info: Running script "env" on <run>/.framer/wt/framer-unit-surv-no-scipy-workarounds-my-irr-0-4
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_midpoint_guess_inside_both_bounds_finds_root _______________
+
+    def test_midpoint_guess_inside_both_bounds_finds_root():
+        """With both bounds the midpoint guess stays inside them, so the root is found.
+    
+        Driver: survivor bond_pricing.no_scipy_workarounds.x_my_irr_0__mutmut_6, survivor bond_pricing.no_scipy_workarounds.x_my_irr_0__mutmut_7, survivor bond_pricing.no_scipy_workarounds.x_my_irr_0__mutmut_8
+        Proves: my_irr_0(r - 0.8, lower=0.6, upper=1.0) returns 0.8, not None from a guess outside the bounds
+        Oracle: char-9
+        Kind: characterization
+        """
+        got = my_irr_0(line, lower=0.6, upper=1.0, warn=False)
+>       assert got is not None
+E       assert None is not None
+
+harness/unit/test_survivor_no_scipy_workarounds_my_irr_0_4.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED harness/unit/test_survivor_no_scipy_workarounds_my_irr_0_4.py::test_midpoint_guess_inside_both_bounds_finds_root
+1 failed, 4 passed in 0.35s
+Error: error running script "env" in Devbox: exit status 1
+
+-----
+harness: FAIL, 1 of 1 layers failed: unit. Results in harness/results/summary.json
