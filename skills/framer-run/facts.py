@@ -212,6 +212,10 @@ def points(delta, total):
     return round(100.0 * delta / total, 1) if total else None
 
 
+# The facts each coverage kind's three rows give.
+GAIN_KEYS = ("before", "before_pct", "alone", "alone_pct", "after", "after_pct", "total", "points")
+
+
 def gain_facts(F):
     rel = "gain.md"
     gain = read(os.path.join(F.fr, rel))
@@ -244,8 +248,19 @@ def gain_facts(F):
               rel, unit="points")
     else:
         F.missing("gain.lines.delta", rel, "gain.md has no before and after line rows")
+    # Numbers that can't all hold read not measured, with them and why
+    # (gain.sh, testFramer-6w8.29). Smoke run cc-smoke-3 had branches 380
+    # before, 688 harness alone and 1081 after, of 1084.
+    nm = re.search(r"^The harness's gain isn't measured, since the line numbers can't all hold: (.*)$", top, re.M)
+    if nm:
+        for k in GAIN_KEYS + ("delta",):
+            F.missing(f"gain.lines.{k}", rel, fault_why(nm.group(1)), at=F.line_of(rel, gain, nm.group(0)))
     br = re.search(r"^## Branches\n(.*?)(?=^## |\Z)", gain, re.M | re.S)
-    if br:
+    nm = re.search(r"^Branches: not measured, since the numbers can't all hold: (.*)$", br.group(1), re.M) if br else None
+    if nm:
+        for k in GAIN_KEYS:
+            F.missing(f"gain.branches.{k}", rel, fault_why(nm.group(1)), at=F.line_of(rel, gain, nm.group(0)))
+    elif br:
         for m in re.finditer(r"^\| (Before|Harness alone|After)[^|]* \| (\d+) of (\d+) \| ([\d.]+)% \|", br.group(1), re.M):
             at = F.line_of(rel, gain, m.group(0))
             F.put(f"gain.branches.{names[m.group(1)]}", int(m.group(2)), rel, at, unit="branches")
@@ -258,10 +273,12 @@ def gain_facts(F):
         F.put("gain.branches.after_pct", float(line.group(2)), rel, at, unit="%")
     # From counts when gain.md has them. Run demo-qs-2's 13 of 1400 branches is
     # 0.93 points, and subtracting 55.6 from 56.6 said 1.0 (testFramer-own).
-    if all(k in F.out for k in ("gain.branches.before", "gain.branches.after", "gain.branches.total")):
+    def has(*keys):
+        return all((F.out.get(k) or {}).get("value") is not None for k in keys)
+    if has("gain.branches.before", "gain.branches.after", "gain.branches.total"):
         F.put("gain.branches.points", points(F.out["gain.branches.after"]["value"] - F.out["gain.branches.before"]["value"],
                                              F.out["gain.branches.total"]["value"]), rel, unit="points")
-    elif "gain.branches.before_pct" in F.out and "gain.branches.after_pct" in F.out:
+    elif has("gain.branches.before_pct", "gain.branches.after_pct"):
         F.put("gain.branches.points", round(F.out["gain.branches.after_pct"]["value"] -
                                             F.out["gain.branches.before_pct"]["value"], 1), rel, unit="points")
     mods = re.search(r"^## Per risk module\n(.*?)(?=^## |\Z)", gain, re.M | re.S)
@@ -2257,8 +2274,10 @@ def changelog_lines(F, name):
 # measure ran it. trace-wrap runs checked decisions last, so its death
 # breaks them too.
 FAULT_MEASURES = (
-    (r"^(coverage|harness):", ("gain.lines.alone", "gain.lines.alone_pct", "gain.lines.after", "gain.lines.after_pct",
-                               "gain.lines.delta")),
+    (r"^(coverage(?!:bounds:branches$)|harness):", ("gain.lines.alone", "gain.lines.alone_pct", "gain.lines.after",
+                                                     "gain.lines.after_pct", "gain.lines.delta")),
+    (r"^coverage:bounds:branches$", ("gain.branches.alone", "gain.branches.alone_pct", "gain.branches.after",
+                                     "gain.branches.after_pct", "gain.branches.points")),
     (r"^(mutation|harness):", ("gain.mutants.state", "gain.mutants.after.lo", "gain.mutants.after.hi",
                                "gain.mutants.after.lo_pct", "gain.mutants.after.hi_pct")),
     (r"^(coverage:job:trace-wrap$|harness:)", ("checked.state", "checked.before_pct", "checked.after_pct")),

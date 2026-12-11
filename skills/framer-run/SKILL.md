@@ -542,7 +542,9 @@ run, in the format `cov2tsv.sh` writes. With no SUT tests there's no
    agent run missed the CLI child and read `__main__.py` at 0 lines, while
    the per-test covers gave 239 (testFramer-7qn). If it printed `harness
    coverage is a lower bound`, some tests have no report. They're in
-   `.framer/gain/harness.missing`, and gain.md says so. Only when there's
+   `.framer/gain/harness.missing`, and gain.md says so. For node's lcov it
+   also writes `.framer/gain/before-branches.tsv`, so before, harness alone
+   and after count one set of branches (testFramer-6w8.29). Only when there's
    no `.framer/cover-run`, so the trace's covers came from test contexts,
    run the harness alone as below, before `trace.sh wrap`.
 
@@ -570,6 +572,9 @@ run, in the format `cov2tsv.sh` writes. With no SUT tests there's no
    the build, then write the file. A run still going gets no after column.
    Its `watch check --wrap` makes a wrap measure job that never ran, or
    ended without its result, a fault that gain.md names (testFramer-6w8.27).
+   A coverage kind whose before, harness-alone and after numbers can't all
+   hold reads not measured in gain.md, with the three numbers and why, and
+   the watch blocks on it (testFramer-6w8.29).
    The mutation table has a row per risk module, a `(hotspot)` row per
    file the hotspots added, then `All` and `Meaningful only`.
 

@@ -267,17 +267,48 @@ pf_fail() {
   [[ $output == *"watch: harness:sut:framer-unit-spec open: "* ]]
 }
 
-@test "coverage: after below before when both are measured blocks at once, and a combined.tsv back above it clears it" {
+@test "coverage bounds: line numbers that can't all hold block at once with the three numbers, and a combined.tsv back above before clears it" {
   printf 'sut/lib/a.py\t10\t20\t11-20\n' > "$F/gain/before.tsv"
+  printf 'sut/lib/a.py\t6\t20\t7-20\n' > "$F/gain/harness.tsv"
   printf '# path\tcovered\tstatements\tmissing\nsut/lib/a.py\t8\t20\t9-20\n' > "$F/gain/combined.tsv"
   run wch
   [[ $output == *"raised b1 measure-fault"* ]]
-  [[ "$(blk coverage:drop)" == *"Coverage after is below before, and no script repairs it, so the watch tried nothing: gain/combined.tsv covers 8 lines and gain/before.tsv 10"* ]]
-  [ "$(state coverage:drop)" = blocked ]
+  [[ "$(blk coverage:bounds:lines)" == *"Line coverage's three numbers can't all hold, and no script repairs it, so the watch tried nothing: before 10 of 20, harness alone 6 of 20, after 8 of 20. After is less than before"* ]]
+  [ "$(state coverage:bounds:lines)" = blocked ]
   printf 'sut/lib/a.py\t12\t20\t13-20\n' > "$F/gain/combined.tsv"
   run wch
-  [[ $output == *"watch: coverage:drop cleared"* ]]
+  [[ $output == *"watch: coverage:bounds:lines cleared"* ]]
   [[ $output == *"cleared b1"* ]]
+}
+
+# testFramer-6w8.29: smoke run cc-smoke-3's gain.md read branches 380
+# before, 688 harness alone and 1081 after, of 1084, and the watch said
+# nothing. Node's lcov ids had joined unrelated branches.
+@test "coverage bounds: branch numbers that can't all hold block with the three numbers, facts carry the why, and before-branches.tsv on one set clears it" {
+  printf 'sut/lib/a.js\t9\t10\t4\t3\t4\t5.2.0\n' > "$F/gain/before.tsv"
+  printf 'sut/lib/a.js\t8\t10\t3-4\t6\t10\t2.3.0,3.5.0,7.8.0,9.9.0\n' > "$F/gain/harness.tsv"
+  why='before 3 of 4, harness alone 6 of 10, after 10 of 10. The runs count different branches in 1 of the 1 files they share, as in `sut/lib/a.js`. After is more than before plus harness alone, 9'
+  run wch
+  [[ $output == *"watch: coverage:bounds:branches open: Branch coverage's three numbers can't all hold: $why"* ]]
+  [[ $output == *"raised b1 measure-fault"* ]]
+  [ "$(state coverage:bounds:branches)" = blocked ]
+  [ -z "$(state coverage:bounds:lines)" ]
+  [[ "$(blk coverage:bounds:branches)" == *"so the watch tried nothing: $why"* ]]
+  # gain.md gives the why once, as not measured, and lists no fault for it.
+  bash "$SK/gain.sh" "$F" > "$F/gain.md"
+  [ "$(grep -c 'before 3 of 4' "$F/gain.md")" -eq 1 ]
+  ! grep -qF 'Measure fault `coverage:bounds' "$F/gain.md"
+  python3 "$SK/facts.py" "$R" --print > "$D/facts.json"
+  python3 - "$D/facts.json" "$why" <<'EOF'
+import json, sys
+f, why = json.load(open(sys.argv[1])), sys.argv[2]
+a = f["gain.branches.after"]
+assert a["value"] is None and a["why"].endswith(": " + why) and a["fault"] == ["coverage:bounds:branches"], a
+assert f["gain.lines.after"]["value"] == 9 and "fault" not in f["gain.lines.after"], f["gain.lines.after"]
+EOF
+  printf 'sut/lib/a.js\t9\t10\t4\t7\t10\t2.3.0,9.9.0,9.9.1\n' > "$F/gain/before-branches.tsv"
+  run wch
+  [[ $output == *"watch: coverage:bounds:branches cleared"* ]]
 }
 
 @test "dead job: a dead mutinc-wrap starts again once, a second death blocks, and health raises no dead-job block of its own" {

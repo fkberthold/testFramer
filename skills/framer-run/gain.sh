@@ -15,10 +15,21 @@
 # wording-only, and any mutant of argparse --help text (mutants.py compare).
 # Files outside RISK get a row marked (hotspot), and a meaningful-only row
 # counts the kinds that a crash alone can't kill (testFramer-own.123).
+#
+# Each coverage kind's three numbers hold only together: each file has one
+# count of lines or branches in every run that lists it, and after is at
+# least before and harness alone and at most both. Numbers that break this
+# read not measured, with the three numbers and why (testFramer-6w8.29).
+# Smoke run cc-smoke-3 printed branches 380 before, 688 harness alone and
+# 1081 after, of 1084. --bounds prints only those kinds, as "<kind> TAB
+# <why>", for watch.py. Branches come from gain/before-branches.tsv in
+# place of before.tsv's columns when covunion.py wrote it.
 set -euo pipefail
 
+BOUNDS=''
+if [[ ${1:-} == --bounds ]]; then BOUNDS=1; shift; fi
 if [[ $# -ne 1 ]]; then
-  echo "usage: gain.sh <.framer dir>" >&2
+  echo "usage: gain.sh [--bounds] <.framer dir>" >&2
   exit 2
 fi
 F=${1%/}
@@ -55,7 +66,32 @@ harness=$(mktemp) && tmp+=("$harness") && norm "$g/harness.tsv" "$harness"
 before=/dev/null combined=/dev/null
 if [[ -f $g/before.tsv ]]; then before=$(mktemp) && tmp+=("$before") && norm "$g/before.tsv" "$before"; fi
 if [[ -f $g/combined.tsv ]]; then combined=$(mktemp) && tmp+=("$combined") && norm "$g/combined.tsv" "$combined"; fi
-risk=$(awk '/^---/ { exit } /^RISK:/ { sub(/^RISK:[[:space:]]*/, ""); print; exit }' "$F/recon/stakes.md" 2>/dev/null |
+bbr=$before slots=''
+if [[ -f $g/before-branches.tsv ]]; then bbr=$(mktemp) && tmp+=("$bbr") && norm "$g/before-branches.tsv" "$bbr" && slots=1; fi
+# One kind's numbers, from per-file rows: "" when they hold together, else
+# the three numbers and why. cnt[run, file] is the file's count of lines
+# or branches in that run.
+# shellcheck disable=SC2016 # backticks are markdown, not expansion
+bounds_awk='
+  # Never cnt[r, f] for a run with no row: awk would add it.
+  function tally(r, f) { return (r, f) in cnt ? cnt[r, f] : 0 }
+  function bounds(unit, B, TB, H, TH, A, TA,   f, k, v, d, r, x, nd, ns, ex, why) {
+    for (f in seen) {
+      k = 0; v = ""; d = 0
+      for (x = 1; x <= 3; x++) {
+        r = substr("bha", x, 1)
+        if ((r, f) in cnt) { k++; if (v == "") v = cnt[r, f]; else if (cnt[r, f] != v) d = 1 }
+      }
+      if (k > 1) { ns++; if (d && (ex == "" || f < ex)) ex = f; nd += d }
+    }
+    if (nd) why = " The runs count different " unit " in " nd " of the " ns " files they share, as in `" ex "`."
+    if (A > B + H) why = why " After is more than before plus harness alone, " (B + H) "."
+    else if (A < B || A < H) why = why " After is less than " (A < B ? "before" : "harness alone") "."
+    return why == "" ? "" : "before " B " of " TB ", harness alone " H " of " TH ", after " A " of " TA "." why
+  }
+'
+# No stakes.md means no risk modules, as the watch's --bounds runs may find.
+risk=$({ awk '/^---/ { exit } /^RISK:/ { sub(/^RISK:[[:space:]]*/, ""); print; exit }' "$F/recon/stakes.md" 2>/dev/null || true; } |
   tr ',' '\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g' | sed '/^$/d')
 notests=0
 [[ -f $g/before.tsv ]] || notests=1
@@ -63,12 +99,13 @@ notests=0
 # The faults the measure watch still holds open (watch.py, testFramer-6w8.24),
 # one line each, for the fault ids $1 matches. Each measure names the faults
 # that broke it beside its numbers. In smoke run cc-smoke-1 wrap printed a
-# bare "not measured" after the per-merge preflight failed at T+41.
+# bare "not measured" after the per-merge preflight failed at T+41. A
+# coverage:bounds fault isn't listed, since this script says its why itself.
 faults() {
   local w=$F/logs/watch/faults.tsv
   [[ -s $w ]] || return 0
   # shellcheck disable=SC2016 # backticks are markdown, not expansion
-  awk -F'\t' -v re="$1" '!/^#/ && NF >= 5 && ($5 == "open" || $5 == "blocked") && $2 ~ re {
+  awk -F'\t' -v re="$1" '!/^#/ && NF >= 5 && ($5 == "open" || $5 == "blocked") && $2 ~ re && $2 !~ /^coverage:bounds:/ {
     d = $4; if (d !~ /\.$/) d = d "."
     printf "Measure fault `%s` (%s): %s\n", $2, $5, d }' "$w"
 }
@@ -77,7 +114,7 @@ faults() {
 # A test with no report leaves it, and so after, a lower bound.
 missing=''
 [[ ! -s $g/harness.missing ]] || missing=$(grep -v '^[[:space:]]*$' "$g/harness.missing" || true)
-RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|harness):')" awk -F'\t' '
+RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|harness):')" BOUNDS=$BOUNDS awk -F'\t' "$bounds_awk"'
   function under(f, p) { return f == p || (p ~ /\/$/ && index(f, p) == 1) }
   function pct(a, b) { return sprintf("%.1f", b ? 100 * a / b : 0) }
   function signed(n) { return (n >= 0 ? "+" : "") n }
@@ -86,7 +123,7 @@ RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|ha
   /^#/ || NF < 3 { next }
   {
     run = (FILENAME == ARGV[1] ? "b" : FILENAME == ARGV[2] ? "h" : "a")
-    cov[run, $1] = $2
+    cov[run, $1] = $2; cnt[run, $1] = $3
     if (run != "a") { miss[run, $1] = $4; has[run, $1] = 1 } else hasa = 1
     if (run == "h") hh++
     if (!($1 in st) || $3 > st[$1]) st[$1] = $3
@@ -107,16 +144,38 @@ RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|ha
   }
   END {
     for (i = 1; i <= n; i++) { f = files[i]; if (!hasa) cov["a", f] = after(f) }
-    for (i = 1; i <= n; i++) { f = files[i]; S += st[f]; B += cov["b", f]; H += cov["h", f]; A += cov["a", f] }
+    for (i = 1; i <= n; i++) { f = files[i]; S += st[f]; B += cov["b", f]; H += cov["h", f]; A += cov["a", f]
+      TB += tally("b", f); TH += tally("h", f); TA += hasa ? tally("a", f) : st[f] }
+    nm = split(ENVIRON["MISSING"], mt, "\n")
+    none = !hh; lo = (nm || none) ? "at least " : ""
+    bad = none ? "" : bounds("lines", B, TB, H, TH, A, TA)
+    if (ENVIRON["BOUNDS"] != "") { if (bad != "") print "lines\t" bad; exit }
     print "# Coverage gain"
     print ""
-    nm = split(ENVIRON["MISSING"], mt, "\n")
+    if (bad != "") {
+      print "The harness'"'"'s gain isn'"'"'t measured, since the line numbers can'"'"'t all hold: " bad
+      if (ENVIRON["FAULTS"] != "") { print ""; print ENVIRON["FAULTS"] }
+      print ""
+      print "| Run | Lines | Percent |"
+      print "|---|---|---|"
+      print "| Before: the SUT'"'"'s own tests | not measured | not measured |"
+      print "| Harness alone | not measured | not measured |"
+      print "| After: both | not measured | not measured |"
+      print "| Gain | not measured | not measured |"
+      if (nr == 0) exit
+      print ""
+      print "## Per risk module"
+      print ""
+      print "| Module | Before | Harness alone | After | Gain |"
+      print "|---|---|---|---|---|"
+      for (r = 1; r <= nr; r++) print "| `" rp[r] "` | not measured | not measured | not measured | not measured |"
+      exit
+    }
     # No harness row means nothing was measured, so harness alone and the
     # gain are not measured, never 0. auto-scala-1 read "at least +0" from
     # zero reports (testFramer-own.228). In smoke run cc-smoke-2 the trace
     # listed no harness test, so harness.missing was empty too, and gain.md
     # said 0 of 2006 with 18 test beads merged (testFramer-6w8.27).
-    none = !hh; lo = (nm || none) ? "at least " : ""
     ids = ""; for (i = 1; i <= nm; i++) ids = ids (i > 1 ? ", " : "") "`" mt[i] "`"
     if (none && nm) {
       print "The harness'"'"'s gain isn'"'"'t measured: none of " nm " harness test" (nm == 1 ? " has" : "s has") " a coverage report (.framer/gain/harness.missing): " ids ". Before is " pct(B, S) "%, so after is at least that."
@@ -155,18 +214,21 @@ RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|ha
 
 # Branches, from columns 5 to 7 (covered, total, missing as from>to) when
 # the runs measured them. Without combined.tsv, a branch is missed after
-# only when every run that measured the file missed it.
-echo
-echo "## Branches"
-echo
-NOTESTS=$notests MISSING="$missing" awk -F'\t' '
+# only when every run that measured the file missed it. Before's come from
+# before-branches.tsv when covunion.py put them on harness.tsv's slots.
+if [[ -z $BOUNDS ]]; then
+  echo
+  echo "## Branches"
+  echo
+fi
+NOTESTS=$notests MISSING="$missing" BOUNDS=$BOUNDS SLOTS=$slots awk -F'\t' "$bounds_awk"'
   function pct(a, b) { return sprintf("%.1f", b ? 100 * a / b : 0) }
   /^#/ || NF < 3 { next }
   {
     run = (FILENAME == ARGV[1] ? "b" : FILENAME == ARGV[2] ? "h" : "a")
     if (run == "h") hrow = 1
     if (NF < 6) next
-    has[run] = 1; hf[run, $1] = 1; cov[run, $1] = $5; miss[run, $1] = $7
+    has[run] = 1; hf[run, $1] = 1; cov[run, $1] = $5; miss[run, $1] = $7; cnt[run, $1] = $6
     if (!($1 in tot) || $6 > tot[$1]) tot[$1] = $6
     if (!($1 in seen)) { seen[$1] = 1; files[++n] = $1 }
   }
@@ -179,10 +241,25 @@ NOTESTS=$notests MISSING="$missing" awk -F'\t' '
   }
   END {
     lo = ENVIRON["MISSING"] != "" ? "at least " : ""
-    if (lo && !hrow) { print "Branches: harness alone isn'"'"'t measured, since no harness test has a coverage report."; exit }
-    if (!has["h"]) { print "No branch data: the coverage runs measured lines only."; exit }
-    for (i = 1; i <= n; i++) { f = files[i]; T += tot[f]; B += cov["b", f]; H += cov["h", f]; A += (has["a"] ? cov["a", f] : after(f)) }
+    q = ENVIRON["BOUNDS"] != ""
+    if (lo && !hrow) { if (!q) print "Branches: harness alone isn'"'"'t measured, since no harness test has a coverage report."; exit }
+    if (!has["h"]) { if (!q) print "No branch data: the coverage runs measured lines only."; exit }
+    for (i = 1; i <= n; i++) { f = files[i]; T += tot[f]; B += cov["b", f]; H += cov["h", f]; A += (has["a"] ? cov["a", f] : after(f))
+      TB += tally("b", f); TH += tally("h", f); TA += has["a"] ? tally("a", f) : tot[f] }
     nob = !has["b"] && ENVIRON["NOTESTS"] != 1
+    bad = nob ? "" : bounds("branches", B, TB, H, TH, A, TA)
+    if (q) { if (bad != "") print "branches\t" bad; exit }
+    if (bad != "") {
+      print "Branches: not measured, since the numbers can'"'"'t all hold: " bad
+      print ""
+      print "| Run | Branches | Percent |"
+      print "|---|---|---|"
+      print "| Before: the SUT'"'"'s own tests | not measured | not measured |"
+      print "| Harness alone | not measured | not measured |"
+      print "| After: both | not measured | not measured |"
+      print "| Gain | not measured | not measured |"
+      exit
+    }
     if (nob) print "Branches: not measured before. Harness alone " pct(H, T) "%."
     else print "Branches: " pct(B, T) "% before, " lo pct(A, T) "% after, " lo sprintf("%+.1f", T ? 100 * (A - B) / T : 0) " points."
     print ""
@@ -193,7 +270,9 @@ NOTESTS=$notests MISSING="$missing" awk -F'\t' '
     print "| Harness alone | " lo H " of " T " | " lo pct(H, T) "% |"
     if (!nob || has["a"]) print "| After: both | " lo A " of " T " | " lo pct(A, T) "% |"
     if (!nob) print "| Gain | " lo (A - B >= 0 ? "+" : "") (A - B) " branches | " lo sprintf("%+.1f", T ? 100 * (A - B) / T : 0) " points |"
-  }' "$before" "$harness" "$combined"
+    if (ENVIRON["SLOTS"] != "") { print ""; print "Node numbers a branch by its place in each run'"'"'s list, so these count slots per line, one set for all three runs (covunion.py). Where runs took different branches on one line, after counts the most one run took." }
+  }' "$bbr" "$harness" "$combined"
+[[ -z $BOUNDS ]] || exit 0
 
 # The tests a mutation run left out, which lower the after score with no
 # sign in the numbers. In run 10's replay one stale test failed merge 7's

@@ -214,6 +214,193 @@ setup() {
   [[ $output == *"harness.tsv"* ]]
 }
 
+# testFramer-6w8.29: smoke run cc-smoke-3's gain.md read branches 380
+# before, 688 harness alone and 1081 after, of 1084. After can't pass
+# before plus harness alone, and node's own before run had counted 433.
+# Numbers that can't all hold read not measured, with them and why.
+@test "branch numbers that can't all hold read not measured with the three numbers and why, in gain.md, --bounds and facts" {
+  printf 'sut/lib/a.js\t9\t10\t4\t3\t4\t5.2.0\n' > "$F/gain/before.tsv"
+  printf 'sut/lib/a.js\t8\t10\t3-4\t6\t10\t2.3.0,3.5.0,7.8.0,9.9.0\n' > "$F/gain/harness.tsv"
+  why='before 3 of 4, harness alone 6 of 10, after 10 of 10. The runs count different branches in 1 of the 1 files they share, as in `sut/lib/a.js`. After is more than before plus harness alone, 9.'
+  run bash "$G" --bounds "$F"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'branches\t%s' "$why")" ]
+  bash "$G" "$F" > "$F/gain.md"
+  grep -qxF "Branches: not measured, since the numbers can't all hold: $why" "$F/gain.md"
+  grep -qxF '| After: both | not measured | not measured |' <(sed -n '/## Branches/,$p' "$F/gain.md")
+  ! grep -qF '10 of 10 |' "$F/gain.md"
+  # Lines hold, so they read as before.
+  grep -qxF "| After: both | 9 of 10 | 90.0% |" "$F/gain.md"
+  R=$BATS_TEST_TMPDIR
+  git -C "$R" init -q
+  python3 "$BATS_TEST_DIRNAME/facts.py" "$R" --print > "$R/facts.json"
+  python3 - "$R/facts.json" "$why" <<'PY'
+import json, sys
+f, why = json.load(open(sys.argv[1])), sys.argv[2].rstrip(".")
+for k in ("before", "alone", "after", "after_pct", "total", "points"):
+    assert f["gain.branches." + k]["value"] is None, (k, f["gain.branches." + k])
+    assert f["gain.branches." + k]["why"] == why, f["gain.branches." + k]
+assert f["gain.lines.after"]["value"] == 9, f["gain.lines.after"]
+PY
+}
+
+@test "line numbers that can't all hold read not measured, risk module rows too, and --bounds names them" {
+  printf 'sut/app/retry.py\t60\t66\t1-6\nsut/app/jobs/a.py\t10\t20\t11-20\n' > "$F/gain/before.tsv"
+  printf 'sut/app/retry.py\t50\t60\t1-10\nsut/app/jobs/a.py\t15\t20\t1-5\n' > "$F/gain/harness.tsv"
+  printf 'sut/app/retry.py\t58\t66\t1-8\nsut/app/jobs/a.py\t9\t20\t10-20\n' > "$F/gain/combined.tsv"
+  why='before 70 of 86, harness alone 65 of 80, after 67 of 86. The runs count different lines in 1 of the 2 files they share, as in `sut/app/retry.py`. After is less than before.'
+  run bash "$G" --bounds "$F"
+  [ "$output" = "$(printf 'lines\t%s' "$why")" ]
+  run bash "$G" "$F"
+  [ "$status" -eq 0 ]
+  [ "$(sed -n 3p <<< "$output")" = "The harness's gain isn't measured, since the line numbers can't all hold: $why" ]
+  [[ $output == *"| Before: the SUT's own tests | not measured | not measured |"*"| Gain | not measured | not measured |"* ]]
+  [[ $output == *'| `sut/app/retry.py` | not measured | not measured | not measured | not measured |'* ]]
+  [[ $output == *'| `sut/app/jobs/` | not measured | not measured | not measured | not measured |'* ]]
+  [[ $output != *" of 86 |"* ]]
+  # After back at both counts, with one count per file, holds.
+  printf 'sut/app/retry.py\t50\t66\t1-16\nsut/app/jobs/a.py\t15\t20\t1-5\n' > "$F/gain/harness.tsv"
+  printf 'sut/app/retry.py\t62\t66\t1-4\nsut/app/jobs/a.py\t18\t20\t19-20\n' > "$F/gain/combined.tsv"
+  run bash "$G" --bounds "$F"
+  [ -z "$output" ]
+  run bash "$G" "$F"
+  [[ $output == *"| After: both | 80 of 86 | 93.0% |"* ]]
+}
+
+# testFramer-6w8.29: the bounds on real Python data. Run bp-pc2's coverage.py
+# rows, before from recon and harness alone from the per-test union, count
+# the same statements and arcs in every file, so its gain.md reads as it did:
+# lines 76.1% to 93.3%, branches 42.9% to 78.6%.
+@test "python: bp-pc2's before and harness rows share each file's counts, so the bounds pass and gain.md reads as the run's did" {
+  printf 'STATUS: done\nRISK: sut/bond_pricing/simple_bonds.py, sut/bond_pricing/present_value.py, sut/bond_pricing/zero_curve_bond_price.py, sut/bond_pricing/utils.py\n---\n' > "$F/recon/stakes.md"
+  {
+    printf 'sut/bond_pricing/__init__.py\t6\t6\t\t0\t0\t\n'
+    printf 'sut/bond_pricing/key_rates.py\t29\t44\t47,53-56,58,80-83,149-150,155,160,165\t9\t26\t45>49,46>47,49>53,53>54,53>55,55>56,55>58,81>82,81>83,142>146,143>145,146>149,149>150,149>152,154>155,159>160,161>165\n'
+    printf 'sut/bond_pricing/no_scipy_workarounds.py\t12\t68\t11-15,17-18,21,30-36,38-45,47-50,52,59-64,68,70-73,75-79,81-84,88-89,91,93-94,97-98,101\t0\t34\t11>-9,11>12,14>15,14>17,30>31,30>39,31>32,31>33,33>34,33>35,35>36,35>38,41>42,41>47,42>43,42>45,48>49,48>52,64>68,64>78,68>70,68>73,73>64,73>75,79>81,79>84,82>79,82>83,91>93,91>94,94>97,94>98,98>-87,98>101\n'
+    printf 'sut/bond_pricing/present_value.py\t113\t118\t230,286,439,499,587\t11\t16\t225>230,285>286,435>439,495>499,583>587\n'
+    printf 'sut/bond_pricing/simple_bonds.py\t78\t96\t52,57,73-74,148,515-517,519-520,522-526,530,535-536\t11\t14\t49>52,68>73,147>148\n'
+    printf 'sut/bond_pricing/utils.py\t22\t27\t44-46,52-53\t3\t4\t51>52\n'
+    printf 'sut/bond_pricing/zero_curve_bond_price.py\t113\t131\t236-238,240,249-254,256-259,365,567-569\t20\t32\t235>236,237>238,237>240,241>243,248>249,251>252,251>257,253>254,253>256,257>258,257>259,364>365\n'
+  } > "$F/gain/before.tsv"
+  {
+    printf 'sut/bond_pricing/__init__.py\t6\t6\t\t0\t0\t\n'
+    printf 'sut/bond_pricing/key_rates.py\t25\t44\t58,142-147,149-150,152,154-156,159-163,165\t9\t26\t45>49,46>48,55>58,142>143,142>146,143>144,143>145,146>147,146>149,149>150,149>152,154>155,154>156,159>160,159>161,161>162,161>165\n'
+    printf 'sut/bond_pricing/no_scipy_workarounds.py\t68\t68\t\t32\t34\t42>45,98>-87\n'
+    printf 'sut/bond_pricing/present_value.py\t114\t118\t286,439,499,706\t12\t16\t285>286,435>439,495>499,705>706\n'
+    printf 'sut/bond_pricing/simple_bonds.py\t90\t96\t73-74,136,265,535-536\t11\t14\t68>73,135>136,264>265\n'
+    printf 'sut/bond_pricing/utils.py\t24\t27\t44-46\t3\t4\t51>54\n'
+    printf 'sut/bond_pricing/zero_curve_bond_price.py\t89\t131\t70,236-238,240,249-254,256-259,473-476,478-481,484,486-487,492,540-546,548,550,557-558,561,567-569\t18\t32\t69>70,233>245,235>236,237>238,237>240,241>243,245>248,248>249,251>252,251>257,253>254,253>256,257>258,257>259\n'
+  } > "$F/gain/harness.tsv"
+  run bash "$G" --bounds "$F"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  run bash "$G" "$F"
+  [ "$(sed -n 3p <<< "$output")" = "The harness adds 84 lines, +17.1 points: 76.1% before, 93.3% after." ]
+  [[ $output == *"| Harness alone | 416 of 490 | 84.9% |"*"| After: both | 457 of 490 | 93.3% |"* ]]
+  [[ $output == *'| `sut/bond_pricing/zero_curve_bond_price.py` | 113 of 131, 86.3% | 89, 67.9% | 114, 87.0% | +1 |'* ]]
+  [[ $output == *"Branches: 42.9% before, 78.6% after, +35.7 points."* ]]
+  [[ $output == *"| Harness alone | 85 of 126 | 67.5% |"*"| After: both | 99 of 126 | 78.6% |"* ]]
+  [[ $output != *"can't all hold"* ]]
+}
+
+# node_branches: a node:test SUT with its own test, run under node's own
+# coverage from sut/ as recon runs it, and two harness tests run alone as
+# trace.sh covers runs each, with what each took:
+#   SUT's own test  sign(1) and pick(1, 0)
+#   neg-test.js     sign(-1) and pick(0, 0)
+#   sum-test.js     sign(0) and sum([1, null, 2])
+node_branches() {
+  R="$BATS_TEST_TMPDIR/root"
+  F="$R/.framer"
+  local L="$F/logs/trace" i=0 file name
+  mkdir -p "$R/sut/lib" "$R/sut/test" "$R/harness/unit" "$F/gain" "$F/recon" "$F/logs/coverage" "$L/covers"
+  cat > "$R/sut/lib/m.js" <<'JS'
+export function sign(n) {
+  if (n > 0) {
+    return "pos";
+  } else if (n < 0) {
+    return "neg";
+  }
+  return "zero";
+}
+
+export function pick(a, b) {
+  return a ? a : b || "none";
+}
+
+export function sum(xs) {
+  let t = 0;
+  for (const x of xs) {
+    if (x === null) continue;
+    t += x;
+  }
+  return t;
+}
+JS
+  printf '{"type": "module"}\n' > "$R/sut/package.json"
+  cat > "$R/sut/test/m-test.js" <<'JS'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sign, pick } from "../lib/m.js";
+test("sign and pick", () => { assert.equal(sign(1), "pos"); assert.equal(pick(1, 0), 1); });
+JS
+  cat > "$R/harness/unit/neg-test.js" <<'JS'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sign, pick } from "../../sut/lib/m.js";
+test("neg", () => { assert.equal(sign(-1), "neg"); assert.equal(pick(0, 0), "none"); });
+JS
+  cat > "$R/harness/unit/sum-test.js" <<'JS'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sign, sum } from "../../sut/lib/m.js";
+test("sum", () => { assert.equal(sign(0), "zero"); assert.equal(sum([1, null, 2]), 3); });
+JS
+  (cd "$R/sut" && node --test --experimental-test-coverage --test-coverage-include='lib/**' --test-reporter=lcov \
+    --test-reporter-destination="$F/logs/coverage/lcov.info" test/m-test.js > /dev/null)
+  bash "$BATS_TEST_DIRNAME/../framer-recon/cov2tsv.sh" "$F/logs/coverage/lcov.info" "$R" sut > "$F/gain/before.tsv"
+  printf 'harness/unit/neg-test.js\tneg\nharness/unit/sum-test.js\tsum\n' > "$L/covers-tests.tsv"
+  while IFS=$'\t' read -r file name; do
+    i=$((i + 1))
+    echo "$file::$name" > "$L/covers/$i.id"
+    (cd "$R/sut" && node --test --experimental-test-coverage --test-reporter=lcov \
+      --test-reporter-destination="$L/covers/$i.info" "$R/$file" > /dev/null)
+    python3 "$BATS_TEST_DIRNAME/covnorm.py" "$L/covers/$i.info" "$R" > /dev/null
+  done < "$L/covers-tests.tsv"
+}
+
+@test "node: before, harness alone and after count one set of branches, as slots per line, so the three hold together" {
+  command -v node > /dev/null || skip "no node"
+  node_branches
+  # Node numbers each branch by its place in its run's list. The ids
+  # disagree: before lists 5 and each test 6 and 8 for one file.
+  [ "$(cut -f6 "$F/gain/before.tsv")" = 5 ]
+  run python3 "$BATS_TEST_DIRNAME/covunion.py" "$R"
+  [ "$status" -eq 0 ]
+  [[ $output == *"so branches count as slots per line, one set for harness alone and before (.framer/gain/before-branches.tsv)"* ]]
+  [ "$(cut -f5,6 "$F/gain/harness.tsv")" = "$(printf '9\t11')" ]
+  [ "$(grep -v '^#' "$F/gain/before-branches.tsv" | cut -f1,5,6)" = "$(printf 'sut/lib/m.js\t4\t11')" ]
+  run bash "$G" --bounds "$F"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  run bash "$G" "$F"
+  # The lines join as they did.
+  [[ $output == *"| Before: the SUT's own tests | 11 of 21 | 52.4% |"* ]]
+  [[ $output == *"| After: both | 21 of 21 | 100.0% |"* ]]
+  # One line per run: then-arm, else-if, the zero return, pick, sum and its
+  # loop. On line 11 before missed one arm of the ternary and neg the other,
+  # and lcov can't say which, so after counts the most one run took there.
+  [[ $output == *"Branches: 36.4% before, 90.9% after, +54.5 points."* ]]
+  [[ $output == *"| Before: the SUT's own tests | 4 of 11 | 36.4% |"* ]]
+  [[ $output == *"| Harness alone | 9 of 11 | 81.8% |"* ]]
+  [[ $output == *"| After: both | 10 of 11 | 90.9% |"* ]]
+  [[ $output == *"Node numbers a branch by its place in each run's list, so these count slots per line, one set for all three runs (covunion.py). Where runs took different branches on one line, after counts the most one run took."* ]]
+  # A stale before-branches.tsv goes once the reports aren't node's.
+  sed -i 's/^BRDA:\([0-9]*\),[0-9]*,0,/BRDA:\1,0,1,/' "$F/logs/trace/covers/1.info" "$F/logs/trace/covers/2.info"
+  python3 "$BATS_TEST_DIRNAME/covunion.py" "$R" > /dev/null
+  [ ! -e "$F/gain/before-branches.tsv" ]
+}
+
 # testFramer-own.123: the score both ways, files the hotspots added, and
 # the mutants only the after phase ran.
 

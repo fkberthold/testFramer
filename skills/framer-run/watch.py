@@ -22,8 +22,13 @@ or cleared. The faults, by id and kind:
   inc/lock and wrap doesn't own the run.
 - harness:sut:<bead> (sut-path): the bead's merge changed paths under sut/
   outside run.env's SUT_TEST_PATHS that still differ from tag sut-import.
-- coverage:drop (coverage-drop): gain/combined.tsv covers fewer lines than
-  gain/before.tsv.
+- coverage:bounds:lines, coverage:bounds:branches (coverage-bounds): that
+  kind's before, harness-alone and after numbers can't all hold, by gain.sh
+  --bounds. Each file must have one count of lines or branches in every run
+  that lists it, and after must be at least before and harness alone and at
+  most both. In smoke run cc-smoke-3 branches read 380 before, 688 harness
+  alone and 1081 after, of 1084 (testFramer-6w8.29). gain.md then reads
+  not measured for that kind, with the same three numbers and why.
 - mutation:job:mutinc-wrap, coverage:job:trace-wrap (dead-job): that job
   died with no exit code, by health.py's own job check.
 - harness:untraced (untraced): a bead merge whose test-named files under
@@ -47,12 +52,12 @@ say ERR_MODULE_NOT_FOUND or "Cannot find package" gets the harness's JS
 packages installed into inc/deps/js again (js-deps.sh), then mutinc.sh
 preflight. mutation:missed gets mutinc.sh preflight, mutation:stale
 mutinc.sh merge, and a dead job framer.sh job start <name> --again. A
-wrap-job fault and coverage:harness-alone get no repair, since a rerun
-gives the same result until its cause is fixed. Their block's retry starts
-the job again. No
-script moves a file out of sut/. harness:sut:<bead> gets a fix bead, as
-framer-gate's rework-merged line makes one, naming the files and their home
-under harness/<layer>/. That fault stays open until a merge puts sut/ back.
+wrap-job fault, coverage:harness-alone and coverage:bounds get no repair,
+since a rerun gives the same result until its cause is fixed. The first
+two's block retry starts the job again. No script moves a file out of
+sut/. harness:sut:<bead> gets a fix bead, as framer-gate's rework-merged
+line makes one, naming the files and their home under harness/<layer>/.
+That fault stays open until a merge puts sut/ back.
 
 A fault with no repair, or still there once its repair ended, raises one
 measure-fault block with the fault as its source. It says in one sentence
@@ -92,6 +97,7 @@ FRAMER_SH = os.path.join(HERE, "framer.sh")
 WATCH_PY = os.path.abspath(__file__)
 RECON = os.path.join(os.path.dirname(HERE), "framer-recon")
 JS_DEPS = os.path.join(RECON, "js-deps.sh")
+GAIN_SH = os.path.join(HERE, "gain.sh")
 MODULE_ERR = re.compile(r"ERR_MODULE_NOT_FOUND|Cannot find package")
 COLS = ("time", "fault", "kind", "detail", "state")
 LIVE = ("open", "blocked")
@@ -384,12 +390,22 @@ def covered(path):
     return total if seen else None
 
 
-def find_coverage(root):
-    b, a = covered(p(root, "gain", "before.tsv")), covered(p(root, "gain", "combined.tsv"))
-    if b is None or a is None or a >= b:
+def find_bounds(root):
+    """Each coverage kind whose three numbers can't all hold, with them and why, by gain.sh --bounds."""
+    if not os.path.isfile(p(root, "gain", "harness.tsv")):
         return []
-    return [fault("coverage:drop", "coverage-drop", "Coverage after is below before",
-                  "gain/combined.tsv covers %d lines and gain/before.tsv %d" % (a, b), None)]
+    try:
+        r = subprocess.run(["bash", GAIN_SH, "--bounds", p(root)], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    out = []
+    for line in r.stdout.splitlines():
+        kind, _, why = line.partition("\t")
+        name = {"lines": "Line", "branches": "Branch"}.get(kind)
+        if name and why.strip():
+            out.append(fault("coverage:bounds:" + kind, "coverage-bounds",
+                             "%s coverage's three numbers can't all hold" % name, why.strip().rstrip("."), None))
+    return out
 
 
 def find_jobs(root):
@@ -515,7 +531,7 @@ def detect(root, st):
     for name, fn in (("preflight", lambda: find_preflight(root)),
                      ("missed", lambda: find_missed(root, cache.setdefault("missed", {}), tcache)),
                      ("stale", lambda: find_stale(root)), ("sut", lambda: find_sut(root, cache.setdefault("sut", {}))),
-                     ("coverage", lambda: find_coverage(root)), ("jobs", lambda: find_jobs(root)),
+                     ("bounds", lambda: find_bounds(root)), ("jobs", lambda: find_jobs(root)),
                      ("untraced", lambda: find_untraced(root, cache, tcache)),
                      ("alone", lambda: find_alone(root, cache)), ("wrap", lambda: find_wrap(root))):
         try:
@@ -706,7 +722,7 @@ def signature(root):
     """main's tip, the times of each file the finders read, and the dead watched jobs."""
     files = [inc(root, x) for x in ("broken", "merges.tsv", "preflight", "tool.env", "wrap.stop", "wrap.done")]
     files += [p(root, "gain", x) for x in ("before.tsv", "combined.tsv", "harness.tsv", "harness.missing",
-                                           "mutants-harness.tsv")]
+                                           "before-branches.tsv", "mutants-harness.tsv")]
     files += [p(root, "run.env"), p(root, "logs", "jobs"), p(root, "logs", "wrap.started"),
               p(root, "logs", "watch", "wrap-measured")]
     return json.dumps([(git(root, "rev-parse", "-q", "--verify", "main") or "").strip(), [mtime(f) for f in files],

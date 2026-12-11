@@ -446,3 +446,16 @@ starved_root() {
   run python3 "$SP" pick "$R" "$T/beads.json" 1 10 30 "$T/out"
   [ "$(jq -r '.nodes[0].labels | index("starved") != null' "$T/out/graph.json")" = true ]
 }
+
+# Smoke run cc-smoke-3 (2026-12-11): a StrykerJS stable id gave the slug
+# "shared-389-Literal1", so the bead id held a capital and check-plan
+# refused every survivor bead from it.
+@test "slug: a StrykerJS stable id gives a lowercase slug a bead id takes" {
+  run python3 -c "
+import importlib.util
+spec = importlib.util.spec_from_file_location('s', '$SP'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+print(m.slug('lib/shared.js#389:12:StringLiteral:1', 'sut/lib/shared.js', 389))"
+  [ "$status" -eq 0 ]
+  [[ $output =~ ^[a-z0-9-]+$ ]]
+  [[ $output == shared-389-* ]]
+}

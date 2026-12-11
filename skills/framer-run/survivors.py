@@ -721,7 +721,8 @@ def slug(mid, rel, line):
         mod = mid.rsplit(".", 2)[-2] if mid.count(".") >= 1 else os.path.splitext(os.path.basename(rel))[0]
         s, n = f"{mod}-{m.group(1)}", m.group(2)
     else:
-        s, n = f"{os.path.splitext(os.path.basename(rel))[0]}-{line}", re.sub(r"\W", "", last)[-8:] or "x"
+        # Lowercase, since a bead id takes no capital (a StrykerJS id ends in StringLiteral:1).
+        s, n = f"{os.path.splitext(os.path.basename(rel))[0]}-{line}", re.sub(r"[^a-z0-9]", "", last.lower())[-8:] or "x"
     s = re.sub(r"[^a-z0-9]+", "-", s.lower().replace("ǁ", "-")).strip("-")
     return f"{s[:36].strip('-')}-{n}"
 

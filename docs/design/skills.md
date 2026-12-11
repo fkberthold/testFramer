@@ -253,6 +253,7 @@ from `$ROOT/.framer/`, never from their worktree's copy.
 | `recon/slow.md` | framer-recon-slow | recon, run, the summary docs, the viewer |
 | `gain/before.tsv` | framer-recon-coverage, then framer-recon-slow merges into it | recon, plan, wrap |
 | `gain/harness.tsv`, `gain/combined.tsv`, `gain.md` | orchestrator at wrap | Frank, the summary docs (.87) |
+| `gain/before-branches.tsv` | `covunion.py` at trace wrap, for node's lcov (6w8.29) | `gain.sh`, `watch.py` |
 | `gaps.tsv` | framer-plan | framer-plan, check-plan |
 | `data-shapes.tsv` | framer-plan (`starved.py shapes`) | framer-plan, when it sizes a data builder |
 | `run.env`, `status` | setup, entry skills, framer-run | everyone |
