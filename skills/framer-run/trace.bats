@@ -79,6 +79,28 @@ JSON
   [[ $output != *$'\tharness/api/test_a.py\t'* ]]
 }
 
+# Node's lcov numbers each branch by its place in that run's list of V8
+# ranges. Test two lists one more range, on line 2, which test one ran too.
+# V8 left it out of test one's list since its count matched g's. So f's
+# branch on line 5 is BRDA place 2 in one report and 3 in the other. Keyed
+# on those ids, each test read a branch only it ran (testFramer-6w8.31).
+@test "covers-reports: two node tests that take the same branch under different BRDA places share it" {
+  C="$D/cov"
+  mkdir -p "$C"
+  da='DA:1,1\nDA:2,1\nDA:3,1\nDA:4,1\nDA:5,1\nDA:6,1\nDA:7,0\nDA:8,0\nDA:9,1\n'
+  echo "harness/unit/a-test.js::one" > "$C/1.id"
+  printf "SF:%s/root/sut/lib/a.js\nFN:1,g\nFNDA:1,g\nFN:5,f\nFNDA:1,f\nBRDA:1,0,0,1\nBRDA:1,1,0,1\nBRDA:5,2,0,1\nBRDA:7,3,0,0\n${da}end_of_record\n" "$D" > "$C/1.info"
+  echo "harness/unit/a-test.js::two" > "$C/2.id"
+  printf "SF:%s/root/sut/lib/a.js\nFN:1,g\nFNDA:2,g\nFN:5,f\nFNDA:1,f\nBRDA:1,0,0,1\nBRDA:1,1,0,2\nBRDA:2,2,0,1\nBRDA:5,3,0,1\nBRDA:7,4,0,0\n${da}end_of_record\n" "$D" > "$C/2.info"
+  run python3 "$T" covers-reports "$C" "$D/root"
+  [ "$status" -eq 0 ]
+  one=$(grep $'^harness/unit/a-test.js::one\t' <<<"$output" | cut -f3-6)
+  two=$(grep $'^harness/unit/a-test.js::two\t' <<<"$output" | cut -f3-6)
+  # Lines, branches, only-here lines, only-here branches.
+  [ "$one" = $'7\t4\t0\t0' ]
+  [ "$two" = $'7\t4\t0\t0' ]
+}
+
 @test "trace.sh covers: runs each harness test alone under the given command, within a budget" {
   make_repo
   run bash "$TS" covers "$R" --run 'printf "{\"files\": {\"%s/sut/pkg/m.py\": {\"executed_lines\": [1, 2], \"executed_branches\": []}}}" "$ROOT" > "$OUT"; echo "$TEST_FILE $TEST_NAME" >> "$ROOT/ran"'
@@ -1398,4 +1420,18 @@ mrow() { printf '%s\tsut/pkg/m.py\tharness.unit.test_m\t%s\t%s\t1\tharness/unit/
   [ "$status" -eq 0 ]
   grep -qP '^harness/unit/test_m.py::test_neg\tsut/pkg/m.py\t2\t' "$D/inc/covers.tsv"
   [[ $(cat "$R/pp") == *"/kept"* && $(cat "$R/pp") != *"/devbox/only"* ]]
+}
+
+# testFramer-2fw.10: TRACE matches a JUnit case to its test the same way.
+@test "a JUnit case fills a test name's template literal, and a literal name still matches exactly" {
+  run python3 -c '
+import sys; sys.path.insert(0, sys.argv[1])
+import trace as t
+print(t.junit_key_matches("lexer-test", "throws on a quote leaving key msgid", "harness/component/lexer-test.js", "throws on a quote leaving key ${key}"))
+print(t.junit_key_matches("lexer-test", "throws on a quote leaving key", "harness/component/lexer-test.js", "throws on a quote leaving key ${key}"))
+print(t.junit_key_matches("lexer-test", "plain", "harness/component/lexer-test.js", "plain"))
+print(t.same_name("for 3 strings", "for ${n} items"))
+' "$BATS_TEST_DIRNAME"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'True\nFalse\nTrue\nFalse')" ]
 }

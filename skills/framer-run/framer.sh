@@ -463,7 +463,10 @@ cmd_url() {
 cmd_go() {
   load_env
   if [[ -z $(run_status) ]]; then
-    echo "framer.sh: no plan yet, framer-run doesn't exist" >&2
+    # The page shows this to the user, who pressed go before the plan was
+    # drafted. In cc-smoke-4 it read "framer-run doesn't exist", which
+    # named the run's epic bead and meant nothing on the page.
+    echo "framer.sh: no plan yet. The plan comes after the picks, so press go again once the page shows it" >&2
     exit 1
   fi
   if [[ -z $PLAN_GO ]] && measures_stop > "$FR/measures.stop.tmp"; then
@@ -954,14 +957,25 @@ mutation_going() {
     "$FR/gain/mutants-before.tsv" 2>/dev/null
 }
 
+# True when the user skipped the measures block of SOURCE on the page. The
+# run then goes on without that measure, and the reports carry its reason
+# from the lane's line or checked.json. In smoke run py-smoke-1 (humanize)
+# mutmut's clean run failed, and skip hid the block while the stop held,
+# so the run could never plan. The stop still holds until the user skips
+# (testFramer-2fw, [claude] 2026-12-11).
+measure_waived() {
+  awk -F'\t' -v s="$1" '$3 == s && $4 == "measures" && $5 == "skipped" { f = 1 } END { exit !f }' "$FR/blocks.tsv" 2>/dev/null
+}
+
 measures_stop() {
   local f=$FR/gain/mutants-before.tsv c=$FR/checked/checked.json n out=''
   n=$(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$f" 2>/dev/null | wc -l | tr -d ' ')
-  if mutation_going; then :
+  if mutation_going || measure_waived measures-mutation; then :
   elif [[ ! -s $f ]]; then out+="recon's mutation run scored no mutant: no .framer/gain/mutants-before.tsv"$'\n'
   elif (( n == 0 )); then out+="recon's mutation run scored no mutant: .framer/gain/mutants-before.tsv holds none killed or survived"$'\n'
   fi
-  if [[ ! -s $c ]]; then out+="checked decisions measured no probe: no .framer/checked/checked.json. Run framer.sh measures --run"$'\n'
+  if measure_waived measures-checked; then :
+  elif [[ ! -s $c ]]; then out+="checked decisions measured no probe: no .framer/checked/checked.json. Run framer.sh measures --run"$'\n'
   elif jq -e 'has("not_available")' "$c" >/dev/null 2>&1; then :
   elif jq -e 'has("not_measured")' "$c" >/dev/null 2>&1; then out+="checked decisions measured no probe: $(jq -r '.not_measured' "$c")"$'\n'
   elif ! jq -e '((.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)) > 0' "$c" >/dev/null 2>&1; then
@@ -979,11 +993,12 @@ measures_stop() {
 measures_blocks() {
   local line
   line=$(grep -m 1 "^recon's mutation run" <<<"$1" || true)
+  # A skipped block stays skipped, or the next stop would raise it again.
   if [[ -n $line ]]; then block_raise measures "The run can't plan or wrap: $line" --source measures-mutation
-  else block_clear measures measures-mutation; fi
+  elif ! measure_waived measures-mutation; then block_clear measures measures-mutation; fi
   line=$(grep -m 1 '^checked decisions' <<<"$1" || true)
   if [[ -z $line ]]; then
-    block_clear measures measures-checked
+    measure_waived measures-checked || block_clear measures measures-checked
   elif ! checked_busy; then
     block_raise measures "The run can't plan or wrap: $line" --source measures-checked \
       --retry "$(printf '%q ' bash "$HERE/framer.sh" measures --run)"
@@ -1032,13 +1047,20 @@ cmd_measures() {
     echo "WAIT: recon's mutation run is still going (.framer/recon/mutation.md). Run framer.sh measures again in a few minutes."
     return 3
   fi
-  local scored
-  scored=$(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$FR/gain/mutants-before.tsv" | wc -l | tr -d ' ')
-  if jq -e 'has("not_available")' "$FR/checked/checked.json" >/dev/null 2>&1; then
-    echo "measures: ok, $scored mutants scored, checked decisions not available: $(jq -r '.not_measured' "$FR/checked/checked.json")"
+  local mut chk
+  if measure_waived measures-mutation; then
+    mut="mutation not measured, skipped by the user"
   else
-    echo "measures: ok, $scored mutants scored, $(jq -r '(.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)' "$FR/checked/checked.json") probes reached and measured"
+    mut="$(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$FR/gain/mutants-before.tsv" | wc -l | tr -d ' ') mutants scored"
   fi
+  if measure_waived measures-checked; then
+    chk="checked decisions not measured, skipped by the user"
+  elif jq -e 'has("not_available")' "$FR/checked/checked.json" >/dev/null 2>&1; then
+    chk="checked decisions not available: $(jq -r '.not_measured' "$FR/checked/checked.json")"
+  else
+    chk="$(jq -r '(.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)' "$FR/checked/checked.json") probes reached and measured"
+  fi
+  echo "measures: ok, $mut, $chk"
 }
 
 # Checked-decision beads not yet awaiting read, from the beads JSON in $1.
@@ -1116,6 +1138,10 @@ mte_reports() {
 # assert, and each must pass or strict-xfail on main. Its survived and not
 # kept lines rework the bead like a survivor that lived. The mutant check
 # below runs after it either way.
+# A per-test coverage command: the cover-test verb, or .framer/cover-run
+# (testFramer-2fw.6).
+has_cover_run() { bash "$HERE/../framer-verbs/verbs.sh" cmd "$ROOT" cover-run > /dev/null 2>&1; }
+
 cmd_kill_check() {
   [[ $# -eq 1 ]] || usage
   load_env
@@ -1161,13 +1187,13 @@ kill_check_mutants() {
   if [[ -z $mids ]]; then
     [[ -n $cites || -n $probes ]] || echo "kill-check: $id is not a survivor bead, nothing to check"
     git -C "$ROOT" rev-parse -q --verify "bead/$id" >/dev/null || return 0
-    has_survivors || [[ -s $FR/cover-run && -d $FR/wt/$id && -s $FR/gain/mutants-before.tsv ]] || return 0
+    has_survivors || { has_cover_run && [[ -d $FR/wt/$id && -s $FR/gain/mutants-before.tsv ]]; } || return 0
   elif ! git -C "$ROOT" rev-parse -q --verify "bead/$id" >/dev/null; then
     echo "kill-check: no branch bead/$id"; return 2
   fi
   # shellcheck disable=SC2016 # expanded by trace.sh, not here
-  if [[ -f $FR/kill-apply ]]; then
-    apply=$(cat "$FR/kill-apply") restore=$(cat "$FR/kill-restore" 2>/dev/null || echo true)
+  if apply=$(bash "$HERE/../framer-verbs/verbs.sh" cmd "$ROOT" kill-apply 2>/dev/null); then
+    restore=$(bash "$HERE/../framer-verbs/verbs.sh" cmd "$ROOT" kill-restore 2>/dev/null || echo true)
   elif [[ -d $FR/logs/mutation/work/mutants ]]; then
     # trace.sh sets MUTAPPLY. mutmut apply picks the first method with the
     # name in any class, so it broke run 11's data_model (testFramer-own.209).
@@ -1194,7 +1220,7 @@ kill_check_mutants() {
   # KILL_CHECK_MORE (3) survivor candidates.
   local reach='' gate lay=() names='' n_reach=0
   gate=$(dirname "${BASH_SOURCE[0]}")/../framer-gate
-  if [[ -s $FR/cover-run && -d $FR/wt/$id && -s $FR/gain/mutants-before.tsv ]]; then
+  if has_cover_run && [[ -d $FR/wt/$id && -s $FR/gain/mutants-before.tsv ]]; then
     bash "$gate/dup-check.sh" "$ROOT" "$id" --covers > "$L.covers" 2>&1
     if python3 "$gate/killpick.py" "$ROOT" "$id" "$FR/logs/dup/$id" <(all_beads_json) > "$L.reach" 2> "$L.reach.log"; then
       reach=1 n_reach=$(grep -c . "$L.reach" || true)

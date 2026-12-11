@@ -295,11 +295,11 @@ EOF2
   [ "$output" = $'sut/kiosk/orders.py\t3\t4\t4\t1\t2\t2.0.1' ]
 }
 
-@test "XML that's neither Cobertura nor scoverage is an error" {
+@test "XML that's none of Cobertura, scoverage or JaCoCo is an error" {
   echo '<testsuites/>' > "$T/junit.xml"
   run bash "$C" "$T/junit.xml" /work sut
   [ "$status" -eq 1 ]
-  [[ $output == *"isn't Cobertura or scoverage XML"* ]]
+  [[ $output == *"isn't Cobertura, scoverage or JaCoCo XML"* ]]
 }
 
 @test "Cobertura with no class elements is an error, not an empty baseline" {
@@ -321,4 +321,20 @@ EOF2
   printf '%s\n' "$output" > "$T/one.info"
   run bash "$C" "$T/one.info" /work sut
   [ "$output" = $'sut/src/main/scala/tiny/Price.scala\t6\t8\t11-12\t4\t8\t5.0.0,11.0.0,11.0.1,12.0.0' ]
+}
+
+# A Java SUT's coverage comes from JaCoCo, whose XML the readers didn't
+# take, so a cover verb written for Java had nowhere to send its report
+# (testFramer-2fw).
+@test "covxml.py turns JaCoCo XML into lcov: a line ran when it covered an instruction, its branches covered then missed" {
+  cat > "$BATS_TEST_TMPDIR/jacoco.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN" "report.dtd"><report name="cli"><package name="org/x"><class name="org/x/A" sourcefilename="A.java"/><sourcefile name="A.java"><line nr="3" mi="0" ci="4" mb="1" cb="1"/><line nr="5" mi="2" ci="0" mb="0" cb="0"/></sourcefile></package></report>
+XML
+  run python3 "$BATS_TEST_DIRNAME/covxml.py" "$BATS_TEST_TMPDIR/jacoco.xml"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'SF:org/x/A.java\nBRDA:3,0,0,1\nBRDA:3,0,1,0\nBRF:2\nBRH:1\nDA:3,1\nDA:5,0\nLF:2\nLH:1\nend_of_record')" ]
+  # cov2tsv.sh reads it with the source root as its base.
+  run bash "$BATS_TEST_DIRNAME/cov2tsv.sh" "$BATS_TEST_TMPDIR/jacoco.xml" "$BATS_TEST_TMPDIR" sut/src/main/java
+  [ "$status" -eq 0 ]
+  [[ $output == *"sut/src/main/java/org/x/A.java"$'\t'"1"$'\t'"2"$'\t'"5"* ]]
 }

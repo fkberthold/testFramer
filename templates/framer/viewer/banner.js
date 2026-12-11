@@ -170,6 +170,17 @@
   }
 
   // A box and its buttons. Each button sends its own words with what's typed.
+  // The server takes a letter or digit, then letters, digits, spaces and
+  // .,:'?!/_+=@%#- up to 300 in all, as steward.js's box sends them. A
+  // double quote or backtick becomes an apostrophe and any other character
+  // a space, so an answer with a parenthesis isn't refused. In smoke run
+  // py-smoke-2 one was: "answer takes other arguments" (testFramer-2fw).
+  function words(s) {
+    var w = String(s).replace(/[\x22\x60]/g, "'").replace(/[^A-Za-z0-9 .,:'?!\/_+=@%#-]/g, " ").replace(/\s+/g, " ");
+    w = w.replace(/^[^A-Za-z0-9]+/, "").trim();
+    return w.slice(0, 300).trim();
+  }
+
   function box(key, hint, buttons) {
     var span = el("span", "cmd-text");
     var input = el("input");
@@ -186,7 +197,7 @@
       b.type = "button";
       var go = function (e) {
         if (e) e.stopPropagation();
-        var v = input.value.trim();
+        var v = words(input.value);
         if (!v) { input.focus(); return; }
         drafts[key] = "";
         send(bt.body(v), bt.what);

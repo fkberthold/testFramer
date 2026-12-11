@@ -39,6 +39,7 @@ plugin or built-in name. Setup copies `skills/<name>/` to
 | framer-plan | .24 | framer-run | picks to bead graph |
 | framer-work | .25 | framer-worker, or Frank by hand | one bead in one worktree |
 | framer-gate | .26 | framer-run or Frank | merges a checked test on its own, or Frank reads one bead live, then merge |
+| framer-verbs | 2fw.1 | every agent and rig caller | the twelve verb contracts, their templates and shipped bodies, `verbs.sh` (VERBS.md) |
 
 | Agent | Owner | Writes |
 |---|---|---|
@@ -47,6 +48,7 @@ plugin or built-in name. Setup copies `skills/<name>/` to
 | framer-recon-history | 6w8.11 | `recon/history.md`, `recon/history.tsv`, entries from fix commits and issues |
 | framer-recon-mutation | .91 | `recon/mutation.md`, `gain/mutants-*.tsv` |
 | framer-recon-slow | .111 | `recon/slow.md`, its merge into `gain/before.tsv` |
+| framer-recon-scripts | 2fw.5 | `recon/scripts.md`, `scripts/` but list-mutants, mutate and apply-mutant |
 | framer-worker | .25 | its worktree, its bead |
 | framer-build-docs | .150 | BUILD.md rows, `guide.md`, `questions.md`, during the build |
 | framer-handback | 6w8.16 | the dev dependencies in the hand-back clone's manifest, nothing else |
@@ -165,6 +167,7 @@ needs:
     recon/<lane>.md          lane evidence
     recon/mutation.md        the mutation run, which isn't a lane
     recon/slow.md            the slow run, which isn't a lane either
+    recon/scripts.md         the scripts step, which isn't a lane either (testFramer-2fw.5)
     recon/hotspots.tsv       code files ranked by git history, by framer-recon
     recon/issues.calls       the history lane's GitHub calls with no gh login, one line each, by issues.sh
     recon/history.tsv        fix commits ranked as intent sources, by history.sh
@@ -190,6 +193,12 @@ needs:
     kill-apply               the command that puts one mutant in a tree, for the kill check
     kill-restore             the command that undoes it
     cover-run                the coverage command for one harness test, for each merge's covers
+    scripts/                 the run's verbs, one executable each, by recon (testFramer-2fw, VERBS.md)
+    scripts/<verb>           the script every caller runs for that verb's action
+    scripts/<verb>.manifest  how recon made the verb and proved it, present or missing with why
+    scripts/<verb>.env       this repo's settings for a shipped body
+    scripts/<verb>.proof     the arguments of one proving call, one a line
+    scripts/INDEX.md         every verb, present or missing, its call and tool, by verbs.sh index
     briefs/<id>.md           one-screen brief per bead, by its worker
     guide.md                 rolling harness guide, rewritten after each merge
     questions.md             likely questions with short answers
@@ -223,6 +232,8 @@ needs:
     logs/gate-<id>.batch     a batch's claim on a bead, gone once it merges or goes back
     logs/batch/              batch merges: report.tsv (merged, rework, split, stop, error), reported, outputs
     logs/batch-gate.log      each batch suite on the merged main, by run-log.sh
+    logs/verbs/<verb>/       a verb's default output folder, as install-deps and run-suite use it
+    logs/verbs/proof/        the scripts step's proof copy of sut/ and proof outputs
     wt/<bead-id>/            worktrees (ignored)
     wt/batch/                the batch's merge of main and its beads, tested before main moves
 ```
@@ -1545,7 +1556,7 @@ still being written, so the second merge is the one the first test needs.
 
 1. Pick. The pick snippet runs even when an id is given. While `framer.sh docs-stale` prints a line, it prints `docs` and no bead, and the gate says `T+mm docs first: <n> stale` and returns to framer-run (.97). Otherwise it prints the next id, nothing, or `wait <cap> <next>`. It prints `wait` when `<cap>` is a priority 0 capability in_progress without `awaiting-read`, and `<next>` isn't one. The gate then says `T+mm waiting for <cap>, which the first test needs. <next> is next. Say "read <next>" to take it now.` and returns to framer-run. Frank's `read <id>` makes framer-run invoke the gate with that id, which skips the hold. A `read <id>` or `rework <id> <why>` on a merged bead goes to the read queue steps below instead.
 2. If `git -C "$ROOT" log main --merges -F --grep="Merge $ID: " --format=%h -1` prints a sha, a restarted gate already merged it. Skip to step 6. A merge-base test can't tell, since a branch with no commits is also an ancestor of main.
-3. Check. First run `sut-check.sh`. A branch that adds, changes or deletes a path under `sut/` outside run.env's `SUT_TEST_PATHS`, a capability's too, goes back as `rework`, naming each path and saying tests go under `harness/<layer>/` (testFramer-6w8.23). Unset, as for a JS or Python SUT, no `sut/` path passes. Then run `provenance.py check`. A new test with no provenance block or no assertion, or one that pins wording, sends the bead back as `rework` with the script's lines, and Frank doesn't see it (.106, .139). Then run `check-brief.sh`, which sends back a break that missed a SUT line the Proof names. Then run `conv-check.sh`, which lays the bead's files at the homes `.framer/conventions.md` maps them to and runs the project's own linter, format check and runner there. Its fail sends the bead back with the output, and a can't-run never stops it (testFramer-6w8.15). Then list each changed path outside the Files line. An empty diff goes to `rework no commits on the branch`.
+3. Check. First run `sut-check.sh`. A branch that adds, changes or deletes a path under `sut/` outside run.env's `SUT_TEST_PATHS`, a capability's too, goes back as `rework`, naming each path and saying tests go under `harness/<layer>/` (testFramer-6w8.23). Unset, as for a JS or Python SUT, no `sut/` path passes. Then run `verb-check.sh`. Once recon wrote `.framer/scripts/INDEX.md`, a branch that adds an executable outside `harness/<layer>/run`, `harness/run`, `harness/support/` or `.framer/scripts/`, or a file named for a verb, or a new or changed `.framer/cover-run`, `kill-apply` or `kill-restore` while the verb that replaces it is present, goes back as `rework`, naming each path and the verb or place to use (testFramer-2fw.7). Then run `provenance.py check`. A new test with no provenance block or no assertion, or one that pins wording, sends the bead back as `rework` with the script's lines, and Frank doesn't see it (.106, .139). Then run `check-brief.sh`, which sends back a break that missed a SUT line the Proof names. Then run `conv-check.sh`, which lays the bead's files at the homes `.framer/conventions.md` maps them to and runs the project's own linter, format check and runner there. Its fail sends the bead back with the output, and a can't-run never stops it (testFramer-6w8.15). Then list each changed path outside the Files line. An empty diff goes to `rework no commits on the branch`.
 4. Route. `skills/framer-gate/route.sh` reads those outputs and the bead and prints `route: auto` or one `stop:` line per reason and `route: live`. Auto goes to step 5 with no word from Frank. Live appends a `stop` event to `gate-log.md`, then shows the header (`T+mm`, id, title, `unread n/cap`, depth), the `stop:` lines, each oracle entry from `expectations.md` (a capability shows Provides and Verify instead), the evidence note, the check's problem and line-count lines, `git -C "$ROOT" diff --stat "main...bead/$ID"`, then what the depth shows. Note the time, the depth and `read_lines` now, since the three-dot diff is empty once merged. Frank answers with one word: `accept`, `rework <why>`, `drop <why>` or `ask <question>`. `diff` shows the whole diff and makes the depth `full`. On the first three, record `read_seconds`, `read_lines` and `read_depth`.
 5. Merge, on auto or `accept`. A path outside Files turns a live `accept` into `ask`. Run `git -C "$WT" merge --no-edit main`. On conflict, abort and treat it as `rework conflict with main`. Run `FRAMER_BEAD="$ID" "$WT/harness/run"` every time, through `run-log.sh "$ID-gate"`, and treat a failure as `rework` that cites the log line. A rework here needs no word from Frank on an auto route either. Then run `git -C "$ROOT" merge --no-ff -m "Merge $ID: <title>" "bead/$ID"`. An auto merge records `--set-metadata read_seconds=0 --set-metadata read_lines=<n> --set-metadata read_depth=auto`.
 6. Append any `Proposed:` expectation entries. Then append the `auto` or `live` event to `gate-log.md`, `bd update "$ID" --remove-label awaiting-read --set-metadata merged_minute=<T>`, and `bd close "$ID" --reason "merged <short sha>, <suite result>, log <gate log path>" --suggest-next`.

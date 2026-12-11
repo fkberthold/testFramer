@@ -120,6 +120,17 @@
   }
 
   // A word that takes the user's text: a box, then the button sends "word text".
+  // The server takes a letter or digit, then letters, digits, spaces and
+  // .,:'?!/_+=@%#- up to 300 in all, as steward.js's box sends them. A
+  // double quote or backtick becomes an apostrophe and any other character
+  // a space, so an answer with a parenthesis isn't refused. In smoke run
+  // py-smoke-2 one was: "answer takes other arguments" (testFramer-2fw).
+  function words(s) {
+    var w = String(s).replace(/[\x22\x60]/g, "'").replace(/[^A-Za-z0-9 .,:'?!\/_+=@%#-]/g, " ").replace(/\s+/g, " ");
+    w = w.replace(/^[^A-Za-z0-9]+/, "").trim();
+    return w.slice(0, 300).trim();
+  }
+
   function withText(key, word, label, hint, extra, prefix) {
     var span = el("span", "cmd-text");
     var input = el("input");
@@ -135,7 +146,7 @@
     b.dataset.cmd = word;
     function go(e) {
       if (e) e.stopPropagation();
-      var v = input.value.trim();
+      var v = words(input.value);
       if (!v) { input.focus(); return; }
       drafts[key] = "";
       send((prefix !== undefined ? prefix : word + " ") + v, extra);
@@ -591,7 +602,7 @@
     var b = el("button", "cmd", "Send");
     b.type = "button";
     function go() {
-      var arg = input.hidden ? "" : input.value.trim();
+      var arg = input.hidden ? "" : words(input.value);
       if (!input.hidden && !arg) { input.focus(); return; }
       if (sel.value === "stop at" && /^[0-9]+$/.test(arg)) arg = "T+" + arg;
       drafts["say-arg"] = "";

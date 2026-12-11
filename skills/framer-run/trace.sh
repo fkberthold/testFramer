@@ -92,6 +92,8 @@
 set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# The run's verbs, when recon wrote them (testFramer-2fw.6).
+VERBS=$here/../framer-verbs/verbs.sh
 # framer.sh's copy, for a StrykerJS lane's mte reports (testFramer-6w8.21).
 # shellcheck disable=SC2016 # expanded by kills, not here
 MTE_APPLY='python3 "$STRYKERPY" apply "$ROOT/.framer/logs/mutation/m-*.json" "$ROOT/.framer/logs/mutation/work/reports/**/*.json" "$ROOT/.framer/logs/mutation/inc/**/reports/*.json" "$MUTANT" "$TREE/$MUTANT_FILE"'
@@ -559,14 +561,18 @@ wrap() {
   local data='' rep=''
   for data in "$ROOT"/.framer/logs/gain/*.cov "$ROOT"/.framer/logs/gain/.coverage*; do [[ -f $data ]] && break; data=''; done
   for rep in "$ROOT"/.framer/logs/gain/*.json; do [[ -f $rep ]] && break; rep=''; done
-  if [[ -s $ROOT/.framer/cover-run ]]; then
+  # The cover-test verb, else .framer/cover-run. A verb recon wrote missing
+  # gives its why, carried into the not-measured line.
+  local crun cwhy=''
+  crun=$(bash "$VERBS" cmd "$ROOT" cover-run 2>/dev/null) || { crun=''; cwhy=$(bash "$VERBS" cmd "$ROOT" cover-run 2>&1 >/dev/null); }
+  if [[ -n $crun ]]; then
     local cr=()
     [[ ! -d $I/covers ]] || cr=(--reuse "$I/covers")
-    covers --run "$(cat "$ROOT/.framer/cover-run")" --budget "$cb" "${cr[@]}" >> "$log" 2>&1
+    covers --run "$crun" --budget "$cb" "${cr[@]}" >> "$log" 2>&1
     rc=$?
     if [[ ! -s $L/covers.tsv ]]; then miss covers "the per-test runs wrote no covers.tsv, see ${log#"$ROOT"/}"
     elif (( rc )); then note covers ran "some tests recorded no footprint, TRACE shows each as an error"; echo "trace wrap: covers ran, with errors TRACE shows. See ${log#"$ROOT"/}"; bad=1
-    else note covers ran "per test, .framer/cover-run"; echo "trace wrap: covers ran, per test"; fi
+    else note covers ran "per test, $( [[ $crun == *.framer/scripts/cover-test* ]] && echo the cover-test verb || echo .framer/cover-run)"; echo "trace wrap: covers ran, per test"; fi
     # Harness-alone coverage is the union of the per-test reports, so
     # gain.md, Explore's line marks and its tests per line share one source.
     # Run 12's gain run, an agent step, missed the CLI child and read
@@ -585,7 +591,7 @@ wrap() {
     echo "trace wrap: covers ran, from the gain run's test contexts"
   else
     rm -f "$L/covers.tsv"
-    miss covers "no .framer/cover-run and no gain run with test contexts"
+    miss covers "${cwhy:-no .framer/cover-run and no gain run with test contexts}"
   fi
 
   # Reruns.
@@ -601,8 +607,8 @@ wrap() {
 
   # Kills.
   local APPLY='' RESTORE=''
-  if [[ -s $ROOT/.framer/kill-apply ]]; then
-    APPLY=$(cat "$ROOT/.framer/kill-apply") RESTORE=$(cat "$ROOT/.framer/kill-restore" 2>/dev/null || echo true)
+  if APPLY=$(bash "$VERBS" cmd "$ROOT" kill-apply 2>/dev/null); then
+    RESTORE=$(bash "$VERBS" cmd "$ROOT" kill-restore 2>/dev/null || echo true)
   elif [[ -d $ROOT/.framer/logs/mutation/work/mutants ]]; then
     # shellcheck disable=SC2016 # expanded by kills, not here
     # mutapply.py, not mutmut apply, which picks the first method with the

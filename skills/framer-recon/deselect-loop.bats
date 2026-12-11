@@ -134,3 +134,30 @@ SH
   [ "$status" -eq 0 ]
   [ "$(cat "$T/des-why.txt")" = "tests/a.py::t1	round 1: KeyError: 'HARNESS_RUN_ID'" ]
 }
+
+# Smoke run py-smoke-2 (humanize): a parametrized id holds spaces, as
+# test_naturalsize[test_args3-1.0 kB]. The loop cut it at the first space,
+# and pytest split an unquoted --deselect in two (testFramer-2fw.11).
+@test "an id with spaces is deselected whole, quoted as pytest splits PYTEST_ADDOPTS" {
+  cat > "$T/pytool" <<'PY'
+#!/usr/bin/env python3
+import os, shlex, sys
+args = shlex.split(os.environ.get("PYTEST_ADDOPTS", ""))
+gone = {a[len("--deselect="):] for a in args if a.startswith("--deselect=")}
+bad = [a for a in args if not a.startswith("-")]
+if bad:
+    print("ERROR: file or directory not found: " + bad[0])
+    sys.exit(4)
+for t in ["tests/f.py::test_size[test_args3-1.0 kB]", "tests/f.py::t2"]:
+    if t not in gone:
+        print("FAILED " + t + " - AssertionError: nope")
+        print("failed to collect stats. runner returned 1")
+        sys.exit(1)
+print("70 mutants done")
+PY
+  chmod +x "$T/pytool"
+  run bash "$DL" "$T/des.txt" "$T/run.log" -- "$T/pytool"
+  [ "$status" -eq 0 ] || { echo "$output"; cat "$T/run.log"; false; }
+  [ "$(cat "$T/des.txt")" = $'tests/f.py::test_size[test_args3-1.0 kB]\ntests/f.py::t2' ]
+  grep -q $'^tests/f.py::test_size\\[test_args3-1.0 kB\\]\tround 1: AssertionError: nope$' "$T/deselect-why.txt" || grep -q 'AssertionError: nope' "$T/run.log"
+}

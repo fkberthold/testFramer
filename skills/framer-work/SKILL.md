@@ -22,6 +22,20 @@ ID=<bead-id>; ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-commo
 Use `git -C "$WT"` and absolute paths. Read shared files from `$ROOT/.framer/`,
 never from the worktree's copy.
 
+## Verbs
+
+Once recon writes `$ROOT/.framer/scripts/INDEX.md`, it lists this run's
+verbs: one script for each action on the SUT or the harness
+(`.claude/skills/framer-verbs/VERBS.md`, testFramer-2fw). Before you
+install a package, run a layer or the suite, measure coverage, or list,
+run or apply a mutant, read it. Call `$ROOT/.framer/scripts/<verb>` as it
+shows, never the tool behind it, and never write a script that does a
+verb's job. A missing verb prints `not measured: <why>`: carry that line
+into what you write, and don't work around it. An action you need that
+has no verb: raise a block naming it, with
+`bash "$ROOT/.claude/skills/framer-run/framer.sh" block raise no-verb "<the action> has no verb"`,
+and go on without it.
+
 ## 1. Claim
 
 ```
@@ -260,7 +274,7 @@ mkdir -p "$WT/harness" && cp -R "$ROOT/.framer/templates/harness/." "$WT/harness
 ls -A "$ROOT/.framer/templates/harness" | while read -r f; do git -C "$WT" ls-files --error-unmatch "harness/$f" >/dev/null 2>&1 || echo "not in git: harness/$f"; done
 ```
 
-- Layer runner, or a test bead owning `harness/<layer>/`: write `harness/<layer>/run` from the skeleton in `harness/README.md`. The tool comes from the `tool-<layer>` default and `$ROOT/.framer/profiles/<tool>.md`. When the Map sends the layer to their tests, use their runner, and load their shared fixtures the way README's Their home shows, so a test runs unchanged in both places. A black-box layer's runner reads tests from `harness/<layer>/` only, never `sut/`, and the comment atop `run` and any README you write point workers at `harness/<layer>/`. Only tests that must build with the SUT live in `sut/`, under a `SUT_TEST_PATHS` prefix in run.env, and the gate's sut-check sends back any other `sut/` path.
+- Layer runner, or a test bead owning `harness/<layer>/`: write `harness/<layer>/run` from the skeleton in `harness/README.md`. When `$ROOT/.framer/scripts/INDEX.md` shows run-layer present, the body of `run`, under its comment, is the one line `exec "$FRAMER_ROOT/.framer/scripts/run-layer" <layer> "$@"`, with the layer's name: the verb runs the layer's tests from `harness/<layer>/` with the harness's installed packages and writes the JUnit the trace reads (testFramer-2fw.4). In smoke run cc-smoke-1 a runner of a worker's own read tests from `sut/test/` and hid 14 of 15 from the trace. The tool comes from the `tool-<layer>` default and `$ROOT/.framer/profiles/<tool>.md`. When the Map sends the layer to their tests, use their runner, and load their shared fixtures the way README's Their home shows, so a test runs unchanged in both places. A black-box layer's runner reads tests from `harness/<layer>/` only, never `sut/`, and the comment atop `run` and any README you write point workers at `harness/<layer>/`. Only tests that must build with the SUT live in `sut/`, under a `SUT_TEST_PATHS` prefix in run.env, and the gate's sut-check sends back any other `sut/` path.
 - Other capability: code under `harness/support/<name>/`. Export settings every language needs from `env.sh`. Add a `.gitignore` there for the language's caches, such as `__pycache__/`.
 - Layer pattern: the layer's runner capability provides one pattern test, named on its `Provides:` line. A test bead copies it and changes only the data, the call and the assertions. Name it on the brief's `Pattern:` line.
 - Test: one behavior, in the layer's directory at a path the Map sends to their test directory. When the layer's `run` says its tests live in `sut/`, at the SUT's own test path.

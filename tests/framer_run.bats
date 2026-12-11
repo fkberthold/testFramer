@@ -946,14 +946,15 @@ EOF
 
 # testFramer-own.115: the long stages write status themselves, so the status
 # line and the viewer move while they run.
-@test "background-wait: writes status as the mutation and slow runs finish, in bash and zsh" {
+@test "background-wait: writes status as the mutation and slow runs and the scripts step finish, in bash and zsh" {
   report "final 9/9 lanes 14:12"
   mkdir -p .framer/recon
   printf 'STATUS: done\nUPDATED: 14:05\n---\n' > .framer/recon/mutation.md
   printf 'STATUS: failed timeout\nUPDATED: 14:06\n---\n' > .framer/recon/slow.md
+  printf 'STATUS: done\nUPDATED: 14:07\n---\n' > .framer/recon/scripts.md
   run in_both_shells "$(snippet framer-run background-wait)"
   [ "$status" -eq 0 ]
-  [[ "$(cat .framer/status)" == *", background runs 2/2 finished" ]]
+  [[ "$(cat .framer/status)" == *", background runs 3/3 finished" ]]
   run jq -c '[.mutation, .slow]' .framer/progress.json
   [ "$output" = '["done","failed"]' ]
 }
@@ -963,9 +964,10 @@ EOF
   mkdir -p .framer/recon
   printf 'STATUS: done\nUPDATED: 14:05\n---\n' > .framer/recon/mutation.md
   printf 'STATUS: running\nUPDATED: 14:06\n---\n' > .framer/recon/slow.md
+  printf 'STATUS: done\nUPDATED: 14:07\n---\n' > .framer/recon/scripts.md
   FRAMER_WAIT_CAP=1 run timeout 60 bash -c "$(snippet framer-run background-wait)"
   [ "$status" -eq 0 ]
-  [[ "$(cat .framer/status)" == *", background runs 1/2 finished" ]]
+  [[ "$(cat .framer/status)" == *", background runs 2/3 finished" ]]
 }
 
 @test "wrap suite: writes its result to the status line" {

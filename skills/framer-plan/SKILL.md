@@ -56,8 +56,12 @@ block again, until it prints `measures: ok` or a `STOP:` line. Tell Frank
 the minutes so far each time.
 
 On any `STOP:` line, draft nothing. Tell Frank each line, and that the
-plan waits until it's fixed. Return to framer-run. The status line and the
-page say the same.
+plan waits until it's fixed or until he skips its block on the page.
+Return to framer-run. The status line and the page say the same. A measure
+whose block he skipped doesn't stop the plan: `measures: ok` names it as
+not measured, skipped by the user, and the plan and the reports say so. In
+smoke run py-smoke-1 a failed mutmut run left the plan no way forward
+(testFramer-2fw).
 
 If it prints `plan exists`, stop and return to framer-run. After Frank's
 `edit`, framer-run has already deleted the graph with `framer.sh unplan`, so

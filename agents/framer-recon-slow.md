@@ -29,6 +29,20 @@ Your prompt gives ROOT and PHASE: `before` during recon, `wrap` at wrap.
 Each Bash call starts a fresh shell, so begin each one with the `ROOT=` line
 from your prompt.
 
+## Verbs
+
+Once recon writes `$ROOT/.framer/scripts/INDEX.md`, it lists this run's
+verbs: one script for each action on the SUT or the harness
+(`.claude/skills/framer-verbs/VERBS.md`, testFramer-2fw). Before you
+install a package, run a layer or the suite, measure coverage, or list,
+run or apply a mutant, read it. Call `$ROOT/.framer/scripts/<verb>` as it
+shows, never the tool behind it, and never write a script that does a
+verb's job. A missing verb prints `not measured: <why>`: carry that line
+into what you write, and don't work around it. An action you need that
+has no verb: raise a block naming it, with
+`bash "$ROOT/.claude/skills/framer-run/framer.sh" block raise no-verb "<the action> has no verb"`,
+and go on without it.
+
 ## Rules
 
 - Never change files under `sut/`. Never edit a test or SUT code.

@@ -50,7 +50,7 @@ S=$(mktemp -d "$FR/logs/handback.XXXXXX") || { echo "handback: no scratch direct
 # the run's reaches it.
 A=$(mktemp -d "${TMPDIR:-/tmp}/framer-handback.XXXXXX") || { echo "handback: no scratch directory for the agent" >&2; exit 2; }
 trap 'rm -rf "$S" "$A"' EXIT
-for f in tests.patch tests.bundle SUMMARY.md result install.log entry.log new.log; do rm -f "$OUT/$f"; done
+for f in tests.patch tests.bundle SUMMARY.md result install.log entry.log new.log generated.txt; do rm -f "$OUT/$f"; done
 : > "$S/moved.tsv"
 : > "$S/tests.tsv"
 
@@ -211,6 +211,21 @@ for d in node_modules .venv; do
     fi
   done
 done
+
+# Source files the SUT's install generates and git ignores, as the
+# _version.py hatch-vcs writes, exist in the run's sut/ and in any checkout a
+# developer installed, but not in a fresh clone. Each one goes to the same
+# path in the clone. In smoke run py-smoke-2 (humanize) the clone had no
+# humanize/_version.py, so their own tests failed to import (testFramer-2fw).
+git -C "$ROOT/sut" ls-files --others --ignored --exclude-standard -z 2>> "$S/copy.log" |
+  while IFS= read -r -d '' g; do
+    case /$g in
+      */.venv/* | */venv/* | */node_modules/* | */__pycache__/* | */build/* | */dist/* | */.tox/* | */.pytest_cache/* | */.mypy_cache/*) continue ;;
+    esac
+    case $g in *.py | *.pyi) ;; *) continue ;; esac
+    [[ -e $C/$g || ! -d $C/$(dirname "$g") ]] && continue
+    cp "$ROOT/sut/$g" "$C/$g" && echo "generated: $g" >> "$OUT/generated.txt"
+  done
 
 # A command with {files} in place of the paths, or the paths at its end.
 fill() {

@@ -185,6 +185,20 @@ if [[ -f $jsdeps ]] && { [[ -f $FRAMER_SUT/package.json ]] ||
   fi
 fi
 
+# A Python harness's own test packages, such as hypothesis, are named in
+# harness/requirements*.txt or harness/<layer>/requirements*.txt. The run's
+# install-deps verb puts them in harness/results/deps/py, again only when a
+# file changed, and run-layer reads them there (testFramer-2fw.4). In smoke
+# run py-smoke-2 the gate's kill check ran the layers in a tree with none, so
+# every test that imports hypothesis never ran and its beads read 0 kills.
+idv=$FRAMER_ROOT/.framer/scripts/install-deps
+if [[ -x $idv ]] && grep -qx 'status: present' "$idv.manifest" 2> /dev/null &&
+  [[ -n $(find "$HARNESS_DIR" -maxdepth 2 -path "$HARNESS_DIR/results" -prune -o -name 'requirements*.txt' -type f -print -quit 2> /dev/null) ]]; then
+  if ! "$idv" "$HARNESS_TREE" --harness --out "$HARNESS_RESULTS/install-deps" > "$HARNESS_RESULTS/install-deps.log" 2>&1; then
+    echo "harness: install-deps --harness failed, so a layer that needs its packages fails. See harness/results/install-deps.log" >&2
+  fi
+fi
+
 # Tests over recon's slow-test cap (.framer/slow.txt) run once in recon's
 # background slow run, and tests the user picked deselect for
 # (.framer/deselect.txt) never run. A layer that runs SUT tests leaves both

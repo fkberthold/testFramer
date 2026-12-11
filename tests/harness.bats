@@ -602,3 +602,41 @@ jsharness() {
   [[ $output == *"FAIL  e2e"* ]]
   grep -q "Cannot find package 'fakeprop'" "$TREE/harness/results/e2e.log"
 }
+
+# Smoke run py-smoke-2 (humanize): the gate's kill check ran the layers in a
+# tree with no harness packages, so every test that imports hypothesis never
+# ran. harness/run installs them through the run's install-deps verb.
+@test "a Python harness's requirements install through the install-deps verb before the layers, and only then" {
+  layer unit <<< 'echo unit ran'
+  mkdir -p "$TREE/.framer/scripts"
+  printf '#!/usr/bin/env bash\necho "$@" >> "%s/calls"\n' "$BATS_TEST_TMPDIR" > "$TREE/.framer/scripts/install-deps"
+  chmod +x "$TREE/.framer/scripts/install-deps"
+  printf 'verb: install-deps\nstatus: present\n' > "$TREE/.framer/scripts/install-deps.manifest"
+  # No requirements file: no install.
+  run "$RUN" unit
+  [ "$status" -eq 0 ]
+  [ ! -e "$BATS_TEST_TMPDIR/calls" ]
+  echo 'hypothesis==6.0' > "$TREE/harness/unit/requirements.txt"
+  run "$RUN" unit
+  [ "$status" -eq 0 ]
+  [ "$(cat "$BATS_TEST_TMPDIR/calls")" = "$TREE --harness --out $TREE/harness/results/install-deps" ]
+  # A verb written missing installs nothing.
+  rm "$BATS_TEST_TMPDIR/calls"
+  printf 'verb: install-deps\nstatus: missing\nwhy: x\n' > "$TREE/.framer/scripts/install-deps.manifest"
+  run "$RUN" unit
+  [ "$status" -eq 0 ]
+  [ ! -e "$BATS_TEST_TMPDIR/calls" ]
+}
+
+@test "a failed harness install says where its log is, and the layers still run" {
+  layer unit <<< 'echo unit ran'
+  mkdir -p "$TREE/.framer/scripts"
+  printf '#!/usr/bin/env bash\necho "no wheel"\nexit 1\n' > "$TREE/.framer/scripts/install-deps"
+  chmod +x "$TREE/.framer/scripts/install-deps"
+  printf 'verb: install-deps\nstatus: present\n' > "$TREE/.framer/scripts/install-deps.manifest"
+  echo 'hypothesis==6.0' > "$TREE/harness/requirements.txt"
+  run "$RUN" unit
+  [ "$status" -eq 0 ]
+  [[ $output == *"install-deps --harness failed"*"harness/results/install-deps.log"* ]]
+  grep -q 'no wheel' "$TREE/harness/results/install-deps.log"
+}

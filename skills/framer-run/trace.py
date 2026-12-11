@@ -18,6 +18,8 @@ covers-reports gives the same rows from one report per test, run alone:
 DIR/<n>.id holds file::test, and DIR/<n>.json (coverage.py JSON) or
 DIR/<n>.info (lcov) its coverage. A test that reaches the SUT through a
 server or a subprocess needs this, since contexts see only in-process code.
+Node's lcov numbers a branch by its place in each run's list, so its
+branches count as slots per line, as covunion.py counts them.
 
 tests prints each traced test as file TAB test.
 
@@ -59,6 +61,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "framer-gate"))
 sys.path.append(HERE)  # after the standard library, which has its own trace
 import provenance  # noqa: E402
 import mutapply  # noqa: E402
+import covunion  # noqa: E402
 
 
 def rel(path, root):
@@ -286,10 +289,27 @@ def cmd_kills(kdir, mtsv, outdir=None):
 
 # ---- the table ----
 
+
+# A JS test named in a template literal, as `for ${n} strings`, runs under
+# its filled-in name, as `for 3 strings`. Each ${...} in the name read from
+# the source matches any text. In smoke run cc-smoke-4, 3 of 32 merged tests
+# were named that way, never matched their JUnit cases, and the mutation
+# preflight failed on them (trace.py and mutprep.py keep the same rule).
+TEMPLATE = re.compile(r"\$\{[^}]*\}")
+
+
+def same_name(junit_name, source_name):
+    """A JUnit case's name is the test's, less a [param] suffix, or fills its ${...}."""
+    plain = re.sub(r"\[.*\]$", "", junit_name)
+    if "${" not in source_name:
+        return plain == source_name
+    rx = ".+?".join(re.escape(p) for p in TEMPLATE.split(source_name))
+    return any(re.fullmatch(rx, n, re.S) for n in (junit_name, plain))
+
 def junit_key_matches(cl, name, path, test):
     """A JUnit case belongs to the provenance row for path and test."""
     func = test.split("::")[-1]
-    if re.sub(r"\[.*\]$", "", name) != func:
+    if not same_name(name, func):
         return False
     stem = os.path.splitext(os.path.basename(path))[0]
     want = stem + ("." + test.split("::")[0] if "::" in test else "")
@@ -299,14 +319,14 @@ def junit_key_matches(cl, name, path, test):
 def match_rows(rows, prov):
     """Map each (classname, name) row to a provenance index, by module, then by unique name."""
     out = collections.defaultdict(list)
-    names = collections.Counter(p["test"].split("::")[-1] for p in prov)
     for r in rows:
         cl, name = r[0], r[1]
         hit = [i for i, p in enumerate(prov) if junit_key_matches(cl, name, p["file"], p["test"])]
         if not hit:
-            base = re.sub(r"\[.*\]$", "", name)
-            if names[base] == 1:
-                hit = [i for i, p in enumerate(prov) if p["test"].split("::")[-1] == base]
+            # By name alone when exactly one test has it, filled in or not.
+            hit = [i for i, p in enumerate(prov) if same_name(name, p["test"].split("::")[-1])]
+            if len(hit) != 1:
+                hit = []
         if hit:
             out[hit[0]].append(r)
     return out
@@ -378,6 +398,31 @@ def report_hits(path, root):
     return out
 
 
+def node_branches(reps, root):
+    """{test: {file: branches}} for node's lcov reports, or {} when the lcov
+    reports give branches ids of their own (testFramer-6w8.31).
+
+    Node numbers each lcov branch by its place in that run's list of V8
+    ranges, so one branch gets a new id in each test's report. Keyed on
+    those ids, a branch two tests took read as only here in each. So a
+    branch is a slot on its line, one set for every test, as covunion.py
+    counts gain's. A test takes slots from 0 up, as many as covunion.took
+    gives it. A slot is only here when no other test took that many on
+    the line. coverage.py JSON reports keep their arcs."""
+    texts = {}
+    for t, rep in reps.items():
+        with open(rep, encoding="utf-8") as f:
+            text = f.read()
+        if not text.lstrip().startswith("{"):
+            texts[t] = text
+    if {covunion.branch_ids(x) for x in texts.values()} - {None} != {"v8"}:
+        return {}
+    recs = {t: covunion.lcov_lines(x, lambda p: norm_path(p, root)) for t, x in texts.items()}
+    slots = covunion.v8_slots(recs.values())
+    return {t: {p: {(n, j) for n, total in (slots.get(p) or {}).items() for j in range(covunion.took(r, n, total))}
+                for p, r in rec.items()} for t, rec in recs.items()}
+
+
 def log_reason(path):
     """The first error line a per-test run logged, such as pytest's `E   KeyError: ...`."""
     try:
@@ -417,7 +462,7 @@ def cmd_covers_reports(cdir, root):
     SUT's import-time lines, so those lines don't count (testFramer-own.172).
     Error rows' lines stay out of every other test's only-here counts.
     """
-    hits, errors = {}, {}
+    hits, errors, reps = {}, {}, {}
     for idf in sorted(glob.glob(os.path.join(cdir, "*.id"))):
         stem = idf[:-3]
         with open(idf, encoding="utf-8") as f:
@@ -440,7 +485,10 @@ def cmd_covers_reports(cdir, root):
         elif not h:
             errors[t] = "error: empty footprint, no SUT line recorded" + tail
         else:
-            hits[t] = h
+            hits[t], reps[t] = h, rep
+    # Node's lcov branches count as slots per line, one set for every test (testFramer-6w8.31).
+    for t, br in node_branches(reps, root).items():
+        hits[t] = {p: (ls, br.get(p, set())) for p, (ls, _) in hits[t].items()}
     by_line = collections.Counter((p, l) for h in hits.values() for p, (ls, _) in h.items() for l in ls)
     by_arc = collections.Counter((p, a) for h in hits.values() for p, (_, bs) in h.items() for a in bs)
     print(HEADER)

@@ -585,6 +585,23 @@ def outcome(tc):
 JS_TESTS = (".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx")
 
 
+
+# A JS test named in a template literal, as `for ${n} strings`, runs under
+# its filled-in name, as `for 3 strings`. Each ${...} in the name read from
+# the source matches any text. In smoke run cc-smoke-4, 3 of 32 merged tests
+# were named that way, never matched their JUnit cases, and the mutation
+# preflight failed on them (trace.py and mutprep.py keep the same rule).
+TEMPLATE = re.compile(r"\$\{[^}]*\}")
+
+
+def same_name(junit_name, source_name):
+    """A JUnit case's name is the test's, less a [param] suffix, or fills its ${...}."""
+    plain = re.sub(r"\[.*\]$", "", junit_name)
+    if "${" not in source_name:
+        return plain == source_name
+    rx = ".+?".join(re.escape(p) for p in TEMPLATE.split(source_name))
+    return any(re.fullmatch(rx, n, re.S) for n in (junit_name, plain))
+
 def matches(cl, name, path, test, file=""):
     """A JUnit case belongs to path and test, as trace.py matches them.
 
@@ -594,7 +611,7 @@ def matches(cl, name, path, test, file=""):
     cc-smoke-2's replay the preflight read 36 of 36 tests as not run
     (testFramer-6w8.27)."""
     func = test.split("::")[-1]
-    if re.sub(r"\[.*\]$", "", name) != func:
+    if not same_name(name, func):
         return False
     if path.endswith(JS_TESTS):
         f = file.replace("\\", "/")

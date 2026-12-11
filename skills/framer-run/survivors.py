@@ -741,15 +741,37 @@ NAMERS = [
     (re.compile(r"^.*_test\.py$"), lambda s: f"survivor_{s.replace('-', '_')}_test.py"),
     (re.compile(r"^.*_test\.go$"), lambda s: f"survivor_{s.replace('-', '_')}_test.go"),
     (re.compile(r"^.*\.(test|spec)\.[a-z]+$"), None),
+    # node:test and mocha files named po-parser-test.js (testFramer-6w8.30).
+    (re.compile(r"^.*-(test|spec)\.[a-z]+$"), None),
     (re.compile(r"^.*\.(bats|hurl)$"), None),
 ]
 
+# A JS or TS test file's suffix, as -test.js or .spec.ts.
+JS_TEST = re.compile(r"^.*?([-.](test|spec)\.[cm]?[jt]sx?)$")
 
-def test_path(root, layer, s, files):
-    """A new test file in harness/<layer>/ named the way the layer's files are."""
+
+def kebab(stem):
+    """A file stem as their test files name it: poCompiler and po_compiler give po-compiler."""
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", stem).lower()).strip("-")
+
+
+def test_path(root, layer, s, files, stem=None, k=1):
+    """A new test file in harness/<layer>/ named the way the layer's files are.
+
+    A JS or TS layer's new file is named for the SUT module, as
+    <module>-survivor-test.js beside po-parser-test.js, with -<k> for the
+    k-th of a module's beads. The hand-back moves it into the project as is,
+    so it carries no rig slug. In smoke run cc-smoke-3 the names fell to a
+    folder per bead, and `framer pr` would have put
+    test/survivor-pocompiler-195-rator159/ in a stranger's repo
+    (testFramer-6w8.30).
+    """
     pool = [f for f in files if f.startswith(f"harness/{layer}/")] or [f for f in files if f.startswith("harness/")]
     for f in pool:
         base = os.path.basename(f)
+        js = JS_TEST.match(base)
+        if stem and js:
+            return f"harness/{layer}/{kebab(stem)}-survivor{'-' + str(k) if k > 1 else ''}{js.group(1)}"
         for rx, namer in NAMERS:
             if rx.match(base):
                 if namer:
@@ -1097,9 +1119,10 @@ def cmd_pick(root, beads_path, n, estimate, t, outdir, only=None):
         bid, k = f"framer-{layer}-surv-{s}", 2
         while bid in ids:
             bid, k = f"framer-{layer}-surv-{s}-{k}", k + 1
-        path, k = test_path(root, layer, s, files), 2
+        stem = os.path.splitext(os.path.basename(rel))[0]
+        path, k = test_path(root, layer, s, files, stem), 2
         while clash(path, taken):
-            path, k = test_path(root, layer, f"{s}-{k}", files), k + 1
+            path, k = test_path(root, layer, f"{s}-{k}", files, stem, k), k + 1
         driver = f"hole {mid[5:]}" if hole else ", ".join(f"survivor {m[0]}" for m in members)
         fields = {"Driver": driver, "Proves": behavior, "Oracle": e["id"], "Kind": kind}
         bad = prov.problems({"fields": fields, "test": bid, "asserts": 1, "xfail": []}, known | {e["id"]}, None, None)

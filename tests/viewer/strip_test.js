@@ -174,6 +174,15 @@ function find(n, label) {
   await settle();
   eq(posts[4].body, { cmd: "drop out of scope", bead: "framer-q" }, "drop body");
 
+  // Characters the server refuses are cleaned, as steward.js cleans them.
+  rows = s.all(function (c) { return c.className === "block-row"; });
+  q = rows[2].all(function (c) { return c.tagName === "INPUT"; })[0];
+  q.value = "(yes) keep \"current\"; it's fine";
+  q.fire("input");
+  find(rows[2], "Answer").fire("click");
+  await settle();
+  eq(posts[5].body, { cmd: "answer yes keep 'current' it's fine", bead: "framer-q" }, "cleaned answer");
+
   // With nothing open the strip hides.
   files["blocks.tsv"] = "b1\t" + now + "\tm\tmeasures\tcleared\tskip\tgone\n";
   delete files["inbox-state.tsv"];

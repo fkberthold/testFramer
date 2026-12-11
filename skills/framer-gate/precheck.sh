@@ -13,8 +13,8 @@
 # gate's names set (ID, ROOT, WT, BR, run.env and T), so a pre-check and
 # the gate run the same commands.
 #
-# checks runs sut-check, check-tests, check-brief, kill-check, dup-check,
-# conv-check and paths, in order, and prints what each prints. It reuses the last result while the bead's
+# checks runs sut-check, verb-check, check-tests, check-brief, kill-check,
+# dup-check, conv-check and paths, in order, and prints what each prints. It reuses the last result while the bead's
 # branch is still at the head they ran on, or at the merge of main the
 # suite step made on it. The checks read the branch against its merge base
 # with main, so a merge on main doesn't change them. A rework's new commit
@@ -32,8 +32,8 @@
 # then priority, then the oldest), skips the one framer-gate shows Frank
 # (its gate-<ID>.start, newer than the branch's last commit), and runs
 # checks then suite on each one not
-# current. A bead its checks send back (sut=1, tests=1, kill=1, dup=1 or
-# conv=1) gets no suite. A second `next` exits while one runs.
+# current. A bead its checks send back (sut=1, verb=1, tests=1, kill=1,
+# dup=1 or conv=1) gets no suite. A second `next` exits while one runs.
 #
 # The gate never runs a check in the session's own turn (testFramer-own.210).
 # In run 11 the session ran 3 beads' checks one after another in its
@@ -274,18 +274,18 @@ awaiting_ids() {
 # shellcheck disable=SC2034
 load_pre() {
   local k v
-  pre_head0='' pre_head1='' pre_tests='' pre_check='' pre_kill='' pre_dup='' pre_conv='' pre_sut='' pre_checked=''
+  pre_head0='' pre_head1='' pre_tests='' pre_check='' pre_kill='' pre_dup='' pre_conv='' pre_sut='' pre_verb='' pre_checked=''
   pre_suite='' pre_main='' pre_suite_head='' pre_suited='' pre_merge='' pre_route=''
   [[ -f $LG/gate-$1.pre ]] || return 0
   while IFS='=' read -r k v; do
-    case $k in head0|head1|tests|check|kill|dup|conv|sut|checked|suite|main|suite_head|suited|merge|route) printf -v "pre_$k" '%s' "$v" ;; esac
+    case $k in head0|head1|tests|check|kill|dup|conv|sut|verb|checked|suite|main|suite_head|suited|merge|route) printf -v "pre_$k" '%s' "$v" ;; esac
   done < "$LG/gate-$1.pre"
 }
 
 save_pre() {
   local id=$1
   {
-    for k in head0 head1 tests check kill dup conv sut checked suite main suite_head suited merge route; do
+    for k in head0 head1 tests check kill dup conv sut verb checked suite main suite_head suited merge route; do
       v=pre_$k
       printf '%s=%s\n' "$k" "${!v}"
     done
@@ -293,11 +293,13 @@ save_pre() {
 }
 
 # The check snippets, in the order they run. sut-check goes first, since a
-# bead that changes sut/ goes back whatever the others say.
-CHECKS="sut-check check-tests check-brief kill-check dup-check conv-check paths"
+# bead that changes sut/ goes back whatever the others say. verb-check is
+# next, for the same reason: a bead that writes a verb's script goes back
+# (testFramer-2fw.7).
+CHECKS="sut-check verb-check check-tests check-brief kill-check dup-check conv-check paths"
 
 # After load_pre: true when a check sends the bead back, so it gets no suite.
-sent_back() { [[ $pre_sut == 1 || $pre_tests == 1 || $pre_kill == 1 || $pre_dup == 1 || $pre_conv == 1 ]]; }
+sent_back() { [[ $pre_sut == 1 || $pre_verb == 1 || $pre_tests == 1 || $pre_kill == 1 || $pre_dup == 1 || $pre_conv == 1 ]]; }
 
 code() { sed -nE "s/^$1=([0-9]+)\$/\\1/p" "$2" 2>/dev/null | tail -n 1; }
 
@@ -360,6 +362,8 @@ do_checks() {
     pre_conv=$(code conv "$LG/gate-$id.pre.conv-check")
     # shellcheck disable=SC2034
     pre_sut=$(code sut "$LG/gate-$id.pre.sut-check")
+    # shellcheck disable=SC2034
+    pre_verb=$(code verb "$LG/gate-$id.pre.verb-check")
     pre_tests=${pre_tests:-2}
     save_pre "$id"
   fi

@@ -21,6 +21,10 @@ setup() {
 echo sut-check >> "$ROOT/calls"; echo "sut=${SUT_RC:-0}"
 ```
 
+```bash verb-check
+echo verb-check >> "$ROOT/calls"; echo "verb=${VERB_RC:-0}"
+```
+
 ```bash check-tests
 echo "check-tests $ID $BR ${WT#$ROOT/}" >> "$ROOT/calls"; [ -z "${SLOW:-}" ] || sleep "$SLOW"; echo "tests=${TESTS_RC:-0}"; echo "ok: harness/unit/test_x.py"
 ```
@@ -69,14 +73,15 @@ MD
 
 calls() { paste -sd' ' "$R/calls"; }
 
-@test "checks: runs the seven check snippets in order with the gate's names set, and prints what they print" {
+@test "checks: runs the eight check snippets in order with the gate's names set, and prints what they print" {
   run bash "$P" checks "$R" b1
   [ "$status" -eq 0 ]
   [ "${lines[0]}" = "precheck: ran the checks now on bead/b1 $(git -C "$R" rev-parse --short bead/b1)" ]
   [ "${lines[1]}" = "sut=0" ]
   [[ $output == *$'tests=0\nok: harness/unit/test_x.py'* ]]
   [[ $output == *"check=0"* && $output == *"kill=0"* ]]
-  [ "$(calls)" = "sut-check check-tests b1 bead/b1 .framer/wt/b1 check-brief kill-check dup-check conv-check paths" ]
+  [ "$(calls)" = "sut-check verb-check check-tests b1 bead/b1 .framer/wt/b1 check-brief kill-check dup-check conv-check paths" ]
+  [ "${lines[2]}" = "verb=0" ]
   [[ $output == *"dup=0"* && $output == *"conv=0"* ]]
 }
 
@@ -245,6 +250,21 @@ MD
   run bash "$P" next "$R"
   grep -q gate-suite "$R/calls"
   grep -qx sut=0 "$R/.framer/logs/gate-b1.pre"
+}
+
+@test "next: a bead the verb check sends back gets no suite run (testFramer-2fw.7)" {
+  fake_bd
+  VERB_RC=1 run bash "$P" next "$R"
+  [ "$status" -eq 0 ]
+  grep -q verb-check "$R/calls"
+  ! grep -q gate-suite "$R/calls"
+  grep -qx verb=1 "$R/.framer/logs/gate-b1.pre"
+  # A rework that calls the verb instead gets its suite.
+  echo again >> "$R/.framer/wt/b1/g"
+  git -C "$R/.framer/wt/b1" commit -qam rework
+  run bash "$P" next "$R"
+  grep -q gate-suite "$R/calls"
+  grep -qx verb=0 "$R/.framer/logs/gate-b1.pre"
 }
 
 @test "next: a second pre-checker exits at once while one runs" {

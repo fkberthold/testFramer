@@ -628,7 +628,14 @@ def avail_mb():
 
 
 def base_args():
-    args = ["-q", "--no-header", "--tb=line", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "framer_probe"]
+    # The worker imports framer_probe before pytest loads it, so pytest warns
+    # it can't rewrite the plugin's asserts. A project whose filterwarnings
+    # is "error" turned that warning into an exception, and the record run
+    # wrote nothing: smoke run py-smoke-1 (humanize) stopped at the plan on
+    # missing measures. A -W on the command line wins over the ini's filters
+    # and ignores only that warning.
+    args = ["-q", "--no-header", "--tb=line", "-p", "no:cacheprovider", "-p", "no:randomly",
+            "-W", "ignore::pytest.PytestAssertRewriteWarning", "-p", "framer_probe"]
     if os.path.isfile(os.path.join(PLUGINS, "framer_seed.py")):
         args += ["-p", "framer_seed"]
     return args

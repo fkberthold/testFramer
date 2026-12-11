@@ -358,3 +358,27 @@ SH
   [ "$status" -eq 0 ]
   ! grep -q '^pytest_add_cli_args =' "$W/pyproject.toml"
 }
+
+# testFramer-2fw.10, from smoke run cc-smoke-4: a JS test named in a
+# template literal runs under its filled-in name, so 3 of 32 merged tests
+# never matched their JUnit cases and the preflight failed on them.
+@test "check: a JS test named in a template literal matches its filled-in JUnit cases" {
+  d="$BATS_TEST_TMPDIR/tpl"
+  mkdir -p "$d"
+  printf '%s\t%s\n' harness/component/mo-hash-test.js 'puts the table after both for ${n} strings' \
+    harness/component/lexer-test.js 'throws on a quote leaving key ${key}' \
+    harness/component/lexer-test.js 'plain name' > "$d/tests.tsv"
+  cat > "$d/junit.xml" <<'XML'
+<testsuites>
+<testcase name="puts the table after both for 3 strings" classname="test" file="harness/component/mo-hash-test.js"/>
+<testcase name="puts the table after both for 40 strings" classname="test" file="harness/component/mo-hash-test.js"/>
+<testcase name="throws on a quote leaving key msgid" classname="test" file="harness/component/lexer-test.js"><failure message="boom"/></testcase>
+<testcase name="plain name" classname="test" file="harness/component/lexer-test.js"/>
+</testsuites>
+XML
+  run python3 "$BATS_TEST_DIRNAME/mutprep.py" check "$d/tests.tsv" "$d/junit.xml" --ext .js
+  [ "$status" -eq 1 ]
+  [[ $output == *"1 of 3 merged tests"* ]]
+  [[ $output == *'lexer-test.js::throws on a quote leaving key ${key}: fail'* ]]
+  [[ $output != *"didn't run"* ]]
+}

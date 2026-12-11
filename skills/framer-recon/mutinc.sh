@@ -140,6 +140,8 @@ set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 RUN=$(cd "$here/../framer-run" 2>/dev/null && pwd)
+# The run's verbs, when recon wrote them (testFramer-2fw.6).
+VERBS=$here/../framer-verbs/verbs.sh
 usage() { sed -n '3,7p' "$0" >&2; exit 2; }
 [[ $# -ge 2 ]] || usage
 cmd=$1 ROOT=${2%/}
@@ -217,8 +219,11 @@ reach() {
   python3 "$RUN/trace.py" tests "$ROOT" 2>/dev/null |
     awk -F'\t' -v ch="$changed" 'BEGIN { n = split(ch, c, "\n"); for (i = 1; i <= n; i++) w[c[i]] = 1 } $1 in w' > "$I/tests-$bead.tsv"
   if [[ ! -s $I/tests-$bead.tsv ]]; then echo -; return; fi
-  if [[ ! -s $FR/cover-run ]]; then echo '*'; return; fi
-  bash "$RUN/trace.sh" covers "$ROOT" --run "$(cat "$FR/cover-run")" --tests "$I/tests-$bead.tsv" --logs "$out" >> "$I/job.log" 2>&1
+  # The cover-test verb, else .framer/cover-run.
+  local crun
+  crun=$(bash "$VERBS" cmd "$ROOT" cover-run 2>/dev/null) || crun=''
+  if [[ -z $crun ]]; then echo '*'; return; fi
+  bash "$RUN/trace.sh" covers "$ROOT" --run "$crun" --tests "$I/tests-$bead.tsv" --logs "$out" >> "$I/job.log" 2>&1
   if [[ -z $(find "$out/covers" -maxdepth 1 \( -name '*.json' -o -name '*.info' \) -print -quit 2>/dev/null) ]]; then
     broken "covers: cover-run gave no report for $bead's tests, see ${out#"$ROOT"/}/covers/1.log"
     echo '*'
@@ -304,12 +309,13 @@ current_traces() {
     "$I/merges.tsv" "$G/mutants-before.tsv" "$I/kills/seq.tsv" > "$I/kills/current.txt"
 }
 
-# The kill check's apply and restore: .framer/kill-apply and kill-restore,
-# or mutmut's in the before copy, as framer.sh kill-check takes them.
+# The kill check's apply and restore: the apply-mutant verb, or
+# .framer/kill-apply and kill-restore, or mutmut's in the before copy, as
+# framer.sh kill-check takes them.
 apply_cmds() {
   # shellcheck disable=SC2016 # expanded by trace.sh, not here
-  if [[ -f $FR/kill-apply ]]; then
-    APPLY=$(cat "$FR/kill-apply") RESTORE=$(cat "$FR/kill-restore" 2>/dev/null || echo true)
+  if APPLY=$(bash "$VERBS" cmd "$ROOT" kill-apply 2>/dev/null); then
+    RESTORE=$(bash "$VERBS" cmd "$ROOT" kill-restore 2>/dev/null || echo true)
   elif [[ -d $L/work/mutants ]]; then
     APPLY='cd "$ROOT/.framer/logs/mutation/work" && uv run --with mutmut==3.8.1 mutmut apply "$MUTANT" && cp "${MUTANT_FILE#sut/}" "$TREE/$MUTANT_FILE"'
     RESTORE='cp "$TREE/$MUTANT_FILE" "$ROOT/.framer/logs/mutation/work/${MUTANT_FILE#sut/}"'

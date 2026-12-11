@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# framer verb: cover-test
+# call: cover-test TEST_FILE TEST_NAME OUT
+# body: written for this repo from skills/framer-verbs/templates/cover-test
+#
+# The contract is skills/framer-verbs/VERBS.md. verb_main loads cover-test.env
+# beside this script, answers --self-test from cover-test.proof, or parses the
+# call and runs verb_body with these set: V_TEST_FILE, V_TEST_NAME, V_OUT, V_JUNIT, and ROOT.
+set -uo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+for VERBS_HOME in "${FRAMER_VERBS:-}" "$here/.." "$here/../../.claude/skills/framer-verbs"; do
+  [[ -n $VERBS_HOME && -f $VERBS_HOME/lib.sh ]] && break
+done
+# shellcheck source=/dev/null
+. "$VERBS_HOME/lib.sh" 2>/dev/null || { echo "not measured: the rig's verb library is missing"; exit 2; }
+
+verb_body() {
+  # FRAMER-VERB-BODY: this repo's commands for cover-test go here.
+  verb_not_measured "no body for cover-test on this repo"
+}
+
+verb_main cover-test "$@"

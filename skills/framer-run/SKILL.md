@@ -57,15 +57,16 @@ as `.claude/skills/framer-recon/report.md` says, and keep line 1. Then run
 `framer.sh record stakes`, which renders RECON.md's Stakes rows from the
 new lines (see Summary docs).
 
-The mutation run and the slow run can finish after recon is final. While
-`.framer/recon/mutation.md` or `.framer/recon/slow.md` lacks `STATUS:
-done`, keep it alive. If no agent for it from this session is running, as
-after a restart, start one with the prompt `ROOT=<root>` and
-`PHASE=before`: framer-recon-mutation, which resumes from the modules
-already in `gain/mutants-before.tsv`, or framer-recon-slow. Then start this
-one waiter with the Bash tool's `run_in_background`, once, for both. A
-headless early run otherwise exits at the picks and takes both agents with
-it. The waiter exits after 9 minutes, since Claude Code stops a background
+The mutation run, the slow run and the scripts step can finish after
+recon is final. While `.framer/recon/mutation.md`, `.framer/recon/slow.md`
+or `.framer/recon/scripts.md` lacks `STATUS: done`, keep it alive. If no
+agent for it from this session is running, as after a restart, start one
+with the prompt `ROOT=<root>` and `PHASE=before`: framer-recon-mutation,
+which resumes from the modules already in `gain/mutants-before.tsv`,
+framer-recon-slow, or framer-recon-scripts, which keeps the verbs it
+proved. Then start this one waiter with the Bash tool's
+`run_in_background`, once, for all three. A headless early run otherwise
+exits at the picks and takes the agents with it. The waiter exits after 9 minutes, since Claude Code stops a background
 task after about 32 (testFramer-own.256). When it exits with a run still
 unfinished, start it again.
 
@@ -75,7 +76,7 @@ moves while you wait.
 ```bash background-wait
 ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 F="$ROOT/.claude/skills/framer-run/framer.sh"; last=''; end=$(( $(date +%s) + ${FRAMER_WAIT_CAP:-540} ))
-until n=$(grep -lE '^STATUS: (done|failed)' "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md" 2>/dev/null | wc -l | tr -d ' '); [ "$n" -eq 2 ] || [ "$(date +%s)" -ge "$end" ]; do if [ "$n" != "$last" ]; then bash "$F" status "background runs $n/2 finished" >/dev/null; last=$n; fi; sleep 15; done; bash "$F" status "background runs $n/2 finished" >/dev/null; head -3 "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md"
+until n=$(grep -lE '^STATUS: (done|failed)' "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md" "$ROOT/.framer/recon/scripts.md" 2>/dev/null | wc -l | tr -d ' '); [ "$n" -eq 3 ] || [ "$(date +%s)" -ge "$end" ]; do if [ "$n" != "$last" ]; then bash "$F" status "background runs $n/3 finished" >/dev/null; last=$n; fi; sleep 15; done; bash "$F" status "background runs $n/3 finished" >/dev/null; head -3 "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md" "$ROOT/.framer/recon/scripts.md"
 ```
 
 When the mutation run replies, rewrite COVERAGE and HOLES the same way.
@@ -473,10 +474,11 @@ One that dies only under tests already on main, or not at all, sends the
 bead back for rework. The check also runs a few more candidates, for every
 test bead, so a merge that kills other survivors takes them off the list. Each result goes to
 `gain/survivor-kills.tsv`. It needs the commands that put one mutant in
-`$TREE/$MUTANT_FILE` and undo it. Without `.framer/kill-apply` and
-`.framer/kill-restore`, it uses the mutmut commands in Trace step 3. For
-another tool, write that tool's commands to those two files once, before
-the first survivor bead merges. For Stryker4s, `stryker.py apply` patches
+`$TREE/$MUTANT_FILE` and undo it. The apply-mutant verb comes first: when
+the mutation run proved it (`.framer/scripts/INDEX.md`, testFramer-2fw.6),
+the check calls it, and you write nothing. Without it, `.framer/kill-apply`
+and `.framer/kill-restore`, and without those, the mutmut commands in Trace
+step 3. Never write those two files for a run that has the verb. For Stryker4s, `stryker.py apply` patches
 the mutant in from its report's location and replacement, as
 framer-recon-mutation's Stryker4s section gives it.
 
@@ -594,7 +596,8 @@ a measured field yourself. `trace.sh` below means
 `.framer/logs/trace/`, and a step that didn't run leaves its column `not measured`.
 
 Run all four steps with one call. `trace.sh wrap` runs covers, reruns and
-kills from `.framer/cover-run` and `.framer/kill-apply` (or the gain run's
+kills from the cover-test and apply-mutant verbs, else `.framer/cover-run`
+and `.framer/kill-apply` (or the gain run's
 contexts and the mutmut copy), each under a share of the time `wrap-left`
 gives after the docs budget, then writes the table. It prints one line per
 step, and `NOT MEASURED: <why>` for a step it couldn't run, with exit 1.

@@ -456,3 +456,22 @@ PY
   grep -q 'step === "wrap" || step === "done"' "$js"
   grep -q 'getText("handback/SUMMARY.md")' "$js"
 }
+
+# Smoke run py-smoke-2 (humanize): the SUT's install wrote
+# humanize/_version.py, which git ignores, so the fresh clone had none and
+# their own tests failed to import. The clone gets each such source file,
+# and the commit never takes it.
+@test "pytest: a source file the SUT's install generated and git ignores goes into the clone, never into the commit" {
+  need_pytest
+  d="$BATS_TEST_TMPDIR/gen"
+  bash "$REPO/fixtures/build-handback.sh" pytest "$d" >/dev/null
+  echo 'VERSION = "0+framer"' > "$d/work/sut/src/boxes/_gen.py"
+  echo '/sut/src/boxes/_gen.py' >> "$d/work/.git/info/exclude"
+  stub_claude "$BATS_TEST_TMPDIR/stub" add
+  stub_uv "$BATS_TEST_TMPDIR/stub"
+  PATH="$BATS_TEST_TMPDIR/stub:$PATH" FRAMER_HANDBACK_CLAUDE="$BATS_TEST_TMPDIR/stub/claude" \
+    run bash "$HB" "$d/work"
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  grep -qx 'generated: src/boxes/_gen.py' "$d/work/.framer/handback/generated.txt"
+  ! grep -q '_gen.py' "$d/work/.framer/handback/tests.patch"
+}

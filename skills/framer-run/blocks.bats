@@ -255,6 +255,26 @@ col() { awk -F'\t' -v c="$1" -v id="$2" '$1 == id { print $c }' "$B"; }
   [ ! -e "$R/.framer/logs/blocks/b1.retry" ]
 }
 
+# Smoke run py-smoke-1 (humanize): mutmut's clean run failed, and skip hid
+# the block while the stop held, so the run could never plan. The user's
+# skip waives that measure. Until then the stop holds.
+@test "measures: the user's skip on a measures block lets the run go on without that measure" {
+  mkdir -p "$R/.framer/checked"
+  printf '{"totals": {"after": {"all": {"checked": 2, "unchecked": 1}}}}\n' > "$R/.framer/checked/checked.json"
+  run fr measures
+  [ "$status" -eq 1 ]
+  run fr measures
+  [ "$status" -eq 1 ]
+  run ans b1 skip
+  [ "$(col 5 b1)" = skipped ]
+  run fr measures
+  [ "$status" -eq 0 ]
+  [ "$output" = "measures: ok, mutation not measured, skipped by the user, 3 probes reached and measured" ]
+  # It stays skipped, and no new block takes its place.
+  [ "$(col 5 b1)" = skipped ]
+  [ -z "$(fr block list)" ]
+}
+
 @test "status: a failed per-merge mutation run raises a block with mutinc's retry, and a working one clears it" {
   mkdir -p "$R/.framer/logs/mutation/inc"
   echo "$(date +%s) mutation: no tests collected" > "$R/.framer/logs/mutation/inc/broken"

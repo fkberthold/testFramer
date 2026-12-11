@@ -51,8 +51,9 @@ changed=$(git -C "$ROOT" diff --name-only "main...bead/$ID")
 python3 "$TR/trace.py" tests "$WT" 2>/dev/null |
   awk -F'\t' -v ch="$changed" 'BEGIN { n = split(ch, c, "\n"); for (i = 1; i <= n; i++) w[c[i]] = 1 } $1 in w' > "$L/new.tsv"
 if [[ ! -s $L/new.tsv ]]; then echo "dup-check: $ID adds no test"; exit 0; fi
-if [[ ! -s $FR/cover-run ]]; then
-  echo "dup-check: no .framer/cover-run, so new tests can't be measured against main. Skipped."; exit 0
+# The cover-test verb, else .framer/cover-run (testFramer-2fw.6).
+if ! crun=$(bash "$here/../framer-verbs/verbs.sh" cmd "$ROOT" cover-run 2>"$L/cover-run.why"); then
+  echo "dup-check: no cover-test verb or .framer/cover-run, so new tests can't be measured against main. Skipped.$(sed 's/^/ /' "$L/cover-run.why")"; exit 0
 fi
 # The worktree's copy of each new test file, run from the main checkout.
 sed "s|^|.framer/wt/$ID/|" "$L/new.tsv" > "$L/tests.tsv"
@@ -62,7 +63,7 @@ if [[ ! -s $L/covers.tsv || $(cat "$L/covers.head" 2>/dev/null) != "$head" ]]; t
   # A bead that changes support code runs its new tests with its own copy.
   sup=()
   grep -q '^harness/support/' <<<"$changed" && sup=(--support "$WT/harness")
-  bash "$TR/trace.sh" covers "$ROOT" --run "$(cat "$FR/cover-run")" --tests "$L/tests.tsv" --logs "$L" "${sup[@]}" > "$L/covers.log" 2>&1
+  bash "$TR/trace.sh" covers "$ROOT" --run "$crun" --tests "$L/tests.tsv" --logs "$L" "${sup[@]}" > "$L/covers.log" 2>&1
   echo "$head" > "$L/covers.head"
 fi
 [[ -z $only ]] || exit 0

@@ -56,18 +56,24 @@ for ((r = 1; r <= rounds; r++)); do
     fi
     run=(timeout "$left" "$@")
   fi
-  flags=$(sed '/^$/d; s/^/--deselect=/' "$des" | tr '\n' ' ')
+  # Each id quoted, since pytest splits PYTEST_ADDOPTS like a shell and a
+  # parametrized id can hold spaces, as test_naturalsize[test_args3-1.0 kB]
+  # in smoke run py-smoke-2 (testFramer-2fw.11).
+  flags=$(while IFS= read -r d; do [[ -z $d ]] || printf -- '--deselect=%q ' "$d"; done < "$des")
   out=$(mktemp)
   set +e
   PYTEST_ADDOPTS="${base:+$base }${flags% }" "${run[@]}" > "$out" 2>&1
   rc=$?
   set -e
   { echo "== round $r"; cat "$out"; } >> "$log"
-  new=$(tr '\r' '\n' < "$out" | sed -nE 's/^FAILED ([^ ]+).*/\1/p' | sort -u | grep -vxF -f "$des" || true)
+  # The id is everything up to pytest's " - " before the message, spaces
+  # and all. Cut at the first space, py-smoke-2 deselected
+  # test_naturalsize[test_args3-1.0, which matched nothing.
+  new=$(tr '\r' '\n' < "$out" | awk '/^FAILED / { s = substr($0, 8); i = index(s, " - "); if (i) s = substr(s, 1, i - 1); sub(/[ \t]+$/, "", s); if (s != "") print s }' | sort -u | grep -vxF -f "$des" || true)
   said='' whys=''
   while IFS= read -r id; do
     [[ -n $id ]] || continue
-    reason=$(tr '\r' '\n' < "$out" | grep -m1 -F "FAILED $id - " | sed 's/^FAILED [^ ]* - //' || true)
+    reason=$(tr '\r' '\n' < "$out" | grep -m1 -F "FAILED $id - " | awk -v p="FAILED $id - " '{ print substr($0, length(p) + 1) }' || true)
     # mutmut prints a bare FAILED line after the traceback, so take the
     # traceback's last exception line, as in `KeyError: 'HARNESS_RUN_ID'`.
     [[ -n $reason ]] || reason=$(tr '\r' '\n' < "$out" | grep -E '^(E +)?[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Exit|Interrupt)(:|$)' | tail -1 | sed -E 's/^E +//' | cut -c1-200 || true)

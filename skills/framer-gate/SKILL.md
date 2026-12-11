@@ -22,6 +22,20 @@ Start every Bash command with this line, id filled in once you have it:
 ID=<bead-id>; ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)"); WT="$ROOT/.framer/wt/$ID"; BR="bead/$ID"; . "$ROOT/.framer/run.env"; T=$(( ($(date +%s) - ${BUILD_START:-$(date +%s)}) / 60 )); mkdir -p "$ROOT/.framer/logs"
 ```
 
+## Verbs
+
+Once recon writes `$ROOT/.framer/scripts/INDEX.md`, it lists this run's
+verbs: one script for each action on the SUT or the harness
+(`.claude/skills/framer-verbs/VERBS.md`, testFramer-2fw). Before you
+install a package, run a layer or the suite, measure coverage, or list,
+run or apply a mutant, read it. Call `$ROOT/.framer/scripts/<verb>` as it
+shows, never the tool behind it, and never write a script that does a
+verb's job. A missing verb prints `not measured: <why>`: carry that line
+into what you write, and don't work around it. An action you need that
+has no verb: raise a block naming it, with
+`bash "$ROOT/.claude/skills/framer-run/framer.sh" block raise no-verb "<the action> has no verb"`,
+and go on without it.
+
 ## 1. Pick
 
 Test-only beads merge in batches in the background, with no turn of yours
@@ -102,7 +116,7 @@ says) and at least one assertion. A script decides, not you. It also
 holds each `[frank]` tag in a test against picks.md and the bead's notes,
 which the snippet writes to `gate-$ID.notes` first.
 
-The seven check snippets below (sut-check, check-tests, check-brief,
+The eight check snippets below (sut-check, verb-check, check-tests, check-brief,
 kill-check, dup-check, conv-check and paths) run through `precheck.sh`, in that order, as written,
 in the background (testFramer-own.150, .210). Run only the `precheck`
 snippet. It prints what each check printed on this branch head. When they
@@ -136,6 +150,27 @@ bash "$ROOT/.claude/skills/framer-gate/sut-check.sh" "$ROOT" "$ID" > "$ROOT/.fra
 ```bash rework-sut
 bd update "$ID" --remove-label awaiting-read --add-label rework --status open --append-notes "[claude] rework by sut-check, also in .framer/logs/gate-$ID.sut:
 $(cat "$ROOT/.framer/logs/gate-$ID.sut")"
+```
+
+No bead writes a script that does a verb's job (testFramer-2fw.7). Once
+recon wrote `.framer/scripts/INDEX.md`, the script fails a branch that adds
+an executable outside `harness/<layer>/run`, `harness/run`,
+`harness/support/` or `.framer/scripts/`, or a file named for a verb. A
+new or changed `.framer/cover-run`, `kill-apply` or `kill-restore` fails
+too while the verb that replaces it is present. A run with no INDEX.md
+passes.
+
+```bash verb-check
+bash "$ROOT/.claude/skills/framer-gate/verb-check.sh" "$ROOT" "$ID" > "$ROOT/.framer/logs/gate-$ID.verb" 2>&1; echo "verb=$?"; cat "$ROOT/.framer/logs/gate-$ID.verb"
+```
+
+- `verb=0`: go on.
+- `verb=1`: don't show the bead. Send it back with the script's lines as the reason. Each names a path and the verb or place to use. Tell Frank `T+mm <id> sent back: it writes <n> scripts outside the verbs`, then return to framer-run.
+- `verb=2`: the check couldn't run. Go on.
+
+```bash rework-verb
+bd update "$ID" --remove-label awaiting-read --add-label rework --status open --append-notes "[claude] rework by verb-check, also in .framer/logs/gate-$ID.verb. Call the verb from .framer/scripts/INDEX.md for each action. If no verb fits, raise a block naming the action, as framer-work's Verbs says, and never write a script for it:
+$(cat "$ROOT/.framer/logs/gate-$ID.verb")"
 ```
 
 ```bash check-tests

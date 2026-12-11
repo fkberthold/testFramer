@@ -35,13 +35,14 @@ if [ -n "${BUILD_START:-}" ]; then echo "clock T+$(( (now - BUILD_START) / 60 ))
 if [ "${MODE:-}" = late ]; then echo "DEADLINE=$(( ${BUILD_START:-$now} + CHECK_STANDUP * 60 ))"; else echo "DEADLINE=none"; fi
 head -1 "$ROOT/.framer/report.md"
 mkdir -p "$ROOT/.framer/recon" "$ROOT/.framer/logs"
-cd "$ROOT/.framer/recon" && for l in shape map standup tests surface tools coverage stakes docs history mutation slow; do printf '%-9s %s\n' "$l" "$(head -1 "$l.md" 2>/dev/null || echo missing)"; done
+cd "$ROOT/.framer/recon" && for l in shape map standup tests surface tools coverage stakes docs history mutation slow scripts; do printf '%-9s %s\n' "$l" "$(head -1 "$l.md" 2>/dev/null || echo missing)"; done
 ```
 
 1. If the report's line 1 starts `STATUS: final`, return to framer-run.
 2. Note MODE and DEADLINE. Only LATE mode has a deadline.
 3. A lane that shows `STATUS: done` is finished. Every other lane runs again.
-   The same goes for the mutation run and the slow run, which step 4 starts.
+   The same goes for the mutation run, the slow run and the scripts step,
+   which step 3 starts.
    A killed session can leave a lane's wait loop running, with parent pid 1.
    It writes no lane file and ends within ten minutes, so don't wait for it.
 
@@ -111,7 +112,8 @@ it runs the SUT to confirm current behavior (testFramer-own.143).
 The history lane reads the fix commits and the issues the host fetched
 (testFramer-6w8.11). It takes over the commit and issue steps the docs
 lane had.
-In the same message, start the mutation run and the slow run (below).
+In the same message, start the mutation run, the slow run and the scripts
+step (below).
 
 | Agent | Lane file |
 |---|---|
@@ -203,6 +205,19 @@ never counts it, and recon goes final without waiting for it. Until its
 file shows `STATUS: done`, COVERAGE ends with `mutation pending` (see
 `report.md`). When it finishes, rewrite COVERAGE and HOLES, even after the
 report is final, and keep line 1.
+
+### The scripts step
+
+Start framer-recon-scripts with the lanes too, unless `recon/scripts.md`
+shows `STATUS: done`. Its prompt is two lines, `ROOT=<absolute root path>`
+and `PHASE=before`. It writes this run's verbs under `.framer/scripts/`
+(testFramer-2fw): install-deps, cover-test, cover-suite and run-layer, each
+from a shipped body and proved on the SUT's own tests, or written missing
+with why. It waits for the tests lane before it proves anything. Like the
+mutation run it isn't one of the ten lanes, and recon goes final without
+waiting for it. Every rig caller and agent brief reads
+`.framer/scripts/INDEX.md` from the moment it exists, so a verb counts once
+it's proved. Its LINE goes in evidence, not in the report.
 
 ### The slow run
 

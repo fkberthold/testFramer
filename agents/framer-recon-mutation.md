@@ -111,6 +111,11 @@ In run 8 the after phase reused recon's 10 minutes and ran 3278 of 5781.
 
 ## PHASE before
 
+On a Python SUT with mutmut, run steps 5, 7 and 8, and PHASE after,
+through the verbs in the mutmut section below. On a JS or TS SUT, the
+StrykerJS section. With any other tool, the verbs you write as Another
+tool says. Each step below says what the work is. The verb does it.
+
 framer-recon starts you with the lanes, so the copy and the mutant lists
 are ready when the suite is free. Steps 1 to 5 run while the lanes do, and
 they run no test, not even a unit test or a baseline. On one run a
@@ -569,7 +574,12 @@ EOF
    It defaults to `.py` for mutmut and `.scala .java` for `stryker.py`.
    With neither, every merged test must show in the preflight's JUnit.
 
-4. Write `$ROOT/.framer/cover-run`, the per-test coverage command each
+4. When the scripts step proved the cover-test verb, `bash
+   "$ROOT/.claude/skills/framer-verbs/verbs.sh" path "$ROOT" cover-test`
+   exits 0. Write no cover-run then: every caller takes the verb
+   (testFramer-2fw.6), and the check below runs with `--run "$(bash
+   "$ROOT/.claude/skills/framer-verbs/verbs.sh" cmd "$ROOT" cover-run)"`.
+   Otherwise write `$ROOT/.framer/cover-run`, the per-test coverage command each
    merge runs its new tests under: the coverage command `recon/coverage.md`
    records, narrowed to `"$ROOT/$TEST_FILE::$TEST_NAME"`, with its JSON
    report to `"$OUT"`, and the same subprocess config when that file has a
@@ -586,7 +596,7 @@ EOF
    `sut/` file:
 
 ```bash
-printf '%s\t%s\n' <test file> <test name> > "$ROOT/.framer/logs/mutation/inc/one.tsv"; bash "$ROOT/.claude/skills/framer-run/trace.sh" covers "$ROOT" --run "$(cat "$ROOT/.framer/cover-run")" --tests "$ROOT/.framer/logs/mutation/inc/one.tsv" --logs "$ROOT/.framer/logs/mutation/inc/covers/check"; cat "$ROOT/.framer/logs/mutation/inc/covers/check/covers.tsv"
+printf '%s\t%s\n' <test file> <test name> > "$ROOT/.framer/logs/mutation/inc/one.tsv"; bash "$ROOT/.claude/skills/framer-run/trace.sh" covers "$ROOT" --run "$(bash "$ROOT/.claude/skills/framer-verbs/verbs.sh" cmd "$ROOT" cover-run)" --tests "$ROOT/.framer/logs/mutation/inc/one.tsv" --logs "$ROOT/.framer/logs/mutation/inc/covers/check"; cat "$ROOT/.framer/logs/mutation/inc/covers/check/covers.tsv"
 ```
 
 5. Run the merges so far, then reply with the status line:
@@ -604,6 +614,112 @@ bash "$ROOT/.claude/skills/framer-recon/mutinc.sh" merge "$ROOT"; bash "$ROOT/.c
    module. Read the newest `inc/run-*/rounds.log`, fix `tool.env`, the
    copy or a requirements file, and run step 5 again.
 
+
+## mutmut
+
+On a Python SUT, the rig ships mutmut bodies for the three mutation verbs
+(`.claude/skills/framer-verbs/`, testFramer-2fw.2). They wrap what steps 5
+to 8 describe: `mutsub.sh`, `mutprep.py gen`, `mutmut results`,
+`mutants.sh catalog`, `mutmut run` by name and `mutapply.py`. Write the
+three verbs, prove them, and run steps 5, 7 and 8 and PHASE after through
+them. Never run mutmut, mutprep.py or mutapply.py yourself in those steps.
+In smoke run py-smoke-2 the lane composed those commands by hand and spent
+two aborted baselines on them. PHASE inc-setup's `tool.env` stays as that
+phase writes it, since mutinc.sh builds the per-merge kill matrix from its
+`mutmut run` command. mutmut keeps its own ids, which are the same on every
+run.
+
+**Setup, after step 3** (the copy is made and its venv has mutmut, as step
+5 says). Ship the verbs and read their settings:
+
+```bash
+V="$ROOT/.claude/skills/framer-verbs"; D="$ROOT/.framer/scripts"; for v in list-mutants mutate apply-mutant; do bash "$V/verbs.sh" ship $v mutmut "$D"; done; for v in list-mutants mutate apply-mutant; do bash "$V/verbs.sh" about $v mutmut; done
+```
+
+Write `$D/list-mutants.env` and `$D/mutate.env`, one `KEY=value` a line,
+quoted for bash, for each setting this SUT needs off its default:
+`MUTMUT_PYTHON` when the python with mutmut isn't the copy's
+`.venv/bin/python`, `MUTMUT_VERSION` (the version you installed),
+`MUTMUT_TEST_SELECTION` (the tests lane's test folders and flags, as step 5
+says), `MUTMUT_SUT_ENV_FLAGS` (`--git` when the build reads git). Leave the
+rest at their defaults.
+
+**Step 5**, list and queue, through the verb. It runs no test:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; "$D/list-mutants" "$L/work" "$L/targets.txt" --until <epoch STOP gives> --out "$L"; echo "exit $?"; cat "$L/gen.tsv"; cut -f1 "$L/catalog.tsv" > "$L/all.txt"; bash "$S/mutants.sh" queue 91 < "$L/catalog.tsv" > "$L/queue.tsv"; wc -l < "$L/queue.tsv"
+```
+
+Exit 2 prints `not measured: <why>`: no target generated. Write the
+step 5 skip LINE with that reason and stop. Then record the verb with
+`verbs.sh manifest list-mutants "$D" status=present tool=mutmut ...` and
+the catalog's count, and run `verbs.sh index "$D"`, as the StrykerJS
+section shows.
+
+**Prove apply-mutant** on the catalog's first id in a throwaway worktree,
+as the StrykerJS section does, with `MUTMUT_COPY` unset (its default is
+`$L/work`). Record it present or missing the same way. Write no
+`.framer/kill-apply`.
+
+**Step 7**, the baseline and the queue, with `deselect-loop.sh` as written
+there. The verb prints pytest's FAILED lines on a failed baseline, which
+the loop deselects, and keeps an id with spaces whole. Its baseline line is
+`baseline TAB fail`, so `--abort` is `baseline.fail`. First the preflight,
+which runs the selected tests once, unmutated:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; cd "$L/work" && bash "$S/suite-lock.sh" "$ROOT" mutation --wait 600 -- "$D/mutate" "$L/work" --tests sut --preflight; echo "exit $?"
+```
+
+A pass proves mutate: record it present. Then the queue, detached:
+
+```bash
+stop=<epoch STOP gives>; . "$ROOT/.framer/run.env"; L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; mkdir -p "$L/before" && cd "$L/work" && setsid nohup bash "$S/suite-lock.sh" "$ROOT" mutation --wait $(( stop - $(date +%s) )) -- bash "$S/deselect-loop.sh" "$L/deselect.txt" "$L/before-run.log" --until "$stop" --abort 'baseline.fail' -- bash "$S/mutbatch.sh" "$L/queue.tsv" "$stop" "$L/before" --budget "${MUTATION_BUDGET:-10}" --abort 'baseline.fail' -- "$D/mutate" "$L/work" --tests sut > "$L/before-rounds.txt" 2>&1 < /dev/null & echo "pid $!"
+```
+
+A test mutmut can't find by its id, as one whose parametrized id holds
+nested brackets, makes its clean run say `not found` and `no tests ran`
+(testFramer-2fw.11). Put that test's id in `deselect.txt` with the reason
+and run step 7 again. Name it in evidence.
+
+**Step 8**'s results command is the verb's:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; "$ROOT/.framer/scripts/mutate" "$L/work" --results | bash "$S/mutants.sh" rows "$L/catalog.tsv" "$L/before/ran.txt" > "$ROOT/.framer/gain/mutants-before.tsv"; bash "$S/mutants.sh" score "$ROOT/.framer/gain/mutants-before.tsv"; cat "$L/before/batches.txt"
+```
+
+**PHASE after**: set the copy up for the harness as step 1 there says,
+then run the after queue the same way with `--tests harness` in place of
+`--tests sut`, and step 3's rows from `mutate ... --results`. The verb
+refuses `--tests harness` with exit 2 when the copy's selection names no
+harness path, so set the selection first.
+
+## Another tool
+
+For a tool the rig ships no body for, as PIT on a Java SUT (`verbs.sh
+bodies` lists what it ships), write the three verbs yourself from their
+templates, as framer-recon-scripts' step 4w writes the others, and run
+steps 5, 7 and 8 and PHASE after through them, as the mutmut section shows
+for mutmut. Every run gets its verbs [the user 2026-12-11]. Keep
+`VERBS.md`'s rules: list-mutants writes `catalog.tsv`'s five columns with
+an id that is the same on every run (the tool's own when it is, else
+`<file under sut/>#<line>:<col>:<mutator>:<n>`), mutate runs the ids it is
+given and prints `id TAB status` in the words `mutants.sh rows` reads, and
+prints `baseline TAB fail` and the failing tests on a failed baseline,
+apply-mutant puts one catalog mutant in a tree's file. The profile's
+records give the tool's commands, such as PIT's `targetClasses`,
+`targetTests` and its XML report under `target/pit-reports/`. Write every
+config in the copy, never in `sut/`. Prove each one: list-mutants by its
+catalog, mutate by its preflight, apply-mutant in a throwaway worktree, and
+record each with `body=written`. A verb you can't prove in its time is
+written missing, and the LINE says `not measured:` with why. PHASE
+inc-setup's `tool.env` calls the same verbs, as the StrykerJS section's
+does: `INC_CMD` is mutate with `--tests harness`, `INC_RESULTS` mutate
+`--results`, `INC_PREFLIGHT` mutate `--tests harness --preflight`, which
+writes JUnit to `$JUNIT`, and `INC_ABORT` is `baseline.fail`. Never write a
+second script for the per-merge runs. In smoke run java-smoke-1 the lane
+wrote `inc/pit-harness.sh`, whose preflight wrote no JUnit, and every
+per-merge job failed.
 
 ## Stryker4s
 
@@ -679,27 +795,121 @@ python3 "$ROOT/.claude/skills/framer-recon/stryker.py" apply "$ROOT/.framer/logs
 
 ## StrykerJS
 
-On a JS or TS SUT, keep every StrykerJS report under
-`$ROOT/.framer/logs/mutation`: one `m-<module>.json` a run, and the
-copy's `work/reports/` while one runs. The kill check and wrap's kill trace
-read them there when `.framer/kill-apply` is missing (testFramer-6w8.21).
-Write the apply anyway, since the per-merge kill traces read only
-`.framer/kill-apply`. It goes there with `true` in `.framer/kill-restore`:
+On a JS or TS SUT, the rig ships StrykerJS bodies for the three mutation
+verbs (`.claude/skills/framer-verbs/`, testFramer-2fw.2). You write those
+three verbs, prove them, and run every step through them. Never write a
+Stryker driver, a report parser, a per-id runner, a kind map, a
+`kill-apply` or a `cover-run` of your own. In all three JS smoke runs
+those broke: four id schemes, three kind maps, an after-run that failed
+every preflight and per-merge jobs that mostly hit their timeout
+(handoffs/evidence-2026-12-11/inv-b-run-time-scripts.md, rows 1 to 13). A
+verb that fails its proof is written missing with its reason, and your
+LINE says `not measured:` with that reason. Never work around it.
+
+The verbs give each mutant a stable id,
+`<file under sut/>#<line>:<column>:<mutator>:<n>`, as in
+`lib/mocompiler.js#13:33:BlockStatement:0`, from one listing, so every
+run, copy and report names it the same way. `catalog.tsv` is the only
+source of ids.
+
+**Setup, after step 3** (the copy is made and its packages installed).
+Install the tool in the copy, from the javascript profile's record, with
+the runner plugin the SUT's tests need: `tap-runner` for node:test, else
+`mocha-runner`, `jest-runner` or `vitest-runner` (`.framer/conventions.md`
+Framework). Then ship the verbs and read their settings:
 
 ```bash
-printf '%s\n' 'python3 "$ROOT/.claude/skills/framer-recon/stryker.py" apply "$ROOT/.framer/logs/mutation/m-*.json" "$ROOT/.framer/logs/mutation/work/reports/**/*.json" "$ROOT/.framer/logs/mutation/inc/**/reports/*.json" "$MUTANT" "$TREE/$MUTANT_FILE"' > "$ROOT/.framer/kill-apply"; echo true > "$ROOT/.framer/kill-restore"
+L="$ROOT/.framer/logs/mutation"; cd "$L/work" && npm install --no-save --no-audit --no-fund @stryker-mutator/core@<version> @stryker-mutator/tap-runner@<version>
+V="$ROOT/.claude/skills/framer-verbs"; D="$ROOT/.framer/scripts"; for v in list-mutants mutate apply-mutant; do bash "$V/verbs.sh" ship $v strykerjs "$D"; done; bash "$V/verbs.sh" about mutate strykerjs
 ```
 
-StrykerJS numbers its mutants from 0 in each run, so its ids repeat across
-reports. Give each mutant in `.framer/gain/mutants-*.tsv` a stable id,
-`<file under sut/>#<line>:<column>:<mutator>:<n>`, as in
-`lib/mocompiler.js#13:33:BlockStatement:0`. n numbers the file's mutants
-from 0, ordered by start line, start column, end line, end column, mutator
-and replacement. `stryker.py apply` takes the mutant at that line and
-column with that mutator, and reads n only when several sit there.
+Write `$D/mutate.env`, one `KEY=value` a line, quoted for bash, for each
+setting this SUT needs off its default: `MUTATE_RUNNER` (tap for
+node:test), `MUTATE_SUT_TESTS` (the SUT's test globs from the copy root,
+from conventions.md's Test glob, with a `!<file>` glob for each file
+holding a test the tests lane left failing, named in evidence), and
+`MUTATE_NODE_ARGS` (node flags the tests lane's Command used). Leave the
+rest at their defaults. `list-mutants.env` needs nothing on most SUTs.
 
-Write `$ROOT/.framer/logs/mutation/catalog.tsv` with the same ids: id,
-file, line, kind and change, tab separated, one row a mutant made. The
-fold, the kill matrix and the trace read it. `mutinc.sh` writes it from
-`mutants-before.tsv` when it's missing. In smoke run cc-smoke-2 the lane
-wrote none, and wrap's mutation run ran no mutant (testFramer-6w8.27).
+**Step 5**, list and queue, through the verb. It runs no test:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; "$D/list-mutants" "$L/work" "$L/targets.txt" --until <epoch STOP gives> --out "$L"; echo "exit $?"; cat "$L/gen.tsv"; cut -f1 "$L/catalog.tsv" > "$L/all.txt"; bash "$S/mutants.sh" queue 91 < "$L/catalog.tsv" > "$L/queue.tsv"; wc -l < "$L/queue.tsv"
+```
+
+Exit 2 prints `not measured: <why>`: no target listed. Write
+`LINE: MUTATION: not measured: <why>` and stop. Then record the verb:
+
+```bash
+V="$ROOT/.claude/skills/framer-verbs"; D="$ROOT/.framer/scripts"; bash "$V/verbs.sh" manifest list-mutants "$D" status=present tool=strykerjs "body=shipped list-mutants/strykerjs.sh" "proof=step 5's listing" "proof-result=pass $(wc -l < "$ROOT/.framer/logs/mutation/catalog.tsv") mutants" "proved=$(date -u +%FT%TZ)"; bash "$V/verbs.sh" index "$D"
+```
+
+**Prove apply-mutant** on the catalog's first id, in a throwaway
+worktree of the working repo, never in `sut/`:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; V="$ROOT/.claude/skills/framer-verbs"; D="$ROOT/.framer/scripts"; git -C "$ROOT" worktree add -q --detach "$L/apply-proof" HEAD; head -1 "$L/catalog.tsv" | cut -f1,2 | tr '\t' '\n' > "$D/apply-mutant.proof"; echo "$L/apply-proof" >> "$D/apply-mutant.proof"; r=$("$D/apply-mutant" --self-test); echo "$r"; git -C "$ROOT" worktree remove --force "$L/apply-proof"
+```
+
+On `proof: pass`, record it with `verbs.sh manifest apply-mutant ...
+status=present` and the proof line, as above. On a fail, `verbs.sh missing
+apply-mutant "$D" "<the fail line>"`. Either way, run `verbs.sh index`.
+Write no `.framer/kill-apply`: the kill check and the kill trace call the
+verb (testFramer-2fw.6).
+
+**Step 6 and 7**, the baseline and the queue. There's no
+`deselect-loop.sh`, which reads pytest's FAILED lines. Run the preflight
+first, through `suite-lock.sh` once the tests and coverage lanes end. It
+runs the SUT's tests once, unmutated, as StrykerJS will:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; cd "$L/work" && bash "$S/suite-lock.sh" "$ROOT" mutation --wait 600 -- "$D/mutate" "$L/work" --tests sut --preflight; echo "exit $?"
+```
+
+Exit 3 names each failing test. Put a `!<file>` glob for each in
+`MUTATE_SUT_TESTS`, name them in evidence, and run it again, at most
+three times. A preflight that passes proves mutate: record it with
+`verbs.sh manifest mutate ... status=present` and the line. One that never
+passes: `verbs.sh missing mutate "$D" "<the failing tests>"`, the LINE
+says `not measured:` with them, and stop. Then the queue, detached, by
+the clock:
+
+```bash
+stop=<epoch STOP gives>; . "$ROOT/.framer/run.env"; L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; D="$ROOT/.framer/scripts"; mkdir -p "$L/before" && cd "$L/work" && setsid nohup bash "$S/suite-lock.sh" "$ROOT" mutation --wait $(( stop - $(date +%s) )) -- bash "$S/mutbatch.sh" "$L/queue.tsv" "$stop" "$L/before" --budget "${MUTATION_BUDGET:-10}" --abort 'baseline failed' -- "$D/mutate" "$L/work" --tests sut > "$L/before-rounds.txt" 2>&1 < /dev/null & echo "pid $!"
+```
+
+**Step 8**'s results command is the verb's:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; "$ROOT/.framer/scripts/mutate" "$L/work" --results | bash "$S/mutants.sh" rows "$L/catalog.tsv" "$L/before/ran.txt" > "$ROOT/.framer/gain/mutants-before.tsv"; bash "$S/mutants.sh" score "$ROOT/.framer/gain/mutants-before.tsv"; cat "$L/before/batches.txt"
+```
+
+**PHASE after**: copy the merged `harness/` into the copy as step 1 says,
+then run the after queue the same way, with `--tests harness` in place of
+`--tests sut` and the log dir `after/`. The verb loads the harness's
+packages through `js-deps.sh` itself. Its results go through `rows` to
+`mutants-harness.tsv` as in step 3.
+
+**PHASE inc-setup**: copy the before copy as step 1 says (its
+`.stryker-lane/` comes along), copy main's `harness/` in, and write
+`inc/tool.env` with the verb:
+
+```bash
+L="$ROOT/.framer/logs/mutation"; cat > "$L/inc/tool.env" <<'ENV'
+INC_CMD='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --tests harness'
+INC_RESULTS='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --results'
+INC_PREFLIGHT='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --tests harness --preflight'
+INC_ABORT='baseline failed'
+INC_ENV=
+INC_MTE="$ROOT/.framer/logs/mutation/inc/work/.stryker-lane/reports"
+INC_TEST_EXT='.js .mjs .cjs .ts .mts .cts'
+ENV
+```
+
+The tap runner names a killer by its test file, not its test, so the kill
+matrix from `INC_MTE` has no per-test rows for node:test. TRACE then
+judges on trace.sh's kills, which run each test alone. Write no
+`cover-run` when `bash "$ROOT/.claude/skills/framer-verbs/verbs.sh" path
+"$ROOT" cover-test` exits 0: the scripts step proved the verb, and every
+caller takes it. Step 4's check then runs with `--run "$(bash
+"$ROOT/.claude/skills/framer-verbs/verbs.sh" cmd "$ROOT" cover-run)"`.

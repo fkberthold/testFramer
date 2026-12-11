@@ -441,6 +441,44 @@ wrap_began() {
   [ "$status" -ne 0 ]
 }
 
+# testFramer-2fw.7: once recon proved a verb, callers run it, so a cover-run
+# or kill-apply written after INDEX.md is a script someone wrote for its job.
+@test "verb shadow: a cover-run or kill-apply newer than INDEX.md while its verb is present blocks at once, and an older file or a missing verb is no fault" {
+  local d=$F/scripts VS="$SK/../framer-verbs/verbs.sh"
+  bash "$VS" new cover-test "$d" > /dev/null
+  bash "$VS" manifest cover-test "$d" status=present tool=node
+  bash "$VS" missing apply-mutant "$d" "no mutation tool" > /dev/null
+  bash "$VS" index "$d" > /dev/null
+  touch -d '-60 seconds' "$d/INDEX.md"
+  # Recon's cover-run from before the verbs, and a kill-apply with no verb.
+  echo 'node --test' > "$F/cover-run"
+  touch -d '-120 seconds' "$F/cover-run"
+  echo 'python3 apply.py' > "$F/kill-apply"
+  run wch
+  [ -z "$output" ]
+  echo 'c8 node --test' > "$F/cover-run"
+  run wch
+  [[ $output == *"watch: verbs:shadow:cover-run open: A run-written .framer/cover-run shadows the proved verb cover-test: .framer/cover-run changed after .framer/scripts/INDEX.md. Callers run .framer/scripts/cover-test, so remove the file, or raise a block naming what cover-test can't do"* ]]
+  [[ $output == *"raised b1 measure-fault"* ]]
+  [[ $output != *kill-apply* ]]
+  [ "$(state verbs:shadow:cover-run)" = blocked ]
+  [[ "$(blk verbs:shadow:cover-run)" == *"shadows the proved verb cover-test, and no script repairs it, so the watch tried nothing: "* ]]
+  [ ! -e "$J/watch-verbs-shadow-cover-run.cmd" ]
+  run python3 "$WP" repair "$R" verbs:shadow:cover-run
+  [[ $output == *"has no repair to run"* ]]
+  rm "$F/cover-run"
+  run wch
+  [[ $output == *"watch: verbs:shadow:cover-run cleared"* ]]
+  [[ $output == *"cleared b1"* ]]
+  # apply-mutant proved later: the kill-apply written since is a fault too.
+  bash "$VS" new apply-mutant "$d" > /dev/null
+  bash "$VS" manifest apply-mutant "$d" status=present tool=stryker
+  bash "$VS" index "$d" > /dev/null
+  touch -d '-60 seconds' "$d/INDEX.md"
+  run wch
+  [[ $output == *"watch: verbs:shadow:kill-apply open: A run-written .framer/kill-apply shadows the proved verb apply-mutant"* ]]
+}
+
 @test "repair-all: at wrap each open fault's fix runs once in line, and its measure is left to wrap's runs" {
   run python3 "$WP" repair-all "$R"
   [ "$status" -eq 0 ]

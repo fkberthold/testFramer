@@ -45,6 +45,11 @@ or cleared. The faults, by id and kind:
   ran once wrap's gain step has run check --wrap, or for mutinc-wrap, once
   trace-wrap started. mutinc-wrap counts only with inc/tool.env. In
   cc-smoke-2 mutinc-wrap exited 0 after 4 s with no mutant run.
+- verbs:shadow:cover-run, verbs:shadow:kill-apply (verb-shadow): a
+  run-written .framer/cover-run or kill-apply newer than
+  .framer/scripts/INDEX.md while the verb that replaces it, cover-test or
+  apply-mutant, is present (testFramer-2fw.7). Callers run the verb, so
+  the file is a script someone wrote for a proved verb's job.
 
 A new fault with a scripted repair gets it once, as framer.sh job
 watch-<fault>, and the measure reruns in that job. A preflight whose logs
@@ -57,7 +62,9 @@ since a rerun gives the same result until its cause is fixed. The first
 two's block retry starts the job again. No script moves a file out of
 sut/. harness:sut:<bead> gets a fix bead, as framer-gate's rework-merged
 line makes one, naming the files and their home under harness/<layer>/.
-That fault stays open until a merge puts sut/ back.
+That fault stays open until a merge puts sut/ back. A verb-shadow fault
+gets no repair either, since only the agent that wrote the file can call
+the verb instead.
 
 A fault with no repair, or still there once its repair ended, raises one
 measure-fault block with the fault as its source. It says in one sentence
@@ -110,6 +117,8 @@ JOB_MEASURE = {"mutinc-wrap": "mutation", "trace-wrap": "coverage"}
 TEST_NAME = re.compile(r"(^|[-_.])([Tt]est|[Ss]pec)s?([-_.]|$)|[a-z0-9](Test|Spec)s?([A-Z_.-]|$)|^(test|spec)[A-Z0-9]")
 # Labels a fix bead doesn't take from the bead it fixes, as in rework-merged.
 DROP_LABELS = ("awaiting-read", "rework", "concern", "pulled", "reserve")
+# The run-written files a verb replaces, and the verb (testFramer-2fw.7).
+SHADOWED = (("cover-run", "cover-test"), ("kill-apply", "apply-mutant"))
 TRIED = {
     "jsdeps": "reinstalled the harness's JS packages into the mutation copy and reran mutinc.sh's preflight",
     "preflight": "reran mutinc.sh's preflight at main's tip",
@@ -126,6 +135,16 @@ def mutinc():
 def env_num(name, default):
     return health.env_num(name, default)
 
+
+
+def verb_present(root, verb):
+    """True when recon wrote VERB present (.framer/scripts, testFramer-2fw.6)."""
+    d = os.path.join(root, ".framer", "scripts")
+    m = os.path.join(d, verb + ".manifest")
+    if not (os.path.isfile(os.path.join(d, "INDEX.md")) and os.path.isfile(m)):
+        return False
+    with open(m, encoding="utf-8", errors="replace") as f:
+        return any(line.strip() == "status: present" for line in f)
 
 def p(root, *parts):
     return os.path.join(root, ".framer", *parts)
@@ -494,6 +513,8 @@ def find_wrap(root):
     # trace-wrap writes harness.tsv only from a cover-run's per-test
     # reports. Without one, wrap's gain run wrote it before the trace.
     cover_run = os.path.getsize(p(root, "cover-run")) if os.path.isfile(p(root, "cover-run")) else 0
+    # Or the cover-test verb, which replaces cover-run (testFramer-2fw.6).
+    cover_run = cover_run or verb_present(root, "cover-test")
     # Each job, its measure, its result files and the log line that says why.
     jobs = (("mutinc-wrap", "mutation", [inc(root, "wrap.done"), p(root, "gain", "mutants-harness.tsv")],
              r"FAILED|isn't|didn't|can't|couldn't"),
@@ -524,6 +545,28 @@ def find_wrap(root):
     return out
 
 
+def find_shadow(root):
+    """A run-written file newer than the verbs' INDEX.md while the verb that replaces it is present.
+
+    Once recon proved a verb, no agent writes a script for its job
+    (testFramer-2fw.7). verbs.sh cmd hands callers the verb, so a newer
+    cover-run or kill-apply is an improvised script nothing should run. No
+    script repairs it. The agent that wrote it calls the verb, or raises a
+    block for what the verb can't do."""
+    index = mtime(p(root, "scripts", "INDEX.md"))
+    if not index:
+        return []
+    out = []
+    for name, verb in SHADOWED:
+        t = mtime(p(root, name))
+        if t and t > index and verb_present(root, verb):
+            out.append(fault("verbs:shadow:" + name, "verb-shadow",
+                             "A run-written .framer/%s shadows the proved verb %s" % (name, verb),
+                             ".framer/%s changed after .framer/scripts/INDEX.md. Callers run .framer/scripts/%s, "
+                             "so remove the file, or raise a block naming what %s can't do" % (name, verb, verb), None))
+    return out
+
+
 def detect(root, st):
     found = []
     cache = st.setdefault("cache", {})
@@ -533,7 +576,8 @@ def detect(root, st):
                      ("stale", lambda: find_stale(root)), ("sut", lambda: find_sut(root, cache.setdefault("sut", {}))),
                      ("bounds", lambda: find_bounds(root)), ("jobs", lambda: find_jobs(root)),
                      ("untraced", lambda: find_untraced(root, cache, tcache)),
-                     ("alone", lambda: find_alone(root, cache)), ("wrap", lambda: find_wrap(root))):
+                     ("alone", lambda: find_alone(root, cache)), ("wrap", lambda: find_wrap(root)),
+                     ("shadow", lambda: find_shadow(root))):
         try:
             found += fn()
         except Exception as e:  # one broken finder never stops the rest
@@ -724,7 +768,8 @@ def signature(root):
     files += [p(root, "gain", x) for x in ("before.tsv", "combined.tsv", "harness.tsv", "harness.missing",
                                            "before-branches.tsv", "mutants-harness.tsv")]
     files += [p(root, "run.env"), p(root, "logs", "jobs"), p(root, "logs", "wrap.started"),
-              p(root, "logs", "watch", "wrap-measured")]
+              p(root, "logs", "watch", "wrap-measured"), p(root, "scripts", "INDEX.md")]
+    files += [p(root, name) for name, _ in SHADOWED]
     return json.dumps([(git(root, "rev-parse", "-q", "--verify", "main") or "").strip(), [mtime(f) for f in files],
                        [n for n in health.dead_jobs(p(root, "logs")) if health.watched_job(n)]])
 

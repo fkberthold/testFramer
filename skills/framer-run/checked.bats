@@ -567,3 +567,17 @@ PY
   [ -f "$D/.framer/logs/checked/deps/sitecustomize.py" ]
   ! "$V/bin/python" -c 'import pytest' 2> /dev/null
 }
+
+# Smoke run py-smoke-1 (humanize) sets filterwarnings = ["error"]. pytest's
+# warning that it can't rewrite the already imported framer_probe became an
+# exception, the record run wrote nothing, and the run stopped at the plan.
+@test "run: a project whose pytest turns warnings into errors still records and checks" {
+  printf '[tool.pytest.ini_options]\nfilterwarnings = ["error"]\n' > "$R/sut/pyproject.toml"
+  git -C "$R" add sut/pyproject.toml
+  git -C "$R" -c user.email=t@t -c user.name=t commit -qm strict
+  run python3 "$C" run "$R" --budget 120
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ $output != *"NOT MEASURED"* ]]
+  [ "$(col sut/pkg/mod.py:total:4:1:fn:zero before)" = checked ]
+}

@@ -459,3 +459,31 @@ print(m.slug('lib/shared.js#389:12:StringLiteral:1', 'sut/lib/shared.js', 389))"
   [[ $output =~ ^[a-z0-9-]+$ ]]
   [[ $output == shared-389-* ]]
 }
+
+# testFramer-6w8.30: smoke run cc-smoke-3's survivor beads each owned a
+# folder named by a rig slug, and `framer pr --dry-run` listed
+# test/survivor-pocompiler-195-rator159/po-compiler-survivor-test.js for a
+# stranger's repo. A JS layer's new file takes the module's name and the
+# layer's own suffix.
+@test "a JS survivor test is named for its module in the layer's style, never a rig slug" {
+  run python3 -c '
+import sys; sys.path.insert(0, sys.argv[1])
+import survivors as s
+files = ["harness/unit/po-parser-test.js", "harness/unit/shared-test.js"]
+print(s.test_path("/r", "unit", "pocompiler-195-rator159", files, "pocompiler"))
+print(s.test_path("/r", "unit", "pocompiler-195-rator159-2", files, "pocompiler", 2))
+print(s.test_path("/r", "unit", "x-1-y", ["harness/unit/a.spec.ts"], "poCompiler"))
+print(s.test_path("/r", "unit", "x-1-y", ["harness/unit/a.test.mjs"], "po_compiler"))
+# Python keeps its names, module and function from the slug.
+print(s.test_path("/r", "unit", "contacts-enrich-10", ["harness/unit/test_a.py"], "contacts"))
+# No file to copy a style from: the old folder.
+print(s.test_path("/r", "unit", "x-1-y", [], "pocompiler"))
+' "$BATS_TEST_DIRNAME"
+  [ "$status" -eq 0 ]
+  [ "${lines[0]}" = harness/unit/pocompiler-survivor-test.js ]
+  [ "${lines[1]}" = harness/unit/pocompiler-survivor-2-test.js ]
+  [ "${lines[2]}" = harness/unit/po-compiler-survivor.spec.ts ]
+  [ "${lines[3]}" = harness/unit/po-compiler-survivor.test.mjs ]
+  [ "${lines[4]}" = harness/unit/test_survivor_contacts_enrich_10.py ]
+  [ "${lines[5]}" = harness/unit/survivor-x-1-y/ ]
+}

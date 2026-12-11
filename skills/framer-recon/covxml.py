@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn a Cobertura or scoverage XML report into lcov on stdout.
+"""Turn a Cobertura, scoverage or JaCoCo XML report into lcov on stdout.
 
 usage: covxml.py REPORT [ROOT]
 
@@ -91,6 +91,37 @@ def scoverage(doc):
     return files
 
 
+def jacoco(doc):
+    """JaCoCo's report XML, as Java's profile writes it (testFramer-2fw).
+
+    Each package's sourcefile has a line element a line, with mi and ci its
+    missed and covered instructions and mb and cb its missed and covered
+    branches. A line ran when ci is above 0. Its branches are cb taken, then
+    mb not. A path is package/file, from the source root, such as
+    org/apache/commons/cli/Option.java under src/main/java, so cov2tsv.sh's
+    base or a cover-test body puts that root in front.
+    """
+    files = {}
+    for pkg in doc.iter("package"):
+        name = pkg.get("name") or ""
+        for sf in pkg.iter("sourcefile"):
+            path = (name + "/" if name else "") + (sf.get("name") or "")
+            f = files.setdefault(path, {"da": {}, "br": {}})
+            for ln in sf.iter("line"):
+                nr = ln.get("nr") or ""
+                if not nr.isdigit():
+                    continue
+                n = int(nr)
+
+                def num(k):
+                    v = ln.get(k) or "0"
+                    return int(v) if v.isdigit() else 0
+                f["da"][n] = max(f["da"].get(n, 0), 1 if num("ci") > 0 else 0)
+                if num("mb") + num("cb"):
+                    f["br"][n] = [1] * num("cb") + [0] * num("mb")
+    return files
+
+
 def lcov(files):
     out = []
     for path in sorted(files):
@@ -121,8 +152,10 @@ def main(argv):
         files = cobertura(doc, root)
     elif doc.tag == "scoverage":
         files = scoverage(doc)
+    elif doc.tag == "report" and doc.find("package") is not None:
+        files = jacoco(doc)
     else:
-        print("covxml.py: %s isn't Cobertura or scoverage XML, its root element is %s." % (report, doc.tag),
+        print("covxml.py: %s isn't Cobertura, scoverage or JaCoCo XML, its root element is %s." % (report, doc.tag),
               file=sys.stderr)
         return 1
     if not files:

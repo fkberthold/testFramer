@@ -15,6 +15,20 @@ handback.sh copies your edit back only when every line you removed comes
 back unchanged, and every package you were given is in the file at its
 version.
 
+## Verbs
+
+Once recon writes `.framer/scripts/INDEX.md`, it lists this run's
+verbs: one script for each action on the SUT or the harness
+(`.claude/skills/framer-verbs/VERBS.md`, testFramer-2fw). Before you
+install a package, run a layer or the suite, measure coverage, or list,
+run or apply a mutant, read it. Call `.framer/scripts/<verb>` as it
+shows, never the tool behind it, and never write a script that does a
+verb's job. A missing verb prints `not measured: <why>`: carry that line
+into what you write, and don't work around it. An action you need that
+has no verb: raise a block naming it, with
+`bash "$ROOT/.claude/skills/framer-run/framer.sh" block raise no-verb "<the action> has no verb"`,
+and go on without it.
+
 ## Rules
 
 - Edit only the file the prompt names. Run no command.

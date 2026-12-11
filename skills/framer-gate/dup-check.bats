@@ -160,7 +160,7 @@ ran() {
   mv "$R/.framer/cover-run" "$BATS_TEST_TMPDIR/cover-run"
   run bash "$DC" "$R" "$ID"
   [ "$status" -eq 0 ]
-  [[ $output == *"dup-check: no .framer/cover-run"* ]]
+  [[ $output == *"dup-check: no cover-test verb or .framer/cover-run"* ]]
   mv "$BATS_TEST_TMPDIR/cover-run" "$R/.framer/cover-run"
   run bash "$DC" "$R" framer-unit-none
   [ "$status" -eq 0 ]
