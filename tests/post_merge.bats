@@ -103,6 +103,12 @@ merge_at() {
   until grep -q 'mutinc: ' .framer/logs/mutinc.log 2>/dev/null || [ "$(date +%s)" -ge "$end" ]; do sleep 0.5; done
   grep -q "mutinc: the inc copy isn't set up" .framer/logs/mutinc.log
   grep -qP '\tframer-unit-a\t' .framer/logs/mutation/inc/merges.tsv
+  # The measure watch ran once the merge's measures were started (testFramer-6w8.24).
+  [[ ${lines[0]} == *"the measure watch started in the background" ]]
+  end=$(( $(date +%s) + 60 ))
+  until [ -s .framer/logs/watch/last.json ] || [ "$(date +%s)" -ge "$end" ]; do sleep 0.5; done
+  [ "$(jq -r .runs .framer/logs/watch/last.json)" -ge 1 ]
+  [ -z "$(grep -v '^#' .framer/logs/watch/faults.tsv)" ]
   # Wait for the jobs to let go of their locks before the test ends.
   flock -w 60 .framer/logs/mutation/inc/lock true
   flock -w 60 .framer/logs/precheck.lock true

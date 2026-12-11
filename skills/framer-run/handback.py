@@ -26,14 +26,19 @@ prints a "left:" line for each rig name still in a file.
 
 deps prints "<manifest> TAB <package>" for each package the moved tests
 need that the project's manifest doesn't declare: lines of
-harness/**/requirements*.txt for Python, a JS file's bare imports for JS.
+harness/**/requirements*.txt for Python, a JS file's bare imports for JS
+as <name>@<version>, the version from harness/package.json or
+harness/<layer>/package.json (testFramer-6w8.28). A package it can't add
+gets a third column saying why: no manifest, or no version in the harness.
 
-depcheck exits 0 when AFTER is BEFORE plus the new packages, else prints
-why and exits 1. A line may gain a trailing comma.
+depcheck exits 0 when AFTER is BEFORE plus the new packages, each at the
+version its spec gives, else prints why and exits 1. A line may gain a
+trailing comma.
 
-summary reads what handback.sh left in STATE, judges the entry point run
-against recon's baseline, and writes OUT/SUMMARY.md and OUT/result. It
-prints one line and exits 0 when the hand-back passed, 1 when it failed.
+summary reads what handback.sh left in STATE, judges the install and the
+entry point run against recon's baseline, and writes OUT/SUMMARY.md and
+OUT/result. It prints one line and exits 0 when the hand-back passed, 1
+when it failed.
 """
 import ast
 import collections
@@ -484,6 +489,39 @@ def py_needs(clone, tree):
 JS_IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s+)(['"])([^'"\n]+)\1""", re.M)
 
 
+def harness_js_pins(tree):
+    """{package: version} from harness/package.json and harness/<layer>/package.json.
+
+    A version with no digit, such as * or latest, gives way to the version
+    the lock beside that manifest resolved. In smoke run cc-smoke-2 the
+    hand-back wrote "fast-check": "*" while the harness pinned 4.11.0.
+    """
+    pins = {}
+    h = os.path.join(tree, "harness")
+    for p in [os.path.join(h, "package.json")] + sorted(glob.glob(os.path.join(h, "*", "package.json"))):
+        if os.path.basename(os.path.dirname(p)) in ("node_modules", "results"):
+            continue
+        try:
+            pj = json.loads(read(p) or "{}")
+            lock = json.loads(read(os.path.join(os.path.dirname(p), "package-lock.json")) or "{}")
+        except ValueError:
+            continue
+        locked = lock.get("packages") if isinstance(lock, dict) else None
+        locked = locked if isinstance(locked, dict) else {}
+        for k in ("devDependencies", "dependencies", "optionalDependencies", "peerDependencies"):
+            group = pj.get(k) if isinstance(pj, dict) else None
+            for name, ver in (group.items() if isinstance(group, dict) else []):
+                if name in pins:
+                    continue
+                ver = ver.strip() if isinstance(ver, str) else ""
+                if not re.search(r"\d", ver) or re.match(r"^(file|link|workspace|git|https?):", ver):
+                    entry = locked.get("node_modules/" + name)
+                    ver = str(entry.get("version") or "") if isinstance(entry, dict) else ""
+                if re.search(r"\d", ver):
+                    pins[name] = ver
+    return pins
+
+
 def js_needs(clone, files):
     pj = {}
     try:
@@ -514,11 +552,15 @@ def cmd_deps(clone, tree, moved):
         pkgs = py_needs(clone, tree)
         m = py_manifest(clone)
         for p in pkgs:
-            print("%s\t%s" % (m or "-", p))
+            print("%s\t%s" % (m, p) if m else "-\t%s\tno Python manifest in their repo" % p)
     js = [d for d in dsts if d.endswith(JS_EXT)]
     if js:
+        pins = harness_js_pins(tree)
         for p in js_needs(clone, js):
-            print("package.json\t%s" % p)
+            if p in pins:
+                print("package.json\t%s@%s" % (p, pins[p]))
+            else:
+                print("package.json\t%s\tno version for it in the harness's package.json files or their locks" % p)
     return 0
 
 
@@ -544,8 +586,16 @@ def cmd_depcheck(before, after, specs):
     text = norm("\n".join(a))
     for s in specs:
         name = re.match(r"@?[A-Za-z0-9][A-Za-z0-9._/-]*", s)
-        if name and norm(name.group(0).split("==")[0]) not in text:
+        if not name:
+            continue
+        if norm(name.group(0)) not in text:
             print("the agent didn't add %s" % s)
+            return 1
+        # The version the spec gives, such as 4.11.0 in fast-check@4.11.0,
+        # sits on a line the agent added with the name.
+        ver = re.search(r"\d[\w.+-]*", s[name.end():].lstrip("@"))
+        if ver and not any(norm(name.group(0)) in norm(x) and ver.group(0) in x for x in added):
+            print("the agent didn't add %s at %s" % (name.group(0), ver.group(0)))
             return 1
     return 0
 
@@ -625,19 +675,31 @@ def judge(root, st, out):
     """(passed, why, lines for the Entry point section)."""
     info = kv(os.path.join(st, "info.env"))
     clone = info.get("CLONE", "")
+    sec = []
+    irc = (read(os.path.join(st, "install.rc")) or "").strip()
+    if irc:
+        how = kv(os.path.join(st, "install.env")).get("SHOW", "the install")
+        sec.append("Install: %s, exit %s. Log: .framer/handback/install.log" % (how, irc))
+        if irc != "0":
+            sec.append("Command: %s didn't run, since the install failed" % info.get("ENTRY", "?"))
+            return False, "the install failed: %s exited %s, see .framer/handback/install.log" % (how, irc), sec
     rc = int((read(os.path.join(st, "entry.rc")) or "2").strip() or 2)
     log = read(os.path.join(out, "entry.log")) or ""
     new_files = [x for x in (read(os.path.join(st, "new-tests.txt")) or "").splitlines() if x]
+    # Each file the commit adds, test or not. Recon's baseline never ran
+    # one, so it can't regress. In smoke run cc-smoke-2 a new helper under
+    # test/ failed and was called a regression.
+    added = set(new_files) | {x for x in (read(os.path.join(st, "added.txt")) or "").splitlines() if x}
     bugs = [r for r in tsv(os.path.join(st, "tests.tsv"), 3) if r[2]]
-    sec = ["Command: %s (.framer/conventions.md's Entry point, run from the repo root)" % info.get("ENTRY", "?"),
-           "Result: exit %d%s. Log: .framer/handback/entry.log" % (rc, ", " + counts(log) if counts(log) else "")]
+    sec += ["Command: %s (.framer/conventions.md's Entry point, run from the repo root)" % info.get("ENTRY", "?"),
+            "Result: exit %d%s. Log: .framer/handback/entry.log" % (rc, ", " + counts(log) if counts(log) else "")]
     problems = []
     if not new_files:
         problems.append("no test file moved into the repo")
     fails, _ = failing(log, clone)
     base = baseline(root)
     base_files = {file_of(b) for b in base}
-    new_fail = [f for f in fails if file_of(f) in new_files]
+    new_fail = [f for f in fails if file_of(f) in added]
     old_fail = [f for f in fails if f not in new_fail]
     # A failing file with no test id counts as one of the baseline's when
     # the baseline names a test in it.
@@ -704,6 +766,9 @@ def cmd_summary(root, st, out):
         md += ["", "## Gain", "", gain[2].strip()]
     md += ["", "## Files moved", ""]
     md += ["- %s -> %s" % (s, d) for s, d in moved] or ["- none"]
+    inst = kv(os.path.join(st, "install.env"))
+    if inst.get("LOCK"):
+        md.append("- %s -> %s" % (inst.get("LOCK_BY", "the install"), inst["LOCK"]))
     left = []
     for line in lay:
         m = re.match(r"^(unmapped|collides): (.*)$", line)

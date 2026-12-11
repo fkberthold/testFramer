@@ -12,17 +12,23 @@
 #    each provenance block becomes one Source comment, FRAMER_SUT a path
 #    from the test file, and a pinned bug a strict xfail citing its source.
 # 3. adds the dev dependencies the tests need through agents/framer-handback.md,
-#    run headless in a folder holding only the manifest. It keeps the edit
-#    only when nothing but the new packages changed.
-# 4. commits that as one commit on framer/tests-<date>, then runs the
-#    project's Entry point from the clone, and Narrow on the new tests. It
-#    passes when their tests fail only where recon's baseline
-#    (.framer/recon/tests.md) says they failed, and every new test passes or
-#    fails as its strict marker expects.
+#    run headless in a folder holding only the manifest, each at the version
+#    the harness pins (testFramer-6w8.28). It keeps the edit only when
+#    nothing but the new packages changed. Then the project's own package
+#    manager installs them in the clone: npm, pnpm or yarn by the lock it
+#    finds, which it updates, and for Python uv or pip into a folder the
+#    entry point gets on PYTHONPATH. A failed install fails the hand-back.
+# 4. commits that, with the updated lock, as one commit on
+#    framer/tests-<date>, then runs the project's Entry point from the
+#    clone, and Narrow on the new tests. It passes when their tests fail
+#    only where recon's baseline (.framer/recon/tests.md) says they failed,
+#    and every new test passes or fails as its strict marker expects. A
+#    file the commit adds can't fail as a regression, since recon never ran it.
 # 5. writes .framer/handback/: tests.patch (git format-patch of the commit),
 #    tests.bundle (the branch, with the tested commit as its base),
-#    SUMMARY.md, result, entry.log and new.log. A failed check still writes
-#    them, with FAILED at the top of SUMMARY.md, and ./framer pr refuses it.
+#    SUMMARY.md, result, install.log, entry.log and new.log. A failed check
+#    still writes them, with FAILED at the top of SUMMARY.md, and ./framer
+#    pr refuses it.
 #
 # It logs a handback event either way. Exit 0 passed, 1 failed, 2 can't run.
 # FRAMER_HANDBACK_CLAUDE stands in for claude. HANDBACK_TIMEOUT caps the
@@ -44,7 +50,7 @@ S=$(mktemp -d "$FR/logs/handback.XXXXXX") || { echo "handback: no scratch direct
 # the run's reaches it.
 A=$(mktemp -d "${TMPDIR:-/tmp}/framer-handback.XXXXXX") || { echo "handback: no scratch directory for the agent" >&2; exit 2; }
 trap 'rm -rf "$S" "$A"' EXIT
-for f in tests.patch tests.bundle SUMMARY.md result entry.log new.log; do rm -f "$OUT/$f"; done
+for f in tests.patch tests.bundle SUMMARY.md result install.log entry.log new.log; do rm -f "$OUT/$f"; done
 : > "$S/moved.tsv"
 : > "$S/tests.tsv"
 
@@ -152,9 +158,9 @@ while IFS=$'\t' read -r _ t; do
   [[ -n $hit ]] && echo "$t"
 done < "$S/moved.tsv" > "$S/new-tests.txt"
 
-# 3. Dev dependencies, one agent call per manifest.
+# 3. Dev dependencies, one agent call per manifest, each at the harness's version.
 add_deps() {
-  local m=$1 base=${1##*/} dir claude=${FRAMER_HANDBACK_CLAUDE:-claude} sys prompt why
+  local m=$1 base=${1##*/} dir claude=${FRAMER_HANDBACK_CLAUDE:-claude} sys prompt why p
   shift
   dir=$A/$(printf '%s' "$m" | tr '/' '_')
   mkdir -p "$dir"
@@ -164,7 +170,7 @@ add_deps() {
     return
   fi
   sys=$(awk 'NR == 1 && /^---$/ { f = 1; next } f && /^---$/ { f = 0; next } !f' "$here/../../agents/framer-handback.md" 2> /dev/null)
-  prompt="Add these packages as dev dependencies in $base, in its own format and in its dev or test group if it has one: $*. Change nothing else. Don't run any command."
+  prompt="Add these packages as dev dependencies in $base, in its own format and in its dev or test group if it has one, each at the version written after its name: $*. Change nothing else. Don't run any command."
   (cd "$dir" && timeout -k 10 "${HANDBACK_AGENT_SECONDS:-300}" env -u CLAUDECODE "$claude" -p --model sonnet \
     --tools Read,Edit --allowedTools Read,Edit --permission-mode dontAsk --setting-sources user --strict-mcp-config \
     --no-session-persistence --max-budget-usd 1.00 --append-system-prompt "$sys" "$prompt") \
@@ -174,6 +180,7 @@ add_deps() {
       echo "Not added: the agent changed nothing. Add to $m by hand: $*"
     else
       cp "$dir/$base" "$C/$m"
+      for p in "$@"; do printf '%s\t%s\n' "$m" "$p"; done >> "$S/pkgs.tsv"
       echo "Added to $m: $*"
     fi
   else
@@ -181,33 +188,27 @@ add_deps() {
   fi
 }
 python3 "$HP" deps "$C" "$T" "$S/moved.tsv" > "$S/deps.tsv" 2> "$S/deps.err"
-: > "$S/deps.txt"
+# A third column says why a package can't be added.
+awk -F'\t' '$3 != "" { printf "Not added: %s, %s. Add it by hand.\n", $2, $3 }' "$S/deps.tsv" > "$S/deps.txt"
+: > "$S/pkgs.tsv"
 while IFS= read -r m; do
-  [[ -n $m ]] || continue
-  mapfile -t pk < <(awk -F'\t' -v m="$m" '$1 == m { print $2 }' "$S/deps.tsv")
-  if [[ $m == - ]]; then
-    echo "Not added, no manifest found: ${pk[*]}" >> "$S/deps.txt"
-  else
-    add_deps "$m" "${pk[@]}" >> "$S/deps.txt"
-  fi
-done < <(cut -f1 "$S/deps.tsv" | awk '!seen[$0]++')
+  mapfile -t pk < <(awk -F'\t' -v m="$m" '$1 == m && $3 == "" { print $2 }' "$S/deps.tsv")
+  add_deps "$m" "${pk[@]}" >> "$S/deps.txt"
+done < <(awk -F'\t' '$1 != "" && $3 == "" && !seen[$1]++ { print $1 }' "$S/deps.tsv")
+js_new=$(awk -F'\t' '$1 == "package.json"' "$S/pkgs.tsv")
+mapfile -t py_new < <(awk -F'\t' '$1 != "package.json" { print $2 }' "$S/pkgs.tsv")
 
-# 4. One commit, then their entry point on it.
-cut -f2 "$S/moved.tsv" > "$S/add.list"
-cgit add -u
-# Forced, since their .gitignore may skip a path the Map gives.
-cgit add -f --pathspec-from-file="$S/add.list"
-n=$(grep -c . "$S/new-tests.txt")
-cgit commit -q -m "Add $n test files from a testFramer run" \
-  -m "$(printf '%s\n' "Each test names its source in a comment above it: the doc, docstring," \
-    "commit or issue its expected value comes from. Bugs the run found stay" \
-    "as strict expected failures, so each one fails once the bug is fixed.")" \
-  > "$S/commit.log" 2>&1 || cant "the commit failed: $(tail -n 1 "$S/commit.log")"
-
-# Their deps were installed once, in the run's sut/ or root, as conv-check finds them.
+# Their deps were installed once, in the run's sut/ or root, as conv-check
+# finds them. An install below changes node_modules, so then the clone gets
+# a copy of the run's, never a link to it.
 for d in node_modules .venv; do
   for from in "$ROOT/sut/$d" "$ROOT/$d"; do
-    [[ -e $from && ! -e $C/$d ]] && ln -s "$from" "$C/$d"
+    [[ -e $from && ! -e $C/$d ]] || continue
+    if [[ $d == node_modules && -n $js_new ]]; then
+      { mkdir -p "$C/$d" && cp -R "$from/." "$C/$d/"; } 2>> "$S/copy.log" || true
+    else
+      ln -s "$from" "$C/$d"
+    fi
   done
 done
 
@@ -228,7 +229,8 @@ export FRAMER_ROOT=$(printf '%q' "$ROOT") FRAMER_TREE=$(printf '%q' "$ROOT")
 export PYTHONDONTWRITEBYTECODE=1 UV_NO_SYNC=1
 set +u
 [ -f "\$FRAMER_ROOT/.framer/test.env" ] && . "\$FRAMER_ROOT/.framer/test.env"
-C=$(printf '%q' "$C")
+C=$(printf '%q' "$C") PD=$(printf '%q' "$S/pydeps")
+[ -d "\$PD" ] && export PYTHONPATH="\$PD\${PYTHONPATH:+:\$PYTHONPATH}"
 if [ -f "\$C/pyproject.toml" ] || [ -f "\$C/setup.py" ] || [ -f "\$C/setup.cfg" ]; then
   r=\$C
   for f in "\$C"/src/*/__init__.py "\$C"/src/*.py; do [ -f "\$f" ] && { r=\$C/src; break; }; done
@@ -246,11 +248,68 @@ EOF
   echo "$rc" > "$S/$name.rc"
 }
 
-echo "handback: $n test files on $branch, running $entry"
-in_clone entry "$entry" "$OUT/entry.log"
-if [[ -n $narrow && $n -gt 0 ]]; then
-  mapfile -t nt < "$S/new-tests.txt"
-  in_clone new "$(fill "$narrow" "${nt[@]}")" "$OUT/new.log"
+# Their package manager installs what step 3 added, before the commit, so
+# the commit holds the lock it updates. In smoke run cc-smoke-2 npm test ran
+# with fast-check in package.json and not installed, and every test that
+# imported it failed.
+cmds=() shows=() lock='' pm=''
+if [[ -n $js_new ]]; then
+  if [[ -f $C/pnpm-lock.yaml ]]; then
+    pm=pnpm lock=pnpm-lock.yaml show="pnpm install --no-frozen-lockfile" cmd=$show
+  elif [[ -f $C/yarn.lock ]]; then
+    pm=yarn lock=yarn.lock show="yarn install" cmd="YARN_ENABLE_IMMUTABLE_INSTALLS=false yarn install"
+  else
+    pm=npm show="npm install --no-audit --no-fund --prefer-offline"
+    for f in npm-shrinkwrap.json package-lock.json; do [[ -f $C/$f ]] && { lock=$f; break; }; done
+    # With no lock in their repo, npm writes none either.
+    [[ -n $lock ]] || show+=" --no-package-lock"
+    cmd=$show
+  fi
+  cmds+=("{ $cmd; }") shows+=("$show")
+fi
+if [[ ${#py_new[@]} -gt 0 ]]; then
+  q=''
+  for p in "${py_new[@]}"; do printf -v p '%q' "$p"; q+=" $p"; done
+  pd=$(printf '%q' "$S/pydeps")
+  # The interpreter their venv holds, else the one the entry point's PATH gives.
+  cmds+=("{ py=\$(command -v python3); [ -x .venv/bin/python ] && py=\$PWD/.venv/bin/python; if command -v uv > /dev/null; then uv pip install --python \"\$py\" --target $pd$q; else \"\$py\" -m pip install --disable-pip-version-check --target $pd$q; fi; }")
+  shows+=("pip install --target <a folder on the entry point's PYTHONPATH>$q")
+fi
+if [[ ${#cmds[@]} -gt 0 ]]; then
+  show=${shows[0]} cmd=${cmds[0]}
+  for ((i = 1; i < ${#cmds[@]}; i++)); do show+=" and ${shows[i]}" cmd+=" && ${cmds[i]}"; done
+  printf 'SHOW=%s\n' "$show" > "$S/install.env"
+  echo "handback: installing what step 3 added, $show"
+  in_clone install "$cmd" "$OUT/install.log"
+fi
+
+# 4. One commit, with the lock the install updated, then their entry point on it.
+cut -f2 "$S/moved.tsv" > "$S/add.list"
+cgit add -u
+# Forced, since their .gitignore may skip a path the Map gives.
+cgit add -f --pathspec-from-file="$S/add.list"
+if [[ -n $lock && -f $C/$lock ]]; then
+  cgit add -- "$lock"
+  cgit diff --cached --quiet -- "$lock" || printf 'LOCK=%s\nLOCK_BY=%s install\n' "$lock" "$pm" >> "$S/install.env"
+fi
+n=$(grep -c . "$S/new-tests.txt")
+cgit commit -q -m "Add $n test files from a testFramer run" \
+  -m "$(printf '%s\n' "Each test names its source in a comment above it: the doc, docstring," \
+    "commit or issue its expected value comes from. Bugs the run found stay" \
+    "as strict expected failures, so each one fails once the bug is fixed.")" \
+  > "$S/commit.log" 2>&1 || cant "the commit failed: $(tail -n 1 "$S/commit.log")"
+git -C "$C" diff --name-only --diff-filter=A "$commit" "$branch" > "$S/added.txt" 2> /dev/null
+
+irc=$(cat "$S/install.rc" 2> /dev/null || echo 0)
+if [[ $irc == 0 ]]; then
+  echo "handback: $n test files on $branch, running $entry"
+  in_clone entry "$entry" "$OUT/entry.log"
+  if [[ -n $narrow && $n -gt 0 ]]; then
+    mapfile -t nt < "$S/new-tests.txt"
+    in_clone new "$(fill "$narrow" "${nt[@]}")" "$OUT/new.log"
+  fi
+else
+  echo "handback: the install exited $irc, so $entry didn't run"
 fi
 
 # 5. The patch and the bundle, whatever the run said.

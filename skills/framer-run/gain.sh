@@ -60,11 +60,24 @@ risk=$(awk '/^---/ { exit } /^RISK:/ { sub(/^RISK:[[:space:]]*/, ""); print; exi
 notests=0
 [[ -f $g/before.tsv ]] || notests=1
 
+# The faults the measure watch still holds open (watch.py, testFramer-6w8.24),
+# one line each, for the fault ids $1 matches. Each measure names the faults
+# that broke it beside its numbers. In smoke run cc-smoke-1 wrap printed a
+# bare "not measured" after the per-merge preflight failed at T+41.
+faults() {
+  local w=$F/logs/watch/faults.tsv
+  [[ -s $w ]] || return 0
+  # shellcheck disable=SC2016 # backticks are markdown, not expansion
+  awk -F'\t' -v re="$1" '!/^#/ && NF >= 5 && ($5 == "open" || $5 == "blocked") && $2 ~ re {
+    d = $4; if (d !~ /\.$/) d = d "."
+    printf "Measure fault `%s` (%s): %s\n", $2, $5, d }' "$w"
+}
+
 # Harness-alone coverage is the union of the per-test covers (covunion.py).
 # A test with no report leaves it, and so after, a lower bound.
 missing=''
 [[ ! -s $g/harness.missing ]] || missing=$(grep -v '^[[:space:]]*$' "$g/harness.missing" || true)
-RISK="$risk" NOTESTS=$notests MISSING="$missing" awk -F'\t' '
+RISK="$risk" NOTESTS=$notests MISSING="$missing" FAULTS="$(faults '^(coverage|harness):')" awk -F'\t' '
   function under(f, p) { return f == p || (p ~ /\/$/ && index(f, p) == 1) }
   function pct(a, b) { return sprintf("%.1f", b ? 100 * a / b : 0) }
   function signed(n) { return (n >= 0 ? "+" : "") n }
@@ -97,14 +110,18 @@ RISK="$risk" NOTESTS=$notests MISSING="$missing" awk -F'\t' '
     for (i = 1; i <= n; i++) { f = files[i]; S += st[f]; B += cov["b", f]; H += cov["h", f]; A += cov["a", f] }
     print "# Coverage gain"
     print ""
-    nm = split(ENVIRON["MISSING"], mt, "\n"); lo = nm ? "at least " : ""
-    # No harness row with tests missing means nothing was measured, so
-    # harness alone and the gain are not measured, never 0. auto-scala-1
-    # read "at least +0" from zero reports (testFramer-own.228).
-    none = nm && !hh
+    nm = split(ENVIRON["MISSING"], mt, "\n")
+    # No harness row means nothing was measured, so harness alone and the
+    # gain are not measured, never 0. auto-scala-1 read "at least +0" from
+    # zero reports (testFramer-own.228). In smoke run cc-smoke-2 the trace
+    # listed no harness test, so harness.missing was empty too, and gain.md
+    # said 0 of 2006 with 18 test beads merged (testFramer-6w8.27).
+    none = !hh; lo = (nm || none) ? "at least " : ""
     ids = ""; for (i = 1; i <= nm; i++) ids = ids (i > 1 ? ", " : "") "`" mt[i] "`"
-    if (none) {
+    if (none && nm) {
       print "The harness'"'"'s gain isn'"'"'t measured: none of " nm " harness test" (nm == 1 ? " has" : "s has") " a coverage report (.framer/gain/harness.missing): " ids ". Before is " pct(B, S) "%, so after is at least that."
+    } else if (none) {
+      print "The harness'"'"'s gain isn'"'"'t measured: .framer/gain/harness.tsv has no row, and no harness test was traced to cover. Before is " pct(B, S) "%, so after is at least that."
     } else {
       print "The harness adds " lo (A - B) " lines, " pts(A, B, S) " points: " pct(B, S) "% before, " lo pct(A, S) "% after."
       if (nm) {
@@ -112,6 +129,7 @@ RISK="$risk" NOTESTS=$notests MISSING="$missing" awk -F'\t' '
         print "Harness alone and after are lower bounds: " nm " harness test" (nm == 1 ? " has" : "s have") " no coverage report (.framer/gain/harness.missing): " ids "."
       }
     }
+    if (ENVIRON["FAULTS"] != "") { print ""; print ENVIRON["FAULTS"] }
     print ""
     print "| Run | Lines | Percent |"
     print "|---|---|---|"
@@ -269,6 +287,8 @@ survivors_line() {
 echo
 echo "## Mutation on the risk modules"
 echo
+mf=$(faults '^(mutation|harness):')
+[[ -z $mf ]] || printf '%s\n\n' "$mf"
 if [[ ! -s $g/mutants-before.tsv ]]; then
   echo "No mutation baseline: no recon mutation run finished."
   not_measured

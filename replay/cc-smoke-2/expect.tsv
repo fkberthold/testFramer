@@ -1,0 +1,12 @@
+# cc-smoke-2 (gettext-parser, a node:test harness) expectations for replays.
+# Tab separated: POINT	SUBSYSTEM	NAME	CHECK. See replay/replay.sh and
+# replay/checks.sh. Each row cites where its number comes from.
+#
+# The run's rig traced 0 of its 36 harness tests, and gain.md read harness
+# alone 0 of 2006 with 18 test beads merged (testFramer-6w8.27).
+after-wrap	coverage	harness alone covers SUT lines	file_has .framer/gain.md '^\| Harness alone \| (at least )?[1-9][0-9]* of 2006 '
+after-wrap	coverage	no rig or harness file counts as SUT source	file_lacks .framer/gain/harness.tsv '^(sut/\.\./|\.claude/|sut/\.claude/)'
+# The StrykerJS lane wrote no catalog.tsv, and wrap's mutation run ran no
+# mutant: "After: not run" (testFramer-6w8.27).
+after-wrap	mutation	wrap's mutation run gives an after score	file_has .framer/gain.md '^Over all [0-9]+ (scored|meaningful) mutants: .*After [0-9]+ killed'
+after-wrap	gain	gain.md was written after wrap's mutation run	gain_after_wrap_mutation

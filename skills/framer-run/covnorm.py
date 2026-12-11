@@ -20,9 +20,17 @@ one it reuses. It does two things, then prints the report's path.
   source, so it's dropped. In auto-scala-1 TRACE's By module table named 91
   copy paths and no sut/ path.
 
+- A path relative to sut/, as node's coverage writes from the cover-run's
+  cwd, becomes a path from ROOT. One that leaves sut/ ends up under
+  harness/, as a harness support file does, or is dropped, as the rig's
+  js-deps.mjs hook under .claude/ is. Smoke run cc-smoke-2's reports named
+  both as sut/../..., and every reader counted them as SUT source
+  (testFramer-6w8.27).
+
 A path under sut/ or harness/ stays. So does one outside ROOT with no match
-under sut/, which every reader already treats as not SUT code. Exit 1 when
-the report can't be read, 2 on usage.
+under sut/, which every reader already treats as not SUT code. Any other
+file under ROOT isn't SUT source, so it's dropped. Exit 1 when the report
+can't be read, 2 on usage.
 """
 import json
 import os
@@ -43,6 +51,15 @@ def mapper(root):
                 return "sut/" + cand
         return None
 
+    def under_root(r):
+        """A path from ROOT, normalized: sut/ and harness/ stay, a copy under
+        .framer maps to sut/, and any other file under ROOT is dropped."""
+        if r.startswith("sut/") or r.startswith("harness/"):
+            return r
+        if r.startswith(".framer/"):
+            return tail(r.split(os.sep))
+        return r if r.startswith("../") or not os.path.exists(os.path.join(root, r)) else None
+
     def key(path):
         if path in seen:
             return seen[path]
@@ -54,10 +71,7 @@ def mapper(root):
                 r = p[len(base) + 1:]
                 break
         if r is not None:
-            out = r
-            if not (r.startswith("sut/") or r.startswith("harness/")):
-                # A file in a copy under ROOT, most often under .framer.
-                out = tail(r.split(os.sep)) if r.startswith(".framer/") else r
+            out = under_root(r)
         elif os.path.isabs(p):
             # A copy outside ROOT, as a cover-run in /tmp would make.
             out = tail(p.strip(os.sep).split(os.sep)) or p
@@ -65,7 +79,9 @@ def mapper(root):
             if p.startswith(".framer/"):
                 out = tail(p.split(os.sep))
             elif not os.path.exists(os.path.join(root, p)) and os.path.exists(os.path.join(sut, p)):
-                out = "sut/" + p
+                out = under_root(os.path.normpath(os.path.join("sut", p)))
+            elif os.path.exists(os.path.join(root, p)):
+                out = under_root(p)
         seen[path] = out
         return out
     return key

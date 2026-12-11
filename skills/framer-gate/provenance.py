@@ -3,6 +3,7 @@
 usage: provenance.py check --repo ROOT --branch B [--base main] [--framer DIR] [--notes FILE]
        provenance.py list ROOT [PATH ...]
        provenance.py stakes --framer DIR FILE ...
+       provenance.py new --repo ROOT --branch B [--base main]
 
 Each test says why it exists in four lines, in its docstring or in the
 comment block right above it (or first inside it):
@@ -98,17 +99,25 @@ With --framer, check runs it on the worker's brief too.
 list prints a TSV, one row per test under the paths (default: all tracked
 test files): file, line, test, driver, proves, oracle, kind, asserts.
 
+new prints file TAB test for each test the branch adds, the ones check
+counts. The kill check reads it to credit a new JS test with its kills.
+
 Python is read with ast, so a class method is Class::test and an assertion
 is an assert statement, pytest.raises or warns, a call named assert* or
 expect*, or a call to a function in the same file that asserts. Go, JS and
-TS, Java, Kotlin, C#, Scala and bats are read per test by pattern. A .hurl
-file is one test: its block is the comment block before the first request,
-and each HTTP status line and [Asserts] line is an assertion. A test file in
-any other language, or one that holds no test it can read, is named on a
-"skip:" line and never fails. A test file is one named like a test, a
-.hurl, .feature, .robot or .txtar file, or a file under harness/<layer>/
-that a run script in its folder names outside a comment (testFramer-own.129),
-other than a config file such as pytest.ini or requirements.txt (.186).
+TS, Java, Kotlin, C#, Scala and bats are read per test by pattern. A JS or
+TS test is an it() or test() call at any depth. Its block is a // or /* */
+comment, and a call to a name the file imports from node:assert is an
+assertion (testFramer-6w8.26). A .hurl file is one test: its block is the
+comment block before the first request, and each HTTP status line and
+[Asserts] line is an assertion. A test file in any other language, or one
+that holds no test it can read, is named on a "skip:" line and never fails.
+A test file is one named like a test (a JS or TS one as *.test.*, *-test.*,
+*_test.*, *.spec.*, *-spec.*, *_spec.* or test-*), a .hurl, .feature,
+.robot or .txtar file, or a file under harness/<layer>/ that a run script
+in its folder names outside a comment (testFramer-own.129) or by a glob
+that gives its extension, as *-check.mjs. A config file such as pytest.ini
+or requirements.txt isn't one (.186).
 A support file, as conftest.py, __init__.py or a helpers file, that holds
 no test is passed over with no line (.140).
 
@@ -124,6 +133,7 @@ routes the bead live. A pytest case that calls case.call_and_validate() or
 case.validate_response() asserts (testFramer-own.131).
 """
 import ast
+import fnmatch
 import os
 import re
 import subprocess
@@ -144,14 +154,20 @@ DEFINITION_RE = re.compile(r"\bdefinition\s+([^,;]*[^,;\s])")
 # Test files by name, then per language: a test's first line, and what
 # counts as an assertion inside it.
 TEST_FILE = re.compile(
-    r"(^|/)(test_[^/]*\.py|[^/]*_test\.py|[^/]*_test\.go|[^/]*\.(test|spec)\.[cm]?[jt]sx?|"
+    r"(^|/)(test_[^/]*\.py|[^/]*_test\.py|[^/]*_test\.go|[^/]*[-_.](test|spec)\.[cm]?[jt]sx?|test-[^/]*\.[cm]?[jt]sx?|"
     r"[^/]*(Tests?|IT|ITCase)\.(java|kt|cs)|__tests__/(?:[^/]+/)*[^/]*\.[cm]?[jt]sx?|promptfooconfig[^/]*\.ya?ml|[^/]*(Spec|Test|Suite)\.scala|[^/]*\.bats|[^/]*_test\.[a-z]+|test_[^/]*\.[a-z]+|"
     r"[^/]*\.(hurl|feature|robot|txtar))$")
 LANGS = {
     ".go": (r"^func ((Test|Fuzz)\w*)\(\w+ \*testing\.[TF]\)",
             r"\bt\.(Error|Errorf|Fatal|Fatalf|Fail|FailNow)\b|\b(assert|require)\.\w+\(|\bcmp\.Diff\b"),
-    ".js": (r"^\s*(?:it|test)(?:\.\w+)?\s*\(\s*['\"`](.+?)['\"`]",
-            r"\bexpect\s*\(|\bassert\b|\.should\b|\bt\.(is|deepEqual|true|false|throws)\b"),
+    # A JS test's name ends at the quote mark it opened with, so "doesn't
+    # drop" reads whole. Each assertion form of node:assert, Jest, Vitest,
+    # chai, AVA and tap counts, and a node:assert name the file imports
+    # (see JS_ASSERT_IMPORT).
+    ".js": (r"^\s*(?:await\s+)?(?:it|test)(?:\.\w+)?\s*\(\s*(?P<q>['\"`])(?P<n>.+?)(?<!\\)(?P=q)",
+            r"\bexpect\s*\(|\bassert\b|\.should\b|\bt\.(is|not|deepEqual|notDeepEqual|like|true|false|truthy|falsy|"
+            r"regex|notRegex|throws|throwsAsync|notThrows|notThrowsAsync|snapshot|ok|notOk|equal|same|strictSame|"
+            r"match|rejects|resolves|fail)\b"),
     ".java": (r"^\s*@(?:Test|ParameterizedTest|Property)\b()",
               r"\bassert\w*\s*\(|\bassert\s|\bverify\s*\(|\bAssertions\."),
     ".cs": (r"^\s*\[(?:Fact|Theory|Test|TestMethod|TestCase|Property)\b()",
@@ -161,10 +177,19 @@ LANGS = {
     ".bats": (r"^@test\s+[\"'](.+?)[\"']",
               r"^\s*(!\s*)?\[\[?\s|\bassert\w*|\brefute\w*|\bgrep\s+-q|\btest\s+-"),
 }
-for _e in (".ts", ".tsx", ".jsx", ".mjs", ".cjs", ".mts", ".cts"):
+JS_EXT = (".js", ".ts", ".tsx", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
+for _e in JS_EXT[1:]:
     LANGS[_e] = LANGS[".js"]
 LANGS[".kt"] = LANGS[".java"]
 COMMENT = re.compile(r"^\s*(//+|#+|\*+/?|/\*+|--)\s?")
+# The names a JS file binds from node:assert or assert/strict, as
+# import { strictEqual } from 'node:assert/strict' or
+# const { deepEqual: eq } = require('assert'). A call to one asserts.
+_ASSERT_MOD = r"""['"](?:node:)?assert(?:/strict)?['"]"""
+JS_ASSERT_IMPORT = (re.compile(r"\bimport\s*\{([^}]*)\}\s*from\s*" + _ASSERT_MOD),
+                    re.compile(r"\b(?:const|let|var)\s*\{([^}]*)\}\s*=\s*require\s*\(\s*" + _ASSERT_MOD))
+JS_ASSERT_DEFAULT = (re.compile(r"\bimport\s+(?:\*\s+as\s+)?(\w+)\s+from\s*" + _ASSERT_MOD),
+                     re.compile(r"\b(?:const|let|var)\s+(\w+)\s*=\s*require\s*\(\s*" + _ASSERT_MOD))
 # A property that returns bool asserts with each return, or its => body.
 BOOL_DECL = re.compile(r"\b(bool|boolean|Boolean|Property)\s+\w+\s*\(")
 # Languages whose test runner reads any file in the test project, so a file
@@ -198,7 +223,7 @@ def fields(text):
     lines, first value wins."""
     got = {}
     for line in text.split("\n"):
-        line = COMMENT.sub("", line).strip()
+        line = re.sub(r"\s*\*+/\s*$", "", COMMENT.sub("", line)).strip()
         m = re.match(r"^(Driver|Proves|Oracle|Kind|Reference):\s*(.*)$", line)
         if m and m.group(1) not in got:
             got[m.group(1)] = m.group(2).strip()
@@ -694,18 +719,56 @@ def line_values(line):
         out.append(float(t) if "." in t else int(t))
     return out
 
+def comment_lines(lines):
+    """Per line, (in a comment, inside a /* */ block). A block's lines count
+    whether or not they start with a * (testFramer-6w8.26)."""
+    out, inside = [], False
+    for l in lines:
+        s = l.strip()
+        if inside:
+            out.append((True, True))
+            inside = "*/" not in s
+        elif s.startswith("/*"):
+            out.append((True, True))
+            inside = "*/" not in s[2:]
+        else:
+            out.append((bool(COMMENT.match(l)), False))
+    return out
+
+
+def js_asserts(src):
+    """A pattern for calls to the names the file binds from node:assert,
+    beyond the word assert, or None."""
+    names = set()
+    for rx in JS_ASSERT_IMPORT:
+        for m in rx.finditer(src):
+            for part in m.group(1).split(","):
+                local = re.split(r"\s+as\s+|:", part.strip())[-1].strip()
+                if re.match(r"^[A-Za-z_$][\w$]*$", local):
+                    names.add(local)
+    for rx in JS_ASSERT_DEFAULT:
+        names |= {m.group(1) for m in rx.finditer(src)}
+    names.discard("assert")
+    if not names:
+        return None
+    alt = "|".join(sorted(re.escape(n) for n in names))
+    return re.compile(r"(?<![\w$.])(?:" + alt + r")\s*(?:\(|\.\w)")
+
+
 def pattern_tests(src, ext):
     start_re, assert_re = (re.compile(p) for p in LANGS[ext])
     lines = src.split("\n")
-    starts = [i for i, l in enumerate(lines) if start_re.search(l)]
+    cmt = comment_lines(lines)
+    extra = js_asserts(src) if ext in JS_EXT else None
+    starts = [i for i, l in enumerate(lines) if not cmt[i][1] and start_re.search(l)]
     # An attribute right under another start, as NUnit's [Property] under
     # [Test], belongs to the same test.
     starts = [i for k, i in enumerate(starts) if k == 0 or not all(
-        re.match(r"^\s*([\[@]|$)", l) or COMMENT.match(l) for l in lines[starts[k - 1]:i])]
+        re.match(r"^\s*([\[@]|$)", lines[j]) or cmt[j][0] for j in range(starts[k - 1], i))]
     out = []
     for k, i in enumerate(starts):
         m = start_re.search(lines[i])
-        name = next((g for g in m.groups() if g), "")
+        name = m.group("n") if "n" in m.groupdict() else next((g for g in m.groups() if g), "")
         end = starts[k + 1] if k + 1 < len(starts) else len(lines)
         decl = i
         if not name:
@@ -717,19 +780,24 @@ def pattern_tests(src, ext):
                     break
             name = name or f"test at line {i + 1}"
         # The comment block above the first line, then the first one inside.
+        # A blank line inside a /* */ block doesn't end it.
         above, j = [], i - 1
-        while j >= 0 and COMMENT.match(lines[j]) and lines[j].strip():
+        while j >= 0 and cmt[j][0] and (lines[j].strip() or cmt[j][1]):
             above.insert(0, lines[j])
             j -= 1
         inside, j = [], decl + 1
-        while j < end and (COMMENT.match(lines[j]) and lines[j].strip()):
+        while j < end and cmt[j][0] and (lines[j].strip() or cmt[j][1]):
             inside.append(lines[j])
             j += 1
         got = fields("\n".join(above))
         for key, v in fields("\n".join(inside)).items():
             got.setdefault(key, v)
-        body = [l for l in lines[decl + 1:end] if not COMMENT.match(l)]
-        hits = [l for l in body if assert_re.search(l)]
+        body = [lines[j] for j in range(decl + 1, end) if not cmt[j][0]]
+        # A JS test on one line, as it('x', () => expect(f()).toBe(1)),
+        # asserts after its name.
+        if ext in JS_EXT and decl == i:
+            body.insert(0, lines[i][m.end():])
+        hits = [l for l in body if assert_re.search(l) or (extra and extra.search(l))]
         if BOOL_DECL.search(lines[decl]):
             hits += [l for l in body if re.search(r"\breturn\b", l) and l not in hits]
             if "=>" in lines[decl]:
@@ -1775,9 +1843,21 @@ def git(repo, *args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
 
 
+def _globs(body):
+    """The last path part of each glob in a run script, with one {a,b}
+    group spread, as "**/*.test.{js,mjs}" gives *.test.js and *.test.mjs."""
+    out = []
+    for tok in re.findall(r"[^\s'\"=;|&()<>]*\*[^\s'\"=;|&()<>]*", body):
+        m = re.search(r"\{([^{}]*)\}", tok)
+        alts = [tok[:m.start()] + a + tok[m.end():] for a in m.group(1).split(",")] if m else [tok]
+        out += [a.rsplit("/", 1)[-1] for a in alts]
+    return out
+
+
 def run_names(repo, br, path):
     """True when a run script in a folder under harness/ that holds path
-    names the file or a glob of its extension (testFramer-own.129)."""
+    names the file, or a glob that matches its name and gives its extension,
+    as *.js or *-check.mjs (testFramer-own.129, 6w8.26)."""
     base, ext = os.path.basename(path), os.path.splitext(path)[1]
     if base in ("run", "README.md") or not path.startswith("harness/"):
         return False
@@ -1788,7 +1868,7 @@ def run_names(repo, br, path):
         # and test_*.py isn't a glob of every .py file (testFramer-own.140).
         body = "\n".join(l for l in r.stdout.split("\n") if not l.lstrip().startswith("#"))
         if r.returncode == 0 and (re.search(r"(?<![\w.-])" + re.escape(base) + r"(?![\w.-])", body) or
-                                  ext and re.search(r"(?<![\w*-])\*" + re.escape(ext) + r"(?![\w])", body)):
+                                  ext and any(g.endswith(ext) and fnmatch.fnmatchcase(base, g) for g in _globs(body))):
             return True
         d = os.path.dirname(d)
     return False
@@ -1797,6 +1877,43 @@ def run_names(repo, br, path):
 def by_content(path, src):
     """True when a file under harness/ in a BY_CONTENT language holds a test."""
     return path.startswith("harness/") and lang(path) in BY_CONTENT and bool(pattern_tests(src, lang(path)))
+
+
+def is_test_file(repo, br, path, src):
+    """True when check reads path on branch br as a test file."""
+    return bool(TEST_FILE.search(path)) or (not CONFIG.search(path) and run_names(repo, br, path)) \
+        or by_content(path, src)
+
+
+def cmd_new(argv):
+    """Print file TAB test for each test the branch adds, the tests check
+    counts. The kill check reads it to credit a JS test with its kills, since
+    node:test's JUnit names no file (testFramer-6w8.26)."""
+    opts = {"--base": "main"}
+    it = iter(argv)
+    for a in it:
+        if a not in ("--repo", "--branch", "--base"):
+            print(__doc__.split("\n")[5], file=sys.stderr)
+            return 2
+        opts[a] = next(it, "")
+    repo, br, base = opts.get("--repo"), opts.get("--branch"), opts["--base"]
+    if not repo or not br or git(repo, "rev-parse", "-q", "--verify", f"{br}^{{commit}}").returncode:
+        print(__doc__.split("\n")[5], file=sys.stderr)
+        return 2
+    for path in git(repo, "diff", "--name-only", "--diff-filter=AMR", f"{base}...{br}").stdout.split():
+        new = git(repo, "show", f"{br}:{path}")
+        if new.returncode or os.path.basename(path) == "run" or not is_test_file(repo, br, path, new.stdout):
+            continue
+        old = git(repo, "show", f"{base}:{path}")
+        try:
+            now = tests_in(path, new.stdout) or []
+            before = {t["test"] for t in (tests_in(path, old.stdout) or [])} if old.returncode == 0 else set()
+        except Skip:
+            continue
+        for t in now:
+            if t["test"] not in before:
+                print(f"{path}\t{t['test']}")
+    return 0
 
 
 def cmd_check(argv):
@@ -1841,8 +1958,7 @@ def cmd_check(argv):
         new = git(repo, "show", f"{br}:{path}")
         if new.returncode:
             continue
-        if not TEST_FILE.search(path) and (CONFIG.search(path) or not run_names(repo, br, path)) \
-                and not by_content(path, new.stdout):
+        if not is_test_file(repo, br, path, new.stdout):
             continue
         try:
             now = tests_in(path, new.stdout)
@@ -1945,10 +2061,10 @@ def cmd_list(argv):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("check", "list", "stakes"):
-        print("\n".join(__doc__.split("\n")[2:5]), file=sys.stderr)
+    if len(argv) < 2 or argv[1] not in ("check", "list", "stakes", "new"):
+        print("\n".join(__doc__.split("\n")[2:6]), file=sys.stderr)
         return 2
-    return {"check": cmd_check, "list": cmd_list, "stakes": cmd_stakes}[argv[1]](argv[2:])
+    return {"check": cmd_check, "list": cmd_list, "stakes": cmd_stakes, "new": cmd_new}[argv[1]](argv[2:])
 
 
 if __name__ == "__main__":

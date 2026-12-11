@@ -469,12 +469,17 @@ def next_request(root):
 
 
 def recover(root):
-    """A request an earlier steward marked and never logged gets a reply that says it stopped."""
-    st = states(root)
-    for req in pending(root):
-        if st.get(req[0], ("",))[0] == "steward":
-            inbox_done(root, req[0], STOPPED)
-            log_request(root, req[0], {"status": "error: the steward stopped"}, req[3])
+    """The request an earlier steward had in hand and never logged gets a reply that says it stopped.
+
+    Only steward.current names it. The desk writes "steward" as a command's
+    state when it routes it, so that state alone means a request not yet
+    taken (smoke run cc-smoke-2 lost its first request that way)."""
+    cur = current(root)
+    if cur:
+        for req in pending(root):
+            if req[0] == cur[0]:
+                inbox_done(root, req[0], STOPPED)
+                log_request(root, req[0], {"status": "error: the steward stopped"}, req[3])
     try:
         os.remove(logs(root, "steward.current"))
     except OSError:

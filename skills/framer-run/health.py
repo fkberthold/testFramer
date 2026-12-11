@@ -26,6 +26,10 @@ Checks, each with its threshold from the environment:
   full (90).
 - needs-frank: each blocked bead labelled needs-frank shows as a block with
   its question, source bead:<id>, which the page answers with answer or drop.
+- watch: the measure watch (watch.py, testFramer-6w8.24), when watch.due
+  says a merge landed, an input changed or a fault waits. A dead
+  mutinc-wrap, trace-wrap or watch-* job is the watch's, so dead-job
+  leaves it alone.
 """
 import json
 import os
@@ -176,21 +180,10 @@ class Check:
             self.down("stale-status", "status")
 
     def jobs(self):
-        jd = os.path.join(self.logs, "jobs")
         dead = set()
-        try:
-            names = sorted(f[:-4] for f in os.listdir(jd) if f.endswith(".pid"))
-        except OSError:
-            names = []
-        for name in names:
-            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", name):
-                continue
-            base = os.path.join(jd, name)
-            if os.path.exists(base + ".rc") or os.path.exists(base + ".stopped"):
-                continue
-            pid = read_pid(base + ".pid")
-            args = cmdline(pid) if pid else None
-            if args and ("rig-job:" + name) in args:
+        for name in dead_jobs(self.logs):
+            # The measure watch restarts its own once, then blocks.
+            if watched_job(name):
                 continue
             dead.add("job:" + name)
             retry = " ".join(shlex.quote(a) for a in ["bash", FRAMER_SH, "job", "start", name, "--again"])
@@ -259,6 +252,42 @@ class Check:
             self.up("needs-frank", "bead:" + bid, "%s asks: %s" % (bid, blocks.flat(str(q), 300)), ["answer", "drop"])
         self.unopened("needs-frank", keep)
 
+    def watch(self):
+        import watch  # watch.py imports this module, so it loads here
+        if watch.due(self.root):
+            watch.check(self.root)
+
+
+# Measure jobs the watch (watch.py) owns, besides its own watch-* repairs.
+WATCHED_JOBS = ("mutinc-wrap", "trace-wrap")
+
+
+def watched_job(name):
+    return name in WATCHED_JOBS or name.startswith("watch-")
+
+
+def dead_jobs(logs):
+    """Each framer.sh job whose pid file names a pid that's gone, or alive without
+    the field rig-job:<name> on its command line, with no exit code and no stop."""
+    jd = os.path.join(logs, "jobs")
+    try:
+        names = sorted(f[:-4] for f in os.listdir(jd) if f.endswith(".pid"))
+    except OSError:
+        names = []
+    out = []
+    for name in names:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", name):
+            continue
+        base = os.path.join(jd, name)
+        if os.path.exists(base + ".rc") or os.path.exists(base + ".stopped"):
+            continue
+        pid = read_pid(base + ".pid")
+        args = cmdline(pid) if pid else None
+        if args and ("rig-job:" + name) in args:
+            continue
+        out.append(name)
+    return out
+
 
 def api_error(ev):
     """(what, text) when a session log event is a rate limit, overload or auth error, else (None, None)."""
@@ -312,7 +341,7 @@ def main(argv):
         print("health.py: no .framer under %s" % root, file=sys.stderr)
         return 2
     c = Check(root)
-    for name in ("session", "api", "stale", "jobs", "workers", "disk", "questions"):
+    for name in ("session", "api", "stale", "jobs", "workers", "disk", "questions", "watch"):
         try:
             getattr(c, name)()
         except Exception as e:  # one broken check never stops the rest

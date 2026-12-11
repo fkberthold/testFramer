@@ -1248,3 +1248,161 @@ print('|'.join(provenance.kind_from(f, $4, {'intent-char-3': 'nan.', 'intent-cha
   run kind_of 'stake 1, pick intent-char-9' 'doc-7, docstring sut/q/stats.py:12' spec True
   [ "$output" = "spec|doc-7, docstring sut/q/stats.py:12" ]
 }
+
+# testFramer-6w8.26. Smoke run cc-smoke-2's gate printed "ok: 0 new tests"
+# for a node:test file named po-duplicate-msgid-test.js, with a /* */ block
+# above each it() inside a describe. So every JS test bead went to a live read.
+po_pick() {
+  printf '## intent-char-api-1\nKind: intent\nQ: q\nOptions: last, first, ask\nRec: last [claude]\nPick: last [frank]\n' > "$R/.framer/picks.md"
+}
+
+@test "check: a node:test file named like the project's, with /* */ blocks over nested it() calls, counts each test" {
+  mkdir -p "$R/harness/component"
+  cat > "$R/harness/component/po-duplicate-msgid-test.js" <<'JS'
+import { describe, it } from 'node:test';
+import assert from 'node:assert';
+
+const gettextParser = await import(`${process.env.FRAMER_SUT}/index.js`);
+
+describe('PO Parser', () => {
+  describe('duplicate msgid', () => {
+    /*
+     * Driver: pick intent-char-api-1, hotspot sut/lib/poparser.js
+     * Proves: without validation, two entries with the same msgid parse with no error and the last msgstr wins
+     * Oracle: char-api-1
+     * Kind: spec
+     */
+    it('should keep the last translation when validation is off', () => {
+      let parsed;
+      assert.doesNotThrow(() => {
+        parsed = gettextParser.po.parse(po);
+      });
+
+      assert.deepStrictEqual(parsed.translations[''].x.msgstr, ['last']);
+    });
+
+    /*
+     * Driver: hotspot sut/lib/poparser.js
+     * Proves: a duplicate msgid with validation on throws
+     * Oracle: char-api-1
+     * Kind: characterization
+     */
+    it.only('throws on a duplicate when validation is on', () => {
+      assert.throws(() => gettextParser.po.parse(po, { validation: true }), /Duplicate msgid/);
+    });
+  });
+});
+JS
+  commit po
+  po_pick
+  chk
+  [ "$status" -eq 0 ]
+  [[ $output == *"ok: 2 new tests carry provenance and an assertion"* ]]
+  [[ $output == *"char: harness/component/po-duplicate-msgid-test.js:29 throws on a duplicate when validation is on: Driver hotspot sut/lib/poparser.js"* ]]
+}
+
+@test "check: JS and TS test files named in each common style are read" {
+  mkdir -p "$R/harness/unit"
+  for f in a-test.js b.test.mjs c.spec.ts d_test.cjs e-spec.tsx f_spec.js g.test.cts test-h.js; do
+    printf "test('no block in %s', () => {\n  assert.ok(true);\n});\n" "$f" > "$R/harness/unit/$f"
+  done
+  commit names
+  chk
+  [ "$status" -eq 1 ]
+  for f in a-test.js b.test.mjs c.spec.ts d_test.cjs e-spec.tsx f_spec.js g.test.cts test-h.js; do
+    [[ $output == *"provenance: harness/unit/$f:1 no block in $f: no Driver line"* ]]
+  done
+}
+
+@test "check: the assertion floor sees node:assert calls, its named imports, t.assert and expect" {
+  mkdir -p "$R/harness/unit"
+  block() { printf '  // Driver: stake 1\n  // Proves: x\n  // Oracle: doc-3\n  // Kind: spec\n'; }
+  {
+    printf "import { test } from 'node:test';\nimport { strictEqual, rejects as rej } from 'node:assert/strict';\nconst { deepEqual } = require('assert');\n\n"
+    for body in "assert.deepStrictEqual(f(), [1]);" "assert.doesNotThrow(() => f());" "assert.throws(() => f(), TypeError);" \
+      "await assert.rejects(g());" "strictEqual(f(), 1);" "await rej(g());" "deepEqual(f(), [1]);" "t.assert.ok(f());" \
+      "expect(f()).toBe(1);" "f();"; do
+      block
+      printf "test('runs %s', async (t) => {\n  %s\n});\n\n" "${body%%(*}" "$body"
+    done
+    block
+    printf "it('runs on one line', () => expect(f()).toBe(1));\n"
+  } > "$R/harness/unit/floor.test.js"
+  commit floor
+  chk
+  [ "$status" -eq 1 ]
+  [ "$(grep -c '^assertion:' <<<"$output")" -eq 1 ]
+  [[ $output == *"assertion: harness/unit/floor.test.js:"*" runs f: no assertion"* ]]
+}
+
+@test "check: a /* */ block with bare lines, or */ on its last field, reads" {
+  mkdir -p "$R/harness/unit"
+  cat > "$R/harness/unit/range.spec.ts" <<'TS'
+describe("range", () => {
+  /*
+    Driver: stake 1
+    Proves: a nested range keeps the outer end
+    Oracle: doc-3
+    Kind: spec
+  */
+  test("nested range", () => {
+    expect(normalize([[0, 10], [2, 3]])).toEqual([[0, 10]]);
+  });
+
+  /** Driver: stake 2
+   *  Proves: an empty list stays empty
+   *  Oracle: doc-3
+   *  Kind: spec */
+  it("empty", () => {
+    expect(normalize([])).toEqual([]);
+  });
+});
+TS
+  commit blocks
+  chk
+  [ "$status" -eq 0 ]
+  [[ $output == *"ok: 2 new tests"* ]]
+}
+
+@test "check: a test name holding the other quote mark reads whole" {
+  mkdir -p "$R/harness/unit"
+  cat > "$R/harness/unit/quote.test.js" <<'JS'
+// Driver: stake 1
+// Proves: x
+// Oracle: doc-3
+// Kind: spec
+it("doesn't drop the header", () => {
+  expect(f()).toBe(1);
+});
+
+it("doesn't keep the footer", () => {
+  expect(f()).toBe(2);
+});
+JS
+  commit quote
+  chk
+  [ "$status" -eq 1 ]
+  [[ $output == *"provenance: harness/unit/quote.test.js:9 doesn't keep the footer: no Driver line"* ]]
+  ! grep -qE "^(provenance|assertion): .*doesn't drop the header:" <<<"$output"
+}
+
+@test "check: a JS file a layer's run names by a glob such as *.check.mjs is a test file" {
+  mkdir -p "$R/harness/unit"
+  printf "test('no block', () => {\n  assert.ok(true);\n});\n" > "$R/harness/unit/parse.check.mjs"
+  printf "export const po = 1;\n" > "$R/harness/unit/fixtures.mjs"
+  printf '#!/usr/bin/env bash\nexec node --test --test-reporter=junit "**/*.check.mjs"\n' > "$R/harness/unit/run"
+  commit glob
+  chk
+  [ "$status" -eq 1 ]
+  [[ $output == *"provenance: harness/unit/parse.check.mjs:1 no block: no Driver line"* ]]
+  [[ $output != *fixtures.mjs* ]]
+}
+
+@test "new: prints file and name for each test the branch adds" {
+  mkdir -p "$R/harness/component"
+  printf "it('keeps the last', () => {\n  assert.ok(1);\n});\n" > "$R/harness/component/po-test.js"
+  commit po
+  run python3 "$P" new --repo "$R" --branch "$BR"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'harness/component/po-test.js\tkeeps the last')" ]
+}

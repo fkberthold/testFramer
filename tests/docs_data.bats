@@ -1034,3 +1034,56 @@ PY
   [ "${#lines[@]}" -eq 1 ]
   [ "$output" = "The mutation runs left out 1 harness test after it broke a run's clean baseline, so the after score ran without it and reads low. Left out: [\`test_npv_at_irr_is_zero\`](viewer/index.html#explore/test/harness/e2e/test_rt.py::test_npv_at_irr_is_zero), by the job at merge 21, failing with \`ass...\`." ]
 }
+
+# testFramer-6w8.24: in smoke run cc-smoke-1 the per-merge mutation preflight
+# failed at T+41, and every page said a bare "not measured". The measure
+# watch names each fault in logs/watch/faults.tsv. A fault still open is the
+# why of each measure it broke, and every page that says not measured says it.
+@test "facts: an open measure fault is the why of each measure it broke, on PRESENT and the report, and a repaired one adds nothing" {
+  sed -i -e 's/^| Harness alone | 350 of 2419 | 14.5% |$/| Harness alone | not measured | not measured |/' \
+    -e 's/ After: pending\..*$/ After: not run./' "$R/.framer/gain.md"
+  mkdir -p "$R/.framer/logs/watch"
+  W="$R/.framer/logs/watch/faults.tsv"
+  {
+    printf '# time\tfault\tkind\tdetail\tstate\n'
+    printf "1700000000\tmutation:preflight\tpreflight\tThe per-merge mutation preflight failed, so the watch reinstalled the harness's JS packages into the mutation copy and reran mutinc.sh's preflight, and it still fails: Cannot find package 'fast-check'\tblocked\n"
+    printf '1700000001\tcoverage:job:trace-wrap\tdead-job\tThe background job trace-wrap stopped with no result, so the watch started job trace-wrap again, and it stopped again with no result.\tblocked\n'
+    printf '1700000002\tmutation:stale\treport-stale\tThe per-merge mutation run has not processed 2 merges: framer-x merged 12 min ago\trepaired\n'
+    printf '1700000003\tcoverage:drop\tcoverage-drop\tCoverage after is below before: old news\tcleared\n'
+  } > "$W"
+  mu="the per-merge mutation preflight failed, so the watch reinstalled the harness's JS packages into the mutation copy and reran mutinc.sh's preflight, and it still fails: Cannot find package 'fast-check'"
+  tw="the background job trace-wrap stopped with no result, so the watch started job trace-wrap again, and it stopped again with no result"
+  python3 "$S/facts.py" "$R" >/dev/null
+  J="$R/.framer/docs/facts.json"
+  jq -e --arg w "$mu" '."gain.mutants.state".value == "not measured" and ."gain.mutants.state".why == $w' "$J"
+  jq -e --arg w "$mu" '."gain.mutants.after.lo".value == null and ."gain.mutants.after.lo".why == $w and ."gain.mutants.after.lo".fault == ["mutation:preflight"]' "$J"
+  jq -e --arg w "$tw" '."gain.lines.alone".value == null and ."gain.lines.alone".why == $w and ."gain.lines.alone_pct".why == $w' "$J"
+  jq -e --arg w "$tw" '."checked.state".value == "not measured" and ."checked.state".why == $w and ."checked.after_pct".why == $w' "$J"
+  # A measure a fault didn't keep from its value keeps it with no why, and a
+  # repaired or cleared fault says nothing.
+  jq -e '."gain.lines.after".value == 861 and (."gain.lines.after" | has("why") | not)' "$J"
+  ! grep -qE 'processed 2 merges|old news' "$J"
+  python3 -c "
+import sys; sys.path.insert(0, '$S'); import docs_layout; docs_layout.write('$R', 'PRESENT')"
+  F="$R/.framer/PRESENT.md"
+  grep -qF "| **Found** | Lines | 746 of 2419, 30.8% | not measured: $tw | 861 of 2419, 35.6% | +115 |" "$F"
+  grep -qF "| **Pending** | Mutants killed | see gain.md | see gain.md | not measured: $mu | none |" "$F"
+  grep -qF "| **Pending** | Mutants killed | final run not measured: $mu |" "$F"
+  python3 "$S/report.py" render "$R" "$R/report.html"
+  # The page wraps each jargon word in an abbr with its meaning.
+  H=$(python3 -c 'import html, re, sys; print(html.unescape(re.sub(r"</?abbr[^>]*>", "", open(sys.argv[1]).read())))' "$R/report.html")
+  [[ $H == *"<td>Mutants killed, whole project</td><td>not measured</td><td>not measured: $mu</td>"* ]]
+  [[ $H == *"<td>Decision outcomes checked on purpose</td><td>not measured</td><td>not measured: $tw</td>"* ]]
+  [[ $H == *"Not measured: $tw."* ]]
+  [[ $H == *'<div class="k">Mutants killed</div><div class="v">not measured</div><div class="s">The per-merge mutation preflight failed'* ]]
+  # Once the watch repairs them, the pages say not measured as before.
+  sed -i 's/\tblocked$/\trepaired/' "$W"
+  python3 "$S/facts.py" "$R" >/dev/null
+  jq -e 'has("gain.lines.alone") | not' "$J"
+  jq -e '."gain.mutants.state" | has("why") | not' "$J"
+  jq -e '."checked.state".why == "checked.py run hasn'"'"'t written checked/checked.json"' "$J"
+  python3 -c "
+import sys; sys.path.insert(0, '$S'); import docs_layout; docs_layout.write('$R', 'PRESENT')"
+  grep -qF '| **Found** | Lines | 746 of 2419, 30.8% | not measured | 861 of 2419, 35.6% | +115 |' "$F"
+  ! grep -qE 'trace-wrap|preflight' "$F"
+}

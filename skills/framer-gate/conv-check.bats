@@ -187,6 +187,28 @@ def test_wrong(box):
   [ "${lines[-1]}" = "conv: pass" ]
 }
 
+# Smoke run cc-smoke-2 (2026-12-11): a generators capability imports
+# fast-check, a harness package the SUT's package.json lacks, so the check
+# at its home failed. The hand-back adds it as a dev dependency, so the
+# check loads the harness's packages as harness/run does (js-deps.sh).
+@test "node: a test importing a harness-only package runs at its home, through the harness's deps" {
+  need_node
+  build node
+  printf '{"name": "harness", "private": true, "devDependencies": {"fakeprop": "1.0.0"}}\n' > "$R/harness/package.json"
+  git -C "$R" add harness/package.json && git -C "$R" commit -qm "harness deps"
+  bead node-dep "harness/unit/prop.test.js=import { test } from \"node:test\";
+import assert from \"node:assert/strict\";
+import { twice } from \"fakeprop\";
+test(\"twice doubles\", () => { assert.equal(twice(2), 4); });"
+  # An npm stand-in that installs fakeprop from nowhere, so no network.
+  printf '#!/usr/bin/env bash\nwhile [[ $1 != --prefix ]]; do shift; done\nd=$2/node_modules/fakeprop; mkdir -p "$d"\nprintf %%s "{\\"name\\": \\"fakeprop\\", \\"type\\": \\"module\\", \\"main\\": \\"index.js\\"}" > "$d/package.json"\necho "export const twice = (x) => 2 * x;" > "$d/index.js"\n' > "$BATS_TEST_TMPDIR/npm-stub"
+  chmod +x "$BATS_TEST_TMPDIR/npm-stub"
+  FRAMER_NPM="$BATS_TEST_TMPDIR/npm-stub" CONV_DEVBOX=0 run bash "$CC" "$R" node-dep
+  echo "$output"
+  has "conv: run ok: node --test test/prop.test.js"
+  [ "${lines[-1]}" = "conv: pass" ]
+}
+
 @test "node: lay writes the moved file with imports from its new place" {
   need_node
   build node

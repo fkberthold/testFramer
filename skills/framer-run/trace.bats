@@ -969,6 +969,72 @@ COPY_COVER='W="$ROOT/.framer/logs/mutation/inc/work"; printf "SF:%s/pkg/m.py\nDA
   [ "$(jq -r '.files | keys | join(",")' "$D/w.json")" = sut/pkg/m.py ]
 }
 
+# A node:test harness as smoke run cc-smoke-2's: a *-test.js file that
+# imports the SUT and a harness support module, run from sut/ under node's
+# own coverage with a rig hook on NODE_OPTIONS, as js-deps.sh loads one.
+# The run's rig traced 0 of its 36 tests, and its reports, read with the
+# rule since, named the hook and the support file sut/../... (testFramer-6w8.27).
+node_repo() {
+  R="$D/root"
+  git init -q -b main "$R"
+  mkdir -p "$R/sut/lib" "$R/harness/component" "$R/harness/support/h" "$R/.claude/hook" "$R/.framer/logs/trace"
+  printf 'export function add(a, b) {\n  return a + b;\n}\n\nexport function sub(a, b) {\n  return a - b;\n}\n' > "$R/sut/lib/a.js"
+  printf 'export function twice(f, x) {\n  return f(f(x, 1), 1);\n}\n' > "$R/harness/support/h/index.js"
+  cat > "$R/harness/component/add-test.js" <<'JS'
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { add } from "../../sut/lib/a.js";
+import { twice } from "../support/h/index.js";
+
+test("add sums two numbers", () => {
+  assert.equal(add(2, 3), 5);
+});
+
+test("twice adds one twice", () => {
+  assert.equal(twice(add, 1), 3);
+});
+JS
+  echo 'globalThis.framerHook = 1;' > "$R/.claude/hook/hook.mjs"
+  printf '.framer/\n' > "$R/.gitignore"
+  git -C "$R" add -A && git -C "$R" commit -qm base
+  # The run's .framer/cover-run, less js-deps.sh.
+  # shellcheck disable=SC2016 # expanded by trace.sh's inner shell
+  NODE_COVER='cd "$FRAMER_SUT" && NODE_OPTIONS="--import=$ROOT/.claude/hook/hook.mjs" node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination="$OUT" --test-reporter=junit --test-reporter-destination="$HARNESS_JUNIT" "$ROOT/$TEST_FILE"'
+}
+
+@test "trace.sh covers: a node:test *-test.js harness gives harness alone its SUT lines, and the rig's hook and harness support stay out" {
+  command -v node >/dev/null || skip "no node"
+  node_repo
+  run python3 "$T" tests "$R"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'harness/component/add-test.js\tadd sums two numbers\nharness/component/add-test.js\ttwice adds one twice')" ]
+  run bash "$TS" covers "$R" --run "$NODE_COVER"
+  [ "$status" -eq 0 ]
+  [[ $output == *"covers: 2 of 2 tests run alone"* ]]
+  L="$R/.framer/logs/trace"
+  grep -qx 'SF:sut/lib/a.js' "$L/covers/1.info"
+  grep -qx 'SF:harness/support/h/index.js' "$L/covers/1.info"
+  ! grep -q -e '\.\./' -e '\.claude' "$L/covers/1.info"
+  grep -qP '^harness/component/add-test.js::add sums two numbers\tsut/lib/a.js\t[1-9]' "$L/covers.tsv"
+  [ "$(awk -F'\t' 'NR > 1 { print $2 }' "$L/covers.tsv" | sort -u)" = sut/lib/a.js ]
+  run python3 "$BATS_TEST_DIRNAME/covunion.py" "$R"
+  [ "$status" -eq 0 ]
+  [ "$(cut -f1 "$R/.framer/gain/harness.tsv")" = sut/lib/a.js ]
+  [ "$(cut -f2 "$R/.framer/gain/harness.tsv")" -gt 0 ]
+}
+
+@test "covnorm: a path relative to sut/ that leaves it lands under harness/ or is dropped, and a file under ROOT outside sut/ and harness/ is dropped" {
+  make_repo
+  mkdir -p "$R/harness/support/h" "$R/.claude/hook"
+  : > "$R/harness/support/h/index.js"
+  : > "$R/.claude/hook/hook.mjs"
+  printf 'SF:../.claude/hook/hook.mjs\nDA:1,1\nend_of_record\nSF:../harness/support/h/index.js\nDA:1,1\nend_of_record\nSF:pkg/m.py\nDA:1,1\nend_of_record\nSF:%s/.claude/hook/hook.mjs\nDA:1,1\nend_of_record\n' "$R" > "$D/n.info"
+  run python3 "$BATS_TEST_DIRNAME/covnorm.py" "$D/n.info" "$R"
+  [ "$status" -eq 0 ]
+  [ "$(grep '^SF:' "$D/n.info")" = "$(printf 'SF:harness/support/h/index.js\nSF:sut/pkg/m.py')" ]
+  [ "$(grep -c '^DA:' "$D/n.info")" -eq 2 ]
+}
+
 @test "trace.sh covers: past the budget, later tests still reuse current reports, and the rest are named" {
   make_repo
   printf 'harness/unit/test_m.py\ttest_g\n' > "$D/tests.tsv"

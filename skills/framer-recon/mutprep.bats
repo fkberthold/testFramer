@@ -146,6 +146,38 @@ EOF
   [[ $output == *"PREFLIGHT: FAILED, the preflight wrote no JUnit"* ]]
 }
 
+# testFramer-6w8.27: node:test's JUnit names a test by its title, with the
+# describe() name or "test" as its classname, and node 24 adds its file. In
+# smoke run cc-smoke-2's replay the preflight read 36 of 36 tests as not run.
+@test "check: a node:test case matches by its title and file, or its title alone with no file, and another file's same title doesn't" {
+  printf 'harness/component/po-test.js\tshould parse a header\nharness/component/mo-test.js\tshould parse a header\nharness/e2e/round-test.mjs\tround trips\n' > "$D/tests.tsv"
+  junit <<'EOF'
+<testcase name="should parse a header" classname="PO parser" file="/w/.framer/logs/mutation/inc/work/harness/component/po-test.js"/>
+<testcase name="should parse a header" classname="MO parser" file="/w/.framer/logs/mutation/inc/work/harness/component/mo-test.js"><failure message="expected 2"/></testcase>
+<testcase name="round trips" classname="test"/>
+EOF
+  run python3 "$MP" check "$D/tests.tsv" "$D/pre.xml"
+  [ "$status" -eq 1 ]
+  [ "${lines[0]}" = "PREFLIGHT: FAILED, 1 of 3 merged tests don't pass unmutated in the copy" ]
+  [ "${lines[1]}" = "  harness/component/mo-test.js::should parse a header: failed: expected 2" ]
+}
+
+# The same replay's last miss: a strict expected failure under node:test's
+# todo, which runs it, read as skipped (testFramer-6w8.27).
+@test "check: a node:test todo case ran, so it passes, and one with a failure beside it fails" {
+  printf 'harness/component/mo-test.js	skips a bad entry
+harness/component/mo-test.js	counts N
+' > "$D/tests.tsv"
+  junit <<'EOF'
+<testcase name="skips a bad entry" classname="MO" file="/w/harness/component/mo-test.js"><skipped type="todo" message="doc-1 real bug: sut/lib/mo.js:49"/></testcase>
+<testcase name="counts N" classname="MO" file="/w/harness/component/mo-test.js"><skipped type="todo" message="doc-2 real bug: sut/lib/mo.js:50"/><failure message="expected failure passed"/></testcase>
+EOF
+  run python3 "$MP" check "$D/tests.tsv" "$D/pre.xml"
+  [ "$status" -eq 1 ]
+  [ "${lines[0]}" = "PREFLIGHT: FAILED, 1 of 2 merged tests don't pass unmutated in the copy" ]
+  [ "${lines[1]}" = "  harness/component/mo-test.js::counts N: failed: expected failure passed" ]
+}
+
 @test "check: --ext keeps only the tests the tool runs" {
   printf 'harness/unit/test_a.py\ttest_a1\nharness/api/smoke.hurl\tget-health\n' > "$D/tests.tsv"
   junit <<'EOF'

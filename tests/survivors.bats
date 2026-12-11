@@ -552,6 +552,70 @@ group_kill_repo() {
   grep -qP "^app.contacts.x_enrich__mutmut_13\t.*\t$B\t-\t1[0-9]\tsurvived$" .framer/gain/survivor-kills.tsv
 }
 
+# testFramer-6w8.26. node:test's JUnit names a case by its it() title, with
+# classname "test" and no file, so the kill check called a new JS test's
+# kill one by a test already on main. A fake node:test harness: main's seed
+# test fails under the mutant when seedkills exists, and the branch's
+# po-dup-test.js fails under it unless keepsalive exists.
+js_kill_repo() {
+  kill_repo
+  cat > harness/run <<'SH'
+#!/usr/bin/env bash
+H=$(cd "$(dirname "$0")" && pwd); mkdir -p "$H/results"
+m=''; grep -q MUTATED "$H/../sut/app/contacts.py" && m=1
+s='<testcase name="seed" classname="test"/>'
+[ -n "$m" ] && [ -f "$H/component/seedkills" ] && s='<testcase name="seed" classname="test"><failure/></testcase>'
+k=''
+if [ -f "$H/component/po-dup-test.js" ]; then
+  k='<testcase name="keeps the last translation" classname="test"/>'
+  [ -n "$m" ] && [ ! -f "$H/component/keepsalive" ] && k='<testcase name="keeps the last translation" classname="test"><failure/></testcase>'
+fi
+echo "<testsuites>$s<testsuite name=\"PO Parser\">$k</testsuite></testsuites>" > "$H/results/component.xml"
+SH
+  git add harness && git commit -qm 'node:test harness'
+  B=framer-component-surv-contacts-enrich-12
+  git checkout -qb "bead/$B"
+  cat > harness/component/po-dup-test.js <<'JS'
+import { describe, it } from 'node:test';
+import assert from 'node:assert';
+
+describe('PO Parser', () => {
+  /*
+   * Driver: survivor app.contacts.x_enrich__mutmut_12
+   * Proves: a group needs more than 2 contacts
+   * Oracle: doc-1
+   * Kind: spec
+   */
+  it('keeps the last translation', () => {
+    assert.strictEqual(enrich([1, 2, 3]), true);
+  });
+});
+JS
+  git add harness/component/po-dup-test.js && git commit -qm po
+  git checkout -q main
+}
+
+@test "kill-check: a new node:test test is credited with the mutant it kills, though its JUnit names no file" {
+  js_kill_repo
+  run fr kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ ${lines[-1]} == "killed app.contacts.x_enrich__mutmut_12 by po-dup-test::keeps the last translation" ]]
+  grep -qP "^app.contacts.x_enrich__mutmut_12\tsut/app/contacts.py\t$B\tpo-dup-test::keeps the last translation\t1[0-9]\tkilled$" .framer/gain/survivor-kills.tsv
+}
+
+@test "kill-check: a node:test test already on main that kills the mutant still isn't the new test's kill" {
+  js_kill_repo
+  git checkout -q "bead/$B"
+  touch harness/component/seedkills harness/component/keepsalive
+  git add harness && git commit -qm 'seed kills'
+  git checkout -q main
+  run fr kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 1 ]
+  [[ $output == *"survived app.contacts.x_enrich__mutmut_12: only tests already on main kill it (test::seed), not the new test"* ]]
+}
+
 @test "gate snippet: kill-check runs for every bead and a survivor reworks it" {
   run grep -c 'framer.sh" kill-check "$ID"' "$SKILLS/framer-gate/SKILL.md"
   [ "$output" -ge 1 ]

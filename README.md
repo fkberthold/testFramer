@@ -80,11 +80,23 @@ viewer.
 
 ### 1. Recon
 
-Nine recon lanes read the repo in parallel: its tests, coverage, docs,
-tools and riskiest code. A mutation run starts beside them. Recon ends in a
-one-screen report and a few questions.
+Ten recon lanes read the repo in parallel: its tests, coverage, docs, git
+history, tools and riskiest code. A mutation run starts beside them. Recon
+ends in a one-screen report and a few questions.
 
 ![Recon's summary for bond_pricing, with the status bar on top](docs/screenshots/01-recon.png)
+
+The history lane reads the fix commits, and the issues and pull requests
+they name. A fix names a behavior that once broke, so it becomes a test
+target with the issue as its oracle. An open bug report becomes a test
+that fails until the project fixes it. `framer` fetches the issues on the
+host with your `gh` login, so no token enters the VM.
+
+![From history on a JavaScript run: 6 fix commits, each with its issue or pull request](docs/screenshots/09-history.png)
+
+The tests lane writes down how the project writes its own tests: its
+framework, file names, helpers, linter and the command its CI runs. Workers
+write in that style from the start.
 
 ### 2. Picks
 
@@ -106,7 +118,10 @@ until `go`.
 
 Workers write tests in parallel, each in its own git worktree. Each worker
 plants a break in the code and shows its test fails on it. The gate merges a
-bead only when that red run and every scripted check pass. A bead the checks
+bead only when that red run and every scripted check pass. One check lays
+the new tests at their home in a copy of the project and runs the project's
+own linter and test command there. Another refuses any change under the
+project's own files. A bead the checks
 stop waits for a person's live read. A capability that merged on its checks
 waits in a read queue, with a summary of what it provides.
 
@@ -146,6 +161,40 @@ The user made three calls about the run itself:
 - a clocked 90-minute run
 
 So the person's seat can be automated too.
+
+## Answering from the page
+
+Everything the run needs from the user shows on the page, and every answer
+goes in from there. A small desk process takes each answer within seconds,
+whether or not the orchestrator agent is busy. It records picks and answers
+on its own, approves the plan, holds the reserve, and stops the build at a
+set time. Words that need judgment, typed in the "Tell the run" box, go to a
+steward: a second agent that reads the run, acts through a short list of rig
+commands and replies on the page.
+
+![Asked what bugs the run found, the steward names two, with the file and line of each](docs/screenshots/11-steward.png)
+
+When something is stuck, the page says so on every tab, with a button for
+each way out. A dead session, a job that died, a failed measure or a
+worker's question each becomes one of these. Restart brings a dead session
+back at the stage it reached.
+
+![A stuck session on the page: restart, skip, or tell the run what to do](docs/screenshots/10-block.png)
+
+After each merge a watch checks that every measure saw the new tests. A gap
+it knows, such as a copy missing a test package, it repairs by script and
+measures again. Otherwise the page names what it tried, and the report says
+why the number is missing instead of printing a bare "not measured".
+
+## Handing the tests back
+
+A run's tests are meant to land in the project's own repo. Hand-back clones
+the project at the tested commit, moves each test to its home, adds the test
+packages it needs as dev dependencies, and runs the project's own test
+command. The old tests must give the same result, and the new ones must
+pass. It then writes a patch, a git bundle and a summary of each test's
+source. `./framer pr <working dir>` opens a pull request from your fork,
+only after you type yes with the target repo named.
 
 ## The sandbox
 

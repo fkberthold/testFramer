@@ -91,6 +91,19 @@ class Page:
     def known(self, *keys):
         return all(self.v(k) is not None for k in keys)
 
+    def why(self, *keys):
+        """The open watch fault's sentence that broke one of keys' measures, or "" (testFramer-6w8.24)."""
+        return docs_layout.fault_why(self.c, *keys)
+
+    def nm(self, *keys):
+        """not measured, with the reason when an open watch fault broke the measure."""
+        return docs_layout.not_measured(self.c, *keys)
+
+    def why_sub(self, src, *keys):
+        """A key-number tile's small line: the fault that left it not measured, then its source."""
+        w = self.why(*keys)
+        return f"{esc(w[0].upper() + w[1:])}. {src}" if w else src
+
     # --- links ---
 
     def a(self, label, path, frag="", raw=False):
@@ -234,7 +247,8 @@ class Page:
         tiles = []
         lb = "at least " if self.v("gain.lines.lower_bound") else ""
         b, a = self.pct_pair("gain.lines")
-        tiles.append(("Line coverage", f"{b} → {lb}{a}", self.source("gain.lines.after_pct")))
+        tiles.append(("Line coverage", f"{b} → {lb}{a}",
+                      self.why_sub(self.source("gain.lines.after_pct"), "gain.lines.after_pct")))
         b, a = self.pct_pair("gain.branches")
         tiles.append(("Branch coverage", f"{b} → {a}", self.source("gain.branches.after_pct")))
         state = self.v("gain.mutants.state")
@@ -243,13 +257,14 @@ class Page:
             tiles.append(("Mutants killed", f"{b} → {a}", self.source("gain.mutants.after.lo_pct")))
         else:
             tiles.append(("Mutants killed", f"after run {state}" if state in ("failed", "pending") else "not measured",
-                          self.source("gain.mutants.state")))
+                          self.why_sub(self.source("gain.mutants.state"), "gain.mutants.state", "gain.mutants.after.lo")))
         h, what = self.ck_head()
         if self.known(f"{h}.before_deliberate_pct", f"{h}.after_deliberate_pct"):
             tiles.append((f"{what} checked on purpose", f"{self.n(h + '.before_deliberate_pct')} → "
                           f"{self.n(h + '.after_deliberate_pct')}", self.source(f"{h}.after_deliberate_pct")))
         else:
-            tiles.append((f"{what} checked on purpose", "not measured", self.source("checked.state")))
+            tiles.append((f"{what} checked on purpose", "not measured",
+                          self.why_sub(self.source("checked.state"), "checked.state")))
         # The bug cards, not trace.tsv, which downloaded (cold-read panels 1 and 2).
         tiles.append(("Bugs found", self.n("bugs.count"), '<a href="#bugs-found">the bug cards</a>'))
         cells = "".join(f'<div class="tile"><div class="k">{esc(k)}</div><div class="v">{esc(v)}</div>'
@@ -340,7 +355,7 @@ class Page:
 
     def count_of(self, base, k, total):
         if not self.known(f"{base}.{k}"):
-            return "not measured"
+            return self.nm(f"{base}.{k}")
         return f"{self.n(f'{base}.{k}')} of {self.n(total)}, {self.n(f'{base}.{k}_pct')}"
 
     def b_gain(self):
@@ -353,7 +368,8 @@ class Page:
                          esc(f"{lb}{d:+d} lines, {self.v('gain.lines.points'):+} points" if d is not None else "not measured"),
                          self.source("gain.lines.after")])
         else:
-            rows.append(["Lines covered", "not measured", "not measured", "not measured", self.source("gain.lines.delta")])
+            rows.append(["Lines covered", "not measured", esc(self.nm("gain.lines.after")), "not measured",
+                         self.source("gain.lines.delta")])
         if self.known("gain.branches.before", "gain.branches.after"):
             d = self.v("gain.branches.after") - self.v("gain.branches.before")
             pts = self.v("gain.branches.points")
@@ -408,8 +424,10 @@ class Page:
             words = words.replace("Recon made", "Recon, the run's first look at the project, made", 1)
             note = f'<p class="note">{esc(words)} Source: {self.source("gain.mutants.generated")}.</p>' + note
         if state != "measured":
+            w = self.why("gain.mutants.state", "gain.mutants.after.lo")
             rows.append(["Mutants killed, whole project", "not measured",
-                         esc(f"after run {state}" if state in ("failed", "pending") else "not measured"), "not measured",
+                         esc((f"after run {state}" if state in ("failed", "pending") else "not measured") +
+                             (f": {w}" if w else "")), "not measured",
                          self.source("gain.mutants.state")])
         h, _ = self.ck_head()
         heads = [(h, "Math decision outcomes checked on purpose, of those reached")] if h != "checked" else []
@@ -434,7 +452,7 @@ class Page:
                          f'tests reached more of them, {esc(self.n(p + ".before.reached"))} before and '
                          f'{esc(self.n(p + ".after.reached"))} after, so the base moves.</p>')
         else:
-            rows.append(["Decision outcomes checked on purpose", "not measured", "not measured", "not measured",
+            rows.append(["Decision outcomes checked on purpose", "not measured", esc(self.nm("checked.state")), "not measured",
                          self.source("checked.catches" if self.f.get("checked.catches") else "checked.state")])
         lead = (f'<p>{esc(docs_layout.BEFORE_AFTER)} Coverage is the share of code lines or branches some test '
                 'runs. A mutant is a copy of the code with one small planted change. It is killed when some test '

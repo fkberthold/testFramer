@@ -202,6 +202,44 @@ merge_bead() {
   [[ $output == *"Run PHASE after"* ]]
 }
 
+# testFramer-6w8.27: smoke run cc-smoke-2's StrykerJS lane wrote
+# mutants-before.tsv and no catalog.tsv. Every merge job and wrap said "the
+# inc copy isn't set up or the before phase isn't done", wrap exited 0 and
+# gain.md read "After: not run".
+@test "wrap: a done before phase with no catalog.tsv gets one from mutants-before.tsv, and the merges and wrap run their mutants" {
+  tool_env
+  rm "$L/catalog.tsv"
+  merge_bead framer-unit-a harness/unit/test_a.py test_a1
+  run bash "$MI" merge "$R"
+  [ "$status" -eq 0 ]
+  [[ $output != *"isn't"* ]]
+  [ "$(cat "$D/calls")" = "a_1 a_2" ]
+  [ "$(cat "$L/catalog.tsv")" = "$(printf 'a_1\tsut/pkg/a.py\t2\treturn\t1 -> 2\na_2\tsut/pkg/a.py\t2\treturn\t1 -> None\nb_1\tsut/pkg/b.py\t2\treturn\t2 -> 3\nb_2\tsut/pkg/b.py\t2\treturn\t2 -> None')" ]
+  grep -q 'catalog: wrote logs/mutation/catalog.tsv from gain/mutants-before.tsv, 4 mutants' "$I/job.log"
+  run bash "$MI" wrap "$R" --budget 1
+  [ "$status" -eq 0 ]
+  [[ $output == *"4 of 4 after-queue mutants run, 1 killed"* ]]
+  grep -qP '^a_1\tsut/pkg/a.py\t2\tkilled\t1 -> 2\treturn' "$F/gain/mutants-harness.tsv"
+}
+
+@test "wrap: with the copy set up and the before phase not done, wrap fails, names what it lacks, and gain.md gives no after score" {
+  tool_env
+  printf 'STATUS: running\n' > "$F/recon/mutation.md"
+  merge_bead framer-unit-a harness/unit/test_a.py test_a1
+  run bash "$MI" merge "$R"
+  [ "$status" -eq 0 ]
+  [[ $output == *"the before phase isn't done (recon/mutation.md isn't STATUS: done), so 4 mutants wait"* ]]
+  printf 'sut/pkg/a.py\t2\t2\t\nsut/pkg/b.py\t2\t2\t\n' > "$F/gain/harness.tsv"
+  printf 'STATUS: done\nRISK: sut/pkg/\n---\n' > "$F/recon/stakes.md"
+  bash "$BATS_TEST_DIRNAME/../framer-run/gain.sh" "$F" > "$F/gain.md"
+  run bash "$MI" wrap "$R" --budget 1
+  [ "$status" -eq 1 ]
+  [[ $output == *"FAILED: wrap's mutation run didn't finish: the before phase isn't done: recon/mutation.md isn't STATUS: done"* ]]
+  [ ! -e "$I/wrap.done" ]
+  [ ! -e "$D/calls" ]
+  grep -q 'After: FAILED.*the before phase isn.t done: recon/mutation.md isn.t STATUS: done' "$F/gain.md"
+}
+
 @test "merge: each new kill is traced to its tests, and the trace stays current until a merge reaches its file" {
   tool_env
   # A harness that fails test_a1 while a.py holds MUTATED.
@@ -498,6 +536,30 @@ merge_js() {
   merge_js framer-cap-e2e-runner
   FRAMER_NPM="$D/npm-empty" run bash "$MI" merge "$R"
   [[ $output == *"FAILED: preflight: 1 of 1 merged tests don't pass unmutated in the copy: harness/e2e/prop.test.mjs::prop holds (failed: Cannot find package fakeprop), see "* ]]
+  [ ! -e "$D/calls" ]
+}
+
+# cc-smoke-1's failure end to end (testFramer-6w8.24): the measure watch
+# sees the missing package, installs the harness's packages into the copy
+# again and reruns this preflight, which passes, with no block.
+@test "watch: a JS package the copy lacks is repaired by the measure watch's one job, and the preflight passes" {
+  js_tool
+  printf '#!/usr/bin/env bash\nwhile [[ $1 != --prefix ]]; do shift; done\nmkdir -p "$2/node_modules"\n' > "$D/npm-empty"
+  chmod +x "$D/npm-empty"
+  merge_js framer-cap-e2e-runner
+  FRAMER_NPM="$D/npm-empty" bash "$MI" merge "$R" > /dev/null
+  grep -q 'mutation: preflight: .*Cannot find package fakeprop' "$I/broken"
+  W="$BATS_TEST_DIRNAME/../framer-run"
+  cd "$R"
+  run python3 "$W/watch.py" check "$R"
+  [[ $output == *"watch: mutation:preflight repair started as job watch-mutation-preflight"* ]]
+  run bash "$W/framer.sh" job wait watch-mutation-preflight 120
+  [[ $output == "job watch-mutation-preflight done, exit 0" ]]
+  [ ! -e "$I/broken" ]
+  grep -q "preflight: ok, 1 of 1 merged tests passed in the copy" "$I/job.log"
+  run python3 "$W/watch.py" check "$R"
+  [ "$output" = "watch: mutation:preflight repaired" ]
+  [ ! -e "$F/blocks.tsv" ]
   [ ! -e "$D/calls" ]
 }
 
@@ -901,6 +963,31 @@ SH
   merge_bead framer-unit-b harness/unit/test_b.py test_b1
   bash "$MI" merge "$R" > /dev/null
   [ "$(grep -c . "$D/precalls")" -eq 2 ]
+}
+
+# The measure watch's retry (testFramer-6w8.24) proves the copy again with
+# no mutant and no new merge, even after a pass it would otherwise reuse.
+@test "preflight: alone, it reruns the copy's preflight at main's tip, runs no mutant, and a pass clears inc/broken" {
+  run bash "$MI" preflight "$R"
+  [ "$status" -eq 3 ]
+  [[ $output == *"the inc copy was never set up"* ]]
+  tool_env
+  merge_bead framer-unit-a harness/unit/test_a.py test_a1 test_a2
+  FAKE_PREFAIL=test_a2 bash "$MI" merge "$R" > /dev/null
+  grep -q 'mutation: preflight: 1 of 2' "$I/broken"
+  FAKE_PREFAIL=test_a2 run bash "$MI" preflight "$R"
+  [ "$status" -eq 1 ]
+  [[ $output == *"FAILED: preflight: 1 of 2 merged tests don't pass unmutated in the copy"* ]]
+  run bash "$MI" preflight "$R"
+  [ "$status" -eq 0 ]
+  [[ $output == *"preflight: ok, 2 of 2 merged tests passed in the copy"* ]]
+  [ ! -e "$I/broken" ]
+  [ ! -e "$D/calls" ]
+  # A pass it kept still reruns.
+  run bash "$MI" preflight "$R"
+  [ "$status" -eq 0 ]
+  [ "$(grep -c . "$D/precalls")" -eq 4 ]
+  [ ! -e "$D/calls" ]
 }
 
 @test "preflight: a tool.env with no preflight command, for a tool that isn't mutmut, fails the job" {

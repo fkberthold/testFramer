@@ -89,8 +89,15 @@ usage: framer.sh <command>
   wrap-left        seconds left before CHECK_STOP plus WRAP_MINUTES
   unclock          make this an unclocked run: append unclocked.env's keys to run.env once.
                    Every gate and value bar stays. Only time changes
-  post-merge ID... after a merge, or a batch's merges, start the docs render, Explore's refresh, mutinc.sh and the
-                   pre-check in the background. Every CHECKPOINT_EVERY merges, a checkpoint first
+  post-merge ID... after a merge, or a batch's merges, start the docs render, Explore's refresh, mutinc.sh, the
+                   pre-check and the measure watch in the background. Every CHECKPOINT_EVERY merges, a checkpoint first
+  watch [check]    the measure watch (watch.py): each place a measure didn't see the merged tests is a fault in
+                   .framer/logs/watch/faults.tsv. A known fault gets one scripted repair as a job, and the rest
+                   raise a measure-fault block. health.py runs it too
+  watch check --wrap  at wrap's gain step: the check, with wrap's measure jobs due, so one that never ran is a fault
+  watch repair F   start fault F's repair again, the block's retry
+  watch repair-all at wrap before the measures, each open fault's fix once, in line
+  watch list       the open and blocked faults
   checkpoint POINT save a checkpoint of this working repo at POINT (checkpoint.sh). Skips under
                    CHECKPOINT_MIN_FREE_GB free, and CHECKPOINT_SAVE=0 turns it off
   precheck         in the background, pre-check each awaiting bead not shown live, GATE_JOBS at once,
@@ -1212,12 +1219,21 @@ kill_check_mutants() {
   [[ -f $FR/gain/survivor-kills.tsv ]] || printf '# mutant\tfile\tbead\ttest\tminute\tresult\n' > "$FR/gain/survivor-kills.tsv"
   # A new test is one in a file the branch changed. Its JUnit class or name
   # holds the file's stem, or its folder's name below the layer's folder.
+  # node:test's JUnit names a case by its it() title alone, with classname
+  # "test", so a JS test the branch adds counts by its title, as the name or
+  # its end after a describe title, and the ledger names it stem::title
+  # (testFramer-6w8.26). A title holds spaces, so each read splits on tabs.
   stems=$(git -C "$ROOT" diff --name-only "main...bead/$id" | awk -F/ '{ f = $NF; sub(/\.[^.]*$/, "", f); print f; if (NF > 3) print $(NF - 1) }' | sort -u)
+  python3 "$gate/provenance.py" new --repo "$ROOT" --branch "bead/$id" > "$L.new" 2>/dev/null || : > "$L.new"
   awk -F'\t' -v OFS='\t' -v stems="$stems" '
     BEGIN { n = split(stems, s, "\n"); for (i = 1; i <= n; i++) if (s[i] != "") want[s[i]] = 1 }
     function fresh(cl, nm,   x, k, i) { k = split(cl "." nm, x, /[.:\/]/); for (i = 1; i <= k; i++) if (x[i] in want) return 1; return 0 }
-    NR > 1 { print (fresh($3, $4) ? "new" : "old"), $1, $2, $3 "::" $4 }' "$L/kills.tsv" > "$L.kills"
-  awk -v OFS='\t' -v ms="$mids" -v b="$id" -v t="$t" 'BEGIN { n = split(ms, m, "\n"); for (i = 1; i <= n; i++) own[m[i]] = 1 }
+    function ends(str, e) { return length(str) > length(e) && substr(str, length(str) - length(e) + 1) == e }
+    function titled(nm,   e) { for (e in js) if (nm == e || ends(nm, " " e)) return e; return "" }
+    FILENAME == ARGV[1] { if ($1 ~ /\.[cm]?[jt]sx?$/) { f = $1; sub(/^.*\//, "", f); sub(/\.[^.]*$/, "", f); js[$2] = f }; next }
+    FNR > 1 && fresh($3, $4) { print "new", $1, $2, $3 "::" $4; next }
+    FNR > 1 { e = titled($4); print (e != "" ? "new" : "old"), $1, $2, (e != "" ? js[e] "::" e : $3 "::" $4) }' "$L.new" "$L/kills.tsv" > "$L.kills"
+  awk -F'\t' -v OFS='\t' -v ms="$mids" -v b="$id" -v t="$t" 'BEGIN { n = split(ms, m, "\n"); for (i = 1; i <= n; i++) own[m[i]] = 1 }
     !($2 in own) && !seen[$2]++ { print $2, $3, b, $4, t, "killed" }' "$L.kills" > "$L.more"
   more=$(grep -c . "$L.more" || true)
   cat "$L.more" >> "$FR/gain/survivor-kills.tsv"
@@ -1230,8 +1246,8 @@ kill_check_mutants() {
   fi
   (( more == 0 )) || echo "kill-check: $more more survivor$( (( more == 1 )) && echo " dies" || echo "s die") under bead/$id"
   while IFS= read -r mid; do
-    killer=$(awk -v m="$mid" '$1 == "new" && $2 == m { print $4; exit }' "$L.kills")
-    old=$(awk -v m="$mid" '$1 == "old" && $2 == m { print $4; exit }' "$L.kills")
+    killer=$(awk -F'\t' -v m="$mid" '$1 == "new" && $2 == m { print $4; exit }' "$L.kills")
+    old=$(awk -F'\t' -v m="$mid" '$1 == "old" && $2 == m { print $4; exit }' "$L.kills")
     # A missing mutants-harness.tsv makes awk exit 2, which under set -e
     # ended the check with no line (testFramer-own.156).
     file=$(awk -F'\t' -v m="$mid" '$1 == m { print $2; exit }' "$FR/gain/mutants-before.tsv" "$FR/gain/mutants-harness.tsv" 2>/dev/null) || true
@@ -2203,9 +2219,12 @@ block_clear() {
 # mutation run (mutinc.sh), and recon's mutation and slow runs. Those two
 # are agents, so their retry asks the supervised session to start one again.
 status_blocks() {
-  local msg
-  if [[ -f $FR/logs/mutation/inc/broken ]]; then
-    msg=$(sed -n 's/^[0-9]* mutation: //p' "$FR/logs/mutation/inc/broken" | tail -n 1)
+  local msg=''
+  [[ ! -f $FR/logs/mutation/inc/broken ]] || msg=$(sed -n 's/^[0-9]* mutation: //p' "$FR/logs/mutation/inc/broken" | tail -n 1)
+  # A failed preflight is the measure watch's (watch.py, testFramer-6w8.24).
+  # It tries its repair first and raises its own block, so one cause shows
+  # one block.
+  if [[ -f $FR/logs/mutation/inc/broken && $msg != "preflight: "* ]]; then
     block_raise mutation "The per-merge mutation run failed: ${msg:-see .framer/logs/mutation/inc/broken}" --source mutinc \
       --retry "$(printf '%q ' bash "$HERE/../framer-recon/mutinc.sh" merge "$ROOT")"
   else
@@ -2315,7 +2334,10 @@ cmd_post_merge() {
     bg mutinc.log bash "$HERE/../framer-recon/mutinc.sh" merge "$ROOT"
   fi
   cmd_precheck >/dev/null
-  echo "post-merge $id: the docs render, Explore refresh, mutinc.sh merge and the pre-check started in the background"
+  # The measure watch (testFramer-6w8.24): seconds of git and file reads,
+  # with each repair it starts a job of its own.
+  bg watch.log python3 "$HERE/watch.py" check "$ROOT"
+  echo "post-merge $id: the docs render, Explore refresh, mutinc.sh merge, the pre-check and the measure watch started in the background"
   # Re-probe the open probes the merged tests reach, so one bead can close
   # another's targets before wrap (testFramer-6ew.5).
   if [[ -s $FR/checked/results.json ]]; then
@@ -2369,6 +2391,12 @@ case $cmd in
   inbox) cmd_inbox "$@" ;;
   job) cmd_job "$@" ;;
   block) cmd_block "$@" ;;
+  watch)
+    case ${1:-check} in
+      check|repair-all|list) [[ $# -le 1 || "$1 $2 $#" == "check --wrap 2" ]] || usage; python3 "$HERE/watch.py" "${1:-check}" "$ROOT" "${@:2}" ;;
+      repair) [[ $# -eq 2 ]] || usage; python3 "$HERE/watch.py" repair "$ROOT" "$2" ;;
+      *) usage ;;
+    esac ;;
   session) bash "$HERE/session.sh" "$ROOT" "$@" ;;
   desk) cmd_desk "$@" ;;
   event) cmd_event "$@" ;;

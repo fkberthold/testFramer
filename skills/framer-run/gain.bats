@@ -150,6 +150,56 @@ setup() {
   [[ $output != *"+0"* ]]
 }
 
+# testFramer-6w8.27: in smoke run cc-smoke-2 the trace listed no harness
+# test, so covunion.py wrote an empty harness.tsv and an empty
+# harness.missing, and gain.md read "Harness alone 0 of 2006" with 18 test
+# beads merged.
+@test "an empty harness.tsv with no test named missing reads not measured too, never 0" {
+  printf 'sut/app/retry.py\t60\t66\t1-6\n' > "$F/gain/before.tsv"
+  : > "$F/gain/harness.tsv"
+  : > "$F/gain/harness.missing"
+  run bash "$G" "$F"
+  [ "$status" -eq 0 ]
+  [ "$(sed -n 3p <<< "$output")" = "The harness's gain isn't measured: .framer/gain/harness.tsv has no row, and no harness test was traced to cover. Before is 90.9%, so after is at least that." ]
+  [[ $output == *"| Harness alone | not measured | not measured |"* ]]
+  [[ $output == *"| After: both | at least 60 of 66 | at least 90.9% |"* ]]
+  [[ $output == *"| Gain | not measured | not measured |"* ]]
+  [[ $output != *"| Harness alone | 0 of"* ]]
+}
+
+# In smoke run cc-smoke-1 wrap printed a bare "not measured". The measure
+# watch (testFramer-6w8.24) keeps each fault it couldn't repair open in
+# logs/watch/faults.tsv, and gain.md names it beside the measure it broke.
+@test "a measure fault the watch holds open is named beside the measure it broke, and a repaired one isn't" {
+  printf 'sut/app/retry.py\t60\t66\t1-6\n' > "$F/gain/before.tsv"
+  : > "$F/gain/harness.tsv"
+  printf 'harness/unit/test_a.py::test_a\n' > "$F/gain/harness.missing"
+  printf 'm1\tsut/app/retry.py\t3\tkilled\tx\n' > "$F/gain/mutants-before.tsv"
+  mkdir -p "$F/logs/watch"
+  {
+    printf '# time\tfault\tkind\tdetail\tstate\n'
+    printf '1\tmutation:preflight\tpreflight\tThe per-merge mutation preflight failed, so the watch reran it, and it still fails: x\tblocked\n'
+    printf '2\tcoverage:job:trace-wrap\tdead-job\tThe background job trace-wrap stopped with no result\topen\n'
+    printf '3\tcoverage:drop\tcoverage-drop\tCoverage after is below before\trepaired\n'
+    printf '4\tharness:sut:b1\tsut-path\tb1 merged 1 path under sut/ outside SUT_TEST_PATHS: sut/t.js\topen\n'
+  } > "$F/logs/watch/faults.tsv"
+  run bash "$G" "$F"
+  [ "$status" -eq 0 ]
+  # The headline stays line 3, which wrap's gain snippet prints.
+  [[ $(sed -n 3p <<< "$output") == "The harness's gain isn't measured: none of 1 harness test has a coverage report"* ]]
+  cov=${output%%## Branches*}
+  mut=${output##*## Mutation on the risk modules}
+  [[ $cov == *'Measure fault `coverage:job:trace-wrap` (open): The background job trace-wrap stopped with no result.'* ]]
+  [[ $cov == *'Measure fault `harness:sut:b1` (open): b1 merged 1 path under sut/ outside SUT_TEST_PATHS: sut/t.js.'* ]]
+  [[ $cov != *mutation:preflight* ]]
+  [[ $mut == *'Measure fault `mutation:preflight` (blocked): The per-merge mutation preflight failed, so the watch reran it, and it still fails: x.'* ]]
+  [[ $mut == *'Measure fault `harness:sut:b1` (open)'* ]]
+  [[ $mut != *trace-wrap* ]]
+  # The fault comes before the score it explains.
+  [[ ${mut%%Mutation before*} == *"Measure fault"* ]]
+  [[ $output != *coverage:drop* ]]
+}
+
 @test "a lower bound reads at least in the risk module rows too" {
   printf 'sut/app/retry.py\t60\t66\t1-6\n' > "$F/gain/before.tsv"
   printf 'sut/app/retry.py\t50\t66\t1-16\n' > "$F/gain/harness.tsv"

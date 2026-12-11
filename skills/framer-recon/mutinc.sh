@@ -4,6 +4,7 @@
 #        mutinc.sh wrap ROOT [--budget MIN]
 #        mutinc.sh due ROOT [--all]
 #        mutinc.sh status ROOT
+#        mutinc.sh preflight ROOT
 #
 # Run 8's wrap spent 19 of its 26 minutes on the mutation after-run and the
 # kill trace, all after the build stopped. This runs that work after each
@@ -122,15 +123,24 @@
 # rewrites .framer/gain.md, which gives no after score until then. In run 11
 # gain.md was written 5 minutes before wrap's run began (testFramer-own.207). In run 10 wrap waited 7 minutes on a merge job
 # and then started a full 15-minute run. It exits 3 when the inc copy was
-# never set up, so wrap runs PHASE after instead.
+# never set up, so wrap runs PHASE after instead. With the copy set up and
+# the before phase not done, it exits 1, and inc/broken and gain.md say what
+# the before phase lacks. A done lane that wrote no catalog.tsv, as a
+# StrykerJS lane does, gets one from mutants-before.tsv first.
 #
 # due prints the ids a merge job (or with --all, wrap) would run now.
 # status prints one line of counts.
+#
+# preflight readies the copy at main's tip and runs its preflight again,
+# with no mutant and no new merge, even when a kept pass would skip it. The
+# measure watch (watch.py, testFramer-6w8.24) runs it to repair a failed
+# preflight. It holds inc/lock and the suite lock as a job does. Exit 0 it
+# passed, 1 it failed, 3 the copy was never set up, 4 the lock stayed held.
 set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 RUN=$(cd "$here/../framer-run" 2>/dev/null && pwd)
-usage() { sed -n '3,6p' "$0" >&2; exit 2; }
+usage() { sed -n '3,7p' "$0" >&2; exit 2; }
 [[ $# -ge 2 ]] || usage
 cmd=$1 ROOT=${2%/}
 [[ $ROOT == /* ]] || { echo "mutinc: ROOT must be an absolute path, got '$ROOT'" >&2; exit 2; }
@@ -228,7 +238,31 @@ due_ids() {
 }
 
 before_done() {
-  [[ $(head -n 1 "$FR/recon/mutation.md" 2>/dev/null) == "STATUS: done"* && -s $L/before/ran.txt && -s $L/catalog.tsv && -s $G/mutants-before.tsv ]]
+  [[ -z $(before_why) ]]
+}
+
+# What the before phase still lacks, or nothing when it's done. A done lane
+# with no catalog.tsv gets one from mutants-before.tsv first (catalog_fill).
+before_why() {
+  catalog_fill
+  if [[ $(head -n 1 "$FR/recon/mutation.md" 2>/dev/null) != "STATUS: done"* ]]; then echo "recon/mutation.md isn't STATUS: done"
+  elif [[ ! -s $L/before/ran.txt ]]; then echo "logs/mutation/before/ran.txt is missing or empty"
+  elif [[ ! -s $G/mutants-before.tsv ]]; then echo "gain/mutants-before.tsv is missing or empty"
+  elif [[ ! -s $L/catalog.tsv ]]; then echo "logs/mutation/catalog.tsv is missing or empty"
+  fi
+}
+
+# The catalog (id, file, line, kind, change) from mutants-before.tsv, when
+# a done lane wrote none. A StrykerJS lane writes mutants-before.tsv from
+# its own reports and no catalog. In smoke run cc-smoke-2 every merge job
+# and wrap said "the before phase isn't done", wrap exited 0 and gain.md
+# read "After: not run" (testFramer-6w8.27).
+catalog_fill() {
+  [[ ! -s $L/catalog.tsv && -s $G/mutants-before.tsv ]] || return 0
+  [[ $(head -n 1 "$FR/recon/mutation.md" 2>/dev/null) == "STATUS: done"* ]] || return 0
+  awk -F'\t' -v OFS='\t' '!/^#/ && NF >= 5 { print $1, $2, $3, $6, $5 }' "$G/mutants-before.tsv" > "$L/catalog.tsv.tmp" &&
+    mv "$L/catalog.tsv.tmp" "$L/catalog.tsv"
+  log "catalog: wrote logs/mutation/catalog.tsv from gain/mutants-before.tsv, $(grep -c . "$L/catalog.tsv") mutants, since the before phase wrote none"
 }
 
 tree_at() {
@@ -731,7 +765,7 @@ note_kills() {
 # One job: record each new merge and what it reached, then rerun, mutate
 # and trace at main's tip. Runs under inc/lock and the suite lock.
 job() {
-  local mode=$1 budget=$2 sha k jobs fresh q t0 stop n=0 bead m epoch touched pass mstop r
+  local mode=$1 budget=$2 sha k jobs fresh q t0 stop n=0 bead m epoch touched pass mstop r bw
   t0=$(date +%s)
   stop=${3:-$(( t0 + budget * 60 ))}
   jobs=$I/job-merges.tsv fresh=$I/fresh.txt q=$I/queue.txt
@@ -759,8 +793,21 @@ job() {
       yield_point "reruns"
       bash "$RUN/trace.sh" reruns "$ROOT" "${TRACE_RERUNS:-3}" --tree "$TREE" --logs "$I/reruns" >> "$I/job.log" 2>&1
     fi
-    if [[ ! -f $I/tool.env ]] || ! before_done; then
-      say "the inc copy isn't set up or the before phase isn't done, so $(due_ids 1 | grep -c .) mutants wait"
+    if [[ ! -f $I/tool.env ]]; then
+      say "the inc copy isn't set up (no inc/tool.env), so $(due_ids 1 | grep -c .) mutants wait"
+      current_traces
+      continue
+    fi
+    bw=$(before_why)
+    if [[ -n $bw ]]; then
+      # Wrap's run can't wait for it, so it fails, and wrap names the reason
+      # in inc/broken.
+      if [[ $mode == wrap ]]; then
+        say "FAILED: the before phase isn't done ($bw), so wrap's mutation run ran no mutant"
+        current_traces
+        return 4
+      fi
+      say "the before phase isn't done ($bw), so $(due_ids 1 | grep -c .) mutants wait"
       current_traces
       continue
     fi
@@ -877,6 +924,7 @@ case $cmd in
       # why there's no after score instead of "pending".
       case $rc in
         1) why="the copy's lock stayed held past ${lw}s" ;;
+        4) why="the before phase isn't done: $(before_why)" ;;
         75) why="the suite lock stayed held past ${lw}s, see job.log for its holder" ;;
         *) why="the run exited $rc, see job.log" ;;
       esac
@@ -905,6 +953,30 @@ case $cmd in
     fi
     status
     echo "mutinc: wrap took $(( $(date +%s) - t0 ))s" | tee -a "$I/job.log" ;;
+  preflight)
+    [[ $# -eq 0 ]] || usage
+    [[ -f $I/tool.env ]] || { echo "mutinc: the inc copy was never set up (no $I/tool.env)"; exit 3; }
+    exec {lfd}>> "$I/lock"
+    flock -w "${MUTATION_INC_WAIT:-1800}" "$lfd" || { echo "mutinc: the running job held the lock past ${MUTATION_INC_WAIT:-1800}s"; exit 4; }
+    rm -f "$I/preflight.ok"
+    rc=0
+    nice -n "${MUTATION_INC_NICE:-10}" bash "$here/suite-lock.sh" "$ROOT" mutation-inc --wait "${MUTATION_INC_WAIT:-1800}" -- \
+      bash "$0" _preflight "$ROOT" || rc=$?
+    case $rc in 0|1) exit "$rc" ;; 75) exit 4 ;; *) exit 1 ;; esac ;;
+  _preflight)
+    sha=$(git -C "$ROOT" rev-parse -q --verify main) || { say "no main branch"; exit 1; }
+    tree_at "$sha" || { say "couldn't check out ${sha:0:7} at $TREE"; exit 1; }
+    # shellcheck source=/dev/null
+    . "$I/tool.env"
+    # preflight_fail counts the mutants waiting in the queue.
+    q=$I/queue.txt
+    due_ids 0 > "$q"
+    if ! deps_sync; then
+      say "FAILED: $(sed -n 's/^[0-9]* mutation: //p' "$I/broken" | tail -n 1)"
+      exit 1
+    fi
+    if preflight; then say "preflight: $(tail -n 1 "$I/job.log" | sed 's/^[0-9:]* preflight: //') at ${sha:0:7}"; exit 0; fi
+    exit 1 ;;
   _job) job "$1" "$2" "${3:-}" ;;
   _fold) fold "$1" "$2" "$3" ;;
   _kenv) kills_env "${1:-}" ;;

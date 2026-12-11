@@ -267,6 +267,22 @@ col() { awk -F'\t' -v c="$1" -v id="$2" '$1 == id { print $c }' "$B"; }
   [ "$(col 5 b1)" = cleared ]
 }
 
+# The measure watch tries a failed preflight's repair first and raises its
+# own block (testFramer-6w8.24), so one cause shows one block.
+@test "status: a failed per-merge preflight is the measure watch's, so status names it and raises no mutation block" {
+  mkdir -p "$R/.framer/logs/mutation/inc"
+  echo "$(date +%s) mutation: preflight: 1 of 2 merged tests don't pass unmutated in the copy" > "$R/.framer/logs/mutation/inc/broken"
+  run fr status
+  [[ $output == *"mutation FAILED: preflight: 1 of 2 merged tests"* ]]
+  run fr block list
+  [ -z "$output" ]
+  # A later failure of another kind is status's again.
+  echo "$(date +%s) mutation: no tests collected" >> "$R/.framer/logs/mutation/inc/broken"
+  fr status >/dev/null
+  run fr block list
+  [ "$output" = "b1 mutation mutinc retry,skip The per-merge mutation run failed: no tests collected" ]
+}
+
 @test "status: a failed recon mutation or slow run raises a block whose retry asks the session to rerun it" {
   mkdir -p "$R/.framer/recon"
   printf 'STATUS: failed the copy would not build\n' > "$R/.framer/recon/slow.md"

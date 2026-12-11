@@ -137,6 +137,24 @@ class Ctx:
         return self.text(rec) + self.mark(rec)
 
 
+def fault_why(c, *keys):
+    """The open watch fault's sentence a measure fact of keys carries (facts.py watch_facts), or "".
+
+    In smoke run cc-smoke-1 the per-merge mutation preflight failed at T+41,
+    and PRESENT said a bare "not measured" (testFramer-6w8.24)."""
+    for k in keys:
+        f = c.facts.get(k) or {}
+        if f.get("fault") and f.get("why"):
+            return with_names(c, clean_text(f["why"]))
+    return ""
+
+
+def not_measured(c, *keys):
+    """not measured, with the reason when an open watch fault broke the measure."""
+    w = fault_why(c, *keys)
+    return f"not measured: {w}" if w else "not measured"
+
+
 def autolink(ctx, text):
     """A backticked SUT file or harness test in prose links into Explore."""
     subjects = {}
@@ -251,7 +269,8 @@ def b_present_glance(c):
                      f"{c.v('gain.mutants.scored')} scored mutants.")))
     elif c.has("gain.mutants.state"):
         word = "Failed" if c.v("gain.mutants.state") == "failed" else "Pending"
-        rows.append((word, "Mutants killed", f"final run {c.v('gain.mutants.state')}", "[gain.md](gain.md)",
+        w = fault_why(c, "gain.mutants.state")
+        rows.append((word, "Mutants killed", f"final run {c.v('gain.mutants.state')}" + (f": {w}" if w else ""), "[gain.md](gain.md)",
                      "The final mutant run gave no score, so this doc gives none."))
     if c.v("beads.unfinished"):
         rows.append(("Unfinished", "Beads not merged", f"{c.v('beads.unfinished')} left unfinished at " + stop_words(c),
@@ -340,7 +359,8 @@ def b_layers(c):
 
 def b_added_lead(c):
     if not c.has("gain.lines.delta"):
-        return ["Not measured. gain.md isn't written."]
+        w = fault_why(c, "gain.lines.delta")
+        return [f"Not measured: {w}." if w else "Not measured. gain.md isn't written."]
     lo = "at least " if c.v("gain.lines.lower_bound") else ""
     out = [f"The harness adds {lo}{c.v('gain.lines.delta')} lines, {c.v('gain.lines.points'):+} points: "
            f"{c.v('gain.lines.before_pct')}% before, {lo}{c.v('gain.lines.after_pct')}% after."]
@@ -358,7 +378,8 @@ def b_added(c):
 
     def lc(k):
         lo = "at least " if c.v("gain.lines.lower_bound") and k != "before" else ""
-        return f"{lo}{c.v(f'gain.lines.{k}')} of {n}, {c.v(f'gain.lines.{k}_pct')}%" if c.has(f"gain.lines.{k}") else "not measured"
+        return (f"{lo}{c.v(f'gain.lines.{k}')} of {n}, {c.v(f'gain.lines.{k}_pct')}%" if c.has(f"gain.lines.{k}")
+                else cell(not_measured(c, f"gain.lines.{k}")))
     rows = [f"| **Found** | Lines | {lc('before')} | {lc('alone')} | {lc('after')} | {c.v('gain.lines.delta'):+d} |"]
     ns = [("Lines", c.note("What the harness added", "Lines", "Before is the project's own tests. Harness alone is only "
                            "the new tests. After is both together."))]
@@ -401,7 +422,8 @@ def b_added(c):
                 "whole score.")))
     elif state:
         word = "Failed" if state == "failed" else "Pending"
-        rows.append(f"| **{word}** | Mutants killed | see gain.md | see gain.md | {state} | none |")
+        w = fault_why(c, "gain.mutants.state")
+        rows.append(f"| **{word}** | Mutants killed | see gain.md | see gain.md | {cell(state + (': ' + w if w else ''))} | none |")
         ns.append(("Mutants killed", f"The final mutant run is {state}, so no after score is given."))
     (fb, fa, ff, fn), (kp, kn) = history_counts(c)
     if fn:
@@ -1400,6 +1422,9 @@ def b_gain_mutation(c):
                      f"killed, {c.v('gain.mutants.reach.after_pct')}%.")
     else:
         lead = f"After score not measured: the final mutant run is {state or 'not measured'}."
+        w = fault_why(c, "gain.mutants.state", "gain.mutants.after.lo")
+        if w:
+            lead += f" {w[0].upper() + w[1:]}."
         if c.has("gain.mutants.recon.before"):
             lead += (f" Before, recon's run killed {c.v('gain.mutants.recon.before')} of "
                      f"{c.v('gain.mutants.recon.total')}, {c.v('gain.mutants.recon.before_pct')}%.")

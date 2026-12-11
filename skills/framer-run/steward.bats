@@ -253,6 +253,20 @@ echo "end $id" >> "$STUB_DIR/trace"'
   [ ! -e "$STUB_DIR/pid" ]
 }
 
+# Smoke run cc-smoke-2 (2026-12-11): the desk writes "steward" as a
+# command's state when it routes it, before the steward starts. A fresh
+# steward's recovery took that for a request an earlier steward died
+# holding, and replied that it stopped. The first request was always lost.
+@test "recover: a command the desk routed to a new steward gets its answer, not a stopped reply" {
+  light
+  on_prompt 'python3 "$ST" act reply "done $id" > /dev/null 2>&1'
+  a=$(page "say first words")
+  printf '%s\tsteward\t%s\t\n' "$a" "$(date +%H:%M:%S)" >> "$R/.framer/inbox-state.tsv"
+  submit "$a"
+  wait_for "is_done $a"
+  [ "$(state "$a" | cut -f4)" = "done c1" ]
+}
+
 @test "restart: a steward killed mid-request leaves a reply that says so, and its stale session can't act" {
   light
   on_prompt '[[ $p != *WAIT* ]] || for _ in $(seq 300); do [[ -e $STUB_DIR/go ]] && break; sleep 0.1; done

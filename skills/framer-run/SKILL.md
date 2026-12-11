@@ -287,7 +287,8 @@ name. Then start `framer.sh job wait <name>` with the Bash tool's
 `run_in_background`. Exit 3 means it still
 runs, so start another wait. Exit 0 means it ended, with its exit code in
 the line and its output in `.framer/logs/jobs/<name>.log`. Exit 4 means it
-died, and the page shows a block for it. Wrap ran 15 minutes in run 9, 10 of them a model rewriting BUILD.md
+died. The measure watch starts it once more, so run `framer.sh watch
+check` and start another wait. If it dies again, the page shows a block. Wrap ran 15 minutes in run 9, 10 of them a model rewriting BUILD.md
 and PRESENT.md whole while the status said docs catch-up. So the docs are
 written once, from the final state, under a budget, and wrap never waits on
 a docs backlog. Run `framer.sh status "wrap: <step> done"` after each
@@ -309,7 +310,7 @@ when stopped, so its exit needs no reply.
    if [ -x "$ROOT/harness/run" ]; then bash "$ROOT/.claude/skills/framer-work/run-log.sh" wrap-suite -- env FRAMER_BEAD=main "$ROOT/harness/run"; rc=$?; echo "exit=$rc"; bash "$F" status "wrap suite exit $rc" >/dev/null; else echo "harness/run missing"; bash "$F" status "wrap suite: harness/run missing" >/dev/null; fi
    ```
 
-4. Measure what the harness added (Gain, below) and write `.framer/gain.md`, with the trace in the middle. Don't wait for framer-recon-slow first. Run Gain step 1, the mutation run. Then run the trace (below) with one call, `trace.sh wrap`. Its per-test covers give the harness-alone coverage that Gain step 2 needs, so run Gain steps 2 to 4 after it. Never skip the trace or cut it for time. It sizes each step from the time left and keeps the docs pass's budget, so it always fits. In run 10 the session cut covers, reruns and kills "for time" with 8 minutes left, and PRESENT then claimed 0 redundant tests (testFramer-own.183). Then refresh the Explore data, so the viewer and PRESENT.md's Explore links show the wrap numbers:
+4. Measure what the harness added (Gain, below) and write `.framer/gain.md`, with the trace in the middle. First run `framer.sh watch repair-all` once, which reruns the scripted fix of each fault the measure watch holds open (testFramer-6w8.24). gain.md names any fault left beside the measure it broke. Don't wait for framer-recon-slow first. Run Gain step 1, the mutation run. Then run the trace (below) with one call, `trace.sh wrap`. Its per-test covers give the harness-alone coverage that Gain step 2 needs, so run Gain steps 2 to 4 after it. Never skip the trace or cut it for time. It sizes each step from the time left and keeps the docs pass's budget, so it always fits. In run 10 the session cut covers, reruns and kills "for time" with 8 minutes left, and PRESENT then claimed 0 redundant tests (testFramer-own.183). Then refresh the Explore data, so the viewer and PRESENT.md's Explore links show the wrap numbers:
 
    ```bash explore-wrap
    ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
@@ -567,11 +568,14 @@ run, in the format `cov2tsv.sh` writes. With no SUT tests there's no
    unless both runs missed it.
 4. Wait for the mutation run's reply, or until 3 minutes before the end of
    the build, then write the file. A run still going gets no after column.
+   Its `watch check --wrap` makes a wrap measure job that never ran, or
+   ended without its result, a fault that gain.md names (testFramer-6w8.27).
    The mutation table has a row per risk module, a `(hotspot)` row per
    file the hotspots added, then `All` and `Meaningful only`.
 
    ```bash gain
    ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+   bash "$ROOT/.claude/skills/framer-run/framer.sh" watch check --wrap > /dev/null
    bash "$ROOT/.claude/skills/framer-run/gain.sh" "$ROOT/.framer" > "$ROOT/.framer/gain.md" && sed -n 3p "$ROOT/.framer/gain.md"
    ```
 
@@ -870,7 +874,9 @@ a localhost origin, and it writes no other file.
 | `unclock` | appends `unclocked.env`'s keys to `run.env` once, so the run has no 90-minute clock. Only time changes |
 | `merge ID BRANCH` | the gate's merge into main. Refuses at CHECK_STOP or after `park`, exit 3. Exit 4 when a batch merged it already |
 | `merge-batch BASE TIP ID...` | a batch's merge: main moves from BASE to TIP, under the merge lock and the same stop. Exit 4 when main moved |
-| `post-merge ID` | after a merge, starts Explore's refresh, `mutinc.sh merge` and the pre-check in the background, and returns at once. Prints an `inc-setup:` line the first time the inc copy needs building |
+| `post-merge ID` | after a merge, starts Explore's refresh, `mutinc.sh merge`, the pre-check and the measure watch in the background, and returns at once. Prints an `inc-setup:` line the first time the inc copy needs building |
+| `watch [check]` | the measure watch (`watch.py`, testFramer-6w8.24): each place a measure didn't see the merged tests is a fault in `.framer/logs/watch/faults.tsv`. A known fault gets one scripted repair as a job, then its measure reruns. A fault with no repair, or one the repair didn't fix, raises a `measure-fault` block. post-merge and health.py run it |
+| `watch repair F`, `watch repair-all`, `watch list` | start fault F's repair again (the block's retry), at wrap each open fault's fix once before the measures, or the open and blocked faults |
 | `precheck` | in the background, runs the gate's checks and suite for each bead awaiting read but the one shown live, `GATE_JOBS` beads at once (default 4). Kill checks and suites run side by side while memory has room (`GATE_CHECK_MB`, `GATE_MEM_FLOOR_MB`, `GATE_HEAVY_JOBS`). Then it merges test-only beads that passed in batches of up to `GATE_BATCH` (testFramer-0sf) |
 | `gate-wait [S]` | waits up to S seconds (default 300) for a bead's checks or suite to land, prints `precheck: <id> ready` and exits. Run it with `run_in_background`. One runs at a time |
 | `docs-check DOC ...` | each problem in RECON, BUILD or PRESENT against `docs.md`. Exits 1 when it prints one |

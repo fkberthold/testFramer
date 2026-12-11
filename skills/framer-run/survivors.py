@@ -251,11 +251,12 @@ def kills(fr, beads):
         if len(r) >= 4 and r[0] != "mutant":
             out.setdefault(r[0], ("harness", f"{r[2]}::{r[3]}"))
     # The gate's kill check: "old" is a test already on main, "new" the
-    # bead's own test, which counts once the bead merged.
+    # bead's own test, which counts once the bead merged. A JS test's name
+    # holds spaces, so a row with tabs splits on them (testFramer-6w8.26).
     for path in sorted(glob.glob(os.path.join(fr, "logs", "kill", "*.kills"))):
         bead = os.path.basename(path)[:-len(".kills")]
         for line in text(path).split("\n"):
-            w = line.split()
+            w = line.split("\t") if "\t" in line else line.split()
             if len(w) >= 2 and (w[0] == "old" or (w[0] == "new" and status.get(bead) == "closed")):
                 out.setdefault(w[1], ("harness" if w[0] == "old" else bead, w[3] if len(w) > 3 else "the kill check"))
     return out

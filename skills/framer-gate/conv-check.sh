@@ -29,6 +29,7 @@ ROOT=${1%/} ID=$2
 [[ $ROOT == /* ]] || { echo "conv-check: ROOT must be an absolute path, got '$ROOT'" >&2; exit 2; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 CV=$here/../framer-recon/conventions.py
+JSDEPS=$(cd "$(dirname "${BASH_SOURCE[0]}")/../framer-recon" && pwd)/js-deps.sh
 BR=bead/$ID
 LG=$ROOT/.framer/logs
 
@@ -132,6 +133,11 @@ if [ -f "\$FRAMER_SUT/pyproject.toml" ] || [ -f "\$FRAMER_SUT/setup.py" ] || [ -
   r=\$FRAMER_SUT
   for f in "\$FRAMER_SUT"/src/*/__init__.py "\$FRAMER_SUT"/src/*.py; do [ -f "\$f" ] && { r=\$FRAMER_SUT/src; break; }; done
   export PYTHONPATH="\$r\${PYTHONPATH:+:\$PYTHONPATH}"
+fi
+# The harness's own packages, such as a property tool their package.json
+# lacks and the hand-back adds as a dev dependency (smoke run cc-smoke-2).
+if [ -f "\$FRAMER_SUT/package.json" ] && { [ -f "\$HARNESS_DIR/package.json" ] || compgen -G "\$HARNESS_DIR/*/package.json" >/dev/null; }; then
+  . $(printf '%q' "$JSDEPS") "\$HARNESS_DIR" $(printf '%q' "$LG/conv/deps") "\$FRAMER_SUT" "\$FRAMER_ROOT/sut" >&2 || echo "conv: some harness packages didn't install" >&2
 fi
 cd "\$FRAMER_SUT" || exit 2
 $cmd

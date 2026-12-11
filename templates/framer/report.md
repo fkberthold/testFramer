@@ -1,4 +1,4 @@
-STATUS: partial 0/9 lanes, recon not started
+STATUS: partial 0/10 lanes, recon not started
 STAND UP:     pending
 SUT SHAPE:    pending
 LAYERS LIVE:  pending

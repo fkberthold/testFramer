@@ -20,7 +20,8 @@ merged with the old one, so a fact whose source is gone is gone. A fact is
 Only value and source are always there. A value is a number, string, bool,
 list or dict, never prose. A missing input gives value null and a why,
 never 0. Keys are dotted and stable across runs, with the subject in the
-key, as gain.module.android_handler.gain.
+key, as gain.module.android_handler.gain. A measure an open watch fault
+broke carries the fault's sentence as its why and the fault ids as fault.
 """
 import ast
 import json
@@ -2249,6 +2250,52 @@ def changelog_lines(F, name):
     return None, []
 
 
+# --- the measure watch (watch.py, testFramer-6w8.24) ---
+
+# Each measure, the open faults that break it by id, as gain.sh names them,
+# and its facts. A harness: fault is a test merged outside harness/, so no
+# measure ran it. trace-wrap runs checked decisions last, so its death
+# breaks them too.
+FAULT_MEASURES = (
+    (r"^(coverage|harness):", ("gain.lines.alone", "gain.lines.alone_pct", "gain.lines.after", "gain.lines.after_pct",
+                               "gain.lines.delta")),
+    (r"^(mutation|harness):", ("gain.mutants.state", "gain.mutants.after.lo", "gain.mutants.after.hi",
+                               "gain.mutants.after.lo_pct", "gain.mutants.after.hi_pct")),
+    (r"^(coverage:job:trace-wrap$|harness:)", ("checked.state", "checked.before_pct", "checked.after_pct")),
+)
+
+
+def fault_why(sentence):
+    """A fault's sentence as a why: its first word lower case unless it's an acronym, no closing period."""
+    s = sentence.strip().rstrip(".")
+    return re.sub(r"^[A-Z](?=[a-z']*\b)", lambda m: m.group(0).lower(), s)
+
+
+def watch_facts(F):
+    """The why of each measure fact an open or blocked fault in logs/watch/faults.tsv left with no value.
+
+    In smoke run cc-smoke-1 the per-merge mutation preflight failed at T+41,
+    and wrap and every page said a bare "not measured". A state fact counts
+    as missing until it says measured. A repaired or cleared fault adds nothing."""
+    rel = "logs/watch/faults.tsv"
+    live = []
+    for line in read(os.path.join(F.fr, rel)).splitlines():
+        c = line.split("\t")
+        if not line.startswith("#") and len(c) == 5 and c[4] in ("open", "blocked") and c[3].strip():
+            live.append((c[1], c[3].strip().rstrip(".")))
+    for pat, keys in FAULT_MEASURES:
+        hit = [(fid, text) for fid, text in live if re.match(pat, fid)]
+        if not hit:
+            continue
+        why, ids = fault_why(". ".join(t for _, t in hit)), [fid for fid, _ in hit]
+        for k in keys:
+            f = F.out.get(k)
+            if f is None:
+                F.missing(k, rel, why, fault=ids)
+            elif f.get("value") is None or (k.endswith(".state") and f["value"] != "measured"):
+                f.update(why=why, fault=ids)
+
+
 def collect(root):
     F = Facts(root)
     # The plan comes before support (its Files lines name each setup's bead), beads before merges.
@@ -2256,7 +2303,8 @@ def collect(root):
                gain_facts, gate_facts, reserve_facts, reserve_log_facts, survivor_facts, harness_facts, layer_facts,
                trace_facts, checked_facts, writer_facts, audit_facts, slow_facts, stake_facts, lane_facts, shape_facts, standup_facts, tests_facts,
                coverage_facts, risk_module_facts, area_facts, mutation_recon_facts, slow_recon_facts, report_facts,
-               entry_facts, history_facts, pick_facts, bug_facts, tour_facts, value_test_facts, known_facts, gate_rest_facts, reconcile):
+               entry_facts, history_facts, pick_facts, bug_facts, tour_facts, value_test_facts, known_facts, gate_rest_facts, reconcile,
+               watch_facts):
         fn(F)
     return dict(sorted(F.out.items()))
 

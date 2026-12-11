@@ -567,22 +567,38 @@ def cmd_args(work):
 
 
 def outcome(tc):
+    """pass, failed or skipped, and why. node:test runs a todo test and marks
+    it skipped type="todo", with a failure beside it when it failed, so a
+    todo with no failure ran and passed, as a held xfail does."""
     for ch in tc:
         if ch.tag in ("failure", "error"):
             return "failed", (ch.get("message") or (ch.text or "").strip()).split("\n")[0][:200]
+    for ch in tc:
         if ch.tag == "skipped":
             kind = (ch.get("type", "") + " " + ch.get("message", "")[:5]).lower()
-            if "xfail" in kind:
+            if "xfail" in kind or ch.get("type") == "todo":
                 return "pass", ""
             return "skipped", (ch.get("message") or "").split("\n")[0][:200]
     return "pass", ""
 
 
-def matches(cl, name, path, test):
-    """A JUnit case belongs to path and test, as trace.py matches them."""
+JS_TESTS = (".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx")
+
+
+def matches(cl, name, path, test, file=""):
+    """A JUnit case belongs to path and test, as trace.py matches them.
+
+    node:test's JUnit gives classname the describe() name, or "test" at the
+    top, and node 24 adds the test's file. So a JS test matches by its title
+    and that file, or by its title alone when no file is given. In smoke run
+    cc-smoke-2's replay the preflight read 36 of 36 tests as not run
+    (testFramer-6w8.27)."""
     func = test.split("::")[-1]
     if re.sub(r"\[.*\]$", "", name) != func:
         return False
+    if path.endswith(JS_TESTS):
+        f = file.replace("\\", "/")
+        return not f or f == path or f.endswith("/" + path)
     mod = os.path.splitext(path)[0].replace("/", ".")
     stem = os.path.basename(os.path.splitext(path)[0])
     cls = "." + test.split("::")[0] if "::" in test else ""
@@ -671,18 +687,19 @@ def cmd_check(argv):
                 continue
             want.append((p[0], p[1]))
     try:
-        cases = [(tc.get("classname", ""), tc.get("name", ""), *outcome(tc)) for tc in ET.parse(junit).iter("testcase")]
+        cases = [(tc.get("classname", ""), tc.get("name", ""), *outcome(tc), tc.get("file", ""))
+                 for tc in ET.parse(junit).iter("testcase")]
     except (OSError, ET.ParseError) as e:
         print(f"PREFLIGHT: FAILED, the preflight wrote no JUnit at {junit}: {e}")
         return 1
     bad = []
     for path, test in want:
-        mine = [c for c in cases if matches(c[0], c[1], path, test)]
+        mine = [c for c in cases if matches(c[0], c[1], path, test, c[4])]
         tid = f"{path}::{test}"
         if not mine:
             bad.append(f"{tid}: didn't run, not in the JUnit, so it didn't collect or was deselected")
             continue
-        for cl, name, oc, why in mine:
+        for cl, name, oc, why, _ in mine:
             if oc != "pass":
                 bad.append(f"{tid}: {oc}: {why or 'no message'}")
                 break

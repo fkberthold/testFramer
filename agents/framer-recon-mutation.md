@@ -697,3 +697,9 @@ reports. Give each mutant in `.framer/gain/mutants-*.tsv` a stable id,
 from 0, ordered by start line, start column, end line, end column, mutator
 and replacement. `stryker.py apply` takes the mutant at that line and
 column with that mutator, and reads n only when several sit there.
+
+Write `$ROOT/.framer/logs/mutation/catalog.tsv` with the same ids: id,
+file, line, kind and change, tab separated, one row a mutant made. The
+fold, the kill matrix and the trace read it. `mutinc.sh` writes it from
+`mutants-before.tsv` when it's missing. In smoke run cc-smoke-2 the lane
+wrote none, and wrap's mutation run ran no mutant (testFramer-6w8.27).
