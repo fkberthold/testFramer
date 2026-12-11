@@ -74,6 +74,7 @@ revise it against every pick.
 - `.framer/report.md`: CUT LINE, STAKES, HOLES, LAYERS LIVE
 - `.framer/expectations.md`: the only source of oracle IDs
 - `.framer/RECON.md`, section `What does the stakeholder mean?`: per risk area, each behavior's intent, confidence and kind (spec, characterization or intent pick)
+- `.framer/RECON.md`, section `From history`: past fixes and open bug reports, each with its entry
 - `.framer/stakes.md`: Frank's lines, all `[frank]`
 - `.framer/plan-edits.md`: Frank's edits at the approval pause, all `[frank]`. Each one beats your own choice, and a later one beats an earlier one. A pick still beats an edit unless the edit names the pick.
 - `.framer/run.env`: `LINE_BUDGET`, the default diff size per bead
@@ -210,9 +211,20 @@ Budget: <only to override LINE_BUDGET: diff lines this bead should stay under>
    the entry id and "real bug" in the reason, so `harness/run` still exits
    0 and the case fails once the bug is fixed. Never write that it isn't
    marked. Plain failures fail every later gate's suite run.
+   The history lane's entries, `doc-1001` and up, are targets like any doc
+   entry, with no question for Frank (testFramer-6w8.12). A
+   `Regression:` entry is a past fix: the test holds its Claim, Oracle the
+   entry, `Kind: spec`, and the title says "regression". Plan the fixes that
+   came with no test first, in the order of `.framer/recon/history.tsv`. A
+   `Known-bug:` entry is an open bug report: its test asserts the Claim with
+   the strict expected-failure marker and the entry id and "real bug" in
+   the reason, as above. An entry with `Conflict:` follows the conflict
+   rules above.
+   RECON.md's `From history` section lists them.
 4. List only the files this bead writes. Black-box tests go under
    `harness/<layer>/`. Tests that must build with the SUT go at the SUT's own
-   test paths in `sut/`. Name files the way the tool's profile does.
+   test paths in `sut/`. The gate passes a `sut/` path only under a
+   `SUT_TEST_PATHS` prefix in run.env. Name files the way the tool's profile does.
 5. Depend on `framer-cap-entry` and on each capability the test uses. Never
    depend on another test.
 6. Plan one test that needs only `framer-cap-entry` and one capability, so a

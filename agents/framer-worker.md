@@ -19,6 +19,8 @@ block framer-work step 4 shows, and an assertion. A unit or component
 test is written contract first, from the target's signature and docstring,
 before you read its body. An expected value never comes from the SUT. It
 comes from a doc, or from a cited standard definition the test computes
-itself, as framer-work step 4 shows.
+itself, as framer-work step 4 shows. Read `.framer/conventions.md`
+before you write. Each test is written the way the SUT writes its own, at
+a harness path whose home the Map gives, as framer-work's Their home says.
 
 Your final message goes to the orchestrator. Keep it to three lines.

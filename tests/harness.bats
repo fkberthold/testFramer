@@ -546,3 +546,59 @@ wt_break() {
   # and the run itself leaves no cache behind to go stale.
   [ -z "$(find "$WT/sut" -name '*.pyc')" ]
 }
+
+# testFramer-6w8.22: in smoke run cc-smoke-1 the e2e runner installed
+# fast-check from harness/package.json for itself, and a copy that ran the
+# tests with plain node failed every import. harness/run now installs each
+# harness package.json through the rig's js-deps.sh, so every layer's node
+# finds the packages, in main and in a worktree. A worktree's sut/ has no
+# node_modules, so the SUT's own deps come from main's.
+jsharness() {
+  command -v node >/dev/null && command -v npm >/dev/null || skip "needs node and npm"
+  export npm_config_offline=true npm_config_cache="$BATS_TEST_TMPDIR/npm-cache" npm_config_userconfig=/dev/null \
+    npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false
+  unset NODE_OPTIONS NODE_PATH FRAMER_JS_DEPS FRAMER_NPM
+  local p=$BATS_TEST_TMPDIR/pkgs/fakeprop
+  mkdir -p "$p" "$TREE/.claude/skills/framer-recon" "$TREE/sut/node_modules/sutdep" "$TREE/harness/e2e"
+  cp "$ROOT/skills/framer-recon/js-deps.sh" "$ROOT/skills/framer-recon/js-deps.mjs" "$TREE/.claude/skills/framer-recon/"
+  printf '{"name": "fakeprop", "version": "1.0.0", "type": "module", "main": "index.js"}\n' > "$p/package.json"
+  printf 'export const prop = () => "held";\n' > "$p/index.js"
+  printf '{"name": "sut", "version": "1.0.0", "type": "module"}\n' > "$TREE/sut/package.json"
+  printf 'import two from "sutdep";\nexport const add = (a) => a + two;\n' > "$TREE/sut/index.js"
+  printf '{"name": "sutdep", "version": "1.0.0", "main": "index.js"}\n' > "$TREE/sut/node_modules/sutdep/package.json"
+  printf 'module.exports = 2;\n' > "$TREE/sut/node_modules/sutdep/index.js"
+  printf '{"name": "harness", "private": true, "devDependencies": {"fakeprop": "file:%s"}}\n' "$p" > "$TREE/harness/package.json"
+  printf "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { prop } from 'fakeprop';\nimport { add } from '../../sut/index.js';\n\ntest('prop holds', () => {\n  assert.equal(prop(), 'held');\n  assert.equal(add(1), 3);\n});\n" > "$TREE/harness/e2e/prop.test.mjs"
+  layer e2e <<<'node --test "$HARNESS_DIR/e2e/prop.test.mjs"'
+  printf 'node_modules/\n.framer/\n' > "$TREE/.gitignore"
+  git -C "$TREE" init -q
+  git -C "$TREE" add -A
+  git -C "$TREE" -c user.name=t -c user.email=t@t commit -qm js
+  git -C "$TREE" worktree add -q "$TREE/.framer/wt/b1" -b b1
+  WT=$TREE/.framer/wt/b1
+}
+
+@test "js deps: harness/run installs harness/package.json's packages, and a layer's node finds them, in main and in a worktree" {
+  jsharness
+  [ ! -e "$WT/sut/node_modules" ]
+  for tree in "$TREE" "$WT"; do
+    run "$tree/harness/run"
+    [ "$status" -eq 0 ]
+    [[ $output == *"PASS  e2e"* ]]
+    [ -d "$tree/harness/results/deps/node_modules/fakeprop" ]
+  done
+  # A break in the worktree's sut/ reaches its test, so main's deps came without main's code.
+  sed -i 's/a + two/a - two/' "$WT/sut/index.js"
+  run "$WT/harness/run"
+  [ "$status" -eq 1 ]
+  [[ $output == *"FAIL  e2e"* ]]
+}
+
+@test "js deps: an install that fails is named, and the layers still run" {
+  jsharness
+  FRAMER_NPM=false run "$RUN"
+  [ "$status" -eq 1 ]
+  [[ $output == *"harness: couldn't install harness/package.json with npm install, exit 1, so a layer that needs it fails. See harness/results/js-deps.log"* ]]
+  [[ $output == *"FAIL  e2e"* ]]
+  grep -q "Cannot find package 'fakeprop'" "$TREE/harness/results/e2e.log"
+}

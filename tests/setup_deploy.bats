@@ -100,7 +100,7 @@ same_files() {
 }
 
 @test ".framer/.gitignore ignores run state at the top of .framer only" {
-  for p in /sut-src/ /wt/ /logs/ /run.env /status; do
+  for p in /sut-src/ /wt/ /logs/ /run.env /status /blocks.tsv /handback/; do
     grep -qx "$p" "$W/.framer/.gitignore" || { echo "no $p"; return 1; }
   done
   for p in .framer/run.env .framer/status .framer/wt/x .framer/logs/x.log .framer/sut-src/HEAD; do

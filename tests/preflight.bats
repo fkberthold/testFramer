@@ -289,3 +289,97 @@ EOF
   [ "$status" -eq 0 ]
   [ "${lines[-1]}" = "caller trap ran" ]
 }
+
+# The pre-departure checks (testFramer-6w8.18): event mode runs full plus a
+# real claude call, the gh login, the VM and the last prewarm's gaps.
+event_machine() {
+  fake claude <<'EOF2'
+case $1 in
+  --version) echo "2.1.0 (Claude Code)" ;;
+  auth) printf '{\n  "loggedIn": true,\n  "authMethod": "claude.ai"\n}\n' ;;
+  -p) printf "Warning: this sign-in ends soon.\nok\n" ;;
+esac
+EOF2
+  fake gh <<'EOF2'
+echo "github.com"
+echo "  ✓ Logged in to github.com account someone (keyring)"
+EOF2
+  fake framer <<'EOF2'
+[ "$1" = status ] || exit 2
+printf 'VM: up, pid 1\nClaude: Login method: Claude account\nmemory: 1 of 40109 MB used\ndisk: 32G used, 43G free\n'
+EOF2
+  printf '== devbox\nok\n' > "$FAKE/prewarm.log"
+  export PREFLIGHT_GH="$FAKE/gh" PREFLIGHT_FRAMER="$FAKE/framer" PREWARM_LOG="$FAKE/prewarm.log"
+}
+
+@test "event mode adds a claude call, gh, the VM and prewarm, and passes on a ready machine" {
+  event_machine
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"preflight event:"* ]]
+  line_for "claude call" | grep -q "^pass.*answered: ok$"
+  line_for "gh login" | grep -q '^pass.*someone'
+  line_for vm | grep -q '^pass.*43G free'
+  line_for prewarm | grep -q '^pass'
+  line_for "docker run" | grep -q '^pass'
+}
+
+@test "event mode fails when claude can't answer a prompt" {
+  event_machine
+  fake claude <<'EOF2'
+case $1 in
+  --version) echo "2.1.0 (Claude Code)" ;;
+  auth) printf '{\n  "loggedIn": true,\n  "authMethod": "claude.ai"\n}\n' ;;
+  -p) echo "API Error: 429 rate limited" >&2; exit 1 ;;
+esac
+EOF2
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  line_for "claude call" | grep -q '^fail.*429'
+}
+
+@test "event mode only warns without a gh login, since history then skips GitHub" {
+  event_machine
+  fake gh <<'EOF2'
+echo "You are not logged into any GitHub hosts. To log in, run: gh auth login" >&2; exit 1
+EOF2
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 0 ]
+  line_for "gh login" | grep -q '^warn.*gh auth login'
+}
+
+@test "event mode fails when the VM is down or Claude isn't signed in there" {
+  event_machine
+  fake framer <<'EOF2'
+echo "VM: down"
+EOF2
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  line_for vm | grep -q '^fail.*framer up'
+  fake framer <<'EOF2'
+printf 'VM: up, pid 1\nClaude: not signed in\ndisk: 32G used, 43G free\n'
+EOF2
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  line_for vm | grep -q '^fail.*framer login'
+}
+
+@test "event mode passes a prewarm whose only gap is VS Code, which no run needs" {
+  event_machine
+  printf '== devbox\nGAP: no VS Code on the host, so the VM has no VS Code server for Remote-SSH\n' > "$FAKE/prewarm.log"
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 0 ]
+  line_for prewarm | grep -q '^pass'
+}
+
+@test "event mode fails on prewarm gaps and on a missing prewarm log" {
+  event_machine
+  printf '== devbox\nGAP: npm registry for js sample\n' > "$FAKE/prewarm.log"
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  line_for prewarm | grep -q '^fail.*1 gap.*npm registry'
+  rm "$FAKE/prewarm.log"
+  run "$SCRIPT" --event "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  line_for prewarm | grep -q '^fail.*prewarm.sh'
+}

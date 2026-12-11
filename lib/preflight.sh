@@ -30,7 +30,7 @@ preflight_endpoints() {
     'github|https://github.com|fail' \
     'docker hub|https://registry-1.docker.io/v2/|fail' \
     'anthropic|https://api.anthropic.com|fail'
-  [[ $1 == full ]] || return 0
+  [[ $1 == fast ]] && return 0
   printf '%s\n' \
     'nix cache|https://cache.nixos.org/nix-cache-info|warn' \
     'pypi|https://pypi.org/simple/|warn' \
@@ -228,6 +228,68 @@ pf_claude_login() {
   fi
 }
 
+# A real prompt, which spends a few tokens. Unlike auth status, it shows the
+# server takes the login and isn't rate limiting it.
+pf_claude_call() {
+  local claude=${PREFLIGHT_CLAUDE:-claude}
+  if ! pf_have "$claude"; then
+    pf_line fail "claude call" "can't check, $claude not found"
+  elif pf_run "${PREFLIGHT_CALL_TIMEOUT:-90}" "$claude" -p 'Reply with the single word ok.' && [[ -n $PF_OUT ]]; then
+    pf_line pass "claude call" "answered: $(grep -v '^[[:space:]]*$' <<<"$PF_OUT" | tail -n 1 | cut -c1-60)"
+  else
+    pf_line fail "claude call" "no answer: $(pf_first_line)"
+  fi
+}
+
+# The history lane fetches issues and PRs on this machine with gh. Without a
+# login it skips GitHub and reads only the git log, so a miss only warns.
+pf_gh() {
+  local gh=${PREFLIGHT_GH:-gh} account
+  if ! pf_have "$gh"; then
+    pf_line warn "gh login" "$gh not found, so history reads only the git log"
+  elif pf_run "${PREFLIGHT_TIMEOUT:-5}" "$gh" auth status; then
+    account=$(sed -n 's/.*account \([^ ]*\).*/\1/p' <<<"$PF_OUT" | head -n 1)
+    pf_line pass "gh login" "logged in${account:+ as $account}"
+  else
+    pf_line warn "gh login" "not logged in, run gh auth login, or history reads only the git log"
+  fi
+}
+
+# The VM is up, Claude is signed in there, and its disk has room.
+pf_vm() {
+  local home framer disk
+  home=${FRAMER_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+  framer=${PREFLIGHT_FRAMER:-$home/framer}
+  pf_run "${PREFLIGHT_VM_TIMEOUT:-30}" "$framer" status || true
+  disk=$(sed -n 's/^disk: //p' <<<"$PF_OUT" | head -n 1)
+  if [[ $PF_OUT != *"VM: up"* ]]; then
+    pf_line fail vm "the VM is down, run ./framer up"
+  elif [[ $PF_OUT != *"Claude: Login method"* ]]; then
+    pf_line fail vm "Claude isn't signed in inside the VM, run ./framer login"
+  else
+    pf_line pass vm "up, Claude signed in${disk:+, disk $disk}"
+  fi
+}
+
+# The last prewarm's log lists what a run would still fetch as GAP lines.
+pf_prewarm() {
+  local home log gaps n
+  home=${FRAMER_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+  log=${PREWARM_LOG:-$home/vm/state/prewarm.log}
+  if [[ ! -f $log ]]; then
+    pf_line fail prewarm "no prewarm log, run ./prewarm.sh --only python,js,java --keep-up"
+    return
+  fi
+  # VS Code's server only matters for Remote-SSH, never for a run.
+  gaps=$(sed -n 's/^GAP: //p' "$log" | grep -v 'VS Code' || true)
+  if [[ -n $gaps ]]; then
+    n=$(wc -l <<<"$gaps")
+    pf_line fail prewarm "$n gap(s) in the last prewarm, first: $(head -n 1 <<<"$gaps")"
+  else
+    pf_line pass prewarm "no gaps in the last prewarm, $(date -r "$log" '+%Y-%m-%d %H:%M')"
+  fi
+}
+
 # A tool that only has to be installed and answer for its version.
 pf_tool() {
   local name=$1 cmd=$2
@@ -261,7 +323,7 @@ run_preflight() (
   pf_start pf_ram
   pf_start pf_disk "$dir"
   pf_start pf_docker
-  [[ $mode == full ]] && pf_start pf_docker_run
+  [[ $mode == fast ]] || pf_start pf_docker_run
   while IFS='|' read -r name url severity; do
     [[ -n $name ]] && pf_start pf_endpoint "$name" "$url" "${severity:-fail}"
   done < <(preflight_endpoints "$mode")
@@ -270,6 +332,12 @@ run_preflight() (
   pf_start pf_tool devbox "${PREFLIGHT_DEVBOX:-devbox}" version
   pf_start pf_tool bd "${PREFLIGHT_BD:-bd}" version
   pf_start pf_tool git "${PREFLIGHT_GIT:-git}" --version
+  if [[ $mode == event ]]; then
+    pf_start pf_claude_call
+    pf_start pf_gh
+    pf_start pf_vm
+    pf_start pf_prewarm
+  fi
   wait
 
   passed=0 warned=0 failed=0

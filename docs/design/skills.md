@@ -6,7 +6,7 @@ smoke runs 1 to 8 (testFramer-own.68), then the reading-depth change of
 template is written against this file. Where a bead's Files line disagrees
 with section 1, this file wins. The smoke logs are `rehearsals/smoke-<n>.md`.
 
-The rig is nine skills, ten agents and seven state templates. Run state lives
+The rig is nine skills, thirteen agents and seven state templates. Run state lives
 in `.framer/` and in beads at the working repo root. One session, the
 orchestrator, runs the sequencer, owns the shared files and does every merge.
 Workers write one bead each in their own worktree, plus that bead's brief and
@@ -44,10 +44,12 @@ plugin or built-in name. Setup copies `skills/<name>/` to
 |---|---|---|
 | framer-recon-map, -standup, -tests, -surface, -tools, -coverage, -stakes | .20 | its own lane file |
 | framer-docs | .21 | `recon/docs.md`, expectation entries |
+| framer-recon-history | 6w8.11 | `recon/history.md`, `recon/history.tsv`, entries from fix commits and issues |
 | framer-recon-mutation | .91 | `recon/mutation.md`, `gain/mutants-*.tsv` |
 | framer-recon-slow | .111 | `recon/slow.md`, its merge into `gain/before.tsv` |
 | framer-worker | .25 | its worktree, its bead |
 | framer-build-docs | .150 | BUILD.md rows, `guide.md`, `questions.md`, during the build |
+| framer-handback | 6w8.16 | the dev dependencies in the hand-back clone's manifest, nothing else |
 
 Agents set `background: true`. framer-worker sets `skills: [framer-work]` so
 the skill loads at start. The two entry skills set
@@ -72,6 +74,7 @@ prompt. framer-gate takes an optional bead id, which is how Frank's
 | `templates/framer/picks.md` | `.framer/picks.md` | .22 |
 | `templates/framer/expectations.md` | `.framer/expectations.md` | .21 |
 | `templates/framer/stakes.md` | `.framer/stakes.md` | .39 |
+| `templates/framer/conventions.md` | `.framer/conventions.md` | 6w8.13 |
 | `templates/framer/guide.md` | `.framer/guide.md` | .79 |
 | `templates/framer/questions.md` | `.framer/questions.md` | .80 |
 | `templates/framer/templates/` (RECON.md, BUILD.md, PRESENT.md) | `.framer/templates/` | .87 |
@@ -96,6 +99,7 @@ at `docs.md`, and sit in `.framer/templates/` so the writer and
 
 1. Import the SUT into `sut/`, tag it `sut-import` and write `.framer/sut.env`.
 2. Move each `.claude` dir under `sut/` to `.framer/sut-claude/`, dot dropped, listed in `MOVED`.
+   Then put the SUT's GitHub issues and PRs in `.framer/history/github.json` (testFramer-6w8.9). `history-fetch.sh` runs where the user's `gh` is logged in. For a VM run, `framer` runs it on the host while the VM boots, and copies only the JSON in. No token goes into the VM. No gh, no login or no answer prints one skip line, and setup goes on.
 3. Initialize beads and devbox at the root (beads .5 and .6).
 4. Copy skills (no `*.bats`) and agents as above.
 5. Copy the templates as the table says. Profile samples stay behind.
@@ -150,18 +154,24 @@ needs:
     inbox                    the viewer server's POST endpoint for page commands, no file
     inbox.tsv                Frank's commands from the viewer page, one a line (ignored)
     inbox-state.tsv          each page command's seen and done states and reply (ignored)
+    events.tsv               one line per action applied for a page command, append only (ignored)
     ask                      the viewer server's POST endpoint for Ask panel questions, no file
+    blocks.tsv               what's stuck, one row a block, shown on the page's strip, by blocks.py (ignored)
     stakes.md                Frank types here at any time
     report.md                one-screen recon report
     picks.md                 determinations and Frank's picks
     expectations.md          oracle entries, append only
+    conventions.md           how the SUT's tests are written, and the Map from harness/ to its test dirs (tests lane)
     recon/<lane>.md          lane evidence
     recon/mutation.md        the mutation run, which isn't a lane
     recon/slow.md            the slow run, which isn't a lane either
     recon/hotspots.tsv       code files ranked by git history, by framer-recon
-    recon/issues.calls       the docs lane's GitHub calls, one line each, by issues.sh
+    recon/issues.calls       the history lane's GitHub calls with no gh login, one line each, by issues.sh
+    recon/history.tsv        fix commits ranked as intent sources, by history.sh
+    history/github.json      issues and PRs the host fetched with the user's gh login, no token (setup)
     gain/                    per-file TSVs: before, harness, combined, mutants-before, -harness, -after
     gain.md                  what the harness added, written at wrap
+    handback/                tests.patch, tests.bundle, SUMMARY.md and result for the user's repo, by handback.sh (ignored)
     checked/copy/sut/        a copy of sut/ with every probe of checked decisions in it, by checked.py (ignored)
     checked/probes.tsv       each function, arm and condition probe, with its stable id, by checked.py
     checked/results.tsv      each probe checked, unchecked, not reached or not measured, before and after
@@ -230,11 +240,13 @@ from `$ROOT/.framer/`, never from their worktree's copy.
 | File | Writer | Read by |
 |---|---|---|
 | `report.md`, `picks.md` | orchestrator (framer-recon, framer-run) | Frank, plan, workers, gate |
-| `expectations.md` | append only: framer-docs, framer-dictate, framer-gate | everyone |
+| `expectations.md` | append only: framer-docs, framer-recon-history (from `doc-1001`), framer-dictate, framer-gate | everyone |
 | `stakes.md` | Frank, framer-start-late | recon |
+| `conventions.md` | framer-recon-tests | workers, the gate's conv-check, the hand-back |
 | `recon/<lane>.md` | that lane's agent. `shape.md` is framer-recon's | recon, plan |
 | `recon/hotspots.tsv` | framer-recon (`hotspots.sh`) | map, stakes, mutation, `gaps.sh` |
-| `recon/issues.calls` | `issues.sh`, run by framer-docs | `issues.sh`, which stops at `ISSUE_CALLS` |
+| `recon/issues.calls` | `issues.sh`, run by framer-recon-history when `history/github.json` is missing | `issues.sh`, which stops at `ISSUE_CALLS` |
+| `recon/history.tsv`, `logs/history/<sha>.diff` | `history.sh`, run by framer-recon-history | the history lane, plan, the summary docs |
 | `recon/mutation.md`, `gain/mutants-*.tsv` | framer-recon-mutation | recon, plan, wrap |
 | `logs/mutation/left-out.tsv` | `mutants.sh targets` (modules that render output), `mutprep.py gen` (files whose generation failed, tests of rendering only) | `gain.sh`, framer-recon-mutation's evidence |
 | `logs/mutation/gen.tsv`, `logs/mutation/generated.txt` | `mutprep.py gen`, one row a target and the files with mutants | framer-recon-mutation's catalog step |
@@ -247,6 +259,8 @@ from `$ROOT/.framer/`, never from their worktree's copy.
 | `progress.json` | setup, then `framer.sh status` alone | the doc viewer's bar and command controls |
 | `inbox.tsv` | append only: `viewer-serve.py`, from the page's POSTs | `framer.sh inbox`, the page |
 | `inbox-state.tsv` | append only: `framer.sh inbox` | the page |
+| `blocks.tsv` | `blocks.py`, called by `framer.sh block`, `precheck.sh` and the desk, imported by `health.py` | the page's strip, `framer.sh block list` |
+| `handback/` | `handback.sh`, through `framer.sh handback` | the page's PRESENT panel, `./framer pr` on the host |
 | `plan.json` | framer-plan | framer-plan |
 | `plan-edits.md` | append only: framer-run, Frank's words tagged `[frank]` | framer-plan |
 | `reserve.log` | append only: `framer.sh dispatch` | framer-run, BUILD.md, `docs-check.py` |
@@ -271,6 +285,8 @@ from `$ROOT/.framer/`, never from their worktree's copy.
 | `logs/wrap-suite.log` | `run-log.sh`, in framer-run at wrap | Frank, the close reason |
 | `explain/<id>.md` | `ask.py explain`, once after a capability's auto merge | Frank, BUILD.md's Read queue, the page banner |
 | `logs/ask.log` | append only: `viewer-serve.py` (`ask.py`), one line a question with its tokens and cost | Frank, the Ask panel's running total |
+| `logs/steward-queue.tsv`, `logs/steward.log` | append only: `steward.py submit` queues a page command, the steward logs it once handled, with its tokens and cost | the steward, Frank |
+| `logs/steward.pid`, `logs/steward.current` | the steward (`steward.py daemon`): its pid, and the request in hand | `steward.py submit`, `status`, `act` |
 | `beads/ask/` | `framer.sh propose` (`ask.py file`) | `bd create --graph` |
 | `guide.md`, `questions.md` | orchestrator (framer-run) | Frank, PRESENT.md |
 | `RECON.md` | `docs-render.py`, from recon final, after each pick, record and merge | Frank, the viewer |
@@ -303,7 +319,10 @@ Black-box layers (e2e, api) live under `harness/<layer>/`. Capability code
 lives under `harness/` at the paths its bead lists, usually
 `harness/support/<name>/`. Tests that must build with the SUT go inside `sut/`
 at the SUT's own test paths. The entry capability discovers tests by path, so
-no test bead edits a shared index.
+no test bead edits a shared index. The tests lane names those test paths
+in run.env's `SUT_TEST_PATHS`, only for a SUT whose tests must build with
+it, such as an sbt, Maven, Gradle or dotnet project. The gate's sut-check
+sends back a bead that changes a `sut/` path outside them (testFramer-6w8.23).
 
 `harness/run` with no arguments runs every layer present. With layer names it
 runs those. It works from any directory, exits 0 only when all pass, and reads
@@ -415,13 +434,17 @@ or asks what he means.
 | `rework <id> <why>` | after a merge, opens a fix bead linked to that bead. From the page, names that bead |
 | `cap <n>` | sets `UNREAD_CAP` |
 | `extend <n>` | moves `CHECK_STOP` by n minutes |
+| `stop at T+<n>`, `stop now` | ends the build early: nothing new starts, work already started merges until T+n, then wrap. `BUILD_START` never moves |
 | `clock started HH:MM` | corrects `BUILD_START` |
 | `hold` | stops pulling reserve beads |
 | `hold survivors` | stops survivor beads, planned reserve beads still go |
 | `resume` | undoes `hold` or `hold survivors` |
 | `pull <bead-id>` | pulls that reserve bead next |
 | `answer <words>` | answers a needs-frank bead's question |
+| `block <id> <words>` | answers a block on the page's strip: retry, skip, restart, or words for the steward |
 | `propose <kind> <what> <why>` | files a bead for an Ask panel proposal: kind test, drop or reclass |
+| `say <words>` | tells the run something in plain words. The steward reads the run, acts and replies on the page |
+| `handback` | at wrap or done, hands the tests back in the project's own layout: a clone at the tested commit, their entry point run, and a patch, a bundle and `SUMMARY.md` in `.framer/handback/` |
 
 Frank can say each of these from the viewer page too (.128). A page
 command takes the same path as the typed one. The viewer's server takes a
@@ -484,7 +507,8 @@ and branch stay, unmerged, and the gate never reads it, so it never merges
 half done. In-flight workers finish
 and the gate drains the queue. Then `framer.sh defer-rest` defers each
 unfinished capability or test bead not awaiting read. Its note says
-`[claude] not reached before writing stopped at T+<mm>`. framer-run runs `FRAMER_BEAD=main harness/run` on main through `run-log.sh wrap-suite`,
+`[claude] not reached before writing stopped at T+<mm>`, and it loses any
+`needs-frank` label, so it asks Frank nothing (testFramer-6w8.23). framer-run runs `FRAMER_BEAD=main harness/run` on main through `run-log.sh wrap-suite`,
 measures what the harness added into `.framer/gain.md` (section 9, Gain),
 lists each reserve bead in PRESENT.md as merged, started but not finished,
 or left in reserve with its reason, and
@@ -635,6 +659,7 @@ target with no oracle, or an unkillable one, goes to `writer-gaps.tsv`.
 | `PULL_NEXT=<bead-id>` | by `framer.sh pull` at Frank's `pull <bead-id>`, and `PULL_NEXT=` once that bead is pulled |
 | `UNATTENDED=1` | once, by an entry skill started as `/framer-start-early unattended` or `/framer-start-late unattended` |
 | `CLOCK=unclocked` and `unclocked.env`'s keys | once, by `setup_framer.sh --unclocked` or `framer.sh unclock` (Unclocked runs, below) |
+| `SUT_TEST_PATHS='<prefixes>'` | once, by framer-recon-tests, only for a SUT whose tests must build with it. Space-separated prefixes under `sut/`, such as `sut/src/test/`, that the gate's sut-check passes (testFramer-6w8.23) |
 
 MODE decides two things: when `BUILD_START` is set, and whether CHECK_STANDUP
 ends recon. `UNATTENDED=1` decides one: capabilities merge on their own at
@@ -718,8 +743,8 @@ tool's 10 minutes.
 
 ### Recon lanes
 
-The nine lanes are shape, map, standup, tests, surface, tools, coverage,
-stakes and docs. framer-recon writes `shape.md` before the fan-out. Each other
+The ten lanes are shape, map, standup, tests, surface, tools, coverage,
+stakes, docs and history. framer-recon writes `shape.md` before the fan-out. Each other
 lane has one agent writing one file, `.framer/recon/<lane>.md`:
 
 ```
@@ -1014,6 +1039,18 @@ the fixtures, fixes are 0 and churn ties. Untested changes break the tie,
 which puts the planted-bug file first in the CLI and library fixtures and
 second in kiosk, behind `schema.sql`.
 
+The history lane runs `history.sh`, which writes `recon/history.tsv`
+(testFramer-6w8.10). It ranks fix commits as sources of intent: a fix that
+changed no test first, then uncovered lines and surviving mutants in the
+functions it touched, then a linked issue or pull request, then the newest.
+Only the top 40 get patches, and their blobs come in one `git fetch` of the
+listed object ids, where a plain `git log -p` fetched per commit. On
+quantstats' blobless clone it read 481 first-parent commits, kept 94 fixes
+(41 linked to an issue or pull request) and wrote 40 diffs in 1.1 s. The
+functions come from git's built-in hunk header rules, set through a
+temporary `core.attributesFile`, then from the definition lines in each
+hunk.
+
 Lanes never change files under `sut/`. `git status --short sut/` must print
 nothing when recon ends. The standup lane edits `devbox.json` during
 recon. It uses `devbox add` at the root and commits `devbox.json` and
@@ -1027,7 +1064,7 @@ The report fits 24 lines of 100 characters. framer-recon rewrites it whenever
 a lane finishes, so a partial report is always readable.
 
 ```
-STATUS: partial 5/9 lanes 14:07          (or: final 9/9 lanes 14:12)
+STATUS: partial 5/10 lanes 14:07         (or: final 10/10 lanes 14:12)
 STAND UP:     ...
 SUT SHAPE:    ...
 LAYERS LIVE:  ...
@@ -1181,7 +1218,7 @@ it on each report rewrite. `status` is one line, rewritten on every orchestrator
 step:
 
 ```
-14:07 pre+6 recon 5/9 lanes, standup failed: port 5432 busy
+14:07 pre+6 recon 5/10 lanes, standup failed: port 5432 busy
 ```
 
 ## 6. Beads
@@ -1507,7 +1544,7 @@ still being written, so the second merge is the one the first test needs.
 
 1. Pick. The pick snippet runs even when an id is given. While `framer.sh docs-stale` prints a line, it prints `docs` and no bead, and the gate says `T+mm docs first: <n> stale` and returns to framer-run (.97). Otherwise it prints the next id, nothing, or `wait <cap> <next>`. It prints `wait` when `<cap>` is a priority 0 capability in_progress without `awaiting-read`, and `<next>` isn't one. The gate then says `T+mm waiting for <cap>, which the first test needs. <next> is next. Say "read <next>" to take it now.` and returns to framer-run. Frank's `read <id>` makes framer-run invoke the gate with that id, which skips the hold. A `read <id>` or `rework <id> <why>` on a merged bead goes to the read queue steps below instead.
 2. If `git -C "$ROOT" log main --merges -F --grep="Merge $ID: " --format=%h -1` prints a sha, a restarted gate already merged it. Skip to step 6. A merge-base test can't tell, since a branch with no commits is also an ancestor of main.
-3. Check. Run `provenance.py check`. A new test with no provenance block or no assertion, or one that pins wording, sends the bead back as `rework` with the script's lines, and Frank doesn't see it (.106, .139). Then run `check-brief.sh`, which sends back a break that missed a SUT line the Proof names. Then list each changed path outside the Files line. An empty diff goes to `rework no commits on the branch`.
+3. Check. First run `sut-check.sh`. A branch that adds, changes or deletes a path under `sut/` outside run.env's `SUT_TEST_PATHS`, a capability's too, goes back as `rework`, naming each path and saying tests go under `harness/<layer>/` (testFramer-6w8.23). Unset, as for a JS or Python SUT, no `sut/` path passes. Then run `provenance.py check`. A new test with no provenance block or no assertion, or one that pins wording, sends the bead back as `rework` with the script's lines, and Frank doesn't see it (.106, .139). Then run `check-brief.sh`, which sends back a break that missed a SUT line the Proof names. Then run `conv-check.sh`, which lays the bead's files at the homes `.framer/conventions.md` maps them to and runs the project's own linter, format check and runner there. Its fail sends the bead back with the output, and a can't-run never stops it (testFramer-6w8.15). Then list each changed path outside the Files line. An empty diff goes to `rework no commits on the branch`.
 4. Route. `skills/framer-gate/route.sh` reads those outputs and the bead and prints `route: auto` or one `stop:` line per reason and `route: live`. Auto goes to step 5 with no word from Frank. Live appends a `stop` event to `gate-log.md`, then shows the header (`T+mm`, id, title, `unread n/cap`, depth), the `stop:` lines, each oracle entry from `expectations.md` (a capability shows Provides and Verify instead), the evidence note, the check's problem and line-count lines, `git -C "$ROOT" diff --stat "main...bead/$ID"`, then what the depth shows. Note the time, the depth and `read_lines` now, since the three-dot diff is empty once merged. Frank answers with one word: `accept`, `rework <why>`, `drop <why>` or `ask <question>`. `diff` shows the whole diff and makes the depth `full`. On the first three, record `read_seconds`, `read_lines` and `read_depth`.
 5. Merge, on auto or `accept`. A path outside Files turns a live `accept` into `ask`. Run `git -C "$WT" merge --no-edit main`. On conflict, abort and treat it as `rework conflict with main`. Run `FRAMER_BEAD="$ID" "$WT/harness/run"` every time, through `run-log.sh "$ID-gate"`, and treat a failure as `rework` that cites the log line. A rework here needs no word from Frank on an auto route either. Then run `git -C "$ROOT" merge --no-ff -m "Merge $ID: <title>" "bead/$ID"`. An auto merge records `--set-metadata read_seconds=0 --set-metadata read_lines=<n> --set-metadata read_depth=auto`.
 6. Append any `Proposed:` expectation entries. Then append the `auto` or `live` event to `gate-log.md`, `bd update "$ID" --remove-label awaiting-read --set-metadata merged_minute=<T>`, and `bd close "$ID" --reason "merged <short sha>, <suite result>, log <gate log path>" --suggest-next`.
@@ -1838,14 +1875,14 @@ never from the status text:
 | `stage` | `framer.sh stage`, with approve read as plan | always |
 | `status` | the status line just written | always |
 | `updated` | epoch seconds of the write | always |
-| `lanes_done`, `lanes_total` | the nine lane files showing done or failed, of 9 | after setup |
+| `lanes_done`, `lanes_total` | the ten lane files showing done or failed, of 10 | after setup |
 | `mutation` | `recon/mutation.md` line 1: pending, running, done or failed | after setup |
 | `slow` | `recon/slow.md` line 1: pending, running, done or failed | once that file exists |
 | `t`, `stop` | T+ minutes from `BUILD_START`, and `CHECK_STOP` | once `BUILD_START` is set |
 | `merged`, `planned` | closed capability and test beads, of those closed, open, in_progress, blocked or deferred | once the run epic exists |
 | `reserve` | open beads labelled `reserve` | while one is left |
 
-The bar labels what it has, such as `recon 6/9 lanes`,
+The bar labels what it has, such as `recon 6/10 lanes`,
 `build 3/8 merged, T+41 of 75, reserve: 2 left` or `mutation pending`. A tick marks T+
 against the stop minute. When `updated` is more than 3 minutes old, outside
 setup and done, the bar turns amber and adds `no update for <n> min`.
@@ -1855,7 +1892,7 @@ takes the draft's lane count when it's higher, since lane files change
 between status writes.
 
 Until RECON.md exists, the RECON tab shows a draft under a Draft badge,
-once any lane file exists. Each of the nine lanes and the mutation run
+once any lane file exists. Each of the ten lanes and the mutation run
 gets a row with the STATUS word, UPDATED and LINE from its lane file
 header, and so does the slow run once its file exists, and a lane with no file yet reads `waiting`. The draft builds its
 DOM from text alone, since lane files quote the SUT. When RECON.md appears

@@ -67,7 +67,12 @@ If the merge conflicts, run `git -C "$WT" merge --abort` and stop with
 5. The `isolation`, `cleanup` and `tool-<layer>` defaults in `$ROOT/.framer/picks.md`.
 6. A test bead: the pattern test its layer's runner capability names on `Provides:`, if there is one.
 7. `$WT/harness/README.md` and the comment atop `$WT/harness/<layer>/run`, once they exist.
-8. A unit or component bead: the target's signature and docstring, never its body yet. See Contract first.
+8. How the SUT writes its own tests, and the Map to their homes. Then open two of their test files its Naming and Helpers lines name. See Their home.
+9. A unit or component bead: the target's signature and docstring, never its body yet. See Contract first.
+
+```bash conventions
+python3 "$ROOT/.claude/skills/framer-recon/conventions.py" show "$ROOT"
+```
 
 An entry that's missing or has an `Open:` line can't back a test. Stop with
 `needs-frank`.
@@ -118,6 +123,38 @@ the kind, the bead id without `framer-`, and a number: `char-api-orders-1`.
 A `char` entry under `Proposed:` quotes one run on a `Ran:` line, as the
 docs lane does, or its Claim ends `[claude] unverified`. Reading the code
 isn't enough to say what it does today.
+
+### Their home
+
+People will want these tests merged into their own repo. So each test is
+written for the home the Map gives it, from the start (testFramer-6w8.14).
+The gate's conv-check lays each file at its home in a copy of `sut/`, then
+runs their linter, their format check and their runner on it there. A
+failure there sends the bead back.
+
+- Use their framework, file and test names, helper style, assertions and markers.
+- Copy the shape of the test files that Naming and Helpers name.
+- Put each file at `harness/<layer>/<its path under their directory>`.
+- A shared helper goes in `harness/support/<name>/`, written like theirs.
+- Never take a path whose home is one of their files.
+- Use their fixtures, such as pytest's in `tests/conftest.py`, never a copy.
+- Python imports the SUT by module name. The file moves as it is.
+- JS and TS reach the SUT through `FRAMER_SUT`, as the JS profile says.
+- Or by a path relative to the harness file, such as `../../sut/src/x.js`.
+- The move rewrites both kinds into imports relative to the new place.
+- A file `Skip:` names stays behind, such as a bridge `conftest.py`.
+
+Print each file's home before you write it, and again before the brief.
+
+```
+python3 "$ROOT/.claude/skills/framer-recon/conventions.py" where "$ROOT" harness/<layer>/<file> ...
+```
+
+An `unmapped:` line means no Map line covers that directory. Write the
+file there anyway and name it under Findings, so the user can give the
+layer a home with a `home-<layer>` pick. When `show` says the file is
+missing or not done, write to the harness README's rules and say so under
+Findings.
 
 ### Contract first
 
@@ -223,10 +260,10 @@ mkdir -p "$WT/harness" && cp -R "$ROOT/.framer/templates/harness/." "$WT/harness
 ls -A "$ROOT/.framer/templates/harness" | while read -r f; do git -C "$WT" ls-files --error-unmatch "harness/$f" >/dev/null 2>&1 || echo "not in git: harness/$f"; done
 ```
 
-- Layer runner, or a test bead owning `harness/<layer>/`: write `harness/<layer>/run` from the skeleton in `harness/README.md`. The tool comes from the `tool-<layer>` default and `$ROOT/.framer/profiles/<tool>.md`.
+- Layer runner, or a test bead owning `harness/<layer>/`: write `harness/<layer>/run` from the skeleton in `harness/README.md`. The tool comes from the `tool-<layer>` default and `$ROOT/.framer/profiles/<tool>.md`. When the Map sends the layer to their tests, use their runner, and load their shared fixtures the way README's Their home shows, so a test runs unchanged in both places. A black-box layer's runner reads tests from `harness/<layer>/` only, never `sut/`, and the comment atop `run` and any README you write point workers at `harness/<layer>/`. Only tests that must build with the SUT live in `sut/`, under a `SUT_TEST_PATHS` prefix in run.env, and the gate's sut-check sends back any other `sut/` path.
 - Other capability: code under `harness/support/<name>/`. Export settings every language needs from `env.sh`. Add a `.gitignore` there for the language's caches, such as `__pycache__/`.
 - Layer pattern: the layer's runner capability provides one pattern test, named on its `Provides:` line. A test bead copies it and changes only the data, the call and the assertions. Name it on the brief's `Pattern:` line.
-- Test: one behavior, in the layer's directory or the SUT's test path.
+- Test: one behavior, in the layer's directory at a path the Map sends to their test directory. When the layer's `run` says its tests live in `sut/`, at the SUT's own test path.
 - Checked-decision bead (label `writer`): see the section below.
 
 ### Checked-decision beads
@@ -388,6 +425,14 @@ Check the tests the way the gate will, and fix them until it prints `ok:`:
 python3 "$ROOT/.claude/skills/framer-gate/provenance.py" check --repo "$ROOT" --branch "$BR" --framer "$ROOT/.framer"
 ```
 
+Check the files at their homes the way the gate will. Fix the files and
+commit again until its last line is `conv: pass` or `conv: can't run, ...`.
+It reads your branch, so it checks the last commit.
+
+```
+bash "$ROOT/.claude/skills/framer-gate/conv-check.sh" "$ROOT" "$ID"
+```
+
 Check the brief the way the gate will, and fix the brief until it prints `ok:`:
 
 ```
@@ -408,6 +453,7 @@ Command: FRAMER_BEAD=<id> harness/run <layer>
 Result: <n> passed, <n> failed, <s>s. Log .framer/logs/<id>-green.log
 Break: <what you changed>, <test> failed "<message>", reverted. Log .framer/logs/<id>-red.log:<line>
 Brief: .framer/briefs/<id>.md, check-brief ok
+Conv: <the last line conv-check printed>
 Provenance: <n> new tests, provenance.py ok
 Lines: <n>, budget <n>
 Verify: <command and what it showed, or n/a>

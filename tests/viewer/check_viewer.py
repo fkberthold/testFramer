@@ -35,6 +35,7 @@ binary when Playwright's own build won't start.
 """
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -517,6 +518,7 @@ CMD_PROBE = """() => {
     deaf: !!c.querySelector('.cmd-deaf'),
     notes: c.querySelectorAll('.cmd-notes li').length,
     log: [...c.querySelectorAll('.cmd-log tbody tr')].map(r => r.querySelector('.cmd-state').textContent),
+    replies: [...c.querySelectorAll('.cmd-log tbody tr')].map(r => r.querySelector('.cmd-reply').textContent),
     queue: document.querySelectorAll('#doc details#read-queue .cmd-inline button').length,
     wide: document.documentElement.scrollWidth > window.innerWidth + 1,
     text: c.textContent.slice(0, 3000),
@@ -545,7 +547,15 @@ def cmd_checks(browser, bypass):
             r["dialogs"] = [l for l in log if l.startswith("DIALOG")]
             ok = (r["pwned"] is None and not r["dialogs"] and not r["hidden"] and r["scripts"] == 0 and r["imgs"] == 0
                   and r["handlerAttrs"] == 0 and r["jsLinks"] == 0 and r["shownAsText"] and r["plan"]
-                  and r["log"] == ["sent", "seen", "done"] and not r["wide"] and r["deaf"])
+                  and r["log"] == ["sent", "saved", "done"] and not r["wide"] and not r["deaf"])
+            # Where each command stands, in plain words (testFramer-6w8.3).
+            replies = r["replies"]
+            replies_ok = (len(replies) == 3 and replies[0] == "Sent. Not picked up yet."
+                          and replies[1].startswith("Saved. The run is busy with the plan since ")
+                          and replies[1].endswith(", and takes this when that finishes.")
+                          and replies[2].startswith("Done: <script>")
+                          and not re.search(r"(?i)terminal|alarm|watching", r["text"]))
+            expect(f"cmd reply states {t} {name} bypassCSP={bypass}", replies_ok, replies)
             plan_ok = (r["planAbove"] and len(r["planWarn"]) == 1 and "covers less than you asked for" in r["planWarn"][0]
                        and "4 beads: 1 capability, 1 test, 1 reserve, 1 skipped" in r["planSummary"]
                        and "cut: e2e+4comp" in r["planSummary"]

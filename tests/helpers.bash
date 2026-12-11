@@ -22,6 +22,8 @@ isolate_home() {
   export FRAMER_SKIP_PREFLIGHT=1
   # Setup's doc server would outlive the test and hold port 8888.
   export FRAMER_SKIP_VIEWER=1
+  # Setup's history fetch would run the real gh. The history tests unset it.
+  export FRAMER_SKIP_HISTORY=1
   mkdir -p "$XDG_CONFIG_HOME/bd"
   printf 'metrics:\n    disabled: true\n    notice_shown: true\n' > "$XDG_CONFIG_HOME/bd/config.yaml"
 }

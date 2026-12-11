@@ -331,6 +331,20 @@ PY
   [[ $output == *"\`sign\` in \`mod.py\`"* ]]
 }
 
+# Smoke run cc-smoke-1 (2026-12-11): on a JavaScript SUT the measure can't
+# exist, so it says so and lets the run go on instead of stopping it.
+@test "run: a SUT with no Python source is not available, with the reason, and exit 0" {
+  rm "$R/sut/pkg/__init__.py" "$R/sut/pkg/mod.py"
+  find "$R/sut" -name '*.py' -exec rm {} +
+  mkdir -p "$R/sut/lib"
+  echo 'module.exports = (x) => x' > "$R/sut/lib/a.js"
+  printf 'RISK: sut/lib/a.js\n' > "$R/.framer/recon/stakes.md"
+  run python3 "$C" run "$R"
+  [ "$status" -eq 0 ]
+  [ "$(jq -r .not_available "$R/.framer/checked/checked.json")" = language ]
+  jq -r .not_measured "$R/.framer/checked/checked.json" | grep -q 'Python only'
+}
+
 @test "run: with no Python file on the RISK line, not measured and exit 3" {
   printf 'RISK: sut/pkg/data.json\n' > "$R/.framer/recon/stakes.md"
   run python3 "$C" run "$R"

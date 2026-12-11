@@ -13,8 +13,8 @@
 # gate's names set (ID, ROOT, WT, BR, run.env and T), so a pre-check and
 # the gate run the same commands.
 #
-# checks runs check-tests, check-brief, kill-check, dup-check and paths, in order, and
-# prints what each prints. It reuses the last result while the bead's
+# checks runs sut-check, check-tests, check-brief, kill-check, dup-check,
+# conv-check and paths, in order, and prints what each prints. It reuses the last result while the bead's
 # branch is still at the head they ran on, or at the merge of main the
 # suite step made on it. The checks read the branch against its merge base
 # with main, so a merge on main doesn't change them. A rework's new commit
@@ -32,8 +32,8 @@
 # then priority, then the oldest), skips the one framer-gate shows Frank
 # (its gate-<ID>.start, newer than the branch's last commit), and runs
 # checks then suite on each one not
-# current. A bead its checks send back (tests=1, kill=1 or dup=1) gets no suite. A
-# second `next` exits while one runs.
+# current. A bead its checks send back (sut=1, tests=1, kill=1, dup=1 or
+# conv=1) gets no suite. A second `next` exits while one runs.
 #
 # The gate never runs a check in the session's own turn (testFramer-own.210).
 # In run 11 the session ran 3 beads' checks one after another in its
@@ -274,23 +274,30 @@ awaiting_ids() {
 # shellcheck disable=SC2034
 load_pre() {
   local k v
-  pre_head0='' pre_head1='' pre_tests='' pre_check='' pre_kill='' pre_dup='' pre_checked=''
+  pre_head0='' pre_head1='' pre_tests='' pre_check='' pre_kill='' pre_dup='' pre_conv='' pre_sut='' pre_checked=''
   pre_suite='' pre_main='' pre_suite_head='' pre_suited='' pre_merge='' pre_route=''
   [[ -f $LG/gate-$1.pre ]] || return 0
   while IFS='=' read -r k v; do
-    case $k in head0|head1|tests|check|kill|dup|checked|suite|main|suite_head|suited|merge|route) printf -v "pre_$k" '%s' "$v" ;; esac
+    case $k in head0|head1|tests|check|kill|dup|conv|sut|checked|suite|main|suite_head|suited|merge|route) printf -v "pre_$k" '%s' "$v" ;; esac
   done < "$LG/gate-$1.pre"
 }
 
 save_pre() {
   local id=$1
   {
-    for k in head0 head1 tests check kill dup checked suite main suite_head suited merge route; do
+    for k in head0 head1 tests check kill dup conv sut checked suite main suite_head suited merge route; do
       v=pre_$k
       printf '%s=%s\n' "$k" "${!v}"
     done
   } > "$LG/gate-$id.pre.tmp" && mv "$LG/gate-$id.pre.tmp" "$LG/gate-$id.pre"
 }
+
+# The check snippets, in the order they run. sut-check goes first, since a
+# bead that changes sut/ goes back whatever the others say.
+CHECKS="sut-check check-tests check-brief kill-check dup-check conv-check paths"
+
+# After load_pre: true when a check sends the bead back, so it gets no suite.
+sent_back() { [[ $pre_sut == 1 || $pre_tests == 1 || $pre_kill == 1 || $pre_dup == 1 || $pre_conv == 1 ]]; }
 
 code() { sed -nE "s/^$1=([0-9]+)\$/\\1/p" "$2" 2>/dev/null | tail -n 1; }
 
@@ -328,7 +335,7 @@ do_checks() {
     echo "precheck: from the pre-check at $(date -d "@$pre_checked" +%H:%M:%S) on bead/$id ${head:0:7}"
   else
     echo "precheck: ran the checks now on bead/$id ${head:0:7}"
-    for s in check-tests check-brief kill-check dup-check paths; do
+    for s in $CHECKS; do
       if [[ $s == kill-check ]]; then
         heavy kill.lock "$(lock_mode kill.lock "$id")" run_snippet "$s" "$id" > "$LG/gate-$id.pre.$s" 2>&1
         [[ $? -ne 75 ]] || { exec {fd}>&-; echo "precheck: $id's kill check waited too long for kill.lock or memory"; return 2; }
@@ -349,11 +356,15 @@ do_checks() {
     pre_dup=$(code dup "$LG/gate-$id.pre.dup-check")
     # shellcheck disable=SC2034
     pre_route=$(code route "$LG/gate-$id.pre.route")
+    # shellcheck disable=SC2034
+    pre_conv=$(code conv "$LG/gate-$id.pre.conv-check")
+    # shellcheck disable=SC2034
+    pre_sut=$(code sut "$LG/gate-$id.pre.sut-check")
     pre_tests=${pre_tests:-2}
     save_pre "$id"
   fi
   exec {fd}>&-
-  for s in check-tests check-brief kill-check dup-check paths; do cat "$LG/gate-$id.pre.$s"; done
+  for s in $CHECKS; do cat "$LG/gate-$id.pre.$s"; done
 }
 
 do_suite() {
@@ -392,16 +403,39 @@ do_suite() {
   cat "$LG/gate-$id.pre.merge-main" "$LG/gate-$id.pre.gate-suite"
 }
 
+# A background pre-check that can't run raises a block on the page
+# (testFramer-6w8.5), with this bead's rerun as its retry, and one that
+# runs clears it. block STEP REASON raises, block_ok clears.
+BLOCKS_PY=$here/../framer-run/blocks.py
+block() {
+  python3 "$BLOCKS_PY" raise "$ROOT" precheck "The gate's $2 for $1 couldn't run: ${3#precheck: }" --source "precheck:$1" \
+    --retry "$(printf '%q ' bash "$here/precheck.sh" bead "$ROOT" "$1")" >/dev/null 2>&1 || true
+}
+block_ok() {
+  [[ -f $ROOT/.framer/blocks.tsv ]] && grep -qF "precheck:$1" "$ROOT/.framer/blocks.tsv" || return 0
+  python3 "$BLOCKS_PY" clear "$ROOT" --kind precheck --source "precheck:$1" >/dev/null 2>&1 || true
+}
+
 # Checks, then the suite unless the checks send the bead back.
 do_bead() {
-  local id=$1
-  do_checks "$id" > /dev/null || { echo "precheck: $id's checks couldn't run"; return 0; }
+  local id=$1 out
+  if ! out=$(do_checks "$id"); then
+    block "$id" checks "$(tail -n 1 <<<"$out")"
+    echo "precheck: $id's checks couldn't run"
+    return 0
+  fi
   load_pre "$id"
-  if [[ $pre_tests == 1 || $pre_kill == 1 || $pre_dup == 1 ]]; then
+  if sent_back; then
+    block_ok "$id"
     echo "precheck: $id checked, its checks send it back, no suite"
     return 0
   fi
-  do_suite "$id" > /dev/null
+  if ! out=$(do_suite "$id"); then
+    block "$id" suite "$(tail -n 1 <<<"$out")"
+    echo "precheck: $id's suite couldn't run"
+    return 0
+  fi
+  block_ok "$id"
   echo "precheck: $id checked and its suite run"
 }
 
@@ -411,7 +445,7 @@ current() {
   local b=$1 head main
   head=$(sha "bead/$b") || return 0
   main=$(sha main)
-  checks_current "$b" "$head" && { [[ $pre_tests == 1 || $pre_kill == 1 || $pre_dup == 1 ]] || suite_holds "$b" "$head" "$main"; }
+  checks_current "$b" "$head" && { sent_back || suite_holds "$b" "$head" "$main"; }
 }
 
 # Shown live since its last commit. A rework's commit is newer.

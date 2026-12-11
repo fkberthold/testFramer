@@ -1,8 +1,13 @@
 // The user's commands from the page (testFramer-own.128). Each control posts
 // one command from the contract's "the user says" table to the viewer's own
-// server, which appends it to ../inbox.tsv. The orchestrator's inbox
-// watcher wakes on it and takes it the way it takes the same words typed
-// in the terminal, then writes its reply to ../inbox-state.tsv.
+// server, which appends it to ../inbox.tsv. The run's desk (desk.py,
+// testFramer-6w8.1) takes it within seconds, even while the orchestrator is
+// busy: it applies a mechanical word itself, hands judgment to the steward,
+// or saves it for the orchestrator. ../inbox-state.tsv holds each command's
+// state and reply, and the page says where it stands (testFramer-6w8.3):
+// "Done: <reply>", "With the steward since HH:MM", or "Saved. The run is
+// busy with <step> since T+n, and takes this when that finishes.", the step
+// from progress.json.
 //
 // What shows where:
 // - RECON: each open pick in ../picks.md, its brief whole, with a button
@@ -21,10 +26,12 @@
 //   queue's rework too, carries the bead it shows. The server refuses one
 //   without it, and the session one whose bead isn't under read
 //   (testFramer-own.230).
-// - Every doc tab: a warning when no inbox watcher runs, or when a command
-//   stays sent for 30 s, so the user knows to type it in the terminal.
+// - PRESENT at wrap and done: Hand back (testFramer-6w8.16), which the desk
+//   starts as a job, and once ../handback/SUMMARY.md exists, its result
+//   line, the PR command and links to the summary, the patch and the bundle.
+// - Every doc tab: a warning when a command waits 30 s to be picked up.
 // - Every doc tab: a Say bar for the other words, and the last commands
-//   with their state (sent, seen, done) and the orchestrator's reply.
+//   with where each stands.
 //
 // picks.md, the inbox, replies and notes are agent or SUT text, so this
 // file builds DOM from text only. It never sets innerHTML.
@@ -43,6 +50,8 @@
   var prog = null, picks = [], asks = [], inbox = [], states = {}, notes = null;
   // The plan framer-plan wrote, for the go panel.
   var plan = null;
+  // ../handback/SUMMARY.md, for the hand-back panel on PRESENT.
+  var handback = null;
   var sentNote = "";
   // When this page first saw each command still sent, by id.
   var firstSent = {};
@@ -260,6 +269,7 @@
     if (t === "RECON" || t === "BUILD") {
       jobs.push(getText("plan.json").then(function (x) { plan = parsePlan(x); }));
     }
+    if (t === "PRESENT") jobs.push(getText("handback/SUMMARY.md").then(function (x) { handback = x; }));
     if (t === "BUILD") jobs.push(fetch(new URL("explore/tree.json", location.href), { cache: "no-store" }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (d) { notes = d && Array.isArray(d.notes) ? d : null; }, function () { notes = null; }));
@@ -276,11 +286,47 @@
     return null;
   }
 
+  // Where a command stands. The desk writes apply, steward or queued, an
+  // old watcher seen, and a reply done. Each maps to a short badge, its
+  // colour class and the sentence the page shows.
+  var BADGES = {
+    sent: ["sent", "st-sent"], apply: ["taking", "st-seen"], queued: ["saved", "st-seen"],
+    seen: ["saved", "st-seen"], steward: ["steward", "st-seen"], done: ["done", "st-done"]
+  };
+  function badgeOf(s) { return Object.prototype.hasOwnProperty.call(BADGES, s) ? BADGES[s] : ["saved", "st-seen"]; }
+
+  // The run's step from progress.json, in plain words.
+  var STEPS = {
+    setup: "setup", recon: "recon", picks: "the picks", plan: "the plan", approve: "the plan",
+    build: "a build step", wrap: "the wrap", done: "the wrap"
+  };
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function savedText() {
+    var step = prog ? str(prog.step, 20) : "";
+    var what = Object.prototype.hasOwnProperty.call(STEPS, step) ? STEPS[step] : "its current step";
+    var since = "";
+    if (prog && typeof prog.t === "number") since = " since T+" + prog.t;
+    else if (prog && typeof prog.updated === "number") {
+      var d = new Date(prog.updated * 1000);
+      since = " since " + two(d.getHours()) + ":" + two(d.getMinutes());
+    }
+    return "Saved. The run is busy with " + what + since + ", and takes this when that finishes.";
+  }
+
+  function stateText(id) {
+    var s = stateOf(id), st = states[id] || {};
+    if (s === "done") return "Done: " + str(st.reply, 300);
+    if (s === "steward") return "With the steward since " + str(st.time, 5);
+    if (s === "apply") return "Taking it now.";
+    if (s === "sent") return "Sent. Not picked up yet.";
+    return savedText();
+  }
+
   function stateBadge(row) {
-    var s = stateOf(row[0]);
-    var b = el("span", "badge cmd-state st-" + s, s);
-    b.title = row[3];
-    return b;
+    var b = badgeOf(stateOf(row[0]));
+    var e = el("span", "badge cmd-state " + b[1], b[0]);
+    e.title = str(row[3], 300) + ": " + stateText(row[0]);
+    return e;
   }
 
   function pickPanel(p) {
@@ -357,7 +403,7 @@
       sec.appendChild(el("p", "muted", plan.skipped.length ? "Skipped:" : "Skipped: nothing."));
       sec.appendChild(list("plan-skipped", plan.skipped));
     } else {
-      sec.appendChild(el("p", "muted", "No plan.json yet, so the plan shows only in the terminal."));
+      sec.appendChild(el("p", "muted", "No plan.json yet, so the plan can't show here."));
     }
     var row = el("div", "cmd-row");
     row.appendChild(button("go", "go", null, "rec"));
@@ -433,13 +479,12 @@
     return out;
   }
 
+  // A command still sent after 30 s. It's saved, and the desk takes it
+  // once it's back, so the page says that and asks nothing of the user.
   function deafPanel(stale) {
     var sec = el("section", "cmd-panel cmd-deaf");
-    var words = [];
-    if (prog && prog.watcher === false) words.push("The session isn't watching this page.");
-    if (stale) words.push("It hasn't seen " + str(stale[0], 20) + " (" + str(stale[3], 80) + ") in 30 s.");
-    words.push("Type the same words in the terminal, or wait for the next alarm.");
-    sec.appendChild(el("p", "warn", words.join(" ")));
+    sec.appendChild(el("p", "warn", "Saved. " + str(stale[3], 80) + " (" + str(stale[0], 20) +
+      ") has waited 30 s to be picked up, which usually takes a few seconds. It stays saved and is taken as soon as the run picks up again."));
     return sec;
   }
 
@@ -483,9 +528,43 @@
     return sec;
   }
 
+  // The hand-back: the button, and SUMMARY.md's verdict and PR line once
+  // it's written. A link opens the file in the doc pane, as the brief does.
+  function handbackPanel() {
+    var sec = el("section", "cmd-panel cmd-handback");
+    var h = el("h3", null, "Hand the tests back");
+    var last = null;
+    inbox.forEach(function (r) { if (r[2] === "-" && r[3] === "handback") last = r; });
+    if (last) { h.appendChild(document.createTextNode(" ")); h.appendChild(stateBadge(last)); }
+    sec.appendChild(h);
+    sec.appendChild(el("p", "muted", "Puts each new test where the project keeps its own, in a fresh copy of their repo, " +
+      "runs their test command there, and writes a patch, a bundle and a summary. It takes a few minutes."));
+    if (handback) {
+      var lines = handback.split("\n");
+      var head = str(lines[0], 300).replace(/^#\s*/, "");
+      sec.appendChild(el("p", /FAILED/.test(head) ? "warn" : null, head));
+      var pr = lines.filter(function (l) { return l.indexOf("PR: ") === 0; })[0];
+      if (pr) sec.appendChild(el("p", null, str(pr, 300).replace(/`/g, "")));
+      var p = el("p", "muted", "Files: ");
+      ["SUMMARY.md", "tests.patch", "tests.bundle"].forEach(function (f, i) {
+        var a = el("a", null, f);
+        a.href = new URL("handback/" + f, DOCDIR).pathname;
+        if (f === "SUMMARY.md") { a.dataset.source = a.getAttribute("href"); a.dataset.line = ""; a.dataset.anchor = ""; }
+        if (i) p.appendChild(document.createTextNode(", "));
+        p.appendChild(a);
+      });
+      sec.appendChild(p);
+    }
+    var row = el("div", "cmd-row");
+    row.appendChild(button("Hand back", "handback", null, handback ? "" : "rec"));
+    sec.appendChild(row);
+    return sec;
+  }
+
+  // stop at takes T+minutes, and a bare number gets its T+ here.
   var SAY = [
     ["hold", ""], ["hold survivors", ""], ["resume", ""], ["pull", "bead id"], ["read", "bead id"], ["cap", "n"], ["extend", "minutes"],
-    ["clock started", "HH:MM"], ["dictate", ""], ["done", ""], ["ok", ""], ["rec", ""]
+    ["stop at", "T+minutes"], ["stop now", ""], ["clock started", "HH:MM"], ["dictate", ""], ["done", ""], ["ok", ""], ["rec", ""]
   ];
 
   function sayBar() {
@@ -514,6 +593,7 @@
     function go() {
       var arg = input.hidden ? "" : input.value.trim();
       if (!input.hidden && !arg) { input.focus(); return; }
+      if (sel.value === "stop at" && /^[0-9]+$/.test(arg)) arg = "T+" + arg;
       drafts["say-arg"] = "";
       send(sel.value + (arg ? " " + arg : ""));
     }
@@ -547,7 +627,7 @@
       tr.appendChild(el("td", "cmd-cell", str(r[3], 300)));
       tr.appendChild(el("td", null, str(r[2], 90) === "-" ? "" : str(r[2], 90)));
       tr.appendChild(el("td", null, str(r[1], 20).slice(11)));
-      tr.appendChild(el("td", "cmd-reply", states[r[0]] ? str(states[r[0]].reply, 300) : ""));
+      tr.appendChild(el("td", "cmd-reply", stateText(r[0])));
       tb.appendChild(tr);
     });
     table.appendChild(tb);
@@ -566,9 +646,9 @@
     // Redraw only when something shown changed, so a click never lands on
     // a button that's being replaced.
     var stale = staleSent();
-    var deaf = !!(prog && prog.watcher === false && ["setup", "done"].indexOf(str(prog.step, 20)) < 0) || !!stale;
-    var key = JSON.stringify([t, prog && [prog.step, prog.awaiting, prog.live, prog.questions, prog.watcher], picks, asks, inbox, states,
-      notes && notes.notes, sentNote, deaf, stale && stale[0], plan]);
+    var deaf = !!stale;
+    var key = JSON.stringify([t, prog && [prog.step, prog.awaiting, prog.live, prog.questions, prog.t, prog.updated], picks, asks, inbox, states,
+      notes && notes.notes, sentNote, deaf, stale && stale[0], plan, handback]);
     if (key === painted) { decorate(); return; }
     // A box the user is typing in keeps its focus across the redraw.
     var focused = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.key : null;
@@ -594,6 +674,7 @@
       qs.forEach(function (q) { if (q && typeof q.id === "string") kids.push(questionPanel(q)); });
     }
     if (t === "BUILD" && notes) kids.push(notesPanel());
+    if (t === "PRESENT" && (step === "wrap" || step === "done")) kids.push(handbackPanel());
     kids.push(sayBar());
     kids.push(logPanel());
     box.replaceChildren.apply(box, kids);

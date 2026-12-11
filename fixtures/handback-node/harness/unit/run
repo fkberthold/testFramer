@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# unit layer
+# Tool: node:test
+# Tests go in: harness/unit/
+# Expected failure marker: none
+set -euo pipefail
+exec node --test "$HARNESS_DIR/unit/"

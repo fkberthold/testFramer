@@ -20,8 +20,10 @@ setup() {
   --version) echo "2.1.0 (Claude Code)" ;;
   auth) echo "{\"loggedIn\": true, \"authMethod\": \"claude.ai\"}" ;;
 esac'
+  # A real devbox takes over 2 s to print its version on a loaded machine.
+  fake devbox 'echo 0.17.5'
   printf 'MemAvailable:   8388608 kB\n' > "$BATS_TEST_TMPDIR/meminfo"
-  export PREFLIGHT_DOCKER="$BIN/docker" PREFLIGHT_CLAUDE="$BIN/claude"
+  export PREFLIGHT_DOCKER="$BIN/docker" PREFLIGHT_CLAUDE="$BIN/claude" PREFLIGHT_DEVBOX="$BIN/devbox"
   export PREFLIGHT_MEMINFO="$BATS_TEST_TMPDIR/meminfo" PREFLIGHT_MIN_DISK_GB=0
   # Nothing listens on port 1, so this answers at once as a warning.
   export PREFLIGHT_ENDPOINTS='local|http://127.0.0.1:1/|warn' PREFLIGHT_TIMEOUT=2

@@ -17,6 +17,10 @@ setup() {
   cat > "$G/SKILL.md" <<'MD'
 # framer-gate (fake)
 
+```bash sut-check
+echo sut-check >> "$ROOT/calls"; echo "sut=${SUT_RC:-0}"
+```
+
 ```bash check-tests
 echo "check-tests $ID $BR ${WT#$ROOT/}" >> "$ROOT/calls"; [ -z "${SLOW:-}" ] || sleep "$SLOW"; echo "tests=${TESTS_RC:-0}"; echo "ok: harness/unit/test_x.py"
 ```
@@ -31,6 +35,10 @@ echo kill-check >> "$ROOT/calls"; echo "kill=0"
 
 ```bash dup-check
 echo dup-check >> "$ROOT/calls"; echo "dup=${DUP_RC:-0}"
+```
+
+```bash conv-check
+echo conv-check >> "$ROOT/calls"; echo "conv=${CONV_RC:-0}"
 ```
 
 ```bash paths
@@ -61,14 +69,15 @@ MD
 
 calls() { paste -sd' ' "$R/calls"; }
 
-@test "checks: runs the five check snippets in order with the gate's names set, and prints what they print" {
+@test "checks: runs the seven check snippets in order with the gate's names set, and prints what they print" {
   run bash "$P" checks "$R" b1
   [ "$status" -eq 0 ]
   [ "${lines[0]}" = "precheck: ran the checks now on bead/b1 $(git -C "$R" rev-parse --short bead/b1)" ]
+  [ "${lines[1]}" = "sut=0" ]
   [[ $output == *$'tests=0\nok: harness/unit/test_x.py'* ]]
   [[ $output == *"check=0"* && $output == *"kill=0"* ]]
-  [ "$(calls)" = "check-tests b1 bead/b1 .framer/wt/b1 check-brief kill-check dup-check paths" ]
-  [[ $output == *"dup=0"* ]]
+  [ "$(calls)" = "sut-check check-tests b1 bead/b1 .framer/wt/b1 check-brief kill-check dup-check conv-check paths" ]
+  [[ $output == *"dup=0"* && $output == *"conv=0"* ]]
 }
 
 @test "checks: a second call on the same branch head reuses the result and runs nothing" {
@@ -206,6 +215,36 @@ MD
   [ "$status" -eq 0 ]
   grep -q dup-check "$R/calls"
   ! grep -q gate-suite "$R/calls"
+}
+
+@test "next: a bead the conventions check sends back gets no suite run, and a 2 doesn't stop it (testFramer-6w8.15)" {
+  fake_bd
+  CONV_RC=1 run bash "$P" next "$R"
+  [ "$status" -eq 0 ]
+  grep -q conv-check "$R/calls"
+  ! grep -q gate-suite "$R/calls"
+  grep -qx conv=1 "$R/.framer/logs/gate-b1.pre"
+  echo again >> "$R/.framer/wt/b1/g"
+  git -C "$R/.framer/wt/b1" commit -qam rework
+  CONV_RC=2 run bash "$P" next "$R"
+  grep -q gate-suite "$R/calls"
+}
+
+@test "next: a bead the SUT check sends back gets no suite run, and the result keeps every key (testFramer-6w8.23)" {
+  fake_bd
+  SUT_RC=1 run bash "$P" next "$R"
+  [ "$status" -eq 0 ]
+  grep -q sut-check "$R/calls"
+  ! grep -q gate-suite "$R/calls"
+  grep -qx sut=1 "$R/.framer/logs/gate-b1.pre"
+  grep -qx conv=0 "$R/.framer/logs/gate-b1.pre"
+  grep -q '^route=' "$R/.framer/logs/gate-b1.pre"
+  # A rework that leaves sut/ alone gets its suite.
+  echo again >> "$R/.framer/wt/b1/g"
+  git -C "$R/.framer/wt/b1" commit -qam rework
+  run bash "$P" next "$R"
+  grep -q gate-suite "$R/calls"
+  grep -qx sut=0 "$R/.framer/logs/gate-b1.pre"
 }
 
 @test "next: a second pre-checker exits at once while one runs" {

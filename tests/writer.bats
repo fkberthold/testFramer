@@ -388,6 +388,44 @@ PY
   grep -q '^PLAN_GO=' .framer/run.env
 }
 
+# Smoke run cc-smoke-1, 2026-12-11: recon's mutation run was still going
+# when the plan checked the measures, and the page showed "can't plan or
+# wrap" as a block. A run in progress is a wait, not a stop.
+@test "measures: a mutation run still going is a wait, with no STOPPED and no block, and a stale one stops" {
+  approved
+  printf 'STATUS: final 9/9 lanes 14:12\n' > .framer/report.md
+  sed -i '/^PLAN_GO=/d' .framer/run.env
+  rm -f .framer/gain/mutants-before.tsv
+  mkdir -p .framer/recon
+  printf 'STATUS: running\nUPDATED: 14:20\n---\n' > .framer/recon/mutation.md
+  run fr measures
+  [ "$status" -eq 3 ]
+  [[ $output == *"WAIT: recon's mutation run is still going"* ]]
+  [[ $output != *"STOP: recon's mutation run"* ]]
+  fr status >/dev/null
+  ! grep -q "STOPPED: recon's mutation run" .framer/status
+  grep -q "waiting on recon's mutation run" .framer/status
+  ! grep -q measures-mutation .framer/blocks.tsv 2>/dev/null
+  # A lane file untouched for over 20 minutes is a run that died.
+  touch -d '25 minutes ago' .framer/recon/mutation.md
+  run fr measures
+  [ "$status" -eq 1 ]
+  [[ $output == *"STOP: recon's mutation run scored no mutant"* ]]
+}
+
+@test "measures: checked decisions not available for the language is no stop, and ok says so" {
+  approved
+  printf 'STATUS: final 9/9 lanes 14:12\n' > .framer/report.md
+  sed -i '/^PLAN_GO=/d' .framer/run.env
+  printf '{"not_measured": "checked decisions measure Python only, and sut/ has no Python file", "not_available": "language"}\n' > .framer/checked/checked.json
+  run fr measures --run
+  [ "$status" -eq 0 ]
+  [[ $output == "measures: ok, "*" mutants scored, checked decisions not available: checked decisions measure Python only"* ]]
+  fr status >/dev/null
+  ! grep -q STOPPED .framer/status
+  ! grep -q measures-checked .framer/blocks.tsv 2>/dev/null
+}
+
 @test "measures: wrap can't finish while a measure is missing" {
   approved
   rm .framer/gain/mutants-before.tsv

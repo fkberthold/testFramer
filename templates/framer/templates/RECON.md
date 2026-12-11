@@ -8,7 +8,7 @@ records, when the report goes final and again at each pick, record and
 merge (testFramer-y7n.5). Nobody edits it. This file gives the section
 order and the columns docs-check holds the render to.
 
-Sources: report.md, recon/*.md, recon/mutation.md, recon/slow.md, picks.md,
+Sources: report.md, recon/*.md, recon/mutation.md, recon/slow.md, recon/history.tsv, picks.md,
 expectations.md, stakes.md, plan.json. The stakeholder section comes from
 the entries' Area and Confidence lines and recon/docs.md. Every number comes from one of them.
 
@@ -115,6 +115,16 @@ to show keeps its heading and says so in one line, with no table.
 | **<Status>** | <risk area> | <the behavior the stakeholder meant, with its entry id> | <high, medium, low or none> | <spec, characterization or intent pick> | [<source>](<path>) |
 
 - **<risk area>:** <Each source's words with its citation: a doc, help text, an error message, a commit, the changelog, a test or its name, an issue. Why the confidence is what it is. For characterization, what was searched and found nothing.>
+
+## From history
+
+<One sentence: how many fix commits, how many came with no test or name an issue, and how many became behaviors to test or open bugs to pin.>
+
+| Status | Fix | Behavior | Test with the fix | Confirm |
+|---|---|---|---|---|
+| **<Status>** | <the fix commit, or the open issue> | <the behavior the fix restored or the report expects, with its entry id> | <the test that came with the fix, or none> | [<issue or diff>](<link>) |
+
+- **<the fix commit, or the open issue>:** <The issue's words, why the confidence is what it is, and the merged tests that hold the code to it.>
 
 ## Draft plan
 

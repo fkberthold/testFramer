@@ -193,18 +193,19 @@ Prewarm the VM once, sign Claude in there, then start a run:
 Open `http://localhost:18888/.framer/viewer/` to watch and answer. Without
 `--go`, setup stops and prints the launch lines.
 
-The demo ran headless, driven only from the page. Set up without `--go`,
-then start one stream-json session in the working dir:
+To run headless and answer only from the page, set up without `--go`,
+then start the supervised session in the working dir:
 
 ```
 ./framer ~/repos/<dir> github.com/<owner>/<repo>
 ./framer ssh ~/repos/<dir>
-mkfifo in
-sleep infinity > in &
-claude -p --dangerously-skip-permissions --fallback-model sonnet \
-  --input-format stream-json --output-format stream-json --verbose < in > out.jsonl 2> err.log &
-jq -cn --arg t "/framer-start-early" '{type:"user",message:{role:"user",content:$t}}' > in
+bash .claude/skills/framer-run/framer.sh session start early
 ```
+
+`session status`, `session restart` and `session stop` manage it, and its
+output goes to `.framer/logs/session.jsonl`. If the session dies, the page
+shows a block with a restart button. Before you leave for a live run,
+`./preflight.sh --event` checks Claude, `gh`, the VM and the caches.
 
 Everything after `./framer ssh` runs in the VM shell it opens.
 

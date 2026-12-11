@@ -16,7 +16,7 @@ write `.framer/recon/mutation.md`, `.framer/gain/mutants-*.tsv` and
 `.framer/gain/survivors-*.tsv`, and you work under `.framer/logs/mutation/`.
 Nothing else.
 
-This run isn't one of the nine recon lanes. The report goes final without
+This run isn't one of the ten recon lanes. The report goes final without
 it, shows it as pending, and the planner uses whatever modules finished.
 
 Your prompt gives ROOT and PHASE: `before` during recon, `inc-setup` at
@@ -424,6 +424,9 @@ cd "$ROOT" && grep -rnE "parents\[[0-9]+\].*sut|\.\./sut|['\"]sut/" harness --in
    run `mutsub.sh --always "$ROOT" "$ROOT/.framer/logs/mutation/work"` and
    load `mutsub.env` as in PHASE before. `--always` skips detect, which
    reads only `sut/`, since a CLI harness's E2E tests run it as a process.
+   For a JS harness, source `js-deps.sh` in that shell before the tool
+   starts, so its node loads the harness's packages as `mutinc.sh`'s does:
+   `. "$S/js-deps.sh" "$ROOT/harness" "$L/deps-js"`.
 
 ```bash
 L="$ROOT/.framer/logs/mutation"; { cat "$L/before/ran.txt"; cut -f1 "$L/queue.tsv" | grep -vxF -f "$L/before/ran.txt"; } > "$L/queue-after.txt"; wc -l < "$L/before/ran.txt"; wc -l < "$L/queue-after.txt"
@@ -507,6 +510,16 @@ L="$ROOT/.framer/logs/mutation"; mkdir -p "$L/inc" && rsync -a --delete --exclud
    venv's pip for the same python. For a tool none of those fit, set
    `INC_DEPS` in step 3 to the install command. It's called with the
    target folder and the file.
+   A JS harness pins its test packages in `harness/package.json` or
+   `harness/<layer>/package.json`. `mutinc.sh` installs each into
+   `inc/deps/js` through `js-deps.sh`, with npm from the devbox env. It
+   runs the preflight, `INC_CMD` and `INC_KILLS` with that script's hook
+   on `NODE_OPTIONS`, as `harness/run` runs every layer. So they call
+   plain `node`, and install nothing and add no hook of their own. A
+   package only a layer's `run` installs stays out of the copy, as above.
+   Move it into that `package.json`. In smoke run cc-smoke-1 the copy ran
+   plain node, fast-check never loaded, and every job failed its preflight
+   (testFramer-6w8.22).
    Each job also runs `mutprep.py prep` on the copy before its mutants
    (testFramer-own.204). For mutmut it puts the selection's import mode in
    `pytest_add_cli_args` and lists each package data file, such as a
@@ -562,7 +575,9 @@ EOF
    report to `"$OUT"`, and the same subprocess config when that file has a
    `SUBPROCESS: coverage includes` line. Start it with
    `for e in "$ROOT"/harness/support/*/env.sh; do . "$e"; done;`, as
-   `harness/run` does, so a test finds its helpers. With no harness test
+   `harness/run` does, so a test finds its helpers. For a JS harness, go
+   on with `. "$ROOT/.claude/skills/framer-recon/js-deps.sh" "$HARNESS_DIR" "$HARNESS_DIR/results/deps" "$FRAMER_SUT";`,
+   so a test finds the harness's packages and the SUT's. With no harness test
    on main yet, write it and check it on the next merge's test. A tool
    other than pytest writes the test's JUnit to `"$HARNESS_JUNIT"`, so a
    run where no test ran is an error and not a footprint. The profile's
@@ -661,3 +676,24 @@ The kill check's apply, for `.framer/kill-apply`, with `true` in
 ```bash
 python3 "$ROOT/.claude/skills/framer-recon/stryker.py" apply "$ROOT/.framer/logs/mutation/work/.stryker-lane/list.json" "$MUTANT" "$TREE/$MUTANT_FILE"
 ```
+
+## StrykerJS
+
+On a JS or TS SUT, keep every StrykerJS report under
+`$ROOT/.framer/logs/mutation`: one `m-<module>.json` a run, and the
+copy's `work/reports/` while one runs. The kill check and wrap's kill trace
+read them there when `.framer/kill-apply` is missing (testFramer-6w8.21).
+Write the apply anyway, since the per-merge kill traces read only
+`.framer/kill-apply`. It goes there with `true` in `.framer/kill-restore`:
+
+```bash
+printf '%s\n' 'python3 "$ROOT/.claude/skills/framer-recon/stryker.py" apply "$ROOT/.framer/logs/mutation/m-*.json" "$ROOT/.framer/logs/mutation/work/reports/**/*.json" "$ROOT/.framer/logs/mutation/inc/**/reports/*.json" "$MUTANT" "$TREE/$MUTANT_FILE"' > "$ROOT/.framer/kill-apply"; echo true > "$ROOT/.framer/kill-restore"
+```
+
+StrykerJS numbers its mutants from 0 in each run, so its ids repeat across
+reports. Give each mutant in `.framer/gain/mutants-*.tsv` a stable id,
+`<file under sut/>#<line>:<column>:<mutator>:<n>`, as in
+`lib/mocompiler.js#13:33:BlockStatement:0`. n numbers the file's mutants
+from 0, ordered by start line, start column, end line, end column, mutator
+and replacement. `stryker.py apply` takes the mutant at that line and
+column with that mutator, and reads n only when several sit there.

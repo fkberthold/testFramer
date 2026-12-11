@@ -21,7 +21,8 @@ which tool, where tests go and how they're named.
 
 Black-box layers keep their tests in `harness/<layer>/`. Tests that must build
 with the system under test live in `sut/` at its own test paths, and their
-layer's `run` points the tool there.
+layer's `run` points the tool there. `SUT_TEST_PATHS` in `.framer/run.env`
+names those paths, and the gate sends back a change anywhere else in `sut/`.
 
 ## Add a test
 
@@ -30,7 +31,7 @@ The tool finds tests by path, so there's no list to edit.
 
 1. Run `harness/run --list`, pick a layer and read the comment atop `harness/<layer>/run`.
 2. Find the expectation the test checks in `.framer/expectations.md`, if it exists.
-3. Write the test file. Give each test the provenance block below, and at least one assertion.
+3. Write the test file in the system's own style, at a path its Map gives (see Their home). Give each test the provenance block below, and at least one assertion.
 4. Take setup and teardown only from capabilities (see below). Never start the system in a test file.
 5. Follow the parallel rules below.
 6. Run `harness/run <layer>` and read the result line.
@@ -62,6 +63,46 @@ A test backed only by current behavior, not by a doc or a person, says
 with a documented expectation, keep the documented value and mark the test
 with the tool's strict expected-failure marker, with the entry id and "real
 bug" in the reason. A strict marker fails once the bug is fixed.
+
+## Their home
+
+Every test here is written to move into the system's own repo, so each
+one follows that repo's conventions from the start. `.framer/conventions.md`
+in the main checkout says how the system's own tests are written: the
+framework, names, shared helpers, assertion style, markers, lint and
+format commands, and its test command. Its Map sends each harness
+directory to one of the system's own, so with `harness/unit/ -> tests/`,
+`harness/unit/test_orders.py` moves to `tests/test_orders.py` in that repo.
+
+- Write each test like the system's own, as Naming, Helpers and Assertions say.
+- Put it under `harness/<layer>/` at the path it should have there.
+- Shared helpers go in `harness/support/<name>/`, written like the system's.
+- Never pick a path whose home is one of the system's own files.
+- `run`, `env.sh`, `ready.sh` and `.gitignore` stay in the harness.
+
+This prints a file's home, from the tree root:
+
+```
+python3 .claude/skills/framer-recon/conventions.py where "$(pwd)" harness/unit/test_orders.py
+```
+
+A test file runs unchanged in both places. Python imports the system by
+module name, so a moved file needs no edit. JS and TS reach the system
+through `FRAMER_SUT`, or by a path relative to the harness file, and the
+move rewrites both into imports relative to the new place.
+
+A test that uses the system's shared fixtures, such as pytest fixtures in
+`tests/conftest.py`, gets them in the harness from its layer's `run`. For
+pytest, `-p tests.conftest` with `$FRAMER_SUT` on `PYTHONPATH` loads that
+file as a plugin. Add `-c "$FRAMER_SUT/pyproject.toml" --rootdir "$HARNESS_TREE"`
+when the system's markers or options must apply. On a scratch project with
+pytest 9.0.2, that ran a harness test on a `conftest.py` fixture under
+`--strict-markers`. A file only the harness needs, such as a bridge
+`conftest.py`, goes on conventions.md's `Skip:` line.
+
+The gate's conv-check lays each bead's files at their homes in a copy of
+`sut/`, then runs the system's lint, format check and test command on them
+there. A failure goes back to the worker with the output.
 
 ## Parallel rules
 
@@ -127,6 +168,23 @@ property tool, pins it in `harness/<layer>/requirements.txt`, and its `run`
 script installs from that file. The per-merge mutation run installs the
 same file into its copy. In run 9 the unit runner named hypothesis only in
 its `run` script, and the mutation run couldn't import it from then on.
+
+A JS layer pins such a package in `harness/package.json`, or in
+`harness/<layer>/package.json`, beside the lock npm writes. This writes
+both and installs nothing:
+
+```
+npm install --prefix harness --save-dev --package-lock-only fast-check@<version>
+```
+
+`harness/run` installs each into `harness/results/deps` and starts every
+layer with `NODE_OPTIONS` set to load a resolve hook. A bare import that
+fails, such as `fast-check`, then tries those packages, this tree's `sut/`
+and main's. So a layer's `run` installs nothing and adds no hook of its
+own, and calls plain `node`. The mutation run installs the same files
+into its copy and loads the same hook. In smoke run cc-smoke-1 the e2e
+runner installed fast-check for itself, the copy ran plain node, and the
+run had no after score.
 
 In run 7 an `env.sh` sent a worktree's tests to main's `sut/`, so a break
 in the worktree stayed green and no mutant could be traced to a test.
@@ -238,4 +296,5 @@ starts the tool in the tree root, so pass the layer as
 | `FRAMER_ROOT` | runner | the main checkout, which holds the shared venv and `.framer/` lists |
 | `FRAMER_SUT` | runner | this tree's `sut/`, absolute |
 | `PYTHONPATH` | runner, Python SUT only | this tree's import root first, then the caller's |
+| `NODE_OPTIONS`, `NODE_PATH`, `FRAMER_JS_DEPS` | runner, JS harness or SUT only | the hook, and the folders a bare import falls back to |
 | `FRAMER_SLOW`, `FRAMER_DESELECT` | runner | the slow and deselect lists, when they exist |

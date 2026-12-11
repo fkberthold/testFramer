@@ -22,7 +22,9 @@ bash "$ROOT/.claude/skills/framer-run/framer.sh" <cmd>
 - After each step, run `framer.sh status "<what just happened>"`. It already prints the time, clock, stage and counts, so pass only the event.
 - Until `BUILD_START` is in `.framer/run.env`, ask nothing and wait for no one. A failure goes in the status line, and the rest carries on.
 - While the stage is build or wrap, keep one alarm running. Start `framer.sh alarm` with the Bash tool's `run_in_background`. When it exits, print its line plus what is done, then start another, unless it said `no checkpoints left`, `alarm off` or `alarm stopped`. In any other stage it prints `alarm off` and exits. A running background task keeps a headless `claude -p` turn from ending, and in run 7 that held the plan's approve for 9.5 minutes. A new alarm stops the old one, so there's never more than one.
-- Keep one inbox watcher running in every stage but done, for Frank's page (see Frank's page). Once a session, first handle each line `framer.sh inbox open` prints, then start `framer.sh inbox wait` with the Bash tool's `run_in_background`. When it exits, handle each `inbox <id> <target> <command>` line it printed, then start another, unless it said `inbox off` or `inbox stopped`. A new watcher stops the old one, so starting one is always safe. A stream-json session ends its turn with the watcher running, and the watcher's exit starts the next turn. Before you end any turn, check that a watcher runs. In run 8 a turn that took page commands ended without one, and the page went deaf for 3.5 minutes. When `framer.sh status` warns `no inbox watcher is running`, or an alarm prints `inbox` lines and `page deaf`, handle those lines and start a watcher.
+- Keep one events watcher running in every stage but done (see Frank's page). Once a session, run `framer.sh viewer`, which starts the desk. Then handle each line `framer.sh events open` and `framer.sh inbox open` print, and start `framer.sh events wait` with the Bash tool's `run_in_background`. When it exits, handle each `event <eid> <kind> <text>` line it printed, then start another, unless it said `events off` or `events stopped`. A new watcher stops the old one. Before you end any turn, check that a watcher runs. When `framer.sh status` warns `no desk is running`, run `framer.sh desk start`.
+- Keep your turns short (testFramer-6w8.8). A step that can take minutes runs as a job or a background agent, never in your turn, so the events reach you.
+- When a step needs the user, raise a block, never a question only in the session: `framer.sh block raise <kind> "<one plain sentence>" --source <cause> [--options a,b] [--retry '<cmd>']`. The page shows it on every tab with its buttons. The same kind and source updates the open block. Clear it once the cause is gone: `framer.sh block clear --kind K --source S`.
 
 ## Loop
 
@@ -63,15 +65,17 @@ after a restart, start one with the prompt `ROOT=<root>` and
 already in `gain/mutants-before.tsv`, or framer-recon-slow. Then start this
 one waiter with the Bash tool's `run_in_background`, once, for both. A
 headless early run otherwise exits at the picks and takes both agents with
-it.
+it. The waiter exits after 9 minutes, since Claude Code stops a background
+task after about 32 (testFramer-own.256). When it exits with a run still
+unfinished, start it again.
 
 It writes the status line each time one finishes, so the viewer's bar
 moves while you wait.
 
 ```bash background-wait
 ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
-F="$ROOT/.claude/skills/framer-run/framer.sh"; last=''
-until n=$(grep -lE '^STATUS: (done|failed)' "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md" 2>/dev/null | wc -l | tr -d ' '); [ "$n" -eq 2 ]; do if [ "$n" != "$last" ]; then bash "$F" status "background runs $n/2 finished" >/dev/null; last=$n; fi; sleep 15; done; bash "$F" status "background runs 2/2 finished" >/dev/null; head -3 "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md"
+F="$ROOT/.claude/skills/framer-run/framer.sh"; last=''; end=$(( $(date +%s) + ${FRAMER_WAIT_CAP:-540} ))
+until n=$(grep -lE '^STATUS: (done|failed)' "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md" 2>/dev/null | wc -l | tr -d ' '); [ "$n" -eq 2 ] || [ "$(date +%s)" -ge "$end" ]; do if [ "$n" != "$last" ]; then bash "$F" status "background runs $n/2 finished" >/dev/null; last=$n; fi; sleep 15; done; bash "$F" status "background runs $n/2 finished" >/dev/null; head -3 "$ROOT/.framer/recon/mutation.md" "$ROOT/.framer/recon/slow.md"
 ```
 
 When the mutation run replies, rewrite COVERAGE and HOLES the same way.
@@ -87,7 +91,7 @@ already on main, so a worker dispatched after it inherits it. Its merge
 changed `gain/before.tsv`, so a plan not yet made reads the slow tests'
 lines as covered.
 
-1. If `BUILD_START` is unset, Frank is not here yet. Show `.framer/report.md` and name `.framer/RECON.md`, which holds the detail. If `framer.sh picks` prints a key, invoke framer-plan, which drafts a plan from the `Rec:` values, then run `framer.sh docs-render recon` so RECON.md's Draft plan shows it. End your turn and wait.
+1. If `BUILD_START` is unset, Frank is not here yet. Show `.framer/report.md` and name `.framer/RECON.md`, which holds the detail. If `framer.sh picks` prints a key, start the plan job (see plan), which drafts a plan from the `Rec:` values. When its wait exits 0, run `framer.sh docs-render recon` so RECON.md's Draft plan shows it. End your turn and wait.
 2. For each key `framer.sh picks` prints that Frank has not seen, show its decision brief from `.framer/picks.md`, every line from `Q:` to `Unanswered:`, under a first line such as `T+4 decide intent-doc-4 (intent):`. A pick that survives to here is a hard one, and Frank may not know the SUT's language, so never shorten the brief to two lines. A `fail-` block is short already. Show it whole.
 3. Defaults (`Pick: <rec> [default]`) are never shown as questions. The report's DEFAULT lines name them. A plan question is the one exception. framer-plan asks it, and approve shows it. When Frank says to change one, record it with `framer.sh pick <key> <answer>` like any answer.
 4. Record each answer with `framer.sh pick <key> <answer>`. "ok" or "rec" means the `Rec:` option. Keep a longer answer verbatim, and pass it on stdin so quotes survive:
@@ -104,8 +108,23 @@ lines as covered.
 
 ### plan
 
-Invoke framer-plan. Then run `framer.sh record plan`, which renders
-RECON.md's Draft plan section and its glance row from `plan.json`.
+Run framer-plan as a detached job, never in your turn (testFramer-6w8.8).
+In demo-qs-2 the planner held the session for 40 minutes while it waited
+on the measures, and the page's answers sat unrecorded (testFramer-own.255).
+
+```bash plan-job
+ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+cd "$ROOT" && bash .claude/skills/framer-run/framer.sh job start plan -- env -u CLAUDECODE claude -p --dangerously-skip-permissions --fallback-model sonnet --output-format stream-json --verbose /framer-plan
+```
+
+It prints `job plan started` or `job plan running`, and either is fine.
+Then start `framer.sh job wait plan` with the Bash tool's
+`run_in_background`, and end your turn. Exit 3 means it still runs, so
+start another wait. Exit 0 means it ended: run `framer.sh record plan`,
+which renders RECON.md's Draft plan section and its glance row from
+`plan.json`, then go on to approve. Exit 4 means it died, and the page
+shows a block for it. On an edit (approve, item 4), start the same job
+again after `framer.sh unplan`.
 
 ### approve
 
@@ -116,7 +135,7 @@ pass.
 1. Show the graph as framer-plan left it: `bd graph framer-run --compact`, the checker's ok line, each skipped bead's title, the reserve in rank order from `framer.sh reserve`, and each plan question's Q and Level from `picks.md`. Put them in your message. The reserve is what the build pulls in, top first, if it runs out of planned work with time left.
 2. Ask: `T+mm Plan ready: <n> beads, <k> in reserve, budget <n> lines. go, or edit <what to change>?` Frank reorders the reserve with `edit`, as in `edit reserve: paging first`. Then end your turn and wait.
 3. On `go`, run `framer.sh go`, then `framer.sh record approve`. The stage moves to build.
-4. On `edit <words>`, append his words with the edit snippet, run `framer.sh unplan`, then invoke framer-plan. It revises `.framer/plan.json` against every line in `.framer/plan-edits.md` and creates the graph again. Show it as in item 1 and ask again. A bare `edit` gets `What should change?` first.
+4. On `edit <words>`, append his words with the edit snippet, run `framer.sh unplan`, then start the plan job as in plan. It revises `.framer/plan.json` against every line in `.framer/plan-edits.md` and creates the graph again. Show it as in item 1 and ask again. A bare `edit` gets `What should change?` first.
 5. Anything else is a question about the plan. Answer it from `plan.json`, the picks and the recon files, then ask again.
 
 `framer.sh dispatch` claims nothing until `PLAN_GO` is in `run.env`, so no
@@ -261,8 +280,14 @@ plus `WRAP_MINUTES` (default 10). `framer.sh wrap-left` prints the seconds
 left. In an unclocked run (`CLOCK=unclocked` in `run.env`) wrap gets up to
 4 hours, and its mutation run, trace and docs pass each get budgets in
 minutes, not seconds. Run each long step, `mutinc.sh wrap` and `trace.sh
-wrap`, with the Bash tool's `run_in_background` and wait for it to exit,
-since a Bash call stops at 10 minutes. Wrap ran 15 minutes in run 9, 10 of them a model rewriting BUILD.md
+wrap`, as a detached job (testFramer-own.256), since a Bash call stops at
+10 minutes and Claude Code stops a background task after about 32. The
+mutinc-wrap and trace-wrap snippets below start each as a job of the same
+name. Then start `framer.sh job wait <name>` with the Bash tool's
+`run_in_background`. Exit 3 means it still
+runs, so start another wait. Exit 0 means it ended, with its exit code in
+the line and its output in `.framer/logs/jobs/<name>.log`. Exit 4 means it
+died, and the page shows a block for it. Wrap ran 15 minutes in run 9, 10 of them a model rewriting BUILD.md
 and PRESENT.md whole while the status said docs catch-up. So the docs are
 written once, from the final state, under a budget, and wrap never waits on
 a docs backlog. Run `framer.sh status "wrap: <step> done"` after each
@@ -275,7 +300,7 @@ when stopped, so its exit needs no reply.
 
 0. Run `framer.sh park`. It marks the stop, so the gate's merge refuses from now on (testFramer-own.167). It defers each pulled reserve bead that hasn't merged, with the note `started, not finished`, and each bead awaiting read, with `not merged, stop reached`. Each keeps its worktree and branch, unmerged. No bead merges after CHECK_STOP. In run 9 the gate merged one after wrap had deferred it.
 1. Never gate and never wait for a worker. Stop each live worker and any framer-build-docs agent with TaskStop. A late reply needs no answer.
-2. Run `framer.sh defer-rest`. It defers every unfinished bead with the note `[claude] not reached before writing stopped at T+<mm>`. A bead still awaiting read stays as it is.
+2. Run `framer.sh defer-rest`. It defers every unfinished bead with the note `[claude] not reached before writing stopped at T+<mm>`, and takes off any `needs-frank` label. A bead still awaiting read stays as it is. A deferred bead asks Frank nothing, a capability no one started included. Never label it `needs-frank` or raise a block for it. Step 9 counts it among the deferred.
 3. Run the suite on main. `harness/run` leaves out each SUT test in `.framer/slow.txt`, the tests over the slow-test cap. If that file has a line, start framer-recon-slow with the prompt `ROOT=<root>` and `PHASE=wrap` as soon as the suite ends. It reruns them once if the time left allows, and otherwise writes `WRAP: not run at wrap`. Wait for its reply before step 6. BUILD.md and PRESENT.md give each slow test its `WRAP:` result from `recon/slow.md`, or say `not run at wrap`, never passing without a `WRAP:` pass. `run-log.sh` keeps its whole output in `.framer/logs/wrap-suite.log`, or `wrap-suite.2.log` and on for a rerun. Cite that path with any failure you quote. Never delete a log under `.framer/logs/`.
 
    ```bash suite
@@ -493,7 +518,7 @@ run, in the format `cov2tsv.sh` writes. With no SUT tests there's no
 
    ```bash mutinc-wrap
    ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
-   bash "$ROOT/.claude/skills/framer-recon/mutinc.sh" wrap "$ROOT"; echo "exit=$?"
+   bash "$ROOT/.claude/skills/framer-run/framer.sh" job start mutinc-wrap -- bash "$ROOT/.claude/skills/framer-recon/mutinc.sh" wrap "$ROOT"
    ```
 
    Otherwise, if `.framer/gain/mutants-before.tsv` exists, start framer-recon-mutation
@@ -575,7 +600,14 @@ Checked decisions section, the report page and Explore read its
 
 ```bash trace-wrap
 ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
-bash "$ROOT/.claude/skills/framer-run/trace.sh" wrap "$ROOT"; echo "exit=$?"
+bash "$ROOT/.claude/skills/framer-run/framer.sh" job start trace-wrap -- bash "$ROOT/.claude/skills/framer-run/trace.sh" wrap "$ROOT"
+```
+
+When `framer.sh job wait trace-wrap` exits 0, its line carries trace.sh's
+exit code. Commit the table either way:
+
+```bash trace-commit
+ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 git -C "$ROOT" add harness/TRACE.md harness/trace.tsv && git -C "$ROOT" commit -qm "framer: trace table"; sed -n 3p "$ROOT/harness/TRACE.md"
 ```
 
@@ -662,7 +694,7 @@ git -C "$ROOT" add harness/TRACE.md harness/trace.tsv && git -C "$ROOT" commit -
 
 ### done
 
-Run `framer.sh alarm stop`, `framer.sh inbox stop` and `framer.sh pulse stop`, then `framer.sh status "run over"`. Show the
+Run `framer.sh alarm stop`, `framer.sh events stop`, `framer.sh inbox stop` and `framer.sh pulse stop`, then `framer.sh status "run over"`. Leave the desk and the steward running, so the page can still take requests and a hand-back after the run. Show the
 status line and stop. The alarm also turns itself off within a poll of
 done, so a line saying `alarm off` or `alarm stopped` after this needs no
 reply.
@@ -710,24 +742,37 @@ ROOT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 
 ## Frank's page
 
-Frank can answer from the viewer as well as the terminal. Its buttons post
-his words to the viewer's server, which appends each one to
-`.framer/inbox.tsv`. The inbox watcher prints each new line as
-`inbox <id> <target> <command>`. A page command is Frank's message, word
-for word, and takes the same path as the same words typed here:
+Frank answers from the viewer page. Its buttons post his words to the
+viewer's server, which appends each one to `.framer/inbox.tsv`. The desk
+(`desk.py`, one per run, started by `framer.sh viewer`) reads each new line
+within 2 s and routes it once, whether or not you're busy (testFramer-6w8.1).
 
-- Target `pick:<key>`: his answer to that pick, as in picks item 4. A plan question (its block has `Asked-by: framer-plan` or a `Level:` line) can come at any stage. Record it with `framer.sh pick`, then run the upgrade line. Reply with what it printed. The pick renders that entry's row in RECON.md's stakeholder section as Picked.
-- Target `bead:<id>`: a gate word for that bead, as framer-gate's Answer says. Its answer-check line runs first, and a bead that isn't under read gets the `refused:` line as its reply and nothing else (testFramer-own.230). A `drop <why>` for a bead awaiting read that isn't the live one: invoke framer-gate with the id, and take the drop as his answer once it shows the bead.
-- Target `bead:<id>`, `rework <id> <why>` on a closed bead: the read queue's rework, framer-gate's rework-merged line. It needs no answer-check, since no read is open on a merged bead.
-- A gate word with target `-`: the server refuses these, so only an old line or a hand-made POST carries one. Run framer-gate's answer-check line with `-`, reply with the `refused:` line it prints and act on nothing.
-- Target `bead:<id>` on a needs-frank bead: `answer <words>` runs the unblock-frank line with his words. `drop <why>` runs the drop-blocked line.
-- Target `-`: any other word in Frank's adjustments, such as `go` or `read <id>`.
-- Target `-`, `propose <kind> <what> <why>`: an Ask panel proposal Frank filed, or the analyst filed at his word. Run the propose line with the words after `propose`, and reply with the line it prints. A test bead it files goes out at the next dispatch, like any ready test.
+- The desk applies these itself, replies on the page and logs an `applied` event:
+  - a `pick:<key>` answer. A plan question also runs the upgrade line
+  - `answer <words>` (the unblock-frank line) or `drop <why>` (drop-blocked) on a needs-frank bead
+  - `go`, then `record approve`
+  - `hold`, `hold survivors`, `resume`, `cap <n>`, `extend <n>`, `propose ...`
+  - `stop at T+<n>` and `stop now`
+  - `handback`, the Hand back button on PRESENT at wrap or done. It starts `framer.sh handback start`, a job, and the page shows `.framer/handback/SUMMARY.md` when it ends (testFramer-6w8.16)
+  - `block <id> <words>`, through `blocks.py answer`
+  - a gate word on a bead that isn't under read, which gets its `refused:` line
+- `say <words>`, `edit <words>` and `rework <id> <why>` on a merged bead go to the steward (testFramer-6w8.4), which replies itself. On a `replan done` event, show the new graph as in approve and ask `go` or `edit` again. While `.framer/logs/steward-replan.pid` is live, don't start the plan job.
+- The rest come to you as `event <eid> queued inbox <id> <target> <command>`. Take the `inbox ...` part as Frank's message, word for word:
+  - Target `bead:<id>`: a gate word on the bead under read, as framer-gate's Answer says. Run its answer-check line first (testFramer-own.230). A `drop <why>` for a bead awaiting read that isn't the live one: invoke framer-gate with the id, and take the drop as his answer once it shows the bead.
+  - Target `-`: `read <id>`, `pull <bead-id>`, `clock started HH:MM`, `dictate` or `done`, as in Frank's adjustments.
+  - `fix` on a `pick:fail-<test>`: record it with `framer.sh pick`, then do picks item 5.
+  - Reply with the inbox-done line. Never act on a line twice.
+- An `applied`, `steward` or `handback` event needs nothing from you. Run `framer.sh stage` and go on.
+- If a `say`, `block` or desk word reaches you as a raw inbox line, the desk was down. Run `framer.sh desk start` and leave the line to it.
 
-In an early run the watcher starts the build clock on the first page
-command and prints `clock started at T+0 by page command <id>`, since a
-page command is Frank's first message as much as a typed one. Never tell
-him to type in the terminal to start it.
+`stop at T+<n>` appends `CHECK_STOP=<n>` to run.env, so the build keeps
+taking work until then and wraps. `stop now` also appends `WORKER_CAP=0`:
+nothing new starts and nothing more merges. BUILD_START never moves
+(testFramer-vs7).
+
+In an early run the desk starts the build clock on the first page command,
+since a page command is Frank's first message as much as a typed one.
+Never tell him to type in the terminal to start it.
 
 Drop-blocked, for a needs-frank bead Frank drops. Its worktree stays:
 
@@ -804,6 +849,10 @@ a localhost origin, and it writes no other file.
 | `inbox open` | each page command seen but not done |
 | `inbox done ID [REPLY]` | marks page command ID done with a one-line reply, from stdin when not given |
 | `inbox stop` | stops the running inbox watcher, if any |
+| `job start NAME -- CMD...` | runs CMD detached, with its pid, exit code, output and command under `.framer/logs/jobs/`. `--again` in place of `-- CMD` reruns the stored command. Prints `job NAME started` or `job NAME running` |
+| `job wait NAME [S]` | waits up to S seconds (540) for the job. Exit 0 it ended, 3 it still runs, 4 it died or never ran. Run it with `run_in_background` |
+| `job status NAME`, `job stop NAME` | running, done with its exit code, stopped, dead or never started. stop ends a running job |
+| `handback`, `handback start`, `handback status` | hands the tests back in the project's own layout (`handback.sh`): a clone at the tested commit, each test at its Map home with one Source comment, their entry point run, and `.framer/handback/` with `tests.patch`, `tests.bundle` and `SUMMARY.md`. `start` runs it as job `handback`, `status` prints its result |
 | `answer-check TARGET ID` | `ok:` when a page gate answer's `bead:<id>` is bead ID under read, else the `refused:` reply, exit 1 |
 | `pulse` | rewrites the status line every `FRAMER_PULSE_SECONDS` (default 60) with the last event, through a long wrap step. Off at done |
 | `pulse stop` | stops the running pulse, if any |

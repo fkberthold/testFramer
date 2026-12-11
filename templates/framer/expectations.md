@@ -17,11 +17,15 @@ since several writers append at once. A correction is a new entry with
 | Kind | Rank | Source | Appended by |
 |---|---|---|---|
 | dict | 1 | Frank's walkthrough, or interviewers through Frank | framer-dictate |
-| doc | 2 | written intent: in-repo docs, project site, human-written specs, help text, error messages, commit messages, the changelog, existing tests and their names, issues and PRs | framer-docs |
+| doc | 2 | written intent: in-repo docs, project site, human-written specs, help text, error messages, commit messages, the changelog, existing tests and their names, issues and PRs | framer-docs, and framer-recon-history for commits, issues and PRs |
 | inv | 3 | invariants reasoned from the domain or other entries | framer-docs |
 | char | 4 | current behavior, labeled. Specs generated from code rank here. | framer-docs |
 
-The writer of a kind numbers it, one counter per kind. `Source:` is a path and
+The writer of a kind numbers it, one counter per kind. framer-recon-history
+numbers its `doc` entries from `doc-1001`, so they never meet the docs
+lane's. Its entries add `Issue:` (the issue or PR behind a fix),
+`Regression:` (whether the fix came with a test) and `Known-bug:` (an open
+bug report, for a test expected to fail until the fix lands). `Source:` is a path and
 line from the root, `commit <short sha> "<subject>"`, or a URL with its read
 date. `Area:` is the code path the claim is about, so RECON.md can group
 entries by risk area. `Stake:` follows `Area:` when a stake covers the claim:

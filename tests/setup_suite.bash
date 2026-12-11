@@ -23,7 +23,7 @@ setup_suite() {
   rig_untracked > "$BATS_RUN_TMPDIR/rig-untracked.before"
 }
 
-# A test that starts the doc viewer or an inbox watcher must stop it. A
+# A test that starts the doc viewer, an inbox watcher or a desk must stop it. A
 # viewer left behind held a port for 53 minutes after a parallel run
 # (testFramer-own.153), and a watcher polled on until killed by hand
 # (testFramer-own.156). This stops each one whose working dir or arguments
@@ -37,6 +37,7 @@ teardown_suite() {
     case $args in
       *viewer-serve.py*) what=viewer-serve.py ;;
       *'framer.sh inbox wait'*) what='framer.sh inbox wait' ;;
+      *'desk.py run'*) what='desk.py run' ;;
       *) continue ;;
     esac
     dir=$(readlink "$d/cwd" 2>/dev/null) || continue

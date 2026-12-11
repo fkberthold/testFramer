@@ -57,6 +57,9 @@ deploy_rig() {
   # working repo's history.
   # The page's inbox and its states are run state, like status.
   printf '%s\n' /wt/ /logs/ /run.env /status /progress.json /viewer/ /inbox.tsv /inbox-state.tsv /checked/copy/ >> "$target/.framer/.gitignore"
+  # The page's blocks are run state too (testFramer-6w8.5), and the
+  # hand-back's patch, bundle and logs are run output (testFramer-6w8.16).
+  printf '%s\n' /blocks.tsv /handback/ >> "$target/.framer/.gitignore"
   printf '%s\n' .coverage coverage.json results.xml mutants/ >> "$target/.gitignore"
 
   rig_commit=$(git -C "$FRAMER_HOME" rev-parse -q --verify HEAD) || rig_commit=none

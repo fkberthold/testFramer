@@ -1,0 +1,17 @@
+[
+  {"number": 3, "title": "Checkout crashes on an empty cart", "labels": ["bug"],
+   "body": "Expected: the total of an empty cart is 0. Got: ValueError.",
+   "comments": [["NONE", "same here"], ["MEMBER", "Confirmed, total() assumes one item."], ["NONE", "+1"], ["NONE", "+1 again"], ["NONE", "any news?"], ["NONE", "bump"]]},
+  {"number": 4, "title": "Negative quantity accepted", "body": "parse_qty('-1') returns -1. Expected an error."},
+  {"number": 5, "kind": "pr", "state": "MERGED", "title": "Fix negative quantity parsing", "closes": [4], "body": "Closes #4."},
+  {"number": 7, "title": "Tax rounds half down", "body": "LONGBODY"},
+  {"number": 9, "title": "A missing price raises", "body": "An empty price should mean no price."},
+  {"number": 11, "title": "Discounts over 50 percent go through", "body": "MOST takes 80 percent off. The cap is 50."},
+  {"number": 12, "kind": "pr", "state": "MERGED", "title": "Cap the discount at 50 percent", "closes": [11]},
+  {"number": 14, "title": "Unknown discount code crashes", "body": "KeyError on a code that isn't in the table."},
+  {"number": 20, "state": "OPEN", "title": "Refund goes negative with a big fee", "labels": ["bug"], "body": "refund(0.5) should be 0, not -0.5."},
+  {"number": 21, "state": "OPEN", "title": "Odd bug in the receipt totals", "body": "Totals print with three decimals."},
+  {"number": 22, "title": "Totals off by a cent", "labels": ["regression"]},
+  {"number": 30, "kind": "pr", "state": "MERGED", "title": "Fix rounding in refund"},
+  {"number": 31, "kind": "pr", "state": "OPEN", "title": "Fix something else"}
+]

@@ -333,7 +333,7 @@ in_both_shells() {
   printf 'STATUS: running\nUPDATED: 14:05\n---\n' > .framer/recon/tests.md
   fr status "map done" >/dev/null
   run jq -c '[.stage, .lanes_done, .lanes_total, .mutation, (.updated | type)]' .framer/progress.json
-  [ "$output" = '["recon",2,9,"pending","number"]' ]
+  [ "$output" = '["recon",2,10,"pending","number"]' ]
   [ "$(jq -r .status .framer/progress.json)" = "$(cat .framer/status)" ]
 }
 
@@ -823,6 +823,22 @@ EOF
   bd show framer-e2e </dev/null | grep -q 'not reached before writing stopped at T+76'
 }
 
+# Smoke run cc-smoke-1 asked the user "not reached before writing stopped at
+# T+50" as a question, for a bead wrap had deferred (testFramer-6w8.23). A
+# deferred bead isn't worked again, so it asks nothing.
+@test "defer-rest: a deferred bead keeps no needs-frank label, and one no one started gets only the note" {
+  built 50
+  bd update framer-api-orders --status blocked --add-label needs-frank --append-notes "[claude] question: gross or net?" >/dev/null </dev/null
+  run fr defer-rest
+  [[ $output == *framer-api-orders* && $output == *framer-cap-auth* ]]
+  [ "$(status_of framer-api-orders)" = deferred ]
+  [[ ,$(labels_of framer-api-orders), != *,needs-frank,* ]]
+  [ "$(status_of framer-cap-auth)" = deferred ]
+  [[ ,$(labels_of framer-cap-auth), != *,needs-* ]]
+  bd show framer-cap-auth </dev/null | grep -q 'not reached before writing stopped at T+50'
+  [ -z "$(bd list --label needs-frank --json </dev/null | jq -r '.[].id')" ]
+}
+
 @test "wrap: framer-run closes with deferred children only with --force" {
   built 76
   bd close framer-cap-entry framer-cap-auth framer-e2e --reason x >/dev/null </dev/null
@@ -940,6 +956,16 @@ EOF
   [[ "$(cat .framer/status)" == *", background runs 2/2 finished" ]]
   run jq -c '[.mutation, .slow]' .framer/progress.json
   [ "$output" = '["done","failed"]' ]
+}
+
+@test "background-wait: exits at its cap with a run unfinished, so no background task outlives 32 minutes" {
+  report "final 9/9 lanes 14:12"
+  mkdir -p .framer/recon
+  printf 'STATUS: done\nUPDATED: 14:05\n---\n' > .framer/recon/mutation.md
+  printf 'STATUS: running\nUPDATED: 14:06\n---\n' > .framer/recon/slow.md
+  FRAMER_WAIT_CAP=1 run timeout 60 bash -c "$(snippet framer-run background-wait)"
+  [ "$status" -eq 0 ]
+  [[ "$(cat .framer/status)" == *", background runs 1/2 finished" ]]
 }
 
 @test "wrap suite: writes its result to the status line" {

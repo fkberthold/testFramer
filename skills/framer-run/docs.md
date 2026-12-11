@@ -141,6 +141,18 @@ pick's state. The Confirm cell links the source, and the note quotes each source
 citation. The section's first sentence counts spec, characterization and
 intent picks apart.
 
+## From history
+
+RECON.md's `From history` section has one row per entry the history lane
+wrote (testFramer-6w8.12): a past fix's behavior, or an open bug report's.
+Its first sentence counts the fix commits in `recon/history.tsv`, those
+with no test, those that name an issue, and the entries. The Status is Risk
+for a fix that came with no test, Tested once a test holds the code to it,
+and Open for an open report. The Confirm cell links the issue, or the
+fix's diff under `logs/history/`. PRESENT.md's `What the harness added`
+table adds a row for past bug fixes with a test, before and after, and one
+for open reports a test pins.
+
 ## Reserve
 
 BUILD.md and PRESENT.md each have a Reserve section, one row per reserve

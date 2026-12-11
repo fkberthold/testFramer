@@ -18,7 +18,7 @@ default_keys() {
 }
 
 @test "report.md: coverage, cleanup and tool-property are defaults, not picks" {
-  [ "$(default_keys | paste -sd' ')" = "coverage strategy cleanup tool-property tool-<layer> isolation" ]
+  [ "$(default_keys | paste -sd" ")" = "coverage strategy cleanup tool-property tool-<layer> isolation home-<layer>," ]
   run pick_keys
   [[ " ${lines[*]} " != *" coverage "* ]]
   [[ " ${lines[*]} " != *" cleanup "* ]]

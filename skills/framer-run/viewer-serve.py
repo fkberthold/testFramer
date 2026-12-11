@@ -69,15 +69,23 @@ COMMANDS = {
     "read": r"read " + ID,
     "cap": r"cap [0-9]{1,2}",
     "extend": r"extend [0-9]{1,3}",
+    # Ends the build early without moving BUILD_START (testFramer-vs7).
+    "stop": r"stop (now|at T\+[0-9]{1,3})",
     "clock": r"clock started ([01][0-9]|2[0-3]):[0-5][0-9]",
     "hold": r"hold( survivors)?",
     "resume": r"resume",
     "pull": r"pull " + ID,
     "answer": r"answer " + TEXT,
+    # An answer to a block on the page's strip (testFramer-6w8.5): retry,
+    # skip, restart or words for the steward. blocks.py reads its retry
+    # command from its own file, so the page never sends one.
+    "block": r"block [A-Za-z0-9_-]{1,40} " + TEXT,
     # An Ask panel proposal (testFramer-own.136): ask.py's PROPOSE, kept
     # here so the server checks it without importing ask.py.
     "propose": r"propose (test " + MUTANT + r"|drop [A-Za-z0-9_][A-Za-z0-9._/:-]{0,199}|reclass " + MUTANT +
                r" (behavior|documented-message|wording-only|equivalent)) " + TEXT,
+    "say": r"say " + TEXT,  # the user's plain words for the steward (testFramer-6w8.4)
+    "handback": r"handback",  # the tests back in the project's own layout (testFramer-6w8.16)
 }
 
 # Words that only make sense aimed at one bead. An answer goes to that

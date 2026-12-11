@@ -422,6 +422,95 @@ merge_dep() {
   [ "$(grep -c . "$D/installs")" -eq 1 ]
 }
 
+# testFramer-6w8.22: in smoke run cc-smoke-1 (node:test and StrykerJS) the
+# e2e runner installed fast-check from harness/package.json for itself. The
+# copy's preflight and tool ran the merged tests with plain node, each
+# failed on ERR_MODULE_NOT_FOUND, and the run got no after score. Here both
+# run node on the copy's JS tests, as the lane's scripts did.
+js_tool() {
+  command -v node >/dev/null && command -v npm >/dev/null || skip "needs node and npm"
+  export npm_config_offline=true npm_config_cache="$D/npm-cache" npm_config_userconfig=/dev/null \
+    npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false
+  unset NODE_OPTIONS NODE_PATH FRAMER_JS_DEPS FRAMER_NPM
+  mkdir -p "$D/pkgs/fakeprop"
+  printf '{"name": "fakeprop", "version": "1.0.0", "type": "module", "main": "index.js"}\n' > "$D/pkgs/fakeprop/package.json"
+  printf 'export const prop = () => "held";\n' > "$D/pkgs/fakeprop/index.js"
+  # The preflight: node runs each JS test file, and JUnit names its tests.
+  cat > "$D/fakejs" <<'SH'
+#!/usr/bin/env bash
+{ echo '<testsuite>'
+  find harness -name '*.test.mjs' | sort | while read -r f; do
+    why=''
+    out=$(node --test "$f" 2>&1) || { why=$(grep -m1 -oE "Cannot find package '[^']+'" <<<"$out" | tr -d "'"); why=${why:-node failed}; }
+    cl=$(echo "${f%.mjs}" | tr / .)
+    sed -nE "s/^test\('([^']+)'.*/\1/p" "$f" | while read -r t; do
+      if [[ -n $why ]]; then echo "<testcase classname=\"$cl\" name=\"$t\"><failure message=\"$why\"/></testcase>"
+      else echo "<testcase classname=\"$cl\" name=\"$t\"/>"; fi
+    done
+  done
+  echo '</testsuite>'; } > "$JUNIT"
+SH
+  # The tool: its baseline runs the JS tests, then it kills what it's given.
+  cat > "$D/fakejsmut" <<'SH'
+#!/usr/bin/env bash
+echo "$*" >> "$FAKE_CALLS"
+node --test $(find harness -name '*.test.mjs') || { echo "Initial test run failed"; exit 1; }
+for id in "$@"; do echo "    $id: killed" >> results.txt; done
+SH
+  printf 'INC_CMD=%q\nINC_RESULTS=%q\nINC_ABORT=\nINC_ENV=\nINC_TEST_EXT=.mjs\nINC_PREFLIGHT=%q\n' "bash $D/fakejsmut" "cat results.txt" "bash $D/fakejs" > "$I/tool.env"
+}
+
+# merge_js <bead>: an e2e test that imports fakeprop, which only harness/package.json names.
+merge_js() {
+  git -C "$R" checkout -qb "bead/$1"
+  mkdir -p "$R/harness/e2e"
+  printf '{"name": "harness", "private": true, "devDependencies": {"fakeprop": "file:%s"}}\n' "$D/pkgs/fakeprop" > "$R/harness/package.json"
+  printf "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { prop } from 'fakeprop';\n\ntest('prop holds', () => {\n  assert.equal(prop(), 'held');\n});\n" > "$R/harness/e2e/prop.test.mjs"
+  git -C "$R" add -A && git -C "$R" commit -qm "$1"
+  git -C "$R" checkout -q main
+  git -C "$R" merge -q --no-ff -m "Merge $1: tests for $1" "bead/$1"
+}
+
+@test "merge: a JS test that imports a package only harness/package.json names passes the copy's preflight and tool run" {
+  js_tool
+  merge_js framer-cap-e2e-runner
+  run bash "$MI" merge "$R"
+  [ "$status" -eq 0 ]
+  [[ $output != *FAILED* ]]
+  grep -q "deps: installed harness/package.json into inc/deps/js with npm install" "$I/job.log"
+  grep -q "preflight: ok, 1 of 1 merged tests passed in the copy" "$I/job.log"
+  grep -qP '^a_1\tsut/pkg/a.py\t2\tkilled\t' "$F/gain/mutants-harness.tsv"
+  [ ! -e "$I/broken" ]
+  # The copy holds no package of the harness's own. A plain node run there
+  # still fails, so the job's env is what loads it.
+  cd "$I/work"
+  run node --test harness/e2e/prop.test.mjs
+  [ "$status" -ne 0 ]
+  [[ $output == *"Cannot find package 'fakeprop'"* ]]
+}
+
+# node:test names hold spaces. The FAILED line named none of them in a run
+# like cc-smoke-1, only "see run.log".
+@test "merge: a JS test the copy still can't load fails the preflight by its full name" {
+  js_tool
+  printf '#!/usr/bin/env bash\nwhile [[ $1 != --prefix ]]; do shift; done\nmkdir -p "$2/node_modules"\n' > "$D/npm-empty"
+  chmod +x "$D/npm-empty"
+  merge_js framer-cap-e2e-runner
+  FRAMER_NPM="$D/npm-empty" run bash "$MI" merge "$R"
+  [[ $output == *"FAILED: preflight: 1 of 1 merged tests don't pass unmutated in the copy: harness/e2e/prop.test.mjs::prop holds (failed: Cannot find package fakeprop), see "* ]]
+  [ ! -e "$D/calls" ]
+}
+
+@test "merge: an npm install of harness/package.json that fails fails the job by the file's name" {
+  js_tool
+  merge_js framer-cap-e2e-runner
+  FRAMER_NPM=false run bash "$MI" merge "$R"
+  [ "$status" -eq 0 ]
+  [[ $output == *"FAILED: couldn't install harness/package.json with npm install, exit 1, see .framer/logs/mutation/inc/job.log"* ]]
+  grep -q "mutation: couldn't install harness/package.json with npm install, exit 1" "$I/broken"
+  [ ! -e "$D/calls" ]
+}
+
 # The host replay of a fixture build found a second shape: devbox's env
 # replaced PYTHONPATH, mutmut's stats run raised BadTestExecutionCommandsException,
 # every batch exited 1, and the results it printed were the before copy's.

@@ -167,6 +167,24 @@ if [[ -f $FRAMER_SUT/pyproject.toml || -f $FRAMER_SUT/setup.py || -f $FRAMER_SUT
   export PYTHONDONTWRITEBYTECODE=1
 fi
 
+# A JS harness's own test packages, such as a property tool the SUT doesn't
+# depend on, are named in harness/package.json or harness/<layer>/package.json.
+# The rig's js-deps.sh installs them into harness/results/deps and loads a
+# resolve hook in every node a layer starts. A bare import that fails then
+# tries those packages, then this tree's sut/, then main's, since a
+# worktree's sut/ has no node_modules. The mutation copy loads the same
+# hook. In smoke run cc-smoke-1 a copy ran the tests with plain node, and
+# every import of fast-check failed (testFramer-6w8.22).
+jsdeps=$HARNESS_TREE/.claude/skills/framer-recon/js-deps.sh
+[[ -f $jsdeps ]] || jsdeps=$FRAMER_ROOT/.claude/skills/framer-recon/js-deps.sh
+if [[ -f $jsdeps ]] && { [[ -f $FRAMER_SUT/package.json ]] ||
+  [[ -n $(find "$HARNESS_DIR" -maxdepth 2 \( -name node_modules -o -name results \) -prune -o -name package.json -type f -print -quit 2> /dev/null) ]]; }; then
+  # shellcheck source=/dev/null
+  if ! . "$jsdeps" "$HARNESS_DIR" "$HARNESS_RESULTS/deps" "$FRAMER_SUT" "$FRAMER_ROOT/sut" 2> "$HARNESS_RESULTS/js-deps.log"; then
+    echo "harness: $(sed -n 's/^js-deps: //p' "$HARNESS_RESULTS/js-deps.log" | grep -v '^installed ' | tail -n 1), so a layer that needs it fails. See harness/results/js-deps.log" >&2
+  fi
+fi
+
 # Tests over recon's slow-test cap (.framer/slow.txt) run once in recon's
 # background slow run, and tests the user picked deselect for
 # (.framer/deselect.txt) never run. A layer that runs SUT tests leaves both

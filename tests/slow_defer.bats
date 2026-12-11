@@ -41,7 +41,7 @@ setup() {
   S="$ROOT/skills/framer-recon/SKILL.md"
   grep -q 'framer-recon-slow' "$S"
   grep -q 'PHASE=before' "$S"
-  grep -q 'shape map standup tests surface tools coverage stakes docs mutation slow' "$S"
+  grep -q 'shape map standup tests surface tools coverage stakes docs history mutation slow' "$S"
   grep -q 'goes final without waiting for it' "$S"
 }
 

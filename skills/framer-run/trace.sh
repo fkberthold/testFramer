@@ -40,7 +40,8 @@
 # whose apply failed or, for mutmut, changed code outside its function,
 # or whose tests failed to collect, is not run (testFramer-own.209). It
 # goes in kills-notrun.tsv with why and stays out of kills-ran.txt. The
-# default apply for a mutmut copy is mutapply.py, as $MUTAPPLY.
+# default apply for a mutmut copy is mutapply.py, as $MUTAPPLY. For a
+# StrykerJS lane's mte reports it's stryker.py apply, as $STRYKERPY.
 # A mutant applied this way is plain source in the tree, so a test that runs
 # the SUT as a subprocess or a server sees it too. That's why this needs no
 # mutsub.sh hook, which only matters for mutmut's own trampoline runs. The
@@ -78,7 +79,8 @@
 # covers then give harness-alone coverage (covunion.py): .framer/gain/
 # harness.tsv and .framer/logs/gain/harness.json, so gain.sh runs after
 # this. A test with no report makes that a lower bound and the exit 1. Kills uses
-# .framer/kill-apply and kill-restore, else mutmut's in the mutation copy.
+# .framer/kill-apply and kill-restore, else mutmut's in the mutation copy,
+# else MTE_APPLY over a StrykerJS lane's mte reports.
 # Each reuses the per-merge traces under .framer/logs/mutation/inc. The time
 # is --left, else what run.env's clock leaves before CHECK_STOP plus
 # WRAP_MINUTES, less WRAP_DOCS_SECONDS plus 60 for the docs pass. Covers gets
@@ -90,6 +92,14 @@
 set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# framer.sh's copy, for a StrykerJS lane's mte reports (testFramer-6w8.21).
+# shellcheck disable=SC2016 # expanded by kills, not here
+MTE_APPLY='python3 "$STRYKERPY" apply "$ROOT/.framer/logs/mutation/m-*.json" "$ROOT/.framer/logs/mutation/work/reports/**/*.json" "$ROOT/.framer/logs/mutation/inc/**/reports/*.json" "$MUTANT" "$TREE/$MUTANT_FILE"'
+mte_reports() {
+  local M=$1/.framer/logs/mutation
+  local -a reps
+  (shopt -s globstar nullglob; reps=("$M"/m-*.json "$M"/work/reports/**/*.json "$M"/inc/**/reports/*.json); ((${#reps[@]})))
+}
 usage() { sed -n '3,7p' "$0" >&2; exit 2; }
 [[ $# -ge 2 ]] || usage
 cmd=$1 ROOT=${2%/}
@@ -422,8 +432,8 @@ kills() {
   mkdir -p "$L/kills/base"
   : > "$L/kills-ran.txt"
   local t0 n=0 lay=() lk saved why crc
-  # The default apply (mutapply.py) reads this.
-  export MUTAPPLY=$here/mutapply.py
+  # The default applies, mutapply.py and stryker.py, read these.
+  export MUTAPPLY=$here/mutapply.py STRYKERPY=${here%/*}/framer-recon/stryker.py
   read -ra lay <<< "$layers"
   mkdir -p "$ROOT/.framer/logs/mutation"
   exec {lk}>> "$ROOT/.framer/logs/mutation/apply.lock"
@@ -600,9 +610,11 @@ wrap() {
     APPLY='cd "$ROOT/.framer/logs/mutation/work" && python3 "$MUTAPPLY" apply "mutants/${MUTANT_FILE#sut/}" "$TREE/$MUTANT_FILE" "$MUTANT"'
     RESTORE='true'
     if command -v devbox >/dev/null && [[ -f $ROOT/devbox.json ]]; then eval "$(devbox shellenv -c "$ROOT")"; fi
+  elif mte_reports "$ROOT"; then
+    APPLY=$MTE_APPLY RESTORE='true'
   fi
   if [[ -z $APPLY ]]; then
-    miss kills "no apply command. Write .framer/kill-apply, or keep the mutmut copy in .framer/logs/mutation/work"
+    miss kills "no apply command. Write .framer/kill-apply, or keep the mutmut copy in .framer/logs/mutation/work or StrykerJS's reports in .framer/logs/mutation"
   elif [[ ! -s $ROOT/.framer/gain/mutants-before.tsv && ! -s $ROOT/.framer/gain/mutants-harness.tsv ]]; then
     miss kills "no mutants: .framer/gain/mutants-before.tsv is missing"
   else

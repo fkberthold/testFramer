@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# unit layer
+# Tool: pytest
+# Tests go in: harness/unit/
+# Expected failure marker: @pytest.mark.xfail(strict=True, reason="<entry> real bug: <path:line>")
+set -euo pipefail
+exec python3 -m pytest -q "$HARNESS_DIR/unit"

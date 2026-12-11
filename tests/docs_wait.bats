@@ -24,9 +24,10 @@ line_of() { grep -n -m1 -F -x "$1" "$A" | cut -d: -f1; }
 @test "docs lane: the wait block comes after the reading steps and before every run" {
   w=$(line_of '```bash docs-wait')
   r=$(line_of '```bash docs-run')
-  s10=$(grep -n -m1 '^10\. ' "$A" | cut -d: -f1)
-  [ -n "$w" ] && [ -n "$r" ] && [ -n "$s10" ]
-  [ "$s10" -lt "$w" ]
+  # Step 8, the last reading step, checks claims against the code.
+  s8=$(grep -n -m1 '^8\. Check each claim' "$A" | cut -d: -f1)
+  [ -n "$w" ] && [ -n "$r" ] && [ -n "$s8" ]
+  [ "$s8" -lt "$w" ]
   [ "$w" -lt "$r" ]
   # Nothing before the wait sources the SUT's environment or runs it.
   ! head -n "$w" "$A" | grep -q -e 'sut-env\.sh' -e 'timeout [0-9]'
@@ -66,8 +67,8 @@ line_of() { grep -n -m1 -F -x "$1" "$A" | cut -d: -f1; }
   grep -q ran-it "$ROOT/.framer/logs/docs/t1.log"
 }
 
-@test "docs lane: steps 2 to 10 read only, and a 127 means wait and rerun" {
-  grep -q 'Steps 2 to 10 only read' "$A"
+@test "docs lane: steps 2 to 8 read only, and a 127 means wait and rerun" {
+  grep -q 'Steps 2 to 8 only read' "$A"
   grep -q 'exit 127' "$A"
   grep -q 'run it again' "$A"
 }

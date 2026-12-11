@@ -403,6 +403,18 @@ def b_added(c):
         word = "Failed" if state == "failed" else "Pending"
         rows.append(f"| **{word}** | Mutants killed | see gain.md | see gain.md | {state} | none |")
         ns.append(("Mutants killed", f"The final mutant run is {state}, so no after score is given."))
+    (fb, fa, ff, fn), (kp, kn) = history_counts(c)
+    if fn:
+        rows.append(f"| **Found** | Past bug fixes with a test | {fb} of {fn} | {fa} of {fn} | {ff} of {fn} | {ff - fb:+d} |")
+        ns.append(("Past bug fixes with a test", c.note(
+            "What the harness added", "Past bug fixes with a test",
+            f"Regression tests for {ff - fb} past bugs, from the project's history. {fn - fb} of its {fn} fixes "
+            "came with no test, so nothing stopped those bugs from coming back.")))
+    if kn:
+        rows.append(f"| **Found** | Open bug reports pinned | 0 of {kn} | {kp} of {kn} | {kp} of {kn} | {kp:+d} |")
+        ns.append(("Open bug reports pinned", c.note(
+            "What the harness added", "Open bug reports pinned",
+            "A pinned report is a test expected to fail until the project fixes the bug. It turns red once the fix lands.")))
     out = table("| Status | Measure | Before | Harness alone | After | Gain |", rows) + notes(ns)
     left = c.v("gain.mutants.left_out")
     if left:
@@ -2420,6 +2432,85 @@ def b_intent(c):
 
 
 INTENT = "What does the stakeholder mean?"
+HISTORY = "From history"
+
+
+def history_rows(c):
+    """The history lane's entries, a fix commit's or an open bug report's (testFramer-6w8.12)."""
+    ids = set(c.v("history.entries") or [])
+    return [e for e in c.v("entries.rows", []) if e["id"] in ids]
+
+
+def issue_of(text):
+    """(number, url) of the first GitHub issue or pull request URL in text."""
+    m = re.search(r"(https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/(\d+))", text or "")
+    return (m.group(2), m.group(1)) if m else (None, None)
+
+
+def b_history_lead(c):
+    if not c.has("history.fixes"):
+        return [f"Not measured: {why_of(c, 'history.fixes')}."]
+    out = ["Each row is a bug the project fixed before, or a bug report still open. A fix names a behavior that "
+           "once broke, so a test of it keeps that bug from coming back unseen. An open report becomes a test "
+           "expected to fail until the project fixes it.", "",
+           f"Of {c.v('history.fixes')} fix commits in the history, {c.v('history.untested')} came with no test and "
+           f"{c.v('history.linked')} name an issue or pull request. Recon turned {c.v('history.regressions')} into "
+           f"behaviors to test, {c.v('history.regressions_untested')} of them from fixes with no test, and found "
+           f"{c.v('history.known_bugs')} open bug reports to pin."]
+    if not c.has("history.items"):
+        out.append(f"No issue text was read: {why_of(c, 'history.items')}.")
+    return out
+
+
+def b_history(c):
+    rows, ns = [], []
+    for e in history_rows(c):
+        num, url = issue_of(e.get("issue") or e.get("source"))
+        tested = entry_tests(c, e["id"])
+        if e.get("known-bug"):
+            word, fix, test = "Open", f"issue #{num}" if num else e["id"], "none yet: a test expected to fail pins it"
+        else:
+            m = re.match(r'commit ([0-9a-f]+) "(.*)"', e.get("source") or "")
+            fix = f"`{m.group(1)}` {clip(m.group(2), 8)}" if m else e.get("source") or e["id"]
+            reg = e.get("regression") or ""
+            test = "none" if reg.lower().startswith("no test") else reg.removeprefix("the fix changed ").strip() or "none"
+            word = "Risk" if test == "none" else "Tested"
+        if tested:
+            word = "Tested"
+        if url:
+            confirm = f"[{'PR' if '/pull/' in url else 'issue'} #{num}]({url})"
+        else:
+            # history.sh writes a diff for its top rows only.
+            m = re.match(r"commit ([0-9a-f]+)", e.get("source") or "")
+            confirm = (f"[{m.group(1)}.diff](logs/history/{m.group(1)}.diff)"
+                       if m and here(c, f"logs/history/{m.group(1)}.diff")
+                       else f"[expectations.md:{e['line']}](expectations.md#L{e['line']})")
+        rows.append(f"| **{word}** | {cell(fix)} | {cell(clip(e.get('claim'), 16))} ({e['id']}) | {cell(test)} | {confirm} |")
+        parts = ["Confidence: " + (e.get("confidence") or "none given") + "."]
+        if e.get("issue"):
+            parts.append(f"Issue: {e['issue']}.")
+        if e.get("known-bug"):
+            parts.append(f"Still open: {e['known-bug']}.")
+        if e.get("conflict"):
+            parts.append(f"The code today: {e['conflict']}.")
+        note = c.note(HISTORY, e["id"], re.sub(r"\.\.+", ".", " ".join(parts)))
+        if tested:
+            note += " Merged tests that hold the code to it: " + ", ".join(f"`{t}`" for t in tested) + "."
+        ns.append((fix, note))
+    if not rows:
+        return []
+    return [autolink(c, r) for r in table("| Status | Fix | Behavior | Test with the fix | Confirm |", rows)] + notes(ns)
+
+
+def history_counts(c):
+    """(past fixes guarded before, by the harness, after, of all), (open bugs pinned, of all), for PRESENT."""
+    rows = history_rows(c)
+    fixes = [e for e in rows if not e.get("known-bug")]
+    before = {e["id"] for e in fixes if not (e.get("regression") or "").lower().startswith("no test")}
+    alone = {e["id"] for e in fixes if entry_tests(c, e["id"])}
+    known = [e for e in rows if e.get("known-bug")]
+    pinned = {e["id"] for e in known if entry_tests(c, e["id"])}
+    return (len(before), len(alone), len(before | alone), len(fixes)), (len(pinned), len(known))
 
 
 def b_plan_lead(c):
@@ -2486,7 +2577,8 @@ LANE_WHAT = {"shape": "what kind of program it is", "map": "how its code is laid
              "standup": "installing and starting it", "tests": "running its own tests",
              "coverage": "how much code its own tests run", "mutation": "the first mutant run",
              "slow": "rerunning its slowest tests", "stakes": "where a bug would cost most",
-             "docs": "the rules its docs and messages state"}
+             "docs": "the rules its docs and messages state",
+             "history": "the bugs its history shows it fixed, and the reports still open"}
 
 
 BUILDERS = {k[2:]: v for k, v in globals().items() if k.startswith("b_") and k != "b_terms"}

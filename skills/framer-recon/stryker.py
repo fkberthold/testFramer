@@ -6,7 +6,7 @@ usage: stryker.py list [--cmd CMD] [--prefix P] FILE...   (from the copy)
        stryker.py by-file                                 (queue rows on stdin)
        stryker.py run [--cmd CMD] [--prefix P] ID...      (from the copy)
        stryker.py results                                 (from the copy)
-       stryker.py apply REPORT MUTANT TARGET
+       stryker.py apply REPORT... MUTANT TARGET
        stryker.py junit DIR OUT [--since EPOCH]
 
 The lane drives a tool by mutant id. Stryker4s runs every mutant of the
@@ -61,8 +61,19 @@ killed, survived, no-tests, timeout, compile-error, runtime-error or
 ignored. A pending mutant never ran, so it reads not-checked.
 
 apply puts one mutant into TARGET, for the kill check's .framer/kill-apply.
-REPORT is list.json. It checks that TARGET holds the mutated span's text
-where the report puts it, and exits 1 with the reason when it doesn't.
+For Stryker4s, REPORT is list.json. It checks that TARGET holds the mutated
+span's text where the report puts it, and exits 1 with the reason when it
+doesn't. It takes several REPORTs, and expands one that holds * ? or [ as
+a glob, so a quoted glob reads whatever reports exist when it runs. A
+report that doesn't load is skipped with a note. An id that names different
+mutants in two reports isn't applied, since StrykerJS numbers each run from
+0. A StrykerJS lane's stable id, as in lib/mocompiler.js#13:33:BlockStatement:0,
+names the file, the start line and column, the mutator and a number n
+(testFramer-6w8.21). apply finds the report file whose key ends with that
+path, and its mutants there. The same mutant in several reports is one.
+When more than one matches, n counts that file's mutants by start line and
+column, end, mutator and replacement, else in the report's own order, and
+stderr says which it took.
 
 junit joins the JUnit files under DIR into OUT, for a preflight. sbt
 writes one TEST-<suite>.xml a suite under target/test-reports. --since
@@ -96,6 +107,8 @@ BY_MUTATOR = {"LogicalOperator": "logic", "ConditionalExpression": "logic", "Boo
               "StringLiteral": "string", "RegularExpression": "string"}
 # Report status to the rig's word. Pending never ran, so mutants.sh rows drops it.
 STATUS = dict(mte.STATUS_IN, Pending="not-checked")
+# A StrykerJS lane's stable id: lib/mocompiler.js#13:33:BlockStatement:0.
+STABLE_JS = re.compile(r"(.+)#(\d+):(\d+):([A-Za-z]\w*):(\d+)")
 
 
 # ---- ids and reports ----
@@ -461,36 +474,135 @@ def cmd_results(_args):
     return 0
 
 
-def cmd_apply(args):
-    rep = load_report(args.report)
-    for key, f in (rep.get("files") or {}).items():
-        for m in (f or {}).get("mutants") or []:
-            if m.get("id") != args.mutant:
+def report_files(args):
+    """The files REPORT arguments name. One holding * ? or [ is a glob, ** included."""
+    out = []
+    for a in args:
+        for p in sorted(glob.glob(a, recursive=True)) if re.search(r"[*?[]", a) else [a]:
+            if p not in out:
+                out.append(p)
+    return out
+
+
+def load_reports(args):
+    """[(path, report)] for each REPORT that loads, with a note for each that doesn't."""
+    out = []
+    for p in report_files(args):
+        try:
+            rep = load_report(p)
+        except (OSError, ValueError) as e:
+            print(f"stryker: skipped {p}: {e}", file=sys.stderr)
+            continue
+        if isinstance(rep, dict) and isinstance(rep.get("files"), dict):
+            out.append((p, rep))
+        else:
+            print(f"stryker: skipped {p}: no files map", file=sys.stderr)
+    return out
+
+
+def place(m):
+    loc = m.get("location") or {}
+    s, e = loc.get("start") or {}, loc.get("end") or {}
+    return s.get("line", 0), s.get("column", 0), e.get("line", 0), e.get("column", 0)
+
+
+def order(m):
+    """The counter's order: start line and column, end, mutator, replacement."""
+    return place(m) + (str(m.get("mutatorName", "")), str(m.get("replacement", "")))
+
+
+def by_id(reps, mid):
+    """([(path, key, file, mutant)] for one mutant, note). Equal mutants in several reports are one."""
+    same = {}
+    for p, rep in reps:
+        for key, f in rep["files"].items():
+            for m in (f or {}).get("mutants") or []:
+                if str(m.get("id")) == mid:
+                    same.setdefault((key, order(m)), []).append((p, key, f, m))
+    if len(same) > 1:
+        return None, (f"{mid} names {len(same)} different mutants in {len(reps)} reports, so it isn't applied. "
+                      "A stable id, file#line:column:mutator:n, names one")
+    return next(iter(same.values()), []), None
+
+
+def by_stable(reps, mid):
+    """by_id for a StrykerJS stable id: the report file whose key ends with its path, the
+    mutant at its line and column with its mutator. When several match, n counts that
+    file's mutants in order(), else in the report's own order."""
+    g = STABLE_JS.fullmatch(mid)
+    path, line, col, mut, n = g.group(1), int(g.group(2)), int(g.group(3)), g.group(4), int(g.group(5))
+    path = path.replace(os.sep, "/")
+    while path.startswith("./"):
+        path = path[2:]
+    entries, same = [], {}
+    for p, rep in reps:
+        for key, f in rep["files"].items():
+            k = key.replace(os.sep, "/")
+            if not (k == path or k.endswith("/" + path) or path.endswith("/" + k)):
                 continue
-            loc = m.get("location") or {}
-            want = snippet(f.get("source") or "", loc)
-            try:
-                with open(args.target, encoding="utf-8") as fh:
-                    text = fh.read()
-            except OSError as e:
-                print(f"stryker: can't read {args.target}: {e}", file=sys.stderr)
-                return 1
-            got = snippet(text, loc)
-            if want is None or got != want or "replacement" not in m:
-                print(f"stryker: {args.target} doesn't hold {args.mutant}'s text at line "
-                      f"{loc.get('start', {}).get('line')}, so it isn't applied", file=sys.stderr)
-                return 1
-            lines = text.splitlines(keepends=True)
-            s, e = loc["start"], loc["end"]
-            a, b = s["line"] - 1, e["line"] - 1
-            head = lines[a][:s["column"] - 1]
-            tail = lines[b][e["column"] - 1:]
-            new = lines[:a] + [head + str(m["replacement"]) + tail] + lines[b + 1:]
-            with open(args.target, "w", encoding="utf-8") as fh:
-                fh.write("".join(new))
-            print(f"stryker: applied {args.mutant} ({m.get('mutatorName')}) at {key}:{s['line']}")
-            return 0
-    print(f"stryker: no mutant {args.mutant} in {args.report}", file=sys.stderr)
+            ms = [m for m in (f or {}).get("mutants") or []
+                  if place(m)[:2] == (line, col) and str(m.get("mutatorName", "")) == mut]
+            if ms:
+                entries.append((p, key, f, ms))
+            for m in ms:
+                same.setdefault((key, order(m)), []).append((p, key, f, m))
+    if len(same) <= 1:
+        return next(iter(same.values()), []), None
+    # The file entry with the most mutants is likeliest the one the lane counted.
+    entries.sort(key=lambda e: -len(e[2].get("mutants") or []))
+    for label in ("line, column, end, mutator and replacement order", "own order"):
+        for p, key, f, ms in entries:
+            seq = list(f.get("mutants") or [])
+            if label != "own order":
+                seq.sort(key=order)
+            if n < len(seq) and any(seq[n] is m for m in ms):
+                where = label if label != "own order" else f"{p}'s own order"
+                return same[(key, order(seq[n]))], (
+                    f'{len(same)} mutants match {mid}. It took "{seq[n].get("replacement", "")}", '
+                    f"number {n} of {key} in {where}")
+    return None, f"{len(same)} mutants match {mid}, and number {n} is none of them in either order, so it isn't applied"
+
+
+def cmd_apply(args):
+    reps = load_reports(args.reports)
+    if not reps:
+        print(f"stryker: no report loads from {' '.join(args.reports)}, so {args.mutant} isn't applied", file=sys.stderr)
+        return 1
+    found, note = by_id(reps, args.mutant)
+    if found == [] and STABLE_JS.fullmatch(args.mutant):
+        found, note = by_stable(reps, args.mutant)
+    if note:
+        print(f"stryker: {note}", file=sys.stderr)
+    if found is None:
+        return 1
+    if not found:
+        where = reps[0][0] if len(reps) == 1 else f"{len(reps)} reports"
+        print(f"stryker: no mutant {args.mutant} in {where}", file=sys.stderr)
+        return 1
+    try:
+        with open(args.target, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError as e:
+        print(f"stryker: can't read {args.target}: {e}", file=sys.stderr)
+        return 1
+    # The same mutant from several reports: the first whose source the target holds.
+    for _p, key, f, m in found:
+        loc = m.get("location") or {}
+        want = snippet(f.get("source") or "", loc)
+        if want is None or snippet(text, loc) != want or "replacement" not in m:
+            continue
+        lines = text.splitlines(keepends=True)
+        s, e = loc["start"], loc["end"]
+        a, b = s["line"] - 1, e["line"] - 1
+        head = lines[a][:s["column"] - 1]
+        tail = lines[b][e["column"] - 1:]
+        new = lines[:a] + [head + str(m["replacement"]) + tail] + lines[b + 1:]
+        with open(args.target, "w", encoding="utf-8") as fh:
+            fh.write("".join(new))
+        print(f"stryker: applied {args.mutant} ({m.get('mutatorName')}) at {key}:{s['line']}")
+        return 0
+    line = (found[0][3].get("location") or {}).get("start", {}).get("line")
+    print(f"stryker: {args.target} doesn't hold {args.mutant}'s text at line {line}, so it isn't applied", file=sys.stderr)
     return 1
 
 
@@ -537,7 +649,7 @@ def main(argv):
     e = sub.add_parser("results")
     e.set_defaults(fn=cmd_results)
     f = sub.add_parser("apply")
-    f.add_argument("report")
+    f.add_argument("reports", nargs="+")
     f.add_argument("mutant")
     f.add_argument("target")
     f.set_defaults(fn=cmd_apply)

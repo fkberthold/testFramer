@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "thresholds": {"high": 80, "low": 60},
+  "files": {
+    "lib/b.js": {
+      "language": "javascript",
+      "source": "export const add = (a, b) => a + b;\n",
+      "mutants": [
+        {"id": "0", "mutatorName": "ArrowFunction", "replacement": "() => undefined", "status": "Killed", "location": {"start": {"line": 1, "column": 20}, "end": {"line": 1, "column": 35}}},
+        {"id": "1", "mutatorName": "ArithmeticOperator", "replacement": "a - b", "status": "Survived", "location": {"start": {"line": 1, "column": 30}, "end": {"line": 1, "column": 35}}}
+      ]
+    }
+  }
+}

@@ -16,6 +16,8 @@ source "$FRAMER_HOME/lib/beads.sh"
 source "$FRAMER_HOME/lib/devbox.sh"
 # shellcheck source=lib/deploy.sh
 source "$FRAMER_HOME/lib/deploy.sh"
+# shellcheck source=lib/history.sh
+source "$FRAMER_HOME/lib/history.sh"
 
 usage() {
   cat >&2 <<'EOF'
@@ -98,6 +100,7 @@ echo "working repo: $target"
 echo "SUT: $sut"
 step import import_sut "$target" "$sut"
 step quarantine quarantine_sut_claude "$target"
+step history import_history "$target" "$sut"
 step beads init_beads "$target"
 step devbox init_devbox "$target"
 step install deploy_rig "$target"
@@ -138,6 +141,7 @@ if [[ -z ${GO_MODE:-} ]]; then
   echo "next: cd $target, then one of"
   echo "  $(launch_line early)   (unattended, during the introduction)"
   echo "  $(launch_line late)    (attended, at the start of the build)"
+  echo "  bash .claude/skills/framer-run/framer.sh session start late   (headless: answer from the page, which can restart it)"
   trust_note
   exit 0
 fi

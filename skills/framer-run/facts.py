@@ -956,7 +956,8 @@ def stake_facts(F):
 
 # --- RECON (testFramer-y7n.5): the recon lanes, report.md, expectations.md and picks.md ---
 
-LANES = ("shape", "map", "surface", "tools", "standup", "tests", "coverage", "mutation", "slow", "stakes", "docs")
+LANES = ("shape", "map", "surface", "tools", "standup", "tests", "coverage", "mutation", "slow", "stakes", "docs",
+         "history")
 
 
 def lane(F, name):
@@ -1227,7 +1228,7 @@ def report_facts(F):
 
 
 ENTRY_FIELDS = ("Claim", "Source", "Message", "Layer", "Area", "Stake", "Confidence", "Conflict", "Open", "Ran",
-                "Supersedes")
+                "Supersedes", "Issue", "Regression", "Known-bug")
 
 
 def entry_facts(F):
@@ -1275,6 +1276,43 @@ def entry_facts(F):
         if area:
             F.put(f"entry.{r['id']}.area", area, rel, at, subject=area, label=f"`{os.path.basename(area)}`",
                   alias=aliases(F, area))
+
+
+def is_history_entry(e):
+    """An entry the history lane wrote: a fix commit's, or an open bug report's (testFramer-6w8.11)."""
+    return bool(e.get("regression") or e.get("known-bug") or (e.get("source") or "").startswith("commit "))
+
+
+def history_facts(F):
+    """The history lane's counts: fix commits from recon/history.tsv, the host's fetch from
+    history/github.json, and the entries it wrote (testFramer-6w8.12)."""
+    rel = "recon/history.tsv"
+    text = read(os.path.join(F.fr, rel))
+    if not text.strip():
+        F.missing("history.fixes", rel, "recon/history.tsv isn't written")
+    else:
+        rows = [r for r in (ln.split("\t") for ln in text.splitlines() if ln and not ln.startswith("#")) if len(r) >= 11]
+        F.put("history.fixes", len(rows), rel, unit="fix commits")
+        F.put("history.untested", sum(1 for r in rows if r[4] == "1"), rel, unit="fix commits")
+        F.put("history.linked", sum(1 for r in rows if r[6] != "-"), rel, unit="fix commits")
+    gh = "history/github.json"
+    try:
+        data = json.loads(read(os.path.join(F.fr, gh)) or "null")
+    except ValueError:
+        data = None
+    counts = data.get("counts") if isinstance(data, dict) else None
+    if isinstance(counts, dict):
+        F.put("history.items", counts.get("items"), gh, unit="issues and pull requests")
+        F.put("history.open_bugs", counts.get("open_bugs"), gh, unit="open bug reports")
+    else:
+        F.missing("history.items", gh, "history/github.json isn't written, so the host fetched no issues")
+    hist = [e for e in F.out.get("entries.rows", {}).get("value") or [] if is_history_entry(e)]
+    rel = "expectations.md"
+    F.put("history.entries", [e["id"] for e in hist], rel)
+    F.put("history.regressions", sum(1 for e in hist if e.get("regression")), rel, unit="entries")
+    F.put("history.regressions_untested",
+          sum(1 for e in hist if (e.get("regression") or "").lower().startswith("no test")), rel, unit="entries")
+    F.put("history.known_bugs", sum(1 for e in hist if e.get("known-bug")), rel, unit="entries")
 
 
 PICK_FIELDS = ("Kind", "Q", "Terms", "Doc", "Code", "Intent", "Options", "Evidence", "Rec", "Why", "Unanswered", "Pick",
@@ -2218,7 +2256,7 @@ def collect(root):
                gain_facts, gate_facts, reserve_facts, reserve_log_facts, survivor_facts, harness_facts, layer_facts,
                trace_facts, checked_facts, writer_facts, audit_facts, slow_facts, stake_facts, lane_facts, shape_facts, standup_facts, tests_facts,
                coverage_facts, risk_module_facts, area_facts, mutation_recon_facts, slow_recon_facts, report_facts,
-               entry_facts, pick_facts, bug_facts, tour_facts, value_test_facts, known_facts, gate_rest_facts, reconcile):
+               entry_facts, history_facts, pick_facts, bug_facts, tour_facts, value_test_facts, known_facts, gate_rest_facts, reconcile):
         fn(F)
     return dict(sorted(F.out.items()))
 

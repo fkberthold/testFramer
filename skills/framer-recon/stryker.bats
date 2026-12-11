@@ -233,6 +233,90 @@ print(" | ".join(m["killedBy"])); print(list(r["testFiles"]))' "$rep"
   [ "$status" -eq 1 ]
 }
 
+# A StrykerJS lane leaves one report a module, with Stryker's ids from 0 in
+# each, and work/reports/m.json from another round, holding lib/a.js's
+# mutants numbered and ordered another way (testFramer-6w8.21). Its stable
+# ids read file#line:column:mutator:n.
+js_tree() {
+  J="$D/js"
+  cp -R "$BATS_TEST_DIRNAME/../../tests/fixtures/strykerjs" "$J"
+  T="$D/tree"
+  mkdir -p "$T/sut"
+  cp -R "$J/lib" "$T/sut/"
+  git -C "$T" init -q && git -C "$T" add -A && git -C "$T" commit -qm base
+}
+
+@test "apply: a StrykerJS stable id finds its mutant by file, line, column and mutator, in reports whose ids collide" {
+  js_tree
+  # A report Stryker is still writing doesn't load, and is skipped.
+  : > "$J/work/reports/partial.json"
+  # The globs are quoted, so stryker.py expands them.
+  run --separate-stderr python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/b.js#1:30:ArithmeticOperator:8" "$T/sut/lib/b.js"
+  [ "$status" -eq 0 ]
+  [ "$output" = "stryker: applied lib/b.js#1:30:ArithmeticOperator:8 (ArithmeticOperator) at lib/b.js:1" ]
+  [[ $stderr == *"skipped $J/work/reports/partial.json"* ]]
+  [ "$(cat "$T/sut/lib/b.js")" = "export const add = (a, b) => a - b;" ]
+  git -C "$T" checkout -q -- sut
+  # m-a.json and work/reports/m.json both hold this one, so it's one mutant.
+  run --separate-stderr python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/a.js#3:12:StringLiteral:5" "$T/sut/lib/a.js"
+  [ "$status" -eq 0 ]
+  [[ $stderr != *match* ]]
+  grep -qxF '    return "";' "$T/sut/lib/a.js"
+  git -C "$T" checkout -q -- sut
+  # A block spans lines.
+  run python3 "$SP" apply "$J/m-a.json" "lib/a.js#1:25:BlockStatement:0" "$T/sut/lib/a.js"
+  [ "$status" -eq 0 ]
+  [ "$(cat "$T/sut/lib/a.js")" = "export function size(n) {}" ]
+  git -C "$T" checkout -q -- sut
+  # An id the reports don't hold, and globs that match no report.
+  run python3 "$SP" apply "$J/m-*.json" "lib/a.js#9:1:BlockStatement:0" "$T/sut/lib/a.js"
+  [ "$status" -eq 1 ]
+  [[ $output == *"no mutant lib/a.js#9:1:BlockStatement:0 in 2 reports"* ]]
+  run python3 "$SP" apply "$D/none/*.json" "lib/a.js#3:12:StringLiteral:5" "$T/sut/lib/a.js"
+  [ "$status" -eq 1 ]
+  [[ $output == *"no report loads from $D/none/*.json"* ]]
+  [ -z "$(git -C "$T" status --short)" ]
+}
+
+@test "apply: two mutants at one place with one mutator, the id's counter picks one, and stderr says which" {
+  js_tree
+  # In line, column, end, mutator and replacement order, lib/a.js's
+  # EqualityOperators at 2:7 are numbers 3 (n <= 10) and 4 (n >= 10).
+  run --separate-stderr python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/a.js#2:7:EqualityOperator:4" "$T/sut/lib/a.js"
+  [ "$status" -eq 0 ]
+  [[ $stderr == *'2 mutants match lib/a.js#2:7:EqualityOperator:4. It took "n >= 10", number 4 of lib/a.js in line, column, end, mutator and replacement order'* ]]
+  grep -qxF '  if (n >= 10) {' "$T/sut/lib/a.js"
+  git -C "$T" checkout -q -- sut
+  run python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/a.js#2:7:EqualityOperator:3" "$T/sut/lib/a.js"
+  [ "$status" -eq 0 ]
+  grep -qxF '  if (n <= 10) {' "$T/sut/lib/a.js"
+  git -C "$T" checkout -q -- sut
+  # Number 3 in that order is an EqualityOperator. In m-a.json's own order
+  # it's the ConditionalExpression to true, so a lane that counted the
+  # report as written gets its mutant.
+  run --separate-stderr python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/a.js#2:7:ConditionalExpression:3" "$T/sut/lib/a.js"
+  [ "$status" -eq 0 ]
+  [[ $stderr == *"It took \"true\", number 3 of lib/a.js in $J/m-a.json's own order"* ]]
+  grep -qxF '  if (true) {' "$T/sut/lib/a.js"
+  git -C "$T" checkout -q -- sut
+  # Number 0 is the block in both orders, so nothing is applied.
+  run python3 "$SP" apply "$J/m-*.json" "$J/work/reports/*.json" "lib/a.js#2:7:EqualityOperator:0" "$T/sut/lib/a.js"
+  [ "$status" -eq 1 ]
+  [[ $output == *"2 mutants match lib/a.js#2:7:EqualityOperator:0, and number 0 is none of them in either order, so it isn't applied"* ]]
+  [ -z "$(git -C "$T" status --short)" ]
+}
+
+@test "apply: a Stryker id that names different mutants in two reports isn't applied, and one report still takes it" {
+  js_tree
+  run python3 "$SP" apply "$J/m-a.json" "$J/m-b.json" 0 "$T/sut/lib/b.js"
+  [ "$status" -eq 1 ]
+  [[ $output == *"0 names 2 different mutants in 2 reports, so it isn't applied"* ]]
+  [ -z "$(git -C "$T" status --short)" ]
+  run python3 "$SP" apply "$J/m-b.json" 0 "$T/sut/lib/b.js"
+  [ "$status" -eq 0 ]
+  [ "$(cat "$T/sut/lib/b.js")" = "export const add = () => undefined;" ]
+}
+
 @test "junit: joins sbt's suite files into one report, from --since on" {
   mkdir -p "$D/tr"
   printf '<?xml version="1.0"?><testsuite name="tiny.A"><properties><property name="p" value="v"/></properties><testcase classname="tiny.A" name="one"/></testsuite>' > "$D/tr/TEST-tiny.A.xml"

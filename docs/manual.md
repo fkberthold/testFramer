@@ -19,7 +19,7 @@ are [docs/decisions/models.md](decisions/models.md).
 The rig builds a test harness for an unfamiliar repo under a 90-minute clock.
 `framer` imports the SUT into a fresh working repo, starts Claude there, and
 runs one entry skill. That skill sequences seven stages: recon, picks, plan,
-approve, build, wrap and done. Recon fans out nine lanes and writes a one-screen
+approve, build, wrap and done. Recon fans out ten lanes and writes a one-screen
 report. You make the determinations (CUT LINE, strategy and what the code should do)
 from that report, and can change any default, such as a tool. Nothing is preset.
 
@@ -210,8 +210,11 @@ enough at every pause.
 
 ### 4.1 Recon (unattended)
 
-Recon runs nine lanes in parallel and asks you nothing. On the fixture it
-reached a final report in 2 to 3.5 minutes.
+Recon runs ten lanes in parallel and asks you nothing. On the fixture it
+reached a final report in 2 to 3.5 minutes. The history lane reads the
+SUT's fix commits and the issues `framer` fetched with your `gh` login
+before setup. With no `gh`, setup prints one skip line, and the lane reads
+the commits alone.
 
 1. In an early run, expect one line: `pre+0 early run. Type stakes into .framer/stakes.md any time. Your first message here starts the build clock.`
 2. In a late run, expect: `T+0 What matters most in this system? One line each.` The rig does not wait for the answer.
@@ -367,7 +370,7 @@ bead at a time.
 A test merges on its own when every check passes: its provenance block
 and assertion floor, the strict expected-failure rules, its `[frank]`
 tags, the brief against the red run (a break must change `sut/` when the
-Proof names a SUT line), the diff inside the Files line, a clean merge
+Proof names a SUT line), no change under `sut/` outside its test paths, the diff inside the Files line, a clean merge
 from main and a green `harness/run`. A capability passes the same checks.
 Its red run must break what its `Verify:` route checks, or `sut/` when its
 Proof names a SUT line. The rig records `read_depth=auto` and logs the
@@ -388,6 +391,13 @@ The gate stops a bead for your live read on any of these:
 - a second rework of the same bead
 
 The live read shows the reasons first, under `Stopped for you:`.
+
+A bead whose branch adds, changes or deletes a path under `sut/` goes
+back unread, a capability too (testFramer-6w8.23). Its tests belong under
+`harness/<layer>/`, and the hand-back moves them to the system's own test
+paths. The one exception is a system whose tests must build with it, such
+as an sbt, Maven, Gradle or dotnet project. Recon names its test paths in
+`run.env` as `SUT_TEST_PATHS`, and a test there passes.
 
 The duplicate check sends back a test only when it's measured. A test that
 runs no new line or branch, whose kills the kill check didn't measure,
@@ -540,7 +550,7 @@ is in them, and other files only confirm.
 4. A link opens the file in a side panel, at the line it names. The docs also read fine in VS Code's markdown preview, without diagrams.
 5. RECON.md shows the maturity class and the mutation state. BUILD.md and PRESENT.md show what the harness added from `.framer/gain.md`: before, harness alone, after, the gain per risk module, and the mutation score before and after.
 6. Another working repo's viewer on 8888 makes the server fail, with no URL. Set `FRAMER_DOCS_PORT` to another forwarded port, such as 9090, and run `./framer docs` again. The URL then reads 19090.
-7. A bar under the tabs shows the stage and how close it is to done, such as `recon 6/9 lanes` or `build 3/8 merged, T+41 of 75`. It reads `.framer/progress.json`, which every status update rewrites. Hover it for the full status line.
+7. A bar under the tabs shows the stage and how close it is to done, such as `recon 6/10 lanes` or `build 3/8 merged, T+41 of 75`. It reads `.framer/progress.json`, which every status update rewrites. Hover it for the full status line.
 8. An amber, striped bar that says `no update for <n> min` means no status update came in 3 minutes. Check the Claude session. It may be waiting on you or stuck.
 9. During recon, before RECON.md exists, the RECON tab shows a draft under a Draft badge. It has a row per lane from the lane files and fills in as lanes finish. RECON.md replaces it within 3 s of being written.
 10. The server tells the browser to cache nothing, so each run shows its own viewer. A tab that cached the viewer before this change may need one hard refresh (Ctrl+Shift+R).
@@ -695,6 +705,7 @@ working repo setup already built.
 | `./framer code [dir]` | open the working dir in VS Code, over Remote-SSH (section 8) |
 | `./framer docs [dir]` | print the doc viewer's URL, and restart its server if it's down |
 | `./framer clean [name ...]` | list the VM's old working repos and copies by size. With names, remove only those |
+| `./framer pr [--dry-run] <dir>` | open a PR with the run's tests on the SUT's GitHub repo, from your fork and with your gh login. It refuses a FAILED hand-back and opens nothing until you type `yes`. `--dry-run` prints the commands and the PR's text |
 | `./framer checkpoint list` | the VM's checkpoints, with point, run clock and note |
 | `./framer replay <env> --from <ck> --stage <stage>` | replay one stage from a checkpoint and check its expectations |
 | `./prewarm.sh` | fill the VM caches |
@@ -751,7 +762,7 @@ replay copies the rig in, which swaps out the scripts a running one uses.
 ### What you say in the session
 
 Say these in the terminal or send them from the viewer page (4.9). A page
-command lands in `.framer/inbox.tsv`, and the session's inbox watcher picks
+command lands in `.framer/inbox.tsv`, and the run's desk (`framer.sh desk`) picks
 it up within 2 s. A gate word from the page names its bead, and the
 session refuses it when that bead isn't under read (4.9 item 14).
 
@@ -768,6 +779,7 @@ session refuses it when that bead isn't under read (4.9 item 14).
 | `rework <id> <why>` | after a merge, opens a fix bead linked to that bead |
 | `cap <n>` | sets `UNREAD_CAP` |
 | `extend <n>` | moves `CHECK_STOP` by n minutes |
+| `stop at T+<n>`, `stop now` | ends the build early: nothing new starts, work already started merges until T+n, then wrap. `BUILD_START` never moves |
 | `clock started HH:MM` | corrects `BUILD_START` |
 | `hold` | stops pulling reserve beads |
 | `hold survivors` | stops survivor beads, planned reserve beads still go |
@@ -775,6 +787,9 @@ session refuses it when that bead isn't under read (4.9 item 14).
 | `pull <bead-id>` | pulls that reserve bead next |
 | `answer <words>` | answers a needs-frank bead's question |
 | `propose <kind> <what> <why>` | files a bead for an Ask panel proposal: kind test, drop or reclass |
+| `block <id> <words>` | answers a block on the strip at the top of every tab: retry, skip, restart, or words for the steward |
+| `say <words>` | tells the run something in plain words, from the Tell the run box. The steward acts on it and replies on the page |
+| `handback` | the Hand back button on PRESENT at wrap or done. Puts the tests in the project's own layout in a clone at the tested commit, runs their test command there, and writes `.framer/handback/` with a patch, a bundle and `SUMMARY.md`. `./framer pr <dir>` opens the PR from the host |
 
 ### run.env keys
 

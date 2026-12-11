@@ -48,7 +48,11 @@
 # target folder and the file. Otherwise uv pip, or the copy's python -m pip,
 # installs with --target for the copy's .venv python. When the working repo
 # has a devbox.json, the run loads its env, as the kill check does, so a
-# package a bead adds there reaches the copy too.
+# package a bead adds there reaches the copy too. A JS harness's
+# harness/package.json and harness/<layer>/package.json go to inc/deps/js
+# through js-deps.sh, and the run loads js-deps.mjs, which harness/run loads
+# too. In smoke run cc-smoke-1 the copy ran plain node, fast-check didn't
+# load, and every job failed its preflight (testFramer-6w8.22).
 #
 # A run whose tests didn't collect, or collected none (mutbatch.sh exit 65),
 # is a failure, and so is one with a batch the tool failed past its
@@ -310,10 +314,26 @@ trace_kills() {
   log "kill trace: $(grep -c . "$R/kills-ran.txt") of $(grep -c . "$ids") traced at ${sha:0:7}"
 }
 
-# Install each harness requirements file whose text changed into inc/deps.
-# Returns 1, with inc/broken naming the file, when an install fails.
+# Install each harness requirements file whose text changed into inc/deps,
+# and each harness package.json into inc/deps/js through js-deps.sh, with
+# devbox's env for npm. Returns 1, with inc/broken naming the file, when an
+# install fails.
 deps_sync() {
-  local f sum py reqs=()
+  local f sum py reqs=() line
+  if [[ -n $(cd "$TREE" && find harness -maxdepth 2 -name node_modules -prune -o -name package.json -type f -print -quit 2>/dev/null) ]]; then
+    (
+      if [[ -f $ROOT/devbox.json ]] && command -v devbox >/dev/null; then eval "$(devbox shellenv -c "$ROOT")"; fi
+      # shellcheck source=/dev/null
+      . "$here/js-deps.sh" "$TREE/harness" "$I/deps/js"
+    ) > "$I/deps-js.log" 2>&1
+    f=$?
+    cat "$I/deps-js.log" >> "$I/job.log"
+    while IFS= read -r line; do log "deps: ${line//"$I"\//inc/}"; done < <(sed -n 's/^js-deps: \(installed .*\)/\1/p' "$I/deps-js.log")
+    if [[ $f -ne 0 ]]; then
+      broken "mutation: $(sed -n 's/^js-deps: //p' "$I/deps-js.log" | grep -v '^installed ' | tail -n 1), see ${I#"$ROOT"/}/job.log"
+      return 1
+    fi
+  fi
   while IFS= read -r f; do [[ -n $f ]] && reqs+=("$f"); done < <(cd "$TREE" && find harness -maxdepth 2 -name 'requirements*.txt' -type f 2>/dev/null | sort)
   (( ${#reqs[@]} )) || return 0
   sum=$(cd "$TREE" && cat "${reqs[@]}" | sha1sum | cut -c1-40)
@@ -353,6 +373,11 @@ run_env() {
   # shellcheck source=/dev/null
   [[ -z ${INC_ENV:-} || ! -f $INC_ENV ]] || { set -a; . "$INC_ENV"; set +a; }
   [[ ! -d $I/deps ]] || export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$I/deps"
+  # A JS harness's packages from inc/deps/js, through js-deps.mjs on
+  # NODE_OPTIONS, so the preflight, INC_CMD and INC_KILLS run plain node
+  # (testFramer-6w8.22). deps_sync installed them, so this installs nothing.
+  # shellcheck source=/dev/null
+  [[ ! -d $I/deps/js ]] || . "$here/js-deps.sh" "$TREE/harness" "$I/deps/js" >> "$I/job.log" 2>&1 || true
   # Each support package's env.sh, from the copy's harness, as harness/run
   # loads them (testFramer-5o8). In run 12 the first preflight after
   # harness/support/android_db landed failed on "No module named
@@ -612,7 +637,9 @@ preflight() {
     return 0
   fi
   pf_head=$(sed -n '1s/^PREFLIGHT: FAILED, //p' "$pf_dir/check.txt")
-  pf_list=$(sed -nE 's/^  ([^[:space:]]+): (.*)$/\1 (\2)/p' "$pf_dir/check.txt" | head -n 5 | awk '{ printf "%s%s", (NR > 1 ? ". " : ""), $0 }')
+  # A test id is file::name, with ::Class parts between. A node:test name
+  # holds spaces, so the id runs to the first ": " after its last "::".
+  pf_list=$(sed -nE 's/^  ([^:]+(::[^:]+)+): (.*)$/\1 (\3)/p' "$pf_dir/check.txt" | head -n 5 | awk '{ printf "%s%s", (NR > 1 ? ". " : ""), $0 }')
   pf_more=$(( $(grep -c '^  ' "$pf_dir/check.txt") - 5 ))
   (( pf_more > 0 )) || pf_more=0
   if [[ -z $pf_list ]]; then

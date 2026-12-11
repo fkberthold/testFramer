@@ -447,6 +447,47 @@ SH
   [[ $output == *"no apply command"* ]]
 }
 
+# testFramer-6w8.21: a StrykerJS lane leaves mte reports and no kill-apply.
+# In smoke run cc-smoke-1 every test bead then waited on a live read. With
+# no kill-apply and no mutmut copy, the check applies each mutant from the
+# lane's reports with stryker.py, by its stable id.
+@test "kill-check: with no kill-apply, a StrykerJS mutant applies from the lane's reports by its stable id" {
+  kill_repo
+  rm .framer/kill-apply .framer/kill-restore
+  J=$BATS_TEST_DIRNAME/fixtures/strykerjs M=.framer/logs/mutation
+  mkdir -p sut/lib "$M/work/reports"
+  cp "$J"/lib/*.js sut/lib/
+  cp "$J"/m-*.json "$M/"
+  cp "$J/work/reports/m.json" "$M/work/reports/"
+  # test_kill fails when lib/a.js compares with >=.
+  cat > harness/run <<'SH'
+#!/usr/bin/env bash
+H=$(cd "$(dirname "$0")" && pwd); mkdir -p "$H/results"
+k=''
+if [ -f "$H/component/test_kill.py" ]; then
+  k='<testcase classname="harness.component.test_kill" name="test_kill"/>'
+  grep -qF 'n >= 10' "$H/../sut/lib/a.js" && k='<testcase classname="harness.component.test_kill" name="test_kill"><failure/></testcase>'
+fi
+echo "<testsuite><testcase classname=\"harness.component.test_seed\" name=\"test_seed\"/>$k</testsuite>" > "$H/results/component.xml"
+SH
+  git add -f sut harness && git commit -qm 'a JS module'
+  printf 'lib/a.js#2:7:EqualityOperator:4\tsut/lib/a.js\t2\tsurvived\tn > 10 => n >= 10\n' >> .framer/gain/mutants-before.tsv
+  B=framer-component-surv-contacts-enrich-12
+  bd update "$B" -d "$(desc_of "$B" | sed 's|^Driver: .*|Driver: survivor lib/a.js#2:7:EqualityOperator:4|')" >/dev/null </dev/null
+  git checkout -qb "bead/$B"
+  touch harness/component/test_kill.py && git add harness/component/test_kill.py && git commit -qm kill
+  git checkout -q main
+  run timeout 120 bash "$W/.claude/skills/framer-run/framer.sh" kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ $output != *"no apply command"* ]]
+  [[ $output == *"killed lib/a.js#2:7:EqualityOperator:4 by harness.component.test_kill::test_kill"* ]]
+  grep -qP "^lib/a.js#2:7:EqualityOperator:4\tsut/lib/a.js\t$B\tharness.component.test_kill::test_kill\t1[0-9]\tkilled$" .framer/gain/survivor-kills.tsv
+  # Two EqualityOperators sit at 2:7, so the id's counter picked one.
+  grep -qF 'It took "n >= 10"' ".framer/logs/kill/$B/kills/1.log"
+  ! grep -qF 'n >= 10' sut/lib/a.js
+}
+
 # testFramer-own.193: with per-test coverage, a bead's kill check runs the
 # live mutants on the lines its new tests run, only the new tests' layers,
 # and pytest only the new tests by name. Run 10's check ran 3 survivor

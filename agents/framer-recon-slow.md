@@ -22,7 +22,7 @@ You write `.framer/recon/slow.md`. You fold your coverage into
 lines to `.framer/test.env`, install a package the SUT's CI installs by
 hand, or `devbox add` what the CI runner's OS provides. Nothing else.
 
-This run isn't one of the nine recon lanes. The report goes final without
+This run isn't one of the ten recon lanes. The report goes final without
 it and shows it as pending.
 
 Your prompt gives ROOT and PHASE: `before` during recon, `wrap` at wrap.

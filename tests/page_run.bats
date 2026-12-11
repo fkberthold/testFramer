@@ -34,7 +34,7 @@ setup() {
 # Every background helper a test starts stops here, on every path.
 teardown() {
   local f
-  for f in inbox alarm pulse; do
+  for f in inbox alarm pulse desk; do
     [[ -f $W/.framer/logs/$f.pid ]] || continue
     kill "$(cat "$W/.framer/logs/$f.pid")" 2>/dev/null || true
   done
@@ -133,7 +133,7 @@ JSON
 }
 
 @test "clock: framer-run's page section and the early skill say a page command starts the clock" {
-  grep -q 'In an early run the watcher starts the build clock' "$SKILLS/framer-run/SKILL.md"
+  grep -q 'In an early run the desk starts the build clock' "$SKILLS/framer-run/SKILL.md"
   grep -q 'the page counts as his first message' "$SKILLS/framer-start-early/SKILL.md"
   ! grep -rq 'Answering from the page does not start' "$SKILLS"
 }
@@ -190,7 +190,7 @@ JSON
   wait "$a1" "$a2" || true
 }
 
-@test "watcher: with none running, the alarm prints an unseen page command within one poll" {
+@test "watcher: with no desk or watcher running, the alarm prints an unseen page command within one poll" {
   built 5
   envset CHECK_STANDUP 50
   inline c1 - "cap 3"
@@ -221,7 +221,7 @@ JSON
   inline c1 - "cap 3"
   run --separate-stderr fr status
   [[ $output == *", page deaf, 1 unseen" ]]
-  [[ $stderr == *"no inbox watcher is running"* ]]
+  [[ $stderr == *"no desk is running"* ]]
   FRAMER_INBOX_POLL=37 bash "$W/.claude/skills/framer-run/framer.sh" inbox wait > "$BATS_TEST_TMPDIR/w.out" 2>&1 &
   wait_for .framer/logs/inbox.pid . 50
   sleep 0.5

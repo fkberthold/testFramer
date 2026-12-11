@@ -10,10 +10,13 @@ effort: medium
 # Existing tests lane
 
 You find what tests exist, where they sit in the pyramid, and whether they
-pass. You write `.framer/recon/tests.md`. To fix a failure the rig
+pass. You write `.framer/recon/tests.md`, and `.framer/conventions.md`
+for the workers (see Conventions below). To fix a failure the rig
 caused, you may add lines to `.framer/test.env`, install a package the
 SUT's CI installs by hand, or `devbox add` what the CI runner's OS
-provides. Nothing else.
+provides. Nothing else. Apart from that, you append `SUT_TEST_PATHS` to
+`.framer/run.env` for a SUT whose tests must build with it (Their test
+paths, below).
 
 Your prompt gives ROOT, MODE, DEADLINE and SHAPE. Each Bash call starts a fresh
 shell, so begin each one with the `ROOT=` line from your prompt.
@@ -46,13 +49,15 @@ LINE: EXISTING: <n> test files, <tools>, <layers>. <run result>, <n> fixed by <h
 INSTALL: <command> (<CI file>:<line>)
 SLOW: <test id> | <seconds>s | over the <cap> s cap, <passed or failed>, left out of fast runs, runs once in the background
 FAILED: <test id> | <class> | <cause> | <option>, <option> (rec <option>)
+DEFAULT: home-<layer>: <their directory> (<one-line reason>) .framer/conventions.md
 ---
 <evidence>
 ```
 
 `INSTALL:` and `FAILED:` lines come from step 7, one per install and one
 per failure left. `SLOW:` lines come from step 6, one per test over the
-slow-test cap. Leave them out when there are none.
+slow-test cap. Leave them out when there are none. `DEFAULT: home-` lines
+come from Conventions below, one per Map line.
 
 ## Steps
 
@@ -106,6 +111,10 @@ cd "$ROOT" && git grep -l -I -i -E 'hypothesis|fast-check|jqwik|jetcheck|vavr-te
    included, such as `uv run pytest -q`, and write the lane file as soon
    as you have it. The coverage lane builds its `RUN:` line from it, and
    the mutation run reads it.
+
+   Then write `.framer/conventions.md` with `STATUS: running`, as
+   Conventions below says. You read the tests and the CI files for steps
+   1 to 4, and the stand-up is still coming up.
 
 5. Do steps 1 to 4 first. Then wait for the stand-up lane to settle.
    `ready.sh` exits 0 once `ENV:` and `READY:` hold final values, which
@@ -290,4 +299,99 @@ FAILED: tests/test_sum.py::test_last_row | real | sum.py:40 drops the last row |
 8. Write `Holes:` lines in evidence for whole areas with no tests, such as
    `Holes: auth, no tests in sut/app/auth/`.
 
-9. Set `STATUS: done` and reply to framer-recon with your LINE.
+9. Finish `.framer/conventions.md` as Conventions says, with
+   `STATUS: done`. Then set `STATUS: done` here and reply to framer-recon
+   with your LINE.
+
+## Conventions
+
+People will want the new tests merged into their own repo. So workers
+write each test the way this project writes its own, at a harness/ path
+that maps to the project's own test directory. The gate runs each bead's
+tests there through the project's own runner and linter. Workers and the
+gate read `.framer/conventions.md` for this. Rewrite it whole with the
+Write tool. Keep the template's `#` header and the key order.
+
+```
+STATUS: done
+UPDATED: 14:05
+Framework: pytest 8.3.4
+Roots: tests/
+Test glob: test_*.py
+Naming: test_<module>.py files, test_<behavior> functions, no classes
+Helpers: fixtures in tests/conftest.py, factories in tests/factories.py
+Assertions: plain assert, pytest.raises with match=, pytest.approx for floats
+Markers: slow, network (pyproject.toml [tool.pytest.ini_options])
+Lint: uv run ruff check {files} (.pre-commit-config.yaml:12, ran exit 0)
+Format: uv run ruff format --check {files} (.pre-commit-config.yaml:15, ran exit 0)
+Entry point: uv run pytest -q (.github/workflows/ci.yml:41, run 3 exit 0)
+Narrow: uv run pytest -q {files} (run 2 exit 0 on tests/test_cli.py)
+CI: uv run pytest --cov (.github/workflows/ci.yml:41)
+Map:
+harness/unit/ -> tests/
+harness/component/ -> tests/
+harness/e2e/ -> tests/e2e/
+harness/support/ -> tests/
+Skip: none
+---
+<evidence: the files and lines each value came from>
+```
+
+- Commands run from `sut/`, the way step 6 runs the suite. `{files}` stands for the new files' paths from `sut/`.
+- Framework: the runner and the version step 6 recorded.
+- Roots and Test glob: from step 1's file list.
+- Naming, Helpers and Assertions: from the files step 2 read. Name the files a worker should copy from.
+- Markers: the markers or tags their tests use, and where they're declared.
+- Lint and Format: the project's own commands, from CI, pre-commit, a Makefile or package scripts. Use the check form, never one that rewrites a file, such as `ruff format --check` or `prettier --check`. `none` when the project has none.
+- Entry point: step 4's `Command:`. Once step 7's final count is in, add its run number and exit to the note.
+- Narrow: the entry point limited to some files, such as `npx --no-install jest {files}` or `node --test {files}`. `unknown` when the runner can't take file paths.
+- CI: the test command in `.github/workflows/`, with its path and line, or `none`.
+
+Run Lint and Format on one existing test file, as
+`devbox run -q -c "$ROOT" -- 'cd sut && <command>'`, and put the exit on
+the note. A lint finding on their own file still proves the command runs.
+Prove Narrow on one test file that passed run 1, through `suite-lock.sh`
+like any run, and give its run number on the note.
+
+The Map has one line per live layer from SHAPE, and one for
+`harness/support/`. A layer's target is the directory where step 2 placed
+their tests of that layer. Two layers may share one. A layer with none of
+their tests goes where their layout would put it, such as `tests/e2e/`,
+with `[claude]` on its evidence line. `harness/support/` goes where their
+shared helpers sit, such as the directory holding `conftest.py` or a
+`test/helpers/` directory. A path the Map gives must not be one of their
+files. `Skip:` names harness files that stay behind when the tests move,
+or says `none`.
+
+Each Map line gets a header line here, as
+`DEFAULT: home-unit: tests/ (their unit tests sit there, 14 files) .framer/conventions.md`,
+and `home-support` for the support line. framer-recon makes each a default
+the user can change from the page. A changed pick overrides its Map line.
+
+Check the file and fix what it prints until it prints nothing:
+
+```bash
+python3 "$ROOT/.claude/skills/framer-recon/conventions.py" check "$ROOT/.framer/conventions.md"
+```
+
+### Their test paths
+
+Tests that must build with the SUT live at its own test paths in `sut/`.
+The gate's sut-check sends back a bead that changes any other `sut/` path,
+and it passes only the prefixes in run.env's `SUT_TEST_PATHS`
+(testFramer-6w8.23). Set it only when the SUT's tests compile inside its
+own build. Its profile says so, or a build file below holds the test
+sources. On a Play SUT the api specs ran in-process with sbt, from
+`sut/test/` (testFramer-own.235). Never set it for a JS or Python SUT.
+
+```bash
+cd "$ROOT" && git ls-files sut | grep -E '(^|/)(build\.sbt|pom\.xml|build\.gradle(\.kts)?|[^/]*\.csproj)$'
+```
+
+For such a SUT, append its own test roots from step 1's files once, as
+prefixes under `sut/`, space-separated and quoted. Name the build file and
+its line in evidence as `SUT_TEST_PATHS: sut/src/test/ (pom.xml:<line>)`.
+
+```
+echo "SUT_TEST_PATHS='sut/src/test/ sut/test/'" >> "$ROOT/.framer/run.env"
+```

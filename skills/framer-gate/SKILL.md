@@ -96,14 +96,14 @@ live read and its suite was running. Go to step 6, item 2.
 ## 3. Check
 
 Every check here is a script, so an auto merge rests on exit codes, not on
-your reading. Check the tests first. Each test the bead adds must carry its provenance
+your reading. Check `sut/` first, then the tests. Each test the bead adds must carry its provenance
 block (`Driver:`, `Proves:`, `Oracle:`, `Kind:`, as framer-work step 4
 says) and at least one assertion. A script decides, not you. It also
 holds each `[frank]` tag in a test against picks.md and the bead's notes,
 which the snippet writes to `gate-$ID.notes` first.
 
-The five check snippets below (check-tests, check-brief, kill-check,
-dup-check and paths) run through `precheck.sh`, in that order, as written,
+The seven check snippets below (sut-check, check-tests, check-brief,
+kill-check, dup-check, conv-check and paths) run through `precheck.sh`, in that order, as written,
 in the background (testFramer-own.150, .210). Run only the `precheck`
 snippet. It prints what each check printed on this branch head. When they
 haven't finished it starts them in the background, if they aren't running,
@@ -112,6 +112,30 @@ Otherwise act on its output as each snippet's bullets say.
 
 ```bash precheck
 bash "$ROOT/.claude/skills/framer-gate/precheck.sh" checks "$ROOT" "$ID" --no-wait
+```
+
+No bead changes `sut/` outside the SUT's own test paths, a capability
+included (testFramer-6w8.23). A black-box test lives under
+`harness/<layer>/`, and conv-check and the hand-back move it to the SUT's
+own path later. In smoke run cc-smoke-1 a layer runner ran its tests from
+`sut/test/`. 7 of 8 new tests landed there, and every measure counted only
+the 1 under `harness/`. Tests that must build with the SUT live at its test
+paths, which the tests lane names in run.env as `SUT_TEST_PATHS`. Unset, as
+for a JS or Python SUT, no `sut/` path passes. The script lists each path
+the branch adds, changes or deletes under `sut/` outside them, against its
+merge base with main.
+
+```bash sut-check
+bash "$ROOT/.claude/skills/framer-gate/sut-check.sh" "$ROOT" "$ID" > "$ROOT/.framer/logs/gate-$ID.sut" 2>&1; echo "sut=$?"; cat "$ROOT/.framer/logs/gate-$ID.sut"
+```
+
+- `sut=0`: go on.
+- `sut=1`: don't show the bead. Send it back with the script's lines as the reason. They name each path and say where tests go. Tell Frank `T+mm <id> sent back: it changes <n> paths under sut/`, then return to framer-run. Never set `SUT_TEST_PATHS` yourself to let a bead through.
+- `sut=2`: the check couldn't run. Go on.
+
+```bash rework-sut
+bd update "$ID" --remove-label awaiting-read --add-label rework --status open --append-notes "[claude] rework by sut-check, also in .framer/logs/gate-$ID.sut:
+$(cat "$ROOT/.framer/logs/gate-$ID.sut")"
 ```
 
 ```bash check-tests
@@ -205,6 +229,26 @@ bash "$ROOT/.claude/skills/framer-gate/dup-check.sh" "$ROOT" "$ID" > "$ROOT/.fra
 
 ```bash rework-dup
 bd update "$ID" --remove-label awaiting-read --add-label rework --status open --append-notes "[claude] rework by dup-check: $(grep '^redundant:' "$ROOT/.framer/logs/gate-$ID.dup" | paste -sd' ' -)"
+```
+
+Then run the conventions check (testFramer-6w8.15). People will want the
+tests merged into their own repo, so each bead's files must work from the
+home `.framer/conventions.md` maps them to. In a scratch copy of `sut/`,
+the script lays main's harness files and the bead's at their homes. It
+runs the project's own Lint and Format commands on the bead's files, then
+its runner on the bead's test files only.
+
+```bash conv-check
+bash "$ROOT/.claude/skills/framer-gate/conv-check.sh" "$ROOT" "$ID" > "$ROOT/.framer/logs/gate-$ID.conv" 2>&1; echo "conv=$?"; cat "$ROOT/.framer/logs/gate-$ID.conv"
+```
+
+- `conv=0`: go on.
+- `conv=1`: their linter, their format check or their runner failed at the new home, or a file's home is already taken. Don't show the bead. Send it back with the output as the reason, and tell Frank `T+mm <id> sent back: it fails the project's own <steps>`, naming the steps from the last line. Then return to framer-run.
+- `conv=2`: the check couldn't run, such as no conventions file yet or no way to run only the new files. Go on. It never stops a bead. On a live read, put its last line under the check's lines.
+
+```bash rework-conv
+bd update "$ID" --remove-label awaiting-read --add-label rework --status open --append-notes "[claude] rework by conv-check: the bead's files fail the project's own checks at their new home. Fix the files, not the check. Output, also in .framer/logs/gate-$ID.conv:
+$(head -n 60 "$ROOT/.framer/logs/gate-$ID.conv")"
 ```
 
 Then list each changed path outside the bead's `Files:` line. A trailing

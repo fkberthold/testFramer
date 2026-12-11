@@ -20,7 +20,7 @@ report only points at it.
 ## Shape
 
 ```
-STATUS: partial 5/9 lanes 14:07
+STATUS: partial 5/10 lanes 14:07
 STAND UP:     ...
 SUT SHAPE:    ...
 LAYERS LIVE:  ...
@@ -35,9 +35,9 @@ DECIDE:       cut  e2e+3api | e2e+5api   (rec e2e+3api)
 Values start at column 15. Keep this order. Line 1 takes one of three forms,
 where `<n>` counts lanes that show done or failed:
 
-- `STATUS: partial <n>/9 lanes <HH:MM>` while lanes run
-- `STATUS: final 9/9 lanes <HH:MM>` once all have ended
-- `STATUS: final <n>/9 lanes <HH:MM>, unfinished: <lane>, <lane>` at the LATE deadline
+- `STATUS: partial <n>/10 lanes <HH:MM>` while lanes run
+- `STATUS: final 10/10 lanes <HH:MM>` once all have ended
+- `STATUS: final <n>/10 lanes <HH:MM>, unfinished: <lane>, <lane>` at the LATE deadline
 
 ## Fields
 
@@ -49,7 +49,7 @@ where `<n>` counts lanes that show done or failed:
 | EXISTING | tests | test files, tools, layers covered, the run result after fixes, then `<n> fixed by <how>` |
 | COVERAGE | coverage, mutation | `<n>% line via <how>`, `trial <n>% line via <how>` when the SUT has none configured, or `not configured`. Then the risk modules' figure and the maturity class, then the mutation run (below) |
 | STAKES | stakes.md, stakes | Frank's lines first, tagged `[frank]`, then the top area tagged `[claude]`. With none from him, `none from Frank yet`, untagged |
-| HOLES | coverage, mutation, surface, stakes, docs | high-stakes areas with the least coverage or the most survivors, then the conflicts by name (see Conflicts) |
+| HOLES | coverage, mutation, surface, stakes, docs, history | high-stakes areas with the least coverage or the most survivors, then the conflicts by name (see Conflicts) |
 | CUT LINE | every lane, run.env | see CUT LINE below |
 
 - A field still waiting says `pending (<lane> running)`.
@@ -90,6 +90,10 @@ where `<n>` counts lanes that show done or failed:
   how many are behavior, from `gain/survivors-before.tsv`, as in
   `4 behavior`. Count `survived` rows only. A `no-tests` mutant sits on a
   line no test runs, which the coverage figure already shows.
+- The history lane's LINE adds to EXISTING the past fixes that came
+  with no test, when it fits, as in `4 of 6 past fixes had no test`.
+  Its `Holes:` lines name open bug reports, and HOLES names the top one,
+  as in `open bug #20 refund`.
 - EXISTING counts come from the tests lane's final full run. A failure there is
   `real` or `sut-config`. Name each class with its count, as in
   `2 fail (real: retry race)`. Never write "environment" or "needs a
@@ -361,6 +365,7 @@ Raise these as defaults, with `Pick: <rec> [default]` and a `Why:` line:
 | tool-property | the tools lane's `tool-property` line, or `tool-e2e` when e2e is the property test | the rec, from the profile's Property candidate |
 | tool-<layer> | a live layer has no existing tool | the tools lane's rec for that layer |
 | isolation | tests will hit a running SUT that keeps state, even one process with a database file | `shared`, or `per-worktree` when tests change state another test reads |
+| home-<layer>, home-support | the tests lane's `DEFAULT: home-` lines, one per Map line of `.framer/conventions.md` | the SUT's own directory for that layer's tests, or for shared helpers. A filled pick overrides the Map line |
 
 Add a key for any other branch the evidence shows. Options and Rec come from
 this run's evidence, except that an intent block always offers `ask`, plus
@@ -373,7 +378,7 @@ layer gets no `tool-` block.
 The numbers are invented. A service with a UI, final:
 
 ```
-STATUS: final 9/9 lanes 14:12
+STATUS: final 10/10 lanes 14:12
 STAND UP:     yes, via `scripts/dev/up.sh` then `python -m notes` (48s)
 SUT SHAPE:    service with UI: Python API, server pages, Redis, 1 external (mail)
 LAYERS LIVE:  e2e yes (playwright default) / api yes (pytest) / component yes (pytest) / unit yes (pytest)

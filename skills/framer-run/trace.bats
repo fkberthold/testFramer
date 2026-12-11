@@ -1060,6 +1060,42 @@ COPY_COVER='W="$ROOT/.framer/logs/mutation/inc/work"; printf "SF:%s/pkg/m.py\nDA
   grep -qP '^kills\tnot measured\tno apply command' "$R/.framer/logs/trace/wrap.tsv"
 }
 
+# testFramer-6w8.21: with no kill-apply and no mutmut copy, kills apply a
+# StrykerJS lane's mutants from its mte reports, by stable id.
+@test "trace.sh wrap: with no kill-apply, kills apply StrykerJS mutants from the lane's reports" {
+  make_repo
+  J=$BATS_TEST_DIRNAME/../../tests/fixtures/strykerjs M=$R/.framer/logs/mutation
+  mkdir -p "$R/sut/lib" "$M/work/reports"
+  cp "$J"/lib/*.js "$R/sut/lib/"
+  cp "$J"/m-*.json "$M/"
+  cp "$J/work/reports/m.json" "$M/work/reports/"
+  cat > "$R/harness/run" <<'SH'
+#!/usr/bin/env bash
+H=$(cd "$(dirname "$0")" && pwd); mkdir -p "$H/results"
+pos='<testcase classname="harness.unit.test_m" name="test_pos"/>'
+grep -qF 'n >= 10' "$H/../sut/lib/a.js" && pos='<testcase classname="harness.unit.test_m" name="test_pos"><failure/></testcase>'
+echo "<testsuite>$pos<testcase classname=\"harness.unit.test_m\" name=\"test_neg\"/></testsuite>" > "$H/results/unit.xml"
+SH
+  chmod +x "$R/harness/run"
+  echo "results/" > "$R/harness/.gitignore"
+  git -C "$R" add sut harness && git -C "$R" commit -qm 'a JS module'
+  printf 'lib/a.js#2:7:EqualityOperator:4\tsut/lib/a.js\t2\tsurvived\tn > 10 => n >= 10\nlib/b.js#1:30:ArithmeticOperator:8\tsut/lib/b.js\t1\tsurvived\ta + b => a - b\n' > "$R/.framer/gain/mutants-before.tsv"
+  run bash "$TS" wrap "$R" --left 900
+  echo "$output"
+  [[ $output == *"trace wrap: kills ran"* ]]
+  [ "$(grep -c . "$R/.framer/logs/trace/kills-ran.txt")" -eq 2 ]
+  grep -qP '^lib/a.js#2:7:EqualityOperator:4\tsut/lib/a.js\tharness.unit.test_m\ttest_pos$' "$R/.framer/logs/trace/kills.tsv"
+  ! grep -q 'lib/b.js' "$R/.framer/logs/trace/kills.tsv"
+  ! grep -qF 'n >= 10' "$R/sut/lib/a.js"
+}
+
+@test "trace.sh and framer.sh hold the same MTE_APPLY and mte_reports" {
+  for x in '^MTE_APPLY=' '^  (shopt -s globstar' '^  local -a reps'; do
+    [ -n "$(grep "$x" "$TS")" ]
+    [ "$(grep "$x" "$TS")" = "$(grep "$x" "$BATS_TEST_DIRNAME/framer.sh")" ]
+  done
+}
+
 @test "trace.sh wrap: budgets come from the time left after the docs pass, with a floor for each step" {
   make_repo
   fake_harness

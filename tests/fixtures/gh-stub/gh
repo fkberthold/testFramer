@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""A stand-in for gh, so the history fetch tests never reach the network.
+
+It answers `gh auth status` and the GraphQL calls history-fetch.sh makes,
+from the issues and pull requests in items.json beside it, and logs one
+line per call to GH_STUB_LOG with the HOME it ran under.
+
+GH_STUB_AUTH=fail     auth status fails, as when gh isn't logged in
+GH_STUB_OFFLINE=1     every API call fails, as when GitHub doesn't answer
+GH_STUB_NOREPO=1      the repo isn't found
+GH_STUB_MESSAGES      a file of commit messages, each ended by 0x1e, for history pages
+GH_STUB_PAGE          commits per history page (default 100)
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+args = sys.argv[1:]
+
+
+def log(line):
+    p = os.environ.get("GH_STUB_LOG")
+    if p:
+        with open(p, "a") as fh:
+            fh.write(f"{line}\tHOME={os.environ.get('HOME', '')}\n")
+
+
+def node(it):
+    kind = it.get("kind", "issue")
+    n = {
+        "__typename": "PullRequest" if kind == "pr" else "Issue",
+        "number": it["number"],
+        "title": it["title"],
+        "url": f"https://github.com/o/r/{'pull' if kind == 'pr' else 'issues'}/{it['number']}",
+        "state": it.get("state", "CLOSED"),
+        "createdAt": "2026-01-01T00:00:00Z",
+        "closedAt": None if it.get("state") == "OPEN" else "2026-01-02T00:00:00Z",
+        "body": "x" * 5000 if it.get("body") == "LONGBODY" else it.get("body", ""),
+        "author": {"login": "reporter"},
+        "authorAssociation": "NONE",
+        "labels": {"nodes": [{"name": x} for x in it.get("labels", [])]},
+    }
+    comments = [{"author": {"login": "u"}, "authorAssociation": a, "body": b} for a, b in it.get("comments", [])]
+    n["c1"] = {"nodes": comments[:3]}
+    n["c2"] = {"nodes": comments[-5:]}
+    if kind == "pr":
+        n["merged"] = it.get("state") == "MERGED"
+        n["mergedAt"] = "2026-01-02T00:00:00Z" if n["merged"] else None
+        if n["merged"]:
+            n["state"] = "MERGED"
+        n["closingIssuesReferences"] = {"nodes": [{"number": c} for c in it.get("closes", [])]}
+    return n
+
+
+if args[:2] == ["auth", "status"]:
+    log("auth status")
+    if os.environ.get("GH_STUB_AUTH") == "fail":
+        print("You are not logged into any GitHub hosts. To log in, run: gh auth login", file=sys.stderr)
+        sys.exit(1)
+    print("github.com\n  Logged in to github.com account stub")
+    sys.exit(0)
+
+if args[:2] != ["api", "graphql"]:
+    print(f"gh stub: no answer for {' '.join(args)}", file=sys.stderr)
+    sys.exit(1)
+
+fields, i = {}, 2
+while i < len(args):
+    if args[i] in ("-f", "-F") and i + 1 < len(args):
+        k, _, v = args[i + 1].partition("=")
+        fields[k] = v
+        i += 2
+    else:
+        i += 1
+q = fields.get("query", "")
+if os.environ.get("GH_STUB_OFFLINE"):
+    log("offline")
+    print("error connecting to api.github.com", file=sys.stderr)
+    sys.exit(1)
+if os.environ.get("GH_STUB_NOREPO"):
+    log("norepo")
+    print(json.dumps({"data": {"repository": None}, "errors": [{"message": "Could not resolve to a Repository"}]}))
+    sys.exit(1)
+
+items = [it for it in json.loads((here / "items.json").read_text())]
+by_num = {it["number"]: it for it in items}
+
+if "labels(first: 20, query:" in q:
+    log(f"labels owner={fields.get('owner')} name={fields.get('name')}")
+    print(json.dumps({"data": {"repository": {
+        "a": {"nodes": [{"name": "bug"}, {"name": "not a bug"}, {"name": "debug"}]},
+        "b": {"nodes": []},
+        "c": {"nodes": [{"name": "regression"}]},
+    }}}))
+elif "history(" in q:
+    msgs = Path(os.environ["GH_STUB_MESSAGES"]).read_text().split("\x1e")
+    msgs = [m.strip() for m in msgs if m.strip()]
+    size = int(os.environ.get("GH_STUB_PAGE", "100"))
+    start = int(fields.get("after") or 0)
+    page = msgs[start:start + size]
+    log(f"history after={start}")
+    print(json.dumps({"data": {"repository": {"defaultBranchRef": {"target": {"history": {
+        "pageInfo": {"hasNextPage": start + size < len(msgs), "endCursor": str(start + size)},
+        "nodes": [{"message": m} for m in page],
+    }}}}}}))
+elif "issues(labels:" in q:
+    want = set(json.loads(re.search(r"labels: (\[[^\]]*\])", q).group(1)))
+    log(f"issues labels={','.join(sorted(want))}")
+    nodes = [node(it) for it in items if it.get("kind", "issue") == "issue" and want & set(it.get("labels", []))]
+    print(json.dumps({"data": {"repository": {"issues": {"nodes": nodes}}}}))
+elif "search(" in q:
+    s = fields.get("q", "")
+    log(f"search q={s}")
+    if "is:pr" in s:
+        nodes = [node(it) for it in items if it.get("kind") == "pr" and it.get("state") == "MERGED" and "fix" in it["title"].lower()]
+    else:
+        nodes = [node(it) for it in items if it.get("kind", "issue") == "issue" and "bug" in it["title"].lower()]
+    print(json.dumps({"data": {"search": {"nodes": nodes}}}))
+elif "issueOrPullRequest" in q:
+    nums = [int(n) for n in re.findall(r"n(\d+): issueOrPullRequest", q)]
+    log(f"numbers {','.join(map(str, nums))}")
+    repo = {f"n{n}": (node(by_num[n]) if n in by_num else None) for n in nums}
+    missing = [n for n in nums if n not in by_num]
+    out = {"data": {"repository": repo}}
+    if missing:
+        out["errors"] = [{"message": f"Could not resolve to an issue or pull request with the number of {n}."} for n in missing]
+    print(json.dumps(out))
+    sys.exit(1 if missing else 0)
+else:
+    log("unknown query")
+    print("gh stub: unknown query", file=sys.stderr)
+    sys.exit(1)

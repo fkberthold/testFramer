@@ -434,6 +434,25 @@ except urllib.error.HTTPError as e: print(e.code)' "http://127.0.0.1:$FRAMER_DOC
   [ "${lines[2]}" = "$(printf 'bead:framer-component-media-move\tanswer the moved file is the oracle')" ]
 }
 
+@test "inbox: a block answer from the strip is taken, and a bad id or words are refused (testFramer-6w8.5)" {
+  work
+  vs start >/dev/null
+  for b in '{"cmd": "block b1"}' '{"cmd": "block retry"}' '{"cmd": "block ../b1 retry"}' '{"cmd": "block b1 $(id)"}' \
+      '{"cmd": "block b1 retry; rm x"}' '{"cmd": "block b1 `id`"}' '{"cmd": "block b1;x retry"}'; do
+    run post "$b"
+    echo "$b: $output"
+    [[ $output == "400 "* ]]
+  done
+  [ ! -e "$W/.framer/inbox.tsv" ]
+  run post '{"cmd": "block b1 retry"}'
+  [[ $output == "200 "* ]]
+  run post '{"cmd": "block b12 run the lint again with more time"}'
+  [[ $output == "200 "* ]]
+  run cut -f3,4 "$W/.framer/inbox.tsv"
+  [ "${lines[0]}" = "$(printf -- '-\tblock b1 retry')" ]
+  [ "${lines[1]}" = "$(printf -- '-\tblock b12 run the lint again with more time')" ]
+}
+
 @test "inbox: a gate word with no bead is refused, and with one it names that bead (testFramer-own.230)" {
   work
   vs start >/dev/null
@@ -515,13 +534,90 @@ except urllib.error.HTTPError as e: print(e.code)' "http://127.0.0.1:$FRAMER_DOC
   js=$ROOT/templates/framer/viewer/banner.js
   grep -q '<script src="banner.js?v=0"></script>' "$ROOT/templates/framer/viewer/index.html"
   grep -q '<section id="cap-banner" class="cap-banner" hidden></section>' "$ROOT/templates/framer/viewer/index.html"
-  ! grep -qE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|method: "POST"' "$js"
+  ! grep -qE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function' "$js"
+  # The block strip (testFramer-6w8.5) is its one POST, to the inbox.
+  [ "$(grep -c 'method: "POST"' "$js")" -eq 1 ]
   grep -q 'get("gate-log.md")' "$js"
   grep -q 'line === "Kind: capability"' "$js"
   grep -q 'get("explain/" + it.id + ".md")' "$js"
   grep -q 'm\[2\] === "read" || m\[2\] === "rework"' "$js"
   work
   [ -f "$W/.framer/viewer/banner.js" ]
+}
+
+@test "steward.js: a Tell the run box on every tab posts say, shows the steward's state and reply as text, and a static export has none (testFramer-6w8.4)" {
+  js=$ROOT/templates/framer/viewer/steward.js
+  grep -q '<script src="steward.js?v=0"></script>' "$ROOT/templates/framer/viewer/index.html"
+  ! grep -qE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function' "$js"
+  [ "$(grep -c 'method: "POST"' "$js")" -eq 1 ]
+  grep -q 'var POST_URL = new URL("inbox", DOCDIR);' "$js"
+  grep -q 'if (document.documentElement.hasAttribute("data-snapshot")) return;' "$js"
+  command -v node >/dev/null || skip "needs node for the stand-in page"
+  run node "$BATS_TEST_DIRNAME/viewer/steward-page.js" "$js"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [ "$(jq -r .label <<<"$output")" = "Tell the run" ]
+  # The box sits above the commands, outside them, so Explore shows it too.
+  [ "$(jq -r .before_controls <<<"$output")" = true ]
+  [ "$(jq -r '.posts | length' <<<"$output")" = 1 ]
+  [ "$(jq -r '.posts[0].url' <<<"$output")" = "http://localhost:1/.framer/inbox" ]
+  [ "$(jq -r '.posts[0].token' <<<"$output")" = "tok-1" ]
+  # Quotes and shell characters become plain words the server takes.
+  [ "$(jq -c '.posts[0].body' <<<"$output")" = '{"cmd":"say test the parser '"'"'more'"'"' deeply now"}' ]
+  [ "$(jq -r .after_send <<<"$output")" = "Sent: test the parser 'more' deeply now. Waiting for the steward." ]
+  [ "$(jq -r .in_hand <<<"$output")" = "With the steward since 14:05." ]
+  [ "$(jq -r .reply <<<"$output")" = "The steward: <b>Held</b>. Reserve beads wait." ]
+  [ "$(jq -r .empty_posts <<<"$output")" = 1 ]
+  run node "$BATS_TEST_DIRNAME/viewer/steward-page.js" "$js" snapshot
+  echo "$output"
+  [ "$(jq -r .box <<<"$output")" = false ]
+  [ "$(jq -r .fetches <<<"$output")" = 0 ]
+}
+
+@test "inbox: say takes the user's plain words for the steward, and refuses shell or nothing (testFramer-6w8.4)" {
+  run python3 - "$ROOT/skills/framer-run/viewer-serve.py" <<'PY'
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("vs", sys.argv[1])
+vs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vs)
+ok = ["say test the parser more deeply, then hold", "say isn't the e2e lane done? 50% off"]
+bad = ["say", "say ", "say $(id)", "say a; b", "say <b>x</b>", "say " + "x" * 301, 'say "q"', "say -x"]
+for c in ok:
+    print("ok" if vs.check('{"cmd": %s}' % __import__("json").dumps(c)) == ("-", c) else "wrong " + c)
+for c in bad:
+    try:
+        vs.check('{"cmd": %s}' % __import__("json").dumps(c))
+        print("took " + c)
+    except ValueError:
+        print("refused")
+PY
+  echo "$output"
+  [ "$(sort -u <<<"$output" | tr '\n' ,)" = "ok,refused," ]
+}
+
+@test "banner.js: the block strip reads blocks.tsv, shows on every tab, posts to the inbox with the token, and not in an export (testFramer-6w8.5)" {
+  js=$ROOT/templates/framer/viewer/banner.js
+  html=$ROOT/templates/framer/viewer/index.html
+  grep -q '<section id="block-strip" class="cmd-panel cmd-deaf"' "$html"
+  # Above the capability banner, outside the doc and Explore, so every tab shows it.
+  [ "$(grep -n 'id="block-strip"' "$html" | cut -d: -f1)" -lt "$(grep -n 'id="cap-banner"' "$html" | cut -d: -f1)" ]
+  grep -q 'getText("blocks.tsv")' "$js"
+  grep -q 'var POST_URL = new URL("inbox", DOCDIR);' "$js"
+  grep -q '"X-Framer-Token": t' "$js"
+  grep -q 'document.documentElement.hasAttribute("data-snapshot")) return;' "$js"
+  # No tab test hides it.
+  ! grep -q 'location.hash' "$js"
+}
+
+# A page test with no browser: banner.js runs in node against a small
+# stand-in DOM and fetch, draws the strip from blocks.tsv, and each press
+# posts its words.
+@test "banner.js: the strip draws each open block with its buttons and a box, and each press posts its words (testFramer-6w8.5)" {
+  command -v node >/dev/null || skip "no node"
+  run node "$BATS_TEST_DIRNAME/viewer/strip_test.js" "$ROOT/templates/framer/viewer/banner.js"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [ "${lines[-1]}" = "strip ok" ]
 }
 
 @test "entries.js: every entry ID on the page gets its content on hover and opens its file, on every view" {

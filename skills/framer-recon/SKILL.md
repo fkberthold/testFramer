@@ -35,7 +35,7 @@ if [ -n "${BUILD_START:-}" ]; then echo "clock T+$(( (now - BUILD_START) / 60 ))
 if [ "${MODE:-}" = late ]; then echo "DEADLINE=$(( ${BUILD_START:-$now} + CHECK_STANDUP * 60 ))"; else echo "DEADLINE=none"; fi
 head -1 "$ROOT/.framer/report.md"
 mkdir -p "$ROOT/.framer/recon" "$ROOT/.framer/logs"
-cd "$ROOT/.framer/recon" && for l in shape map standup tests surface tools coverage stakes docs mutation slow; do printf '%-9s %s\n' "$l" "$(head -1 "$l.md" 2>/dev/null || echo missing)"; done
+cd "$ROOT/.framer/recon" && for l in shape map standup tests surface tools coverage stakes docs history mutation slow; do printf '%-9s %s\n' "$l" "$(head -1 "$l.md" 2>/dev/null || echo missing)"; done
 ```
 
 1. If the report's line 1 starts `STATUS: final`, return to framer-run.
@@ -102,12 +102,15 @@ DEFAULT: <key>: <choice> (<one-line reason>) <evidence pointer>
 <evidence: paths, commands run, their output>
 ```
 
-Start all eight lanes in one message, each through the Agent tool with the
+Start all nine lanes in one message, each through the Agent tool with the
 agent name as `subagent_type`. Skip a lane whose file shows `STATUS: done`.
 Never hold a lane back for the stand-up. The tests and coverage lanes wait
 on `ready.sh` before they run a suite.
 The docs lane reads while the stand-up runs, and waits on `ready.sh` before
 it runs the SUT to confirm current behavior (testFramer-own.143).
+The history lane reads the fix commits and the issues the host fetched
+(testFramer-6w8.11). It takes over the commit and issue steps the docs
+lane had.
 In the same message, start the mutation run and the slow run (below).
 
 | Agent | Lane file |
@@ -120,6 +123,13 @@ In the same message, start the mutation run and the slow run (below).
 | framer-recon-coverage | `recon/coverage.md` |
 | framer-recon-stakes | `recon/stakes.md` |
 | framer-docs | `recon/docs.md` |
+| framer-recon-history | `recon/history.md` |
+
+The tests lane also writes `.framer/conventions.md`: how the SUT's own tests
+are written, and a Map from each harness/ directory to the SUT's test
+directory. Workers write tests for that home, and the gate's conv-check runs
+them there (testFramer-6w8.13). Its `DEFAULT: home-<layer>:` lines become
+defaults like any other, so the user can move a layer's home from the page.
 
 Give each lane this prompt, values filled in:
 
@@ -145,7 +155,7 @@ notification arrives:
 
 ```bash
 cd "$ROOT/.framer/recon" && grep -H -E '^(STATUS|LINE|DECIDE|DEFAULT|FAILED|SLOW|RESULT|SUBPROCESS|URL|STOP|ENV|READY|INTENT):' ./*.md; grep -h '^Holes:' ./*.md
-cd "$ROOT/.framer/recon" && grep -l -E '^STATUS: (done|failed)' shape.md map.md standup.md tests.md surface.md tools.md coverage.md stakes.md docs.md 2>/dev/null | wc -l
+cd "$ROOT/.framer/recon" && grep -l -E '^STATUS: (done|failed)' shape.md map.md standup.md tests.md surface.md tools.md coverage.md stakes.md docs.md history.md 2>/dev/null | wc -l
 grep -c '^Conflict:' "$ROOT/.framer/expectations.md"
 grep -v -e '^#' -e '^[[:space:]]*$' "$ROOT/.framer/stakes.md"
 ```
@@ -188,7 +198,7 @@ Start framer-recon-mutation with the lanes, through the Agent tool, unless
 `ROOT=<absolute root path>` and `PHASE=before`. It builds its copy while
 the lanes run, waits for the tests and coverage lanes before it runs a
 suite, skips itself when no test ran, and stops on its own clock. It isn't
-one of the nine lanes: line 1
+one of the ten lanes: line 1
 never counts it, and recon goes final without waiting for it. Until its
 file shows `STATUS: done`, COVERAGE ends with `mutation pending` (see
 `report.md`). When it finishes, rewrite COVERAGE and HOLES, even after the
@@ -201,7 +211,7 @@ Start framer-recon-slow with the lanes too, unless `recon/slow.md` shows
 `PHASE=before`. The tests lane takes each test over the slow-test cap out
 of the fast runs. This run gives each one a single full run, after the
 mutation run, under coverage and with its own fix rounds. Like the
-mutation run it isn't one of the nine lanes, and recon goes final
+mutation run it isn't one of the ten lanes, and recon goes final
 without waiting for it. Until `recon/slow.md` shows done, EXISTING says
 `slow run pending` (see `report.md`). When it finishes, rewrite EXISTING
 and COVERAGE from its LINE and `RESULT:` lines, even after the report is
@@ -210,7 +220,7 @@ planner reads the slow tests' lines as covered.
 
 ## 5. Finish
 
-Finish when all nine lanes show done or failed, or when the LATE timer fires.
+Finish when all ten lanes show done or failed, or when the LATE timer fires.
 Don't wait for the mutation run or the slow run.
 
 1. Write line 1 as final, naming any unfinished lane (see `report.md`).
@@ -303,7 +313,7 @@ python3 "$ROOT/.claude/skills/framer-run/explore.py" "$ROOT"
    add `-c user.name=testFramer -c user.email=framer@localhost`.
 
 ```bash
-cd "$ROOT" && git add .framer/report.md .framer/RECON.md .framer/docs .framer/picks.md .framer/expectations.md .framer/stakes.md .framer/recon .framer/gain .framer/profiles && { git diff --cached --quiet || git commit -q -m "framer: record recon"; } && git log --oneline -1; setsid nohup bash "$ROOT/.claude/skills/framer-run/framer.sh" checkpoint after-recon >> "$ROOT/.framer/logs/checkpoint.out" 2>&1 < /dev/null &
+cd "$ROOT" && git add .framer/report.md .framer/RECON.md .framer/docs .framer/picks.md .framer/conventions.md .framer/expectations.md .framer/stakes.md .framer/recon .framer/gain .framer/profiles && { git diff --cached --quiet || git commit -q -m "framer: record recon"; } && git log --oneline -1; setsid nohup bash "$ROOT/.claude/skills/framer-run/framer.sh" checkpoint after-recon >> "$ROOT/.framer/logs/checkpoint.out" 2>&1 < /dev/null &
 ```
 
 The last command saves the after-recon checkpoint in the background. Run 12

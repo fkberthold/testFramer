@@ -41,6 +41,10 @@
    {"text": "What the project's docs and code say each behavior should be, so a test knows what to expect. For this run, the stakeholder is the user.", "lead": true},
    {"table": "intent_lead"},
    {"table": "intent"}]},
+  {"name": "From history", "blocks": [
+   {"text": "Bugs the project fixed before, and bug reports still open, from its git history and its issues.", "lead": true},
+   {"table": "history_lead"},
+   {"table": "history"}]},
   {"name": "Draft plan", "blocks": [
    {"text": "The plan as the user approved it: the tasks, called beads, with what each proves and how far each got by the end.", "lead": true},
    {"table": "plan_lead"},

@@ -29,6 +29,8 @@ usage: framer.sh <command>
   hold [survivors] Frank's hold: stop pulling reserve beads. With survivors, stop only survivor beads
   unhold           Frank's resume: undo either hold
   pull ID          Frank's pull: make reserve bead ID the next pull, even under hold
+  stop-at N|now    Frank's stop at T+N: no new dispatch from now (WORKER_CAP=0), merges until
+                   T+N (CHECK_STOP=N), then wrap. A minute already past is now. BUILD_START never moves
   park             at wrap, mark the stop, defer each pulled bead not merged, its worktree kept,
                    and each bead awaiting read as "not merged, stop reached"
   merge ID BRANCH  merge a bead's branch into main. At CHECK_STOP or after park, refuse, defer the
@@ -55,6 +57,18 @@ usage: framer.sh <command>
   inbox open       each page command seen but not done
   inbox done ID [REPLY]  mark page command ID done with a one-line reply (or stdin)
   inbox stop       stop the running inbox watcher, if any
+  job start NAME -- CMD...  run CMD detached, with its pid, exit code, output and command under
+                   logs/jobs/. --again in place of -- CMD reruns the stored command
+  job status|wait|stop NAME  running, done with its exit code, dead, or never started. wait [S]
+                   waits up to S seconds (540): exit 0 ended, 3 still running, 4 dead
+  desk start|stop|status  the desk (desk.py), one per run: reads each page command once, applies the
+                   mechanical words, hands judgment to the steward and queues the rest for the session
+  event KIND TEXT  append "epoch TAB eN TAB KIND TAB TEXT" to .framer/events.tsv, print "event eN"
+  events wait      wait for new events, print each as "event ID KIND TEXT", mark them seen and exit.
+                   A queued event's text is "inbox ID TARGET COMMAND". Starts the desk when it's down.
+                   Off at done, idle after FRAMER_EVENTS_WAIT seconds (3600)
+  events open      each queued event whose page command has no reply yet
+  events stop      stop the running events watcher, if any
   answer-check TARGET ID  a page gate answer's target (bead:<id> or -) against bead ID under read.
                    Prints "ok: ..." or the "refused: ..." reply for Frank, exit 1
   pulse            during a long wrap step, rewrite the status line every FRAMER_PULSE_SECONDS
@@ -89,6 +103,17 @@ usage: framer.sh <command>
   propose KIND ARGS  file a bead for an Ask panel proposal: test MUTANT WHY, drop TEST WHY,
                    reclass MUTANT CLASS WHY. A test on a survivor goes to dispatch.
                    No ARGS reads them from stdin
+  block raise KIND TEXT [--options a,b] [--source S] [--retry CMD]
+                   raise a block on the page's strip (blocks.py), or update the open one of the same
+                   kind and source. The retry command goes to logs/blocks/<id>.retry, never the page.
+                   block clear ID (or --kind K [--source S]) clears it, block list prints the open ones
+  session start [early|late] [unattended] | stop | status | restart | send TEXT
+                   the orchestrator as a supervised claude -p stream-json session (session.sh). start
+                   sends the start skill for MODE, restart sends "Resume the run.", send one message
+  handback [start|status]  hand the tests back in the project's own layout (handback.sh): a clone
+                   at the tested commit, each test at its home, their entry point run, and
+                   .framer/handback/ with tests.patch, tests.bundle and SUMMARY.md. start runs it as
+                   job handback, status prints its result
   export DIR [URL] write a static, read-only copy of the viewer, docs, Explore and linked files
                    to new DIR for plain hosting, with export-manifest.tsv, then check its links.
                    index.html is the report page (report.py). URL is the public harness repo it links
@@ -228,7 +253,7 @@ cmd_status() {
   deaf=$(page_deaf)
   if [[ -n $deaf ]]; then
     line="$line, page deaf, $deaf unseen"
-    echo "framer.sh: no inbox watcher is running and $deaf page command(s) wait. Start framer.sh inbox wait with run_in_background." >&2
+    echo "framer.sh: no desk is running and $deaf page command(s) wait. Run framer.sh desk start." >&2
   fi
   # A failed per-merge mutation run shows until a run works. Run 9's failed
   # from T+26 on and only the final turn said so (testFramer-own.161).
@@ -236,6 +261,7 @@ cmd_status() {
     deaf=$(sed -n 's/^[0-9]* mutation: //p' "$FR/logs/mutation/inc/broken" | tail -n 1)
     [[ -z $deaf ]] || line="$line, mutation FAILED: ${deaf:0:160}"
   fi
+  status_blocks
   if [[ -n ${*:-} ]]; then
     line="$line, $*"
     # The pulse repeats the last event, so a long step keeps its name.
@@ -245,7 +271,9 @@ cmd_status() {
   # from the plan on, until both measures have values.
   case $stage in
     plan|approve|wrap)
-      if deaf=$(measures_stop); then line="$line, STOPPED: $(head -n 1 <<<"$deaf")"; fi ;;
+      if deaf=$(measures_stop); then line="$line, STOPPED: $(head -n 1 <<<"$deaf")"; else deaf=''; fi
+      if mutation_going; then line="$line, waiting on recon's mutation run"; fi
+      measures_blocks "$deaf" ;;
   esac
   printf '%s\n' "$line" > "$FR/status"
   progress "$stage" "$line"
@@ -300,8 +328,9 @@ progress() {
   args+=(--arg stage "$stage" --arg status "$2" --argjson updated "$(date +%s)")
   if [[ $stage != setup ]]; then
     # The page warns when no watcher would see its commands (testFramer-own.138).
-    if inbox_pid >/dev/null; then args+=(--argjson watcher true); else args+=(--argjson watcher false); fi
-    for f in shape map standup tests surface tools coverage stakes docs; do
+    # The desk reads them too (testFramer-6w8.1).
+    if inbox_pid >/dev/null || desk_pid >/dev/null; then args+=(--argjson watcher true); else args+=(--argjson watcher false); fi
+    for f in shape map standup tests surface tools coverage stakes docs history; do
       if grep -qE '^STATUS: (done|failed)' "$FR/recon/$f.md" 2>/dev/null; then n=$((n + 1)); fi
     done
     line1=$(head -n 1 "$FR/recon/mutation.md" 2>/dev/null || true)
@@ -310,7 +339,7 @@ progress() {
       "STATUS: failed"*) mut=failed ;;
       "STATUS: running"*) mut=running ;;
     esac
-    args+=(--argjson lanes_done "$n" --argjson lanes_total 9 --arg mutation "$mut" --arg step "$1")
+    args+=(--argjson lanes_done "$n" --argjson lanes_total 10 --arg mutation "$mut" --arg step "$1")
     # The background slow run (testFramer-own.111) shows only once its file exists.
     if [[ -f $FR/recon/slow.md ]]; then
       line1=$(head -n 1 "$FR/recon/slow.md")
@@ -690,6 +719,40 @@ cmd_pull() {
   echo "next pull: $id, at the next free worker slot if it fits before CHECK_STOP"
 }
 
+# Frank's "stop at T+N" (testFramer-vs7). In demo-qs-2 hold stopped only
+# reserve pulls, 60+ planned beads kept going, and the one page word that
+# wrapped, clock started, moved BUILD_START and made every T+ figure false.
+# WORKER_CAP=0 stops dispatch now. CHECK_STOP=N lets beads already started
+# reach the gate and merge until T+N. Then merge refuses and the stage turns
+# to wrap, which parks. A stop later than the current one changes nothing.
+cmd_stop_at() {
+  [[ $# -eq 1 && $1 =~ ^(now|[0-9]{1,4})$ ]] || usage
+  load_env
+  local t n=$1 past=''
+  if [[ -z $BUILD_START ]]; then
+    echo "framer.sh: the build hasn't started, so there's no build to stop" >&2
+    exit 1
+  fi
+  t=$(minutes_since "$BUILD_START")
+  [[ $n != now ]] || n=$t
+  n=$(( 10#$n ))
+  if (( n < t )); then past="T+$n has passed, so "; n=$t; fi
+  if (( n > CHECK_STOP )); then
+    echo "stop: the build already stops at T+$CHECK_STOP, before T+$n. Nothing changed. extend <minutes> moves the stop later."
+    return 0
+  fi
+  # A later stop only moves CHECK_STOP, so the build keeps taking work until
+  # then. In smoke run cc-smoke-1 a stop at T+50 sent at T+14 also set
+  # WORKER_CAP=0, and the build would have sat idle for 35 minutes.
+  if (( n == t )); then
+    printf '# stop now at T+%s (framer.sh stop-at)\nWORKER_CAP=0\nCHECK_STOP=%s\n' "$t" "$n" >> "$FR/run.env"
+    echo "stop: ${past}the build stops now, at T+$t. Nothing new starts, and nothing more merges."
+  else
+    printf '# stop at T+%s, asked at T+%s (framer.sh stop-at)\nCHECK_STOP=%s\n' "$n" "$t" "$n" >> "$FR/run.env"
+    echo "stop: the build takes new work until T+$n, then the run wraps. A bead still being written then doesn't merge."
+  fi
+}
+
 # --- Survivor beads (testFramer-own.122) ---
 # When no reserve bead fits and a survivor bead would, refill turns the top
 # surviving mutants into reserve beads, SURVIVOR_BATCH at a time (default 2),
@@ -871,19 +934,63 @@ vet_bead() {
 # A run with no mutation score or no checked decisions has no measure of
 # what its tests check, so it stops loudly until both have values. Prints
 # one reason a line and returns 0 when the run must stop.
+# True while recon's mutation run is still going and has scored nothing
+# yet: its lane file says running and changed within FRAMER_MUTATION_STALE
+# seconds (1200). In smoke run cc-smoke-1 the plan checked the measures
+# while Stryker ran, and the page called it a stop.
+mutation_going() {
+  local m=$FR/recon/mutation.md age
+  [[ -f $m ]] && head -n 1 "$m" | grep -q '^STATUS: running' || return 1
+  age=$(( $(date +%s) - $(date -r "$m" +%s) ))
+  (( age < ${FRAMER_MUTATION_STALE:-1200} )) || return 1
+  ! awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious") { found = 1 } END { exit !found }' \
+    "$FR/gain/mutants-before.tsv" 2>/dev/null
+}
+
 measures_stop() {
   local f=$FR/gain/mutants-before.tsv c=$FR/checked/checked.json n out=''
   n=$(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$f" 2>/dev/null | wc -l | tr -d ' ')
-  if [[ ! -s $f ]]; then out+="recon's mutation run scored no mutant: no .framer/gain/mutants-before.tsv"$'\n'
+  if mutation_going; then :
+  elif [[ ! -s $f ]]; then out+="recon's mutation run scored no mutant: no .framer/gain/mutants-before.tsv"$'\n'
   elif (( n == 0 )); then out+="recon's mutation run scored no mutant: .framer/gain/mutants-before.tsv holds none killed or survived"$'\n'
   fi
   if [[ ! -s $c ]]; then out+="checked decisions measured no probe: no .framer/checked/checked.json. Run framer.sh measures --run"$'\n'
+  elif jq -e 'has("not_available")' "$c" >/dev/null 2>&1; then :
   elif jq -e 'has("not_measured")' "$c" >/dev/null 2>&1; then out+="checked decisions measured no probe: $(jq -r '.not_measured' "$c")"$'\n'
   elif ! jq -e '((.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)) > 0' "$c" >/dev/null 2>&1; then
     out+="checked decisions measured no probe: .framer/checked/checked.json reached none"$'\n'
   fi
   [[ -n $out ]] || return 1
   printf '%s' "$out"
+}
+
+# A block for each measure the full stop names (testFramer-6w8.5), cleared
+# once it has a value. The checked decisions one retries measures --run,
+# unless that run is going, or died with no result, which health.py raises
+# as a dead job. Recon's mutation score has no script to rerun, so its
+# block has no retry.
+measures_blocks() {
+  local line
+  line=$(grep -m 1 "^recon's mutation run" <<<"$1" || true)
+  if [[ -n $line ]]; then block_raise measures "The run can't plan or wrap: $line" --source measures-mutation
+  else block_clear measures measures-mutation; fi
+  line=$(grep -m 1 '^checked decisions' <<<"$1" || true)
+  if [[ -z $line ]]; then
+    block_clear measures measures-checked
+  elif ! checked_busy; then
+    block_raise measures "The run can't plan or wrap: $line" --source measures-checked \
+      --retry "$(printf '%q ' bash "$HERE/framer.sh" measures --run)"
+  fi
+}
+
+# True while measures --run's checked decisions run goes, or once it died
+# with no result newer than its start.
+checked_busy() {
+  local pid c=$FR/checked/checked.json
+  pid=$(cat "$FR/checked/run.pid" 2>/dev/null) || return 1
+  [[ $pid =~ ^[0-9]+$ ]] || return 1
+  kill -0 "$pid" 2>/dev/null && return 0
+  [[ ! -f $c || $c -ot $FR/checked/run.started ]]
 }
 
 cmd_measures() {
@@ -901,16 +1008,30 @@ cmd_measures() {
       echo $! > "$pidf"
       date +%s > "$FR/checked/run.started"
     fi
+    # It runs now, so a block that asked for this run has its answer.
+    block_clear measures measures-checked
     started=$(cat "$FR/checked/run.started" 2>/dev/null || date +%s)
     echo "WAIT: checked decisions running in the background, pid $(cat "$pidf"), $(( ($(date +%s) - started) / 60 )) min so far, log .framer/logs/checked/run.log. Run framer.sh measures --run again in a few minutes."
     return 3
   fi
   if why=$(measures_stop); then
     awk '{ print "STOP: " $0 }' <<<"$why"
+    measures_blocks "$why"
     cmd_status >/dev/null 2>&1 || true
     return 1
   fi
-  echo "measures: ok, $(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$FR/gain/mutants-before.tsv" | wc -l | tr -d ' ') mutants scored, $(jq -r '(.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)' "$FR/checked/checked.json") probes reached and measured"
+  measures_blocks ''
+  if mutation_going; then
+    echo "WAIT: recon's mutation run is still going (.framer/recon/mutation.md). Run framer.sh measures again in a few minutes."
+    return 3
+  fi
+  local scored
+  scored=$(awk -F'\t' '!/^#/ && ($4 == "killed" || $4 == "survived" || $4 == "timeout" || $4 == "suspicious")' "$FR/gain/mutants-before.tsv" | wc -l | tr -d ' ')
+  if jq -e 'has("not_available")' "$FR/checked/checked.json" >/dev/null 2>&1; then
+    echo "measures: ok, $scored mutants scored, checked decisions not available: $(jq -r '.not_measured' "$FR/checked/checked.json")"
+  else
+    echo "measures: ok, $scored mutants scored, $(jq -r '(.totals.after.all.checked // 0) + (.totals.after.all.unchecked // 0)' "$FR/checked/checked.json") probes reached and measured"
+  fi
 }
 
 # Checked-decision beads not yet awaiting read, from the beads JSON in $1.
@@ -961,10 +1082,26 @@ cmd_survivors() {
     printf "%s %s: %s%s\n", $1, s, $8, ($7 == "" ? "" : " (" $7 ")") }'
 }
 
+# The apply for a StrykerJS lane, which leaves mte reports under
+# logs/mutation. In smoke run cc-smoke-1 it left no kill-apply, and every
+# test bead waited on a live read (testFramer-6w8.21). stryker.py expands
+# the quoted globs and finds each mutant by its stable id. trace.sh kills
+# sets STRYKERPY. trace.sh keeps the same MTE_APPLY and mte_reports.
+# shellcheck disable=SC2016 # expanded by trace.sh kills, not here
+MTE_APPLY='python3 "$STRYKERPY" apply "$ROOT/.framer/logs/mutation/m-*.json" "$ROOT/.framer/logs/mutation/work/reports/**/*.json" "$ROOT/.framer/logs/mutation/inc/**/reports/*.json" "$MUTANT" "$TREE/$MUTANT_FILE"'
+
+# Whether the mutation lane under ROOT left a report MTE_APPLY reads.
+mte_reports() {
+  local M=$1/.framer/logs/mutation
+  local -a reps
+  (shopt -s globstar nullglob; reps=("$M"/m-*.json "$M"/work/reports/**/*.json "$M"/inc/**/reports/*.json); ((${#reps[@]})))
+}
+
 # The apply and restore commands put one mutant in $TREE/$MUTANT_FILE and
 # undo it, as trace.sh kills says. .framer/kill-apply and kill-restore hold
 # them. Without those files, a mutmut copy at logs/mutation/work gets the
-# trace-kills commands from framer-run's SKILL.md.
+# trace-kills commands from framer-run's SKILL.md, and a StrykerJS lane's
+# reports get MTE_APPLY.
 #
 # A checked-decision bead (writer.py, testFramer-6ew.2) names probes as
 # "probe <id>" on its Driver. writer.py check turns each one on in a copy of
@@ -1030,6 +1167,8 @@ kill_check_mutants() {
     apply='cd "$ROOT/.framer/logs/mutation/work" && python3 "$MUTAPPLY" apply "mutants/${MUTANT_FILE#sut/}" "$TREE/$MUTANT_FILE" "$MUTANT"'
     restore='true'
     if command -v devbox >/dev/null && [[ -f $ROOT/devbox.json ]]; then eval "$(devbox shellenv -c "$ROOT")"; fi
+  elif mte_reports "$ROOT"; then
+    apply=$MTE_APPLY restore='true'
   else
     echo "kill-check: no apply command. Write one to .framer/kill-apply, as trace.sh kills --apply takes it"
     [[ -n $mids ]] && return 2
@@ -1217,9 +1356,12 @@ cmd_defer_rest() {
   local t id
   t=$(minutes_since "$BUILD_START")
   # An awaiting-read bead is finished but unread. It stays in_progress and out of main.
+  # A deferred bead isn't worked again, so it asks the user nothing. In smoke
+  # run cc-smoke-1 a needs-frank label left on put this note on the page as a
+  # question (testFramer-6w8.23).
   for id in $(bd list --status open,in_progress,blocked --label-any capability,test --limit 0 --json </dev/null |
       jq -r '.[] | select((.labels // []) | index("awaiting-read") | not) | .id'); do
-    bd update "$id" --status deferred --append-notes "[claude] not reached before writing stopped at T+$t" </dev/null >/dev/null
+    bd update "$id" --status deferred --remove-label needs-frank --append-notes "[claude] not reached before writing stopped at T+$t" </dev/null >/dev/null
     echo "$id"
   done
 }
@@ -1284,9 +1426,12 @@ cmd_alarm() {
       build|wrap|unknown) ;;
       *) echo "T+$t stage $stage, alarm off"; return 0 ;;
     esac
-    # A dead watcher leaves the page deaf. The alarm takes its lines and
-    # wakes the session, which starts a new watcher (testFramer-own.138).
-    if ! inbox_pid >/dev/null && new=$(inbox_lines none 2>/dev/null) && [[ -n $new ]] && inbox_take "$new"; then
+    # The desk reads the page (testFramer-6w8.1). One that ran, as its log
+    # shows, and died starts again here.
+    if [[ -f $HERE/desk.py && -f $FR/logs/desk.log ]] && ! desk_pid >/dev/null; then desk_start >/dev/null 2>&1 || true; fi
+    # With no desk and no watcher the page is deaf. The alarm takes its lines
+    # and wakes the session, which starts a new watcher (testFramer-own.138).
+    if ! inbox_pid >/dev/null && ! desk_pid >/dev/null && new=$(inbox_lines none 2>/dev/null) && [[ -n $new ]] && inbox_take "$new"; then
       echo "page deaf: no inbox watcher was running. Start framer.sh inbox wait."
       return 0
     fi
@@ -1299,10 +1444,13 @@ cmd_alarm() {
 
 # Commands from the viewer page (testFramer-own.128). viewer-serve.py
 # appends each to inbox.tsv as "id TAB time TAB target TAB command". This
-# script alone writes inbox-state.tsv, "id TAB seen|done TAB time TAB reply",
-# append only. One watcher per run, its pid in logs/, like the alarm's. A
-# background task that exits wakes the session, so the watcher exits as
-# soon as a line arrives and the orchestrator starts another.
+# script and desk.py write inbox-state.tsv, "id TAB state TAB time TAB
+# reply", append only. The last state of an id wins: seen (a watcher
+# printed it), apply, steward or queued (the desk routed it), done. A line
+# is taken once, under logs/inbox.lock, which both hold. One watcher per
+# run, its pid in logs/, like the alarm's. A background task that exits
+# wakes the session, so the watcher exits as soon as a line arrives and the
+# orchestrator starts another.
 INBOX=$FR/inbox.tsv
 INBOX_STATE=$FR/inbox-state.tsv
 INBOX_PID=$FR/logs/inbox.pid
@@ -1343,15 +1491,27 @@ inbox_lines() {
 
 # Mark each "inbox ID ..." line in $1 seen with one append, then print them.
 # A failed append prints nothing, so the next poll takes the same lines.
+# Under the inbox lock, a line the desk took since $1 was read is dropped,
+# and with none left it returns 1.
 inbox_take() {
-  local l id now rows=''
+  local now out
   now=$(date +%H:%M:%S) || return 1
-  while IFS= read -r l; do
-    id=${l#inbox }
-    rows+="${id%% *}"$'\t'"seen"$'\t'"$now"$'\t'$'\n'
-  done <<<"$1"
-  printf '%s' "$rows" >> "$INBOX_STATE" || return 1
-  printf '%s\n' "$1"
+  mkdir -p "$FR/logs"
+  out=$(
+    {
+      flock -w 10 9 || exit 1
+      fresh=$(inbox_lines none | grep -xF -f <(printf '%s\n' "$1")) || exit 0
+      rows=''
+      while IFS= read -r l; do
+        id=${l#inbox }
+        rows+="${id%% *}"$'\t'"seen"$'\t'"$now"$'\t'$'\n'
+      done <<<"$fresh"
+      printf '%s' "$rows" >> "$INBOX_STATE" || exit 1
+      printf '%s\n' "$fresh"
+    } 9>> "$FR/logs/inbox.lock"
+  ) || return 1
+  [[ -n $out ]] || return 1
+  printf '%s\n' "$out"
 }
 
 # In an early run, Frank's first message starts the build clock, and a page
@@ -1367,10 +1527,11 @@ clock_from_page() {
   ) 2>/dev/null || true
 }
 
-# Unseen page commands while no watcher runs: the count, or nothing.
+# Unseen page commands while no desk or watcher runs: the count, or nothing.
 page_deaf() {
   local n
   inbox_pid >/dev/null && return 0
+  desk_pid >/dev/null && return 0
   n=$(inbox_lines none 2>/dev/null | grep -c .) || true
   (( ${n:-0} == 0 )) || echo "$n"
 }
@@ -1394,7 +1555,7 @@ cmd_inbox_wait() {
     if new=$(inbox_lines none 2>>"$err"); then
       if [[ -n $new ]] && out=$(inbox_take "$new" 2>>"$err"); then
         printf '%s\n' "$out"
-        clock_from_page "$(head -n 1 <<<"$new" | cut -d' ' -f2)"
+        clock_from_page "$(head -n 1 <<<"$out" | cut -d' ' -f2)"
         return 0
       fi
     else
@@ -1425,12 +1586,297 @@ cmd_inbox_done() {
   echo "inbox $id done"
 }
 
+# Detached jobs (testFramer-6w8.8, own.256). Claude Code stops a background
+# task after about 32 minutes, so a long step runs as its own session with
+# its files under logs/jobs/: NAME.pid while it runs, NAME.rc when it ends,
+# NAME.log its output, NAME.cmd its command, one arg a line. The wrapper's
+# $0 is rig-job:NAME, so a reused pid never reads as the job.
+job_check_name() {
+  [[ ${1:-} =~ ^[A-Za-z0-9_.-]{1,60}$ ]] || { echo "framer.sh: job name '${1:-}' must be letters, digits, dot, dash or underscore" >&2; exit 2; }
+}
+
+# The job's pid when its wrapper is alive, else nothing and status 1.
+job_pid() {
+  local f=$FR/logs/jobs/$1.pid pid
+  [[ -f $f ]] || return 1
+  pid=$(<"$f")
+  [[ $pid =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null || return 1
+  tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | grep -qx "rig-job:$1" || return 1
+  echo "$pid"
+}
+
+cmd_job_status() {
+  local d=$FR/logs/jobs pid since
+  if pid=$(job_pid "$1"); then
+    since=$(( $(date +%s) - $(date -r "$d/$1.pid" +%s) ))
+    echo "job $1 running, pid $pid, for $((since / 60)) min"
+  elif [[ -f $d/$1.rc ]]; then
+    echo "job $1 done, exit $(<"$d/$1.rc")"
+  elif [[ -f $d/$1.stopped ]]; then
+    echo "job $1 stopped at $(<"$d/$1.stopped")"
+  elif [[ -f $d/$1.pid ]]; then
+    echo "job $1 dead, no exit code, pid $(<"$d/$1.pid") gone"
+    return 4
+  else
+    echo "job $1 never started"
+    return 4
+  fi
+}
+
+cmd_job_start() {
+  local name=$1 d=$FR/logs/jobs pid i
+  shift
+  local -a argv=()
+  if [[ ${1:-} == --again && $# -eq 1 ]]; then
+    [[ -s $d/$name.cmd ]] || { echo "framer.sh: job $name has no stored command" >&2; exit 2; }
+    mapfile -t argv < "$d/$name.cmd"
+  elif [[ ${1:-} == -- && $# -ge 2 ]]; then
+    shift
+    argv=("$@")
+  else
+    echo "usage: framer.sh job start NAME -- COMMAND... | job start NAME --again" >&2
+    exit 2
+  fi
+  if pid=$(job_pid "$name"); then
+    echo "job $name running, pid $pid"
+    return 1
+  fi
+  mkdir -p "$d"
+  rm -f "$d/$name.rc" "$d/$name.pid" "$d/$name.stopped"
+  printf '%s\n' "${argv[@]}" > "$d/$name.cmd"
+  # shellcheck disable=SC2016 # expanded by the job's own bash
+  setsid nohup bash -c 'd=$1; n=$2; shift 2; echo $$ > "$d/$n.pid"; "$@"; rc=$?; echo "$rc" > "$d/$n.rc"; rm -f "$d/$n.pid"' \
+    "rig-job:$name" "$d" "$name" "${argv[@]}" >> "$d/$name.log" 2>&1 < /dev/null &
+  for ((i = 0; i < 50; i++)); do
+    [[ -s $d/$name.pid || -f $d/$name.rc ]] && break
+    sleep 0.1
+  done
+  echo "job $name started, pid $(cat "$d/$name.pid" 2>/dev/null || echo "$!")"
+}
+
+# Wait up to S seconds (default 540, under the Bash tool's 10 minutes).
+# Exit 0 when the job ended, 3 while it still runs, 4 when it died or never ran.
+cmd_job_wait() {
+  local name=$1 secs=${2:-540} end
+  [[ $secs =~ ^[0-9]+$ ]] || { echo "framer.sh: job wait takes seconds, not '$secs'" >&2; exit 2; }
+  end=$(( $(date +%s) + secs ))
+  while job_pid "$name" >/dev/null && (( $(date +%s) < end )); do sleep 1; done
+  if job_pid "$name" >/dev/null; then
+    cmd_job_status "$name"
+    return 3
+  fi
+  cmd_job_status "$name" || return 4
+  [[ -f $FR/logs/jobs/$name.rc ]] || return 4
+}
+
+cmd_job_stop() {
+  local name=$1 d=$FR/logs/jobs pid
+  if ! pid=$(job_pid "$name"); then
+    echo "job $name isn't running"
+    return 0
+  fi
+  kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
+  date '+%H:%M:%S' > "$d/$name.stopped"
+  rm -f "$d/$name.pid"
+  echo "job $name stopped, pid $pid"
+}
+
+cmd_job() {
+  local sub=${1:-}
+  shift || true
+  job_check_name "${1:-}"
+  case $sub in
+    start) cmd_job_start "$@" ;;
+    status) [[ $# -eq 1 ]] || usage; cmd_job_status "$1" ;;
+    wait) [[ $# -le 2 ]] || usage; cmd_job_wait "$@" ;;
+    stop) [[ $# -eq 1 ]] || usage; cmd_job_stop "$1" ;;
+    *) usage ;;
+  esac
+}
+
 cmd_inbox() {
   case ${1:-} in
     wait) [[ $# -eq 1 ]] || usage; cmd_inbox_wait ;;
     open) [[ $# -eq 1 ]] || usage; inbox_lines seen ;;
     done) shift; cmd_inbox_done "$@" ;;
     stop) [[ $# -eq 1 ]] || usage; cmd_inbox_stop ;;
+    *) usage ;;
+  esac
+}
+
+# --- The desk (testFramer-6w8.1) ---
+# desk.py is a plain process, so page commands get handled while the
+# orchestrator is busy. In demo-qs-2 4 picks sat seen and unrecorded for 20
+# minutes while a planner subagent held the foreground (testFramer-own.255).
+# One desk per run, its pid in logs/desk.pid. setsid and nohup, with every
+# fd closed or redirected, let it outlive the session that started it.
+# viewer starts it, and the alarm starts it again when it's dead.
+DESK_PID=$FR/logs/desk.pid
+
+desk_pid() {
+  local pid
+  pid=$(cat "$DESK_PID" 2>/dev/null) || return 1
+  [[ $pid =~ ^[0-9]+$ ]] || return 1
+  ps -o args= -p "$pid" 2>/dev/null | grep -qE 'desk\.py run ' || return 1
+  echo "$pid"
+}
+
+# A lock keeps two starts at once to one desk.
+desk_start() {
+  [[ -f $HERE/desk.py ]] || { echo "framer.sh: no $HERE/desk.py, so no desk" >&2; return 1; }
+  mkdir -p "$FR/logs"
+  (
+    flock -w 10 9 || exit 1
+    if pid=$(desk_pid); then echo "desk $pid running"; exit 0; fi
+    cd "$ROOT"
+    setsid nohup python3 "$HERE/desk.py" run "$ROOT" >> "$FR/logs/desk.log" 2>&1 < /dev/null 3>&- 9>&- &
+    echo $! > "$DESK_PID"
+    echo "desk $! started, log .framer/logs/desk.log"
+  ) 9>> "$FR/logs/desk.lock"
+}
+
+cmd_desk_stop() {
+  local pid
+  if ! pid=$(desk_pid); then
+    rm -f "$DESK_PID"
+    echo "no desk running"
+    return 0
+  fi
+  kill "$pid" 2>/dev/null || true
+  # The desk finishes the command in hand first, so give it 10 s.
+  for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+  kill -0 "$pid" 2>/dev/null && { kill -9 "$pid" 2>/dev/null || true; }
+  rm -f "$DESK_PID"
+  echo "desk $pid stopped"
+}
+
+cmd_desk() {
+  local pid beat
+  case ${1:-} in
+    start) [[ $# -eq 1 ]] || usage; desk_start ;;
+    stop) [[ $# -eq 1 ]] || usage; cmd_desk_stop ;;
+    status)
+      [[ $# -eq 1 ]] || usage
+      if ! pid=$(desk_pid); then echo "desk not running"; return 1; fi
+      beat=$(stat -c %Y "$FR/logs/desk.beat" 2>/dev/null || date +%s)
+      echo "desk $pid running, last poll $(( $(date +%s) - beat )) s ago, $(cat "$FR/logs/desk.offset" 2>/dev/null || echo 0) page commands read" ;;
+    # desk.py's call for each line it takes: an early run's clock starts
+    # on the first page command, as inbox wait does (testFramer-own.137).
+    clock) [[ $# -eq 2 ]] || usage; clock_from_page "$2" ;;
+    *) usage ;;
+  esac
+}
+
+# --- Events (testFramer-6w8.3) ---
+# events.tsv logs each action the desk, the steward or a health check took,
+# "epoch TAB id TAB kind TAB text", append only, ids e1, e2 and on. The
+# orchestrator's watcher waits on it in place of the inbox. A queued event's
+# text is the page command as "inbox ID TARGET COMMAND", so the session
+# takes it as it took an inbox line. Every other kind is for awareness.
+EVENTS=$FR/events.tsv
+EVENTS_SEEN=$FR/logs/events.seen
+EVENTS_PID=$FR/logs/events.pid
+
+cmd_event() {
+  [[ $# -ge 2 && $1 =~ ^[a-z][a-z-]{0,29}$ ]] || usage
+  local kind=$1 text
+  shift
+  text=$(printf '%s' "$*" | tr '\t\r\n' '   ' | cut -c1-500)
+  mkdir -p "$FR/logs"
+  (
+    flock -w 10 9 || exit 1
+    n=0
+    [[ ! -f $EVENTS ]] || n=$(wc -l < "$EVENTS")
+    printf '%s\te%s\t%s\t%s\n' "$(date +%s)" "$(( n + 1 ))" "$kind" "$text" >> "$EVENTS"
+    echo "event e$(( n + 1 ))"
+  ) 9>> "$FR/logs/events.lock"
+}
+
+events_pid() {
+  local pid
+  pid=$(cat "$EVENTS_PID" 2>/dev/null) || return 1
+  [[ $pid =~ ^[0-9]+$ && $pid != "$$" ]] || return 1
+  ps -o args= -p "$pid" 2>/dev/null | grep -qE 'framer\.sh events wait$' || return 1
+  echo "$pid"
+}
+
+cmd_events_stop() {
+  local pid
+  if ! pid=$(events_pid); then
+    rm -f "$EVENTS_PID"
+    echo "no events watcher running"
+    return 0
+  fi
+  kill "$pid" 2>/dev/null || true
+  for _ in $(seq 50); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+  rm -f "$EVENTS_PID"
+  echo "events watcher $pid stopped"
+}
+
+# Events past line $1 as "event ID KIND TEXT", then "seen N" for the lines read.
+events_after() {
+  [[ -f $EVENTS ]] || { echo "seen $1"; return 0; }
+  awk -F'\t' -v n="$1" 'NR > n && $2 != "" { print "event " $2 " " $3 " " $4 } END { print "seen " (NR > n ? NR : n) }' "$EVENTS"
+}
+
+# The desk starts with the watcher, and again each 15th poll when it's down.
+desk_keep() {
+  [[ ${FRAMER_DESK_AUTOSTART:-1} != 0 && -f $HERE/desk.py ]] || return 0
+  desk_pid >/dev/null || desk_start >/dev/null 2>&1 || true
+}
+
+# One watcher per run, like inbox wait: it prints each event past
+# logs/events.seen, moves the mark, and exits, so the session wakes.
+cmd_events_wait() {
+  local poll=${FRAMER_EVENTS_POLL:-2} cap=${FRAMER_EVENTS_WAIT:-3600} n=0 seen out last nap='' err=$FR/logs/events.err
+  cmd_events_stop >/dev/null
+  mkdir -p "$FR/logs"
+  echo "$$" > "$EVENTS_PID"
+  trap '[[ -z $nap ]] || kill "$nap" 2>/dev/null; echo "events stopped"; exit 0' TERM
+  trap '[[ $(cat "$EVENTS_PID" 2>/dev/null) != "$$" ]] || rm -f "$EVENTS_PID"' EXIT
+  sleep 0.3
+  SECONDS=0
+  while :; do
+    if [[ $(cat "$EVENTS_PID" 2>/dev/null) != "$$" ]] && [[ -f $EVENTS_PID ]]; then echo "events stopped"; return 0; fi
+    seen=$(cat "$EVENTS_SEEN" 2>/dev/null) || seen=0
+    [[ $seen =~ ^[0-9]+$ ]] || seen=0
+    if out=$(events_after "$seen" 2>>"$err"); then
+      last=$(tail -n 1 <<<"$out")
+      if grep -q '^event ' <<<"$out" && printf '%s\n' "${last#seen }" > "$EVENTS_SEEN.tmp" 2>>"$err" && mv "$EVENTS_SEEN.tmp" "$EVENTS_SEEN" 2>>"$err"; then
+        grep '^event ' <<<"$out"
+        return 0
+      fi
+    else
+      echo "$(date +%H:%M:%S) framer.sh events: poll failed, trying again" >> "$err" 2>/dev/null || true
+    fi
+    if (( n % 15 == 0 )); then
+      if [[ $(cmd_stage 2>/dev/null) == "done" ]]; then echo "events off, stage done"; return 0; fi
+      desk_keep
+    fi
+    if (( SECONDS >= cap )); then echo "events idle for $cap s, start another"; return 0; fi
+    n=$((n + 1))
+    sleep "$poll" &
+    nap=$!
+    wait "$nap" || true
+    nap=''
+  done
+}
+
+# Each queued event whose page command has no reply yet, as events wait
+# prints it. The session takes these once a session, as inbox open was.
+cmd_events_open() {
+  [[ -f $EVENTS ]] || return 0
+  local st=$INBOX_STATE
+  [[ -f $st ]] || st=/dev/null
+  awk -F'\t' 'FILENAME != ARGV[ARGC - 1] { st[$1] = $2; next }
+    $3 == "queued" { split($4, w, " "); if (st[w[2]] != "done") print "event " $2 " " $3 " " $4 }' "$st" "$EVENTS"
+}
+
+cmd_events() {
+  case ${1:-} in
+    wait) [[ $# -eq 1 ]] || usage; cmd_events_wait ;;
+    open) [[ $# -eq 1 ]] || usage; cmd_events_open ;;
+    stop) [[ $# -eq 1 ]] || usage; cmd_events_stop ;;
     *) usage ;;
   esac
 }
@@ -1738,6 +2184,75 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 bg() { local out=$1; shift; setsid nohup "$@" >> "$FR/logs/$out" 2>&1 < /dev/null & }
 
+# --- Blocks (testFramer-6w8.5) ---
+# blocks.py writes .framer/blocks.tsv, the one list of what's stuck, which
+# the page shows on every tab with a button per answer. These raise a block
+# where the run already says FAILED or STOPPED, and clear it once the cause
+# is gone. A raise never fails its caller.
+block_raise() { python3 "$HERE/blocks.py" raise "$ROOT" "$@" >/dev/null 2>&1 || true; }
+
+# Clear kind $1 from source $2. It calls blocks.py only when a row names
+# them and isn't cleared, so a status line costs nothing while all is well.
+block_clear() {
+  [[ -f $FR/blocks.tsv ]] || return 0
+  awk -F'\t' -v k="$1" -v s="$2" '$4 == k && $3 == s && $5 != "cleared" { f = 1 } END { exit !f }' "$FR/blocks.tsv" || return 0
+  python3 "$HERE/blocks.py" clear "$ROOT" --kind "$1" --source "$2" >/dev/null 2>&1 || true
+}
+
+# Blocks for what the status line and the page call failed: the per-merge
+# mutation run (mutinc.sh), and recon's mutation and slow runs. Those two
+# are agents, so their retry asks the supervised session to start one again.
+status_blocks() {
+  local msg
+  if [[ -f $FR/logs/mutation/inc/broken ]]; then
+    msg=$(sed -n 's/^[0-9]* mutation: //p' "$FR/logs/mutation/inc/broken" | tail -n 1)
+    block_raise mutation "The per-merge mutation run failed: ${msg:-see .framer/logs/mutation/inc/broken}" --source mutinc \
+      --retry "$(printf '%q ' bash "$HERE/../framer-recon/mutinc.sh" merge "$ROOT")"
+  else
+    block_clear mutation mutinc
+  fi
+  recon_block mutation-run recon-mutation mutation "The mutation run" framer-recon-mutation
+  recon_block slow-run recon-slow slow "The slow run" framer-recon-slow
+}
+
+# recon_block KIND SOURCE LANE NAME AGENT: a block while recon/LANE.md says failed.
+recon_block() {
+  local why
+  why=$(head -n 1 "$FR/recon/$3.md" 2>/dev/null || true)
+  if [[ $why == "STATUS: failed"* ]]; then
+    why=${why#STATUS: failed}
+    why=${why# }
+    block_raise "$1" "$4 failed: ${why:-no reason given}" --source "$2" \
+      --retry "$(printf '%q ' bash "$HERE/framer.sh" session send "$4 failed. Start $5 again with ROOT=$ROOT and PHASE=before.")"
+  else
+    block_clear "$1" "$2"
+  fi
+}
+
+cmd_block() {
+  case ${1:-} in
+    raise|clear|list) python3 "$HERE/blocks.py" "$1" "$ROOT" "${@:2}" ;;
+    *) usage ;;
+  esac
+}
+
+# --- The hand-back (testFramer-6w8.16) ---
+# handback.sh runs their full suite in a fresh clone, which takes minutes,
+# so the page's word and the steward start it as a job.
+cmd_handback() {
+  local d=$FR/handback
+  case ${1:-run} in
+    run) [[ $# -le 1 ]] || usage; bash "$HERE/handback.sh" "$ROOT" ;;
+    start) [[ $# -eq 1 ]] || usage; cmd_job_start handback -- bash "$HERE/handback.sh" "$ROOT" ;;
+    status)
+      [[ $# -eq 1 ]] || usage
+      if job_pid handback > /dev/null; then echo "handback: running, see .framer/logs/jobs/handback.log"
+      elif [[ -s $d/result ]]; then echo "handback: $(head -n 1 "$d/result"), .framer/handback/SUMMARY.md"
+      else echo "handback: never run"; fi ;;
+    *) usage ;;
+  esac
+}
+
 cmd_precheck() {
   mkdir -p "$FR/logs"
   bg precheck.log bash "$HERE/../framer-gate/precheck.sh" next "$ROOT"
@@ -1840,6 +2355,7 @@ case $cmd in
   hold) cmd_hold "$@" ;;
   unhold) cmd_unhold ;;
   pull) cmd_pull "$@" ;;
+  stop-at) cmd_stop_at "$@" ;;
   park) cmd_park ;;
   merge) cmd_merge "$@" ;;
   merge-batch) cmd_merge_batch "$@" ;;
@@ -1851,6 +2367,12 @@ case $cmd in
     elif [[ $# -eq 0 ]]; then cmd_alarm
     else usage; fi ;;
   inbox) cmd_inbox "$@" ;;
+  job) cmd_job "$@" ;;
+  block) cmd_block "$@" ;;
+  session) bash "$HERE/session.sh" "$ROOT" "$@" ;;
+  desk) cmd_desk "$@" ;;
+  event) cmd_event "$@" ;;
+  events) cmd_events "$@" ;;
   answer-check) cmd_answer_check "$@" ;;
   pulse)
     if [[ ${1:-} == stop ]]; then cmd_pulse_stop
@@ -1861,6 +2383,7 @@ case $cmd in
   checkpoint) cmd_checkpoint "$@" ;;
   docs-stale) cmd_docs_stale "$@" ;;
   post-merge) cmd_post_merge "$@" ;;
+  handback) cmd_handback "$@" ;;
   precheck) cmd_precheck ;;
   gate-wait) bash "$HERE/../framer-gate/precheck.sh" wait "$ROOT" "${1:-300}" ;;
   docs-check) cmd_docs_check "$@" ;;
@@ -1885,7 +2408,8 @@ case $cmd in
   writer-refill) cmd_writer_refill "$@" ;;
   survivors) cmd_survivors ;;
   kill-check) cmd_kill_check "$@" ;;
-  viewer) bash "$(dirname "${BASH_SOURCE[0]}")/viewer.sh" start ;;
+  # The desk first, so the viewer's exit status is the command's.
+  viewer) desk_pid >/dev/null || desk_start >/dev/null 2>&1 || true; bash "$(dirname "${BASH_SOURCE[0]}")/viewer.sh" start ;;
   export) (( $# == 1 || $# == 2 )) || usage; python3 "$HERE/export.py" export "$ROOT" "$1" ${2:+--repo "$2"} ;;
   propose)
     # No arguments reads the words from stdin, so an apostrophe in the why

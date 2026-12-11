@@ -54,6 +54,10 @@ One behavior in one risk area: 1 spec, 0 characterization, 0 intent picks.
 
 - **Orders:** The error message names the limit, and the docs say the same.
 
+## From history
+
+None found.
+
 ## Draft plan
 
 The One-command runner (cap-entry) comes first, then the Buy test (e2e).

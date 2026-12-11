@@ -433,8 +433,23 @@ no `node_modules` of its own, so a layer that borrows main's through
 `NODE_PATH`, or a workspace symlink into main's `sut/`, loads main's code,
 and a break in the worktree stays green. Import the SUT by a path under
 `$FRAMER_SUT`, or run the SUT's own runner from `$FRAMER_SUT`, and take only
-deps from main. I suspect a package that imports itself by name still
-resolves to main, [claude] unverified.
+deps from main. `harness/run` does that part: a bare import that fails
+falls back to main's `sut/node_modules`. A worktree test that imports the
+SUT by its package name still fails with `ERR_MODULE_NOT_FOUND`. A hook that
+fell back to main's `sut/package.json` instead, as one run's e2e runner did,
+loaded main's code for that import. Checked 2026-12-10 on Node 22.23.2.
+
+**A harness test's own package isn't found in a copy.** ESM ignores
+`NODE_PATH`, so a bare import finds only a `node_modules` above the test
+file. In smoke run cc-smoke-1 the e2e runner installed fast-check under
+`harness/results/deps` and loaded its own resolve hook. The mutation copy
+ran the tests with plain node, every preflight failed with
+`ERR_MODULE_NOT_FOUND`, and the run had no after score. Pin the package in
+`harness/package.json` as `harness/README.md` says. `harness/run` and the
+mutation copy install it through `.claude/skills/framer-recon/js-deps.sh`
+and load its hook, `js-deps.mjs`, so a layer's `run` calls plain `node`.
+The hook needs `module.registerHooks`, from Node 22.15 and 23.5. Checked
+2026-12-10 on Node 22.23.2, [claude] unverified on Node 24.
 
 **On the host, host tools leak into devbox.** `devbox run` keeps the host PATH
 and environment. With `nodejs@24` in devbox, `node`, `npm` and `npx` came from

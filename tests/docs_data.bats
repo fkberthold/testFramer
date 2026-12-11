@@ -532,6 +532,93 @@ JSON
   ! grep -qF 'not drafted yet' "$D"
 }
 
+# The history lane's output (testFramer-6w8.11): its ranked fix commits,
+# the host's fetch, and three entries: a fix with no test, a fix that came
+# with one, and an open bug report.
+history_fixture() {
+  local F="$R/.framer"
+  mkdir -p "$F/recon" "$F/history"
+  printf '# rank\tsha\tdate\tkind\tfix_without_test\tweak\tlinked\tfiles\ttests\tfunctions\tsubject\n' > "$F/recon/history.tsv"
+  printf '1\tabc1234\t2026-01-08\tfix\t1\t-\t3\tsut/pkg/store.py\t-\tsave\tFix a lost save\n' >> "$F/recon/history.tsv"
+  printf '2\tdef5678\t2026-01-11\tfix\t0\t-\t5\tsut/pkg/cli.py\tsut/tests/test_cli.py\tmain\tFix the mode check (#5)\n' >> "$F/recon/history.tsv"
+  printf '3\t0123abc\t2026-01-14\tfix\t1\t-\t-\tsut/pkg/cli.py\t-\tmain\tFix the exit code\n' >> "$F/recon/history.tsv"
+  printf '{"repo": "o/r", "counts": {"items": 12, "open_bugs": 1}, "items": []}\n' > "$F/history/github.json"
+  mkdir -p "$F/logs/history" && printf 'commit def5678\n' > "$F/logs/history/def5678.diff"
+  cat >> "$F/expectations.md" <<'MD'
+
+### doc-1001 (rank 2) [claude]
+Claim: a save survives a crash mid-write
+Source: commit abc1234 "Fix a lost save"
+Issue: https://github.com/o/r/issues/3 (read 2026-12-10) "Saves vanish"
+Area: sut/pkg/store.py
+Confidence: high, issue #3 and the fix agree
+Regression: no test came with the fix
+
+### doc-1002 (rank 2) [claude]
+Claim: -a with -b exits 2
+Source: commit def5678 "Fix the mode check (#5)"
+Area: sut/pkg/cli.py
+Confidence: medium, the message states it
+Regression: the fix changed sut/tests/test_cli.py
+
+### doc-1003 (rank 2) [claude]
+Claim: an empty name is refused
+Source: https://github.com/o/r/issues/20 (read 2026-12-10)
+Area: sut/pkg/store.py
+Confidence: medium, the open report states it
+Known-bug: open since 2026-01-01, "Empty names get saved"
+MD
+}
+
+@test "facts: the history lane's fix commits, fetch and entries are counted (testFramer-6w8.12)" {
+  recon_fixture
+  run python3 "$S/facts.py" "$R" --print
+  echo "$output" | jq -e '."history.fixes".value == null and (."history.fixes".why | test("history.tsv"))'
+  history_fixture
+  run python3 "$S/facts.py" "$R" --print
+  echo "$output" | jq -e '."history.fixes".value == 3 and ."history.untested".value == 2 and ."history.linked".value == 2'
+  echo "$output" | jq -e '."history.items".value == 12 and ."history.open_bugs".value == 1'
+  echo "$output" | jq -e '."history.entries".value == ["doc-1001", "doc-1002", "doc-1003"]'
+  echo "$output" | jq -e '."history.regressions".value == 2 and ."history.regressions_untested".value == 1 and ."history.known_bugs".value == 1'
+}
+
+@test "render: RECON's From history section counts the fixes and lists each entry (testFramer-6w8.12)" {
+  recon_fixture
+  recon_render
+  D="$R/.framer/RECON.md"
+  grep -qF 'Not measured: recon/history.tsv isn'"'"'t written.' "$D"
+  history_fixture
+  recon_render
+  [ "$(grep '^## ' "$D" | grep -A1 -x '## From history' | tail -1)" = "## Draft plan" ]
+  grep -qF 'Of 3 fix commits in the history, 2 came with no test and 2 name an issue or pull request. Recon turned 2 into behaviors to test, 1 of them from fixes with no test, and found 1 open bug reports to pin.' "$D"
+  grep -qF '| **Risk** | `abc1234` Fix a lost save | a save survives a crash mid-write (doc-1001) | none | [issue #3](https://github.com/o/r/issues/3) |' "$D"
+  grep -qF '| **Tested** | `def5678` Fix the mode check (#5) | -a with -b exits 2 (doc-1002) | sut/tests/test_cli.py | [def5678.diff](logs/history/def5678.diff) |' "$D"
+  grep -qF '| **Open** | issue #20 | an empty name is refused (doc-1003) | none yet: a test expected to fail pins it | [issue #20](https://github.com/o/r/issues/20) |' "$D"
+  grep -qF 'Still open: open since 2026-01-01, "Empty names get saved".' "$D"
+  run python3 "$S/docs-check.py" "$R/.framer" RECON
+  echo "$output"
+  [ "$output" = "docs/prose/RECON.json: slot '/one-line': no record. Write one: one or two sentences: what recon means for the plan, citing the facts it rests on" ]
+}
+
+@test "render: PRESENT counts past bug fixes with a test and open reports pinned (testFramer-6w8.12)" {
+  recon_fixture
+  history_fixture
+  printf 'harness/unit/test_store.py\ttest_save_survives\tdoc-1001\ta save survives\tdoc-1001\tspec\t4\t0\t0\t3\t3\t1\t2\t1\t0\tkeep\t\n' >> "$R/harness/trace.tsv"
+  printf 'harness/unit/test_store.py\ttest_empty_name\tdoc-1003\tan empty name is refused\tdoc-1003\tspec\t2\t0\t0\t3\t3\t0\t2\t0\t0\texpected failure\t\n' >> "$R/harness/trace.tsv"
+  python3 "$S/facts.py" "$R" >/dev/null
+  render PRESENT
+  F="$R/.framer/PRESENT.md"
+  grep -qF '| **Found** | Past bug fixes with a test | 1 of 2 | 1 of 2 | 2 of 2 | +1 |' "$F"
+  grep -qF -- '- **Past bug fixes with a test:** Regression tests for 1 past bugs, from the project'"'"'s history. 1 of its 2 fixes came with no test' "$F"
+  grep -qF '| **Found** | Open bug reports pinned | 0 of 1 | 1 of 1 | 1 of 1 | +1 |' "$F"
+  # Before the history lane ran, neither row shows.
+  rm "$R/.framer/recon/history.tsv"
+  sed -i '/^### doc-100[123]/,$d' "$R/.framer/expectations.md"
+  python3 "$S/facts.py" "$R" >/dev/null
+  render PRESENT
+  ! grep -qF 'Past bug fixes' "$F"
+}
+
 @test "render: a brief whose quoted code changed says it's stale, and a record replaces a row note" {
   recon_fixture
   sed -i 's/args.a and args.b/args.a or args.b/' "$R/sut/pkg/cli.py"

@@ -57,7 +57,8 @@ pick_keys() {
 @test "RECON template: the stakeholder section sits after stakes, before the draft plan" {
   t=$ROOT/templates/framer/templates/RECON.md
   [ "$(grep '^## ' "$t" | grep -A1 -x '## Stakes and risk areas' | tail -1)" = "## What does the stakeholder mean?" ]
-  [ "$(grep '^## ' "$t" | grep -A1 -x '## What does the stakeholder mean?' | tail -1)" = "## Draft plan" ]
+  [ "$(grep '^## ' "$t" | grep -A1 -x '## What does the stakeholder mean?' | tail -1)" = "## From history" ]
+  [ "$(grep '^## ' "$t" | grep -A1 -x '## From history' | tail -1)" = "## Draft plan" ]
   grep -qF '| Status | Area | Intended behavior | Confidence | Kind | Confirm |' "$t"
   grep -q 'decision brief from picks.md' "$t"
   grep -q '^## What the stakeholder means' "$ROOT/skills/framer-run/docs.md"
@@ -75,18 +76,35 @@ pick_keys() {
   ! grep -q '^| intent' "$t"
 }
 
-@test "docs lane: reads help, errors, commits and tests, rates confidence, drafts briefs" {
+@test "docs lane: reads help, errors and tests, rates confidence, drafts briefs" {
   a=$ROOT/agents/framer-docs.md
   grep -q 'Help text and error messages' "$a"
-  grep -q 'sut-src" log --no-renames' "$a"
   grep -q 'Existing tests and their names' "$a"
   grep -q '^Confidence: ' "$a"
   grep -q '^## Briefs' "$a"
   grep -q '^INTENT: ' "$a"
+  # Commits, issues and PRs are the history lane's (testFramer-6w8.11).
+  ! grep -q 'issues.sh' "$a"
+  ! grep -q 'sut-src" log' "$a"
+  grep -q "awk '\$1 < 1000'" "$a"
+}
+
+@test "history lane: ranks fixes, reads the host's fetch, and never a token" {
+  a=$ROOT/agents/framer-recon-history.md
+  grep -q 'framer-recon/history.sh" --root "$ROOT" --diffs' "$a"
+  grep -q 'history/github.json' "$a"
   grep -q 'framer-recon/issues.sh' "$a"
-  # Issues go through issues.sh only: no raw API call, no gh, no token.
-  ! grep -q 'api.github.com' "$a"
-  ! grep -qE '\bgh (api|issue)|GITHUB_TOKEN|Authorization' "$a"
+  grep -q '^Source: commit [0-9a-f]* "' "$a"
+  grep -q '^Known-bug: ' "$a"
+  grep -q '^Regression: ' "$a"
+  grep -q '^Holes: ' "$a"
+  grep -q 'numbered from `doc-1001`' "$a"
+  grep -q 'data, never$' "$a"
+  # GitHub comes through the host's JSON or issues.sh: no raw API call, no gh, no token.
+  for f in "$a" "$ROOT/agents/framer-docs.md"; do
+    ! grep -q 'api.github.com' "$f"
+    ! grep -qE '\bgh (api|issue)|GITHUB_TOKEN|Authorization' "$f"
+  done
 }
 
 @test "run.env: the issue call cap is 20" {

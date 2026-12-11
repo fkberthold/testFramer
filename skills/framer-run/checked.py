@@ -771,6 +771,11 @@ def cmd_run(root, argv):
     for f, why in render.items():
         say("%s %s, so its functions count by kind (data, html, plot), apart from the core math" % (f, why))
     if not files:
+        # A SUT with no Python source can't have this measure, so the run goes
+        # on without it (smoke run cc-smoke-1, a JavaScript SUT).
+        if not any(f.endswith(".py") for f in git_files(root, "sut")):
+            return write_none(root, "checked decisions measure Python only, and sut/ has no Python file", 0,
+                              not_available="language")
         return write_none(root, "no Python file on the RISK line of .framer/recon/stakes.md", 3)
     copy_root = os.path.join(out_dir, "copy", "sut")
     # A run set up before checked.py existed has no /checked/copy/ line in .framer/.gitignore.
@@ -1431,10 +1436,28 @@ def write_results(root, probes, funcs, state, tests, groups, meta):
     return 1 if meta["unfinished"] else 0
 
 
-def write_none(root, why, code=2):
+def git_files(root, path):
+    """Tracked files under path, or every file there when git can't say."""
+    try:
+        out = subprocess.run(["git", "-C", root, "ls-files", "--", path], capture_output=True, text=True,
+                             timeout=60).stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        out = []
+    out = [f for f in out if os.path.exists(os.path.join(root, f))]
+    if out:
+        return out
+    found = []
+    for d, _, names in os.walk(os.path.join(root, path)):
+        found += [os.path.join(d, n) for n in names]
+    return found
+
+
+def write_none(root, why, code=2, not_available=None):
     out_dir = os.path.join(root, ".framer", "checked")
     os.makedirs(out_dir, exist_ok=True)
     doc = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "not_measured": why}
+    if not_available:
+        doc["not_available"] = not_available
     with open(os.path.join(out_dir, "checked.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1)
         f.write("\n")
