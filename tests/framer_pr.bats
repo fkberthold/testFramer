@@ -186,3 +186,14 @@ has() { [[ $output == *"$1"* ]] || { echo "no \"$1\" in: $output"; return 1; }; 
   [ "$status" -eq 1 ]
   has "isn't a working repo in the VM"
 }
+
+# ts-smoke-1: the hand-back finished before wrap wrote gain.md, and
+# framer pr --dry-run stopped with exit 2 and said nothing.
+@test "pr: a hand-back before wrap's gain.md still gives the body, with no gain line" {
+  rm "$W/.framer/gain.md"
+  echo yes | "$FRAMER" pr "$W"
+  run cat "$GH_BODY"
+  has "These tests came from a testFramer run on ${SHA:0:12}."
+  has "- tests/test_area.py"
+  ! grep -q 'The harness adds' "$GH_BODY"
+}

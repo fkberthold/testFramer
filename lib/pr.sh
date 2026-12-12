@@ -48,7 +48,10 @@ pr_fetch() {
 pr_body() {
   local d=$1 sha=$2 gain s
   printf 'These tests came from a testFramer run on %s. Each one checks a behavior that a doc, a docstring, a commit or an issue states, and a comment above it names that source.\n' "${sha:0:12}"
-  gain=$(sed -n 3p "$d/gain.md" 2>/dev/null)
+  # Wrap writes gain.md, and a hand-back can finish before wrap does. A
+  # missing file left sed's exit to set -e, so framer pr --dry-run on
+  # ts-smoke-1 stopped with exit 2 and said nothing (testFramer-2fw).
+  gain=$(sed -n 3p "$d/gain.md" 2>/dev/null || true)
   [[ -z $gain ]] || printf '\n%s\n' "$gain"
   printf '\n## Files\n\n'
   pr_section "$d/handback/SUMMARY.md" "Files moved" | sed -n 's/^- .* -> /- /p'

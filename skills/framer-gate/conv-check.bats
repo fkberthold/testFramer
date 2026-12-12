@@ -248,3 +248,17 @@ test('x', () => {});"
   has "test/area.test.js:1: single quotes"
   [ "${lines[-1]}" = "conv: fail lint" ]
 }
+
+# java-smoke-1 (commons-cli): the tests lane's Narrow line was
+# mvn test -Dtest={files,}, and fill gave Maven paths it read as lifecycle
+# phases. conv-check and handback fill the same way.
+@test "fill: {files,} joins with commas, -Dtest= takes class names, {classes} gives them, and a plain {files} is unchanged" {
+  for f in "$BATS_TEST_DIRNAME/conv-check.sh" "$BATS_TEST_DIRNAME/../framer-run/handback.sh"; do
+    run bash -c 'source <(sed -n "/^fill() {/,/^}/p" "$1"); fill "mvn test -Dtest={files,} -q" src/test/java/a/BTest.java src/test/java/a/CTest.java; fill "pytest -q {files}" "t/a b.py" t/c.py; fill "npx vitest run" a.test.ts; fill "run {files,} {classes,}" x/A.kt x/B.kt' x "$f"
+    [ "$status" -eq 0 ]
+    [ "${lines[0]}" = "mvn test -Dtest=BTest,CTest -q" ]
+    [ "${lines[1]}" = 'pytest -q t/a\ b.py t/c.py' ]
+    [ "${lines[2]}" = "npx vitest run a.test.ts" ]
+    [ "${lines[3]}" = "run x/A.kt,x/B.kt A,B" ]
+  done
+}

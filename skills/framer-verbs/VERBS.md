@@ -25,6 +25,11 @@ body differs.
 | invoke-sut | `--cli ARGS \| --call EXPR \| --http REQ \| --query Q [--log ID]` | a log with the exit, stdout, stderr, files and a `Ran:` line | the SUT's exit |
 | read-contracts | `<path>` | signatures and doc comments on stdout | 0, optional |
 
+cover-test's TEST_FILE is any path from the working repo root: `harness/...`,
+`sut/...`, or a bead worktree's `.framer/wt/<id>/harness/...`, since
+dup-check runs a bead's new tests from its worktree. A body that refused the
+worktree path in smoke run ts-smoke-1 sent every test bead to a live read.
+
 `DIR` defaults to `.framer/logs/verbs/<verb>/` for install-deps and
 run-suite, and to `.framer/logs/mutation/` for list-mutants, where the
 mutation lane keeps its files. A bad call, such as a missing argument,

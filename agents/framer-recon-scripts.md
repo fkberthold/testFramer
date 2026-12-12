@@ -164,7 +164,9 @@ bash "$V/verbs.sh" missing <verb> "$D" "<the proof's fail line, without the 'pro
         `$V_OUT/install.log` and `$V_OUT/tools.tsv`, a row a tool: name,
         path, version, and yes or no for a path inside the working repo.
       - cover-test runs the one test V_TEST_FILE and V_TEST_NAME, from the
-        working repo root, under the language's coverage tool, writes its
+        working repo root, whatever folder the file is in (`harness/`,
+        `sut/`, or a bead worktree's `.framer/wt/<id>/harness/`, as
+        dup-check gives it), under the language's coverage tool, writes its
         JUnit at V_JUNIT, and writes the report at V_OUT as lcov or
         coverage.py JSON with every path from the working repo (`sut/...`).
         Add one header line under the template's, `# report: lcov` or

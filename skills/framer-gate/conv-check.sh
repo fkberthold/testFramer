@@ -100,11 +100,32 @@ for t in "${files[@]}"; do
 done
 
 # A command with {files} in place of the paths, or the paths at its end.
+# {files,} joins them with commas, {classes} and {classes,} give each file's
+# class name, as a JVM runner takes it. A JVM test file inside -Dtest= is a
+# class name too, as Surefire wants: java-smoke-1's Narrow line,
+# -Dtest={files,}, got paths, and Maven read each as a lifecycle phase
+# (testFramer-2fw).
 fill() {
-  local cmd=$1 q='' f
+  local cmd=$1 q='' c='' cl='' cc='' f b
   shift
-  for f in "$@"; do printf -v f '%q' "$f"; q+="${q:+ }$f"; done
-  if [[ $cmd == *'{files}'* ]]; then echo "${cmd//\{files\}/$q}"; else echo "$cmd $q"; fi
+  for f in "$@"; do
+    b=${f##*/}
+    b=${b%.*}
+    printf -v f '%q' "$f"
+    q+="${q:+ }$f" c+="${c:+,}$f" cl+="${cl:+ }$b" cc+="${cc:+,}$b"
+  done
+  if [[ $cmd == *'-Dtest={files,}'* || $cmd == *'-Dtest={files}'* ]]; then
+    cmd=${cmd//-Dtest=\{files,\}/-Dtest=\{classes,\}}
+    cmd=${cmd//-Dtest=\{files\}/-Dtest=\{classes,\}}
+  fi
+  if [[ $cmd == *'{files'* || $cmd == *'{classes'* ]]; then
+    cmd=${cmd//\{files,\}/$c}
+    cmd=${cmd//\{files\}/$q}
+    cmd=${cmd//\{classes,\}/$cc}
+    echo "${cmd//\{classes\}/$cl}"
+  else
+    echo "$cmd $q"
+  fi
 }
 
 # Known forms for a runner, for a conventions file with no Narrow line.

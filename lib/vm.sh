@@ -177,6 +177,16 @@ vm_plugins() {
     echo $want > .framer-plugins"
 }
 
+# Set the VM's clock to the host's, before a new run records a time. A
+# laptop's sleep stops the VM's clock, which has no time sync, and a run
+# measures its build, its stop and every --until on it. Only a new run's
+# setup calls this, never framer up: a run paused by the sleep keeps its
+# clock, so it resumes at the minute it stopped [the user 2026-12-11]. On
+# 2026-12-11 the VM woke 50 minutes behind the host.
+vm_clock() {
+  vm_run "sudo -n date -u -s @$(date +%s) > /dev/null 2>&1 || echo 'framer: the VM clock could not be set, sudo needs a password' >&2"
+}
+
 # Bring the VM up and make it match the host: rig, git identity, plugins.
 vm_up() {
   local t0=$SECONDS

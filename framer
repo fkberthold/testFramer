@@ -118,6 +118,7 @@ setup_in_vm() {
   # the VM comes up. Only the JSON goes in (testFramer-6w8.9).
   history_fetch_start "$sut"
   vm_up
+  vm_clock
   if [[ $sut == /* ]]; then sut=$(vm_push_sut "$sut"); fi
   history_fetch_finish "$rel"
   # With --go, Claude starts as soon as setup ends, with nobody to answer its
