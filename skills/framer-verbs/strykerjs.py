@@ -60,12 +60,21 @@ failed initial test run exits 3 with a `failed: <test>` line a failing
 test. run's exit is 0, 3, 124 when MUTATE_SECONDS cut the call, or 1 when
 StrykerJS failed past its baseline.
 
+For --tests harness on the vitest runner, the run's vitest config is one
+mutate writes in the copy's .stryker-lane/: the project's own vitest
+config with only the harness globs included and a ../sut/ alias to the
+SUT at the root. vitest dir=harness kept the project's include, so in
+ts-smoke-1 no harness test ran (testFramer-2fw.13). A vitest configFile in
+MUTATE_STRYKER_CONFIG replaces it.
+
 preflight runs the chosen tests once, unmutated. For the tap runner it
 runs node on each test file with the run's node args, as the tap runner
 does, with node:test's junit reporter beside tap, and joins the JUnit, each
-case with its file, into $JUNIT. MUTATE_PREFLIGHT_CMD replaces that, for
-another runner: it runs from the copy with the test files as its "$@" and
-$JUNIT set. With neither, StrykerJS's own dry run (dryRunOnly) is the
+case with its file, into $JUNIT. vitest, and jest with jest-junit in the
+copy, run their own CLI with a JUnit reporter, and each case gets its file
+and its own title, as mutprep.py check matches a test. MUTATE_PREFLIGHT_CMD
+replaces any of them: it runs from the copy with the test files as its "$@"
+and $JUNIT set. With none, StrykerJS's own dry run (dryRunOnly) is the
 preflight, and it writes no JUnit. It prints `preflight TAB pass`, or
 exits 3 with a `failed:` line a failing test.
 
@@ -106,6 +115,47 @@ NO_TESTS = "No tests were executed"
 ENTRY = re.compile(r"^\d\d:\d\d:\d\d(\.\d+)? \(\d+\) [A-Z]+ ")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 RUNNER_TESTS = {"tap": ("tap", "testFiles"), "mocha": ("mochaOptions", "spec")}
+# The project's own vitest config, in the order vitest looks for one.
+VITEST_OWN = [f"{n}.config.{e}" for n in ("vitest", "vite") for e in ("ts", "mts", "cts", "js", "mjs", "cjs")]
+VITEST_HARNESS = "vitest.harness.config.mjs"
+# The config mutate writes for --tests harness on vitest (testFramer-2fw.13).
+# StrykerJS's vitest runner loads it from the copy, by its full path, in a
+# worker whose working directory is a sandbox with the mutated code. So the
+# test dir and the SUT alias are the working directory, never a fixed path.
+# A project config that builds paths from its own folder still points them
+# at the copy.
+VITEST_JS = """\
+// Written by strykerjs.py for mutate --tests harness on vitest (testFramer-2fw.13).
+// The project's own vitest config, running only the merged harness tests.
+import fs from 'node:fs';
+import path from 'node:path';
+import { configDefaults, defineConfig, mergeConfig } from 'vitest/config';
+@OWN@
+
+const include = @INCLUDE@;
+const skip = @SKIP@;
+
+export default defineConfig(async (env) => {
+  const base = typeof own === 'function' ? await own(env) : await own;
+  // The copy, or StrykerJS's sandbox of it, which holds the mutated code.
+  const here = process.cwd();
+  const more = { test: { dir: here } };
+  // A harness test imports the SUT by ../../sut/, and the copy holds it at its root.
+  if (!fs.existsSync(path.join(here, 'sut'))) {
+    more.resolve = { alias: [{ find: /^(\\.\\.\\/)+sut\\//, replacement: here + '/' }] };
+  }
+  const cfg = mergeConfig(base || {}, more);
+  // mergeConfig joins arrays, so the include is set after it. The project's
+  // own projects, in-source tests and type tests aren't the harness's.
+  cfg.test.include = include;
+  cfg.test.exclude = [...(cfg.test.exclude || configDefaults.exclude), ...skip];
+  cfg.test.includeSource = [];
+  cfg.test.typecheck = { ...cfg.test.typecheck, enabled: false };
+  delete cfg.test.projects;
+  delete cfg.test.workspace;
+  return cfg;
+});
+"""
 
 
 def env(key, default=""):
@@ -457,6 +507,60 @@ def run_key(tests, files):
     return h.hexdigest()
 
 
+def vitest_glob(g):
+    """A glob as vitest's include reads it: @(a|b) as {a,b}, innermost first, no leading ./."""
+    while g.startswith("./"):
+        g = g[2:]
+    prev = None
+    while prev != g:
+        prev, g = g, re.sub(r"@\(([^()]*)\)", lambda m: "{" + m.group(1).replace("|", ",") + "}", g)
+    return g
+
+
+def vitest_named():
+    """The vitest configFile the lane set in MUTATE_STRYKER_CONFIG, or None."""
+    f = (extra("MUTATE_STRYKER_CONFIG").get("vitest") or {}).get("configFile")
+    return f if isinstance(f, str) and f else None
+
+
+def vitest_own():
+    """The copy's own vitest config: the lane's, else the first vitest finds, else None."""
+    return vitest_named() or next((n for n in VITEST_OWN if os.path.isfile(n)), None)
+
+
+def vitest_harness_config():
+    """Write the copy's vitest config for --tests harness, and return its full path.
+
+    It imports the project's own config when the copy has one and includes
+    only MUTATE_HARNESS_TESTS' globs under harness/. A !glob is left out."""
+    want, skip, off = [], [], []
+    for g in env("MUTATE_HARNESS_TESTS").split():
+        neg = g.startswith("!")
+        p = vitest_glob(g[1:] if neg else g)
+        if neg:
+            skip.append(p)
+        elif p.startswith("harness/"):
+            want.append(p)
+        else:
+            off.append(g)
+    if off:
+        note(f"the harness's vitest config leaves out globs outside harness/: {' '.join(off)}")
+    path = os.path.abspath(os.path.join(STATE, VITEST_HARNESS))
+    own = vitest_own()
+    if own:
+        rel = os.path.relpath(os.path.abspath(own), os.path.dirname(path)).replace(os.sep, "/")
+        line = f"import own from {json.dumps(rel if rel.startswith('.') else './' + rel)};"
+    else:
+        line = "const own = {};"
+    text = (VITEST_JS.replace("@OWN@", line).replace("@INCLUDE@", json.dumps(want))
+            .replace("@SKIP@", json.dumps(skip)))
+    os.makedirs(STATE, exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(path + ".tmp", path)
+    return path
+
+
 def run_config(report, mutate, files, tests):
     runner = env("MUTATE_RUNNER", "tap")
     cfg = base_config(report, env("MUTATE_CONCURRENCY", "3"), extra("MUTATE_STRYKER_CONFIG"))
@@ -479,8 +583,10 @@ def run_config(report, mutate, files, tests):
             jest = dict(cfg.get("jest") or {})
             jest["config"] = dict(jest.get("config") or {}, testMatch=["<rootDir>/" + f for f in files])
             cfg["jest"] = jest
-        elif runner == "vitest" and tests == "harness":
-            cfg["vitest"] = dict(cfg.get("vitest") or {}, dir="harness")
+        elif runner == "vitest" and tests == "harness" and not vitest_named():
+            # Not dir=harness, which kept the project's include: in ts-smoke-1
+            # it matched no harness test (testFramer-2fw.13).
+            cfg["vitest"] = dict(cfg.get("vitest") or {}, configFile=vitest_harness_config())
     return cfg
 
 
@@ -632,6 +738,41 @@ def junit_join(parts, out):
     ET.ElementTree(root).write(out, encoding="utf-8", xml_declaration=True)
 
 
+def default_preflight(tests):
+    """The runner's own CLI with a JUnit reporter, as a preflight command, or None.
+
+    In ts-smoke-1 the vitest lane set no MUTATE_PREFLIGHT_CMD, so the dry run
+    was the preflight, it wrote no JUnit, and mutinc.sh failed every
+    per-merge preflight (testFramer-2fw.13). jest needs jest-junit for JUnit."""
+    runner = env("MUTATE_RUNNER", "tap")
+    if runner == "vitest":
+        conf = vitest_own() if tests == "sut" or vitest_named() else vitest_harness_config()
+        arg = f" --config {shlex.quote(os.path.abspath(conf))}" if conf else ""
+        return f'npx --no-install vitest run{arg} --reporter=junit --outputFile="$JUNIT" "$@"'
+    if runner == "jest" and os.path.isfile(os.path.join("node_modules", "jest-junit", "package.json")):
+        return ("JEST_JUNIT_OUTPUT_FILE=\"$JUNIT\" JEST_JUNIT_TITLE='{title}' JEST_JUNIT_ADD_FILE_ATTRIBUTE=true "
+                'npx --no-install jest --ci --reporters=default --reporters=jest-junit "$@"')
+    return None
+
+
+def junit_tidy(path):
+    """Each case with its file and its own title, as provenance.py reads a JS test.
+
+    vitest names a case by its describe() names and title, joined by " > ",
+    and gives its file as the classname. mutprep.py check matches the title
+    alone, with the file, so every case read as not run."""
+    try:
+        tree = ET.parse(path)
+    except (OSError, ET.ParseError):
+        return
+    for tc in tree.getroot().iter("testcase"):
+        tc.set("name", tc.get("name", "").rsplit(" > ", 1)[-1])
+        cl = tc.get("classname", "")
+        if not tc.get("file") and re.search(r"\.(c|m)?(j|t)sx?$", cl):
+            tc.set("file", cl)
+    tree.write(path, encoding="utf-8", xml_declaration=True)
+
+
 def preflight(listing, tests, files):
     d = os.path.join(STATE, "preflight", f"{int(time.time())}-{os.getpid()}")
     os.makedirs(d, exist_ok=True)
@@ -641,9 +782,12 @@ def preflight(listing, tests, files):
         print(f"failed: no test file in the copy matches {' '.join(test_globs(tests))}")
         return 3
     cmd = env("MUTATE_PREFLIGHT_CMD")
-    if cmd:
+    own = None if cmd else default_preflight(tests)
+    if cmd or own:
         log = os.path.join(d, "run.log")
-        rc, cut = run_group(["bash", "-c", cmd, "preflight", *(files or [])], log, secs, {"JUNIT": out})
+        rc, cut = run_group(["bash", "-c", cmd or own, "preflight", *(files or [])], log, secs, {"JUNIT": out})
+        if own and os.path.isfile(out):
+            junit_tidy(out)
         fails = junit_fails([(out, "")]) if os.path.isfile(out) else []
         if (rc != 0 or cut) and not fails:
             fails = ["failed: the preflight command " + (f"stopped after {secs} s" if cut else f"exited {rc}")
@@ -661,7 +805,7 @@ def preflight(listing, tests, files):
         rc, cut = stryker_run(write_config(f"preflight-{os.getpid()}.config.json", cfg), log, secs)
         fails = [] if rc == 0 and not cut else (baseline(log) or [f"failed: StrykerJS's dry run exited {rc}, see {log}"])
         if env("JUNIT"):
-            note("StrykerJS's dry run writes no JUnit. MUTATE_PREFLIGHT_CMD gives one")
+            note("StrykerJS's dry run writes no JUnit. MUTATE_PREFLIGHT_CMD gives one, or for jest, jest-junit in the copy")
     if fails:
         for x in fails:
             print(x)

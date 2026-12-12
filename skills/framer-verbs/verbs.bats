@@ -106,6 +106,79 @@ valid_call() {
   [ "$status" -eq 2 ]
 }
 
+# testFramer-2fw.14: the kill check runs a mutant against chosen tests
+# through mutate when apply-mutant can't exist, as for PIT.
+@test "mutate's --test-ids reaches the body as V_TEST_IDS, needs a file, and --results takes none" {
+  bash "$VS" new mutate "$SD"
+  set_body "$SD/mutate" <<'EOF2'
+  printf '%s\n' "${V_TEST_IDS:-none}" "$V_MODE" "${V_MUTANTS[*]}"
+EOF2
+  run "$SD/mutate" copy --tests harness --test-ids ids.txt m1 m2
+  [ "$status" -eq 0 ]
+  [ "$output" = $'ids.txt\nrun\nm1 m2' ]
+  run "$SD/mutate" copy --tests harness m1
+  [ "${lines[0]}" = none ]
+  run "$SD/mutate" copy --test-ids ids.txt --preflight
+  [ "$status" -eq 0 ]
+  [ "${lines[1]}" = preflight ]
+  run "$SD/mutate" copy --test-ids
+  [ "$status" -eq 64 ]
+  [[ $output == *"--test-ids needs a value"* ]]
+  run "$SD/mutate" copy --results --test-ids ids.txt
+  [ "$status" -eq 64 ]
+  [[ $output == *"--results runs no test, so no --test-ids"* ]]
+}
+
+@test "a mutate body that never reads V_TEST_IDS is not measured for --test-ids, so it can't call another test's kill a kill" {
+  bash "$VS" new mutate "$SD"
+  set_body "$SD/mutate" <<'EOF2'
+  for m in "${V_MUTANTS[@]}"; do printf '%s\tkilled\n' "$m"; done
+EOF2
+  run "$SD/mutate" copy --tests harness m1
+  [ "$status" -eq 0 ]
+  [ "$output" = $'m1\tkilled' ]
+  run "$SD/mutate" copy --tests harness --test-ids ids.txt m1
+  [ "$status" -eq 2 ]
+  [ "$output" = "not measured: this mutate body can't run mutants against chosen tests (--test-ids)" ]
+  # The shipped bodies don't narrow either. Each says so before it runs.
+  for b in "$V"/mutate/*.sh; do
+    run bash "$b" "$BATS_TEST_TMPDIR/nocopy" --tests harness --test-ids ids.txt m1
+    [ "$status" -eq 2 ] || { echo "$b: $status $output"; false; }
+    [ "$output" = "not measured: this mutate body can't run mutants against chosen tests (--test-ids)" ]
+  done
+}
+
+@test "kill-mode: apply when kill-apply gives a command, mutate when apply-mutant is missing and mutate present, else none" {
+  run bash "$VS" kill-mode "$R"
+  [ "$status" -eq 0 ]
+  [ "$output" = none ]
+  mkdir -p "$R/.framer"
+  echo 'python3 apply.py "$MUTANT"' > "$R/.framer/kill-apply"
+  run bash "$VS" kill-mode "$R"
+  [ "$output" = apply ]
+  # A lane that wrote apply-mutant missing and mutate present, as for PIT.
+  bash "$VS" missing apply-mutant "$SD" "PIT mutates bytecode, so no source edit puts a mutant in a file"
+  bash "$VS" new mutate "$SD"
+  bash "$VS" manifest mutate "$SD" status=present tool=pit body=written
+  bash "$VS" index "$SD"
+  run bash "$VS" kill-mode "$R"
+  [ "$output" = mutate ]
+  # mutate missing too: none, whatever the old file says.
+  bash "$VS" missing mutate "$SD" "no PIT"
+  bash "$VS" index "$SD"
+  run bash "$VS" kill-mode "$R"
+  [ "$output" = none ]
+  # apply-mutant present: apply, with mutate present beside it.
+  bash "$VS" manifest mutate "$SD" status=present tool=pit body=written
+  bash "$VS" new apply-mutant "$SD"
+  bash "$VS" manifest apply-mutant "$SD" status=present tool=pit body=written
+  bash "$VS" index "$SD"
+  run bash "$VS" kill-mode "$R"
+  [ "$output" = apply ]
+  run bash "$VS" kill-mode
+  [ "$status" -eq 64 ]
+}
+
 @test "a body sees the parsed call in V_ variables, and ROOT from its place" {
   bash "$VS" new mutate "$SD"
   sed -i 's|^  verb_not_measured "no body for mutate.*|  printf "%s\\n" "$ROOT" "$V_COPY" "$V_TESTS" "$V_MODE" "${V_MUTANTS[*]}"|' "$SD/mutate"

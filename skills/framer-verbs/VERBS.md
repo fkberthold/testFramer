@@ -20,7 +20,7 @@ body differs.
 | run-layer | `<layer> [--ids FILE \| --files F...]` | JUnit at `$HARNESS_JUNIT` | 0 pass or no tests, 1 failures |
 | lint-files | `[--format] F...` | the log on stdout, ending `lint: pass\|fail\|none` | 0 pass or none, 1 fail |
 | list-mutants | `<copy> <targets.txt> --until EPOCH [--out DIR]` | `DIR/catalog.tsv` (id, file, line, kind, change), `DIR/gen.tsv` | 0 when a target generated |
-| mutate | `<copy> [--tests sut\|harness] [--preflight \| --results] ID...` | `id TAB status` lines on stdout | 0 the batch ran, 3 the baseline failed, with the failing test ids |
+| mutate | `<copy> [--tests sut\|harness] [--test-ids FILE] [--preflight \| --results] ID...` | `id TAB status` lines on stdout | 0 the batch ran, 3 the baseline failed, with the failing test ids |
 | apply-mutant | `MUTANT MUTANT_FILE TREE` | the edited `TREE/MUTANT_FILE` | 0 applied, 2 refused |
 | invoke-sut | `--cli ARGS \| --call EXPR \| --http REQ \| --query Q [--log ID]` | a log with the exit, stdout, stderr, files and a `Ran:` line | the SUT's exit |
 | read-contracts | `<path>` | signatures and doc comments on stdout | 0, optional |
@@ -52,6 +52,33 @@ for each failing test as pytest prints it, `FAILED <test id> - <why>` or
 the copy isn't set up for is not measured. stdout holds only these lines,
 and the tool's own output goes to stderr, so a caller that merges the two,
 as mutbatch.sh does, still reads the tool's baseline text.
+
+`--test-ids FILE` runs the given mutants against only the tests FILE
+names, one `file::name` a line as the kill check has them, with `file`
+from the working repo root, as `harness/unit/BTest.java::adds`. A JVM
+test's class is its package line and its file name, not its path: a
+harness layer can hold its tests flat, as java-smoke-1's and
+java-smoke-2's did, and java-smoke-2's written mutate looked only under
+`harness/<layer>/src/test/java`, so every kill check read not measured.
+Each status is those tests' alone: killed when one of them failed under the
+mutant, survived or no-tests when none did, even if a test outside FILE
+would kill it. A body that can't narrow to those tests, or can't find one
+of them, exits 2 with not measured, never no-tests. lib.sh says so for any
+body whose `verb_body` never reads `V_TEST_IDS`, so a body written before
+the flag can't run every test and call that a kill. A `--test-ids` run is a
+probe: it leaves what `--results` prints as it was. With `--preflight` it
+runs only those tests, unmutated. With `--results` it is a bad call.
+
+The kill check and the kill trace use it when apply-mutant can't exist, as
+for PIT, which mutates bytecode and edits no source (testFramer-2fw.14).
+`verbs.sh kill-mode ROOT` prints `apply` when apply-mutant, or the old
+`.framer/kill-apply`, gives a command, `mutate` when recon wrote
+apply-mutant missing and mutate present, else `none`. With `mutate`,
+`trace.sh kills --mutate COPY` copies the mutation copy beside its
+worktree, puts the ref's `harness/` in it, and calls mutate once a test,
+with that test alone in FILE and every candidate mutant as an ID. A status
+line names no killer, so one test a call is how a kill gets its test. Its
+rows are the ones the apply path writes.
 
 install-deps' tree is a checkout, with `sut/` and `harness/`, or a copy
 with the SUT at its root and the harness in `harness/`. It installs the

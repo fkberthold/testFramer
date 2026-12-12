@@ -71,6 +71,20 @@ PY
 n=$(( $(grep -c '^npx' "$FAKE_CALLS" 2>/dev/null || true) + 1 ))
 echo "npx $*" >> "$FAKE_CALLS"
 echo "NODE_OPTIONS=${NODE_OPTIONS:-}" >> "$FAKE_CALLS"
+# A fake vitest or jest-junit preflight writes JUnit as each does. vitest
+# names a case by its describe() and title and gives no file, jest-junit
+# here by its title with the file. FAKE_TEST_FAIL fails a case.
+if [[ $1 == --no-install && ($2 == vitest || $2 == jest) ]]; then
+  echo "JEST_JUNIT=${JEST_JUNIT_OUTPUT_FILE:-} ${JEST_JUNIT_TITLE:-} ${JEST_JUNIT_ADD_FILE_ATTRIBUTE:-}" >> "$FAKE_CALLS"
+  out=${JEST_JUNIT_OUTPUT_FILE:-} pre='size &gt; ' at=''
+  for a in "$@"; do [[ $a != --outputFile=* ]] || out=${a#*=}; done
+  [[ $2 == vitest ]] || { pre='' at=' file="harness/unit/size.test.js"'; }
+  bad='/>'
+  [[ -z ${FAKE_TEST_FAIL:-} ]] || bad='><failure message="expected &apos;small&apos;"/></testcase>'
+  printf '<?xml version="1.0" encoding="UTF-8" ?>\n<testsuites><testsuite name="harness/unit/size.test.js"><testcase classname="harness/unit/size.test.js" name="%ssize is big over 10"%s/><testcase classname="harness/unit/size.test.js" name="%ssize is small"%s%s</testsuite></testsuites>\n' "$pre" "$at" "$pre" "$at" "$bad" > "$out"
+  [[ -z ${FAKE_TEST_FAIL:-} ]]
+  exit
+fi
 [[ $1 == --no-install && $2 == stryker && $3 == run && -f $4 ]] || { echo "fake npx: unexpected call: $*"; exit 9; }
 cp "$4" "$FAKE_CALLS.$n.json"
 exec python3 "$FAKE_PY" "$4"
@@ -527,4 +541,170 @@ JS
   mkdir -p "$X/sut/lib" && echo 'export const who = () => "tree";' > "$X/sut/lib/a.js"
   run bash -c 'cd "$1" && PATH=/usr/bin:/bin node --import="$2" -e "import(\"./harness/e2e/a-test.js\")"' x "$X" "$V/strykerjs-harness.mjs"
   [ "${lines[0]}" = "tree sandbox" ]
+}
+
+# testFramer-2fw.13, from smoke run ts-smoke-1 (unjs/ufo): vitest dir=harness
+# kept the project's include, test/**/*.test.ts, so no harness test ran. And
+# with no MUTATE_PREFLIGHT_CMD the preflight was StrykerJS's dry run, which
+# writes no JUnit, so mutinc.sh failed every per-merge preflight.
+
+# The copy on vitest, with a project config that includes only test/.
+vitest_copy() {
+  mkdir -p "$C/node_modules/@stryker-mutator/vitest-runner"
+  echo '{}' > "$C/node_modules/@stryker-mutator/vitest-runner/package.json"
+  printf "import { defineConfig } from 'vitest/config';\nexport default defineConfig({ test: { include: ['test/**/*.test.ts'] } });\n" > "$C/vitest.config.ts"
+  echo 'MUTATE_RUNNER=vitest' > "$SD/mutate.env"
+}
+
+@test "mutate --tests harness on vitest: a config in .stryker-lane runs the project's with only the harness globs" {
+  list 2> /dev/null
+  vitest_copy
+  run --separate-stderr "$SD/mutate" "$C" --tests harness lib/a.js#3:12:StringLiteral:5
+  [ "$status" -eq 0 ] || { echo "$output $stderr"; false; }
+  [ "$output" = "$(printf 'lib/a.js#3:12:StringLiteral:5\tkilled')" ]
+  G="$C/.stryker-lane/vitest.harness.config.mjs"
+  [ "$(cfg 4 'c["testRunner"]')" = '"vitest"' ]
+  [ "$(cfg 4 'c["vitest"]')" = "{\"configFile\": \"$G\"}" ]
+  grep -qxF 'import own from "../vitest.config.ts";' "$G"
+  grep -qxF 'const include = ["harness/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}", "harness/**/*-test.{js,mjs,cjs,ts,mts,cts}"];' "$G"
+  grep -qxF 'const skip = [];' "$G"
+  grep -qF "{ find: /^(\.\.\/)+sut\//, replacement: here + '/' }" "$G"
+  # --tests sut runs the project's own config, as StrykerJS finds it.
+  "$SD/mutate" "$C" --tests sut lib/a.js#3:12:StringLiteral:5 > /dev/null 2>&1
+  [ "$(cfg 5 'c.get("vitest")')" = 'null' ]
+  # The lane's globs: a ! glob is left out, and one outside harness/ isn't a harness test.
+  echo "MUTATE_HARNESS_TESTS='./harness/unit/*.@(test|spec).js !harness/unit/old.test.js test/*.test.js'" >> "$SD/mutate.env"
+  run --separate-stderr "$SD/mutate" "$C" --tests harness --preflight
+  [ "$status" -eq 0 ] || { echo "$output $stderr"; false; }
+  grep -qxF 'const include = ["harness/unit/*.{test,spec}.js"];' "$G"
+  grep -qxF 'const skip = ["harness/unit/old.test.js"];' "$G"
+  [[ $stderr == *"leaves out globs outside harness/: test/*.test.js"* ]]
+  # With no project config the generated one stands alone.
+  rm "$C/vitest.config.ts"
+  "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1
+  grep -qxF 'const own = {};' "$G"
+  ! grep -q '^import own' "$G"
+}
+
+@test "mutate on vitest: a vitest configFile or preflight command the lane set wins over the body's own" {
+  list 2> /dev/null
+  vitest_copy
+  cat >> "$SD/mutate.env" <<'EOF'
+MUTATE_STRYKER_CONFIG='{"vitest":{"configFile":"vitest.harness.config.mts"}}'
+EOF
+  "$SD/mutate" "$C" --tests harness lib/a.js#3:12:StringLiteral:5 > /dev/null 2>&1
+  [ "$(cfg 4 'c["vitest"]')" = '{"configFile": "vitest.harness.config.mts"}' ]
+  [ ! -e "$C/.stryker-lane/vitest.harness.config.mjs" ]
+  JUNIT="$D/pf.xml" "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1
+  grep -qxF "npx --no-install vitest run --config $C/vitest.harness.config.mts --reporter=junit --outputFile=$D/pf.xml harness/unit/size.test.js" "$FAKE_CALLS"
+  echo "MUTATE_PREFLIGHT_CMD='echo lane > \"\$JUNIT.lane\"'" >> "$SD/mutate.env"
+  JUNIT="$D/pf2.xml" "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1 || true
+  [ "$(cat "$D/pf2.xml.lane")" = lane ]
+  [ "$(grep -c '^npx --no-install vitest' "$FAKE_CALLS")" -eq 1 ]
+}
+
+@test "mutate --preflight on vitest with no MUTATE_PREFLIGHT_CMD: vitest's JUnit at \$JUNIT, each case its file and title" {
+  list 2> /dev/null
+  vitest_copy
+  JUNIT="$D/pf.xml" run --separate-stderr "$SD/mutate" "$C" --tests harness --preflight
+  [ "$status" -eq 0 ] || { echo "$output $stderr"; false; }
+  [ "$output" = "preflight	pass" ]
+  grep -qxF "npx --no-install vitest run --config $C/.stryker-lane/vitest.harness.config.mjs --reporter=junit --outputFile=$D/pf.xml harness/unit/size.test.js" "$FAKE_CALLS"
+  # No StrykerJS dry run: list-mutants' three calls are the only ones.
+  [ "$(grep -c '^npx --no-install stryker' "$FAKE_CALLS")" -eq 3 ]
+  # vitest's "size > " is gone and the file is the classname, so mutprep.py check finds the test.
+  grep -qF '<testcase classname="harness/unit/size.test.js" name="size is big over 10" file="harness/unit/size.test.js"' "$D/pf.xml"
+  ! grep -q '&gt;' "$D/pf.xml"
+  printf 'harness/unit/size.test.js\tsize is big over 10\nharness/unit/size.test.js\tsize is small\n' > "$D/run.tsv"
+  run python3 "$V/../framer-recon/mutprep.py" check "$D/run.tsv" "$D/pf.xml"
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  [[ $output == "PREFLIGHT: ok, 2 of 2 merged tests passed in the copy"* ]]
+  # A failing case exits 3 by its test.
+  FAKE_TEST_FAIL=1 JUNIT="$D/pf2.xml" run "$SD/mutate" "$C" --tests harness --preflight
+  [ "$status" -eq 3 ]
+  [ "$output" = "failed: harness/unit/size.test.js::size is small (expected 'small')" ]
+  # --tests sut runs the project's own config, with no files when MUTATE_SUT_TESTS names none.
+  JUNIT="$D/pf3.xml" run "$SD/mutate" "$C" --tests sut --preflight
+  [ "$status" -eq 0 ]
+  grep -qxF "npx --no-install vitest run --config $C/vitest.config.ts --reporter=junit --outputFile=$D/pf3.xml" "$FAKE_CALLS"
+}
+
+@test "mutate --preflight on jest: jest-junit's JUnit at \$JUNIT when the copy has it, else StrykerJS's dry run" {
+  list 2> /dev/null
+  mkdir -p "$C/node_modules/@stryker-mutator/jest-runner"
+  echo '{}' > "$C/node_modules/@stryker-mutator/jest-runner/package.json"
+  echo 'MUTATE_RUNNER=jest' > "$SD/mutate.env"
+  JUNIT="$D/pf.xml" run --separate-stderr "$SD/mutate" "$C" --tests harness --preflight
+  [ "$status" -eq 0 ]
+  [ "$(cfg 4 'c["dryRunOnly"]')" = 'true' ]
+  [[ $stderr == *"StrykerJS's dry run writes no JUnit"* ]]
+  mkdir -p "$C/node_modules/jest-junit" && echo '{}' > "$C/node_modules/jest-junit/package.json"
+  JUNIT="$D/pf2.xml" run "$SD/mutate" "$C" --tests harness --preflight
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  grep -qxF "npx --no-install jest --ci --reporters=default --reporters=jest-junit harness/unit/size.test.js" "$FAKE_CALLS"
+  grep -qxF "JEST_JUNIT=$D/pf2.xml {title} true" "$FAKE_CALLS"
+  grep -q 'name="size is small" file="harness/unit/size.test.js"' "$D/pf2.xml"
+  [ "$(grep -c '^npx --no-install stryker' "$FAKE_CALLS")" -eq 4 ]
+}
+
+# The config runs in vitest's own loader, which also bundles its imports.
+# node loads it here with a stand-in for vitest/config whose mergeConfig
+# joins arrays, as vite's does, and a project config node can load.
+@test "the harness's vitest config loads: the project's settings kept, only harness tests, the working directory as dir and SUT" {
+  nodejs=$(PATH=/usr/bin:/bin command -v node) || skip "needs node"
+  list 2> /dev/null
+  vitest_copy
+  rm "$C/vitest.config.ts"
+  mkdir -p "$C/node_modules/vitest"
+  echo '{"name": "vitest", "type": "module", "exports": {"./config": "./config.mjs"}}' > "$C/node_modules/vitest/package.json"
+  cat > "$C/node_modules/vitest/config.mjs" <<'JS'
+export const configDefaults = { exclude: ['**/node_modules/**'] };
+export const defineConfig = (c) => c;
+const obj = (v) => v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof RegExp);
+export function mergeConfig(a, b) {
+  if (typeof a === 'function' || typeof b === 'function') throw new Error('Cannot merge config in form of callback');
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (Array.isArray(v) && Array.isArray(out[k])) out[k] = [...out[k], ...v];
+    else if (obj(v) && obj(out[k])) out[k] = mergeConfig(out[k], v);
+    else out[k] = v;
+  }
+  return out;
+}
+JS
+  cat > "$C/vitest.config.mjs" <<'JS'
+import { defineConfig } from 'vitest/config';
+export default defineConfig({ test: { include: ['test/**/*.test.ts'], exclude: ['dist/**'], globals: true,
+  typecheck: { enabled: true }, projects: ['test'] } });
+JS
+  cat > "$D/load.mjs" <<'JS'
+const c = await (await import(process.argv[2])).default({ mode: 'test', command: 'serve' });
+const a = (c.resolve?.alias || []).find((x) => x.find instanceof RegExp);
+console.log(JSON.stringify([c.test.include.length, c.test.include[0], c.test.exclude, c.test.dir, c.test.globals,
+  c.test.typecheck.enabled, 'projects' in c.test, a ? '../../sut/src/x.ts'.replace(a.find, a.replacement) : null,
+  c.define?.MODE ?? null]));
+JS
+  G="$C/.stryker-lane/vitest.harness.config.mjs"
+  "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1
+  grep -qxF 'import own from "../vitest.config.mjs";' "$G"
+  # From a sandbox, as StrykerJS's vitest runner loads it.
+  X="$C/.stryker-tmp/sandbox-1"
+  mkdir -p "$X"
+  X=$(cd "$X" && pwd -P)
+  run bash -c 'cd "$1" && "$2" "$3" "$4"' x "$X" "$nodejs" "$D/load.mjs" "$G"
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  [ "$output" = "[2,\"harness/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}\",[\"dist/**\"],\"$X\",true,false,false,\"$X/src/x.ts\",null]" ]
+  # A tree with its own sut/ keeps it, and a config that is a function gets vitest's env.
+  mkdir -p "$X/sut"
+  printf "export default (env) => ({ define: { MODE: env.mode } });\n" > "$C/vitest.config.mjs"
+  "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1
+  run bash -c 'cd "$1" && "$2" "$3" "$4"' x "$X" "$nodejs" "$D/load.mjs" "$G"
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  [ "$output" = "[2,\"harness/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}\",[\"**/node_modules/**\"],\"$X\",null,false,false,null,\"test\"]" ]
+  # No project config: the generated one stands alone.
+  rm "$C/vitest.config.mjs"
+  "$SD/mutate" "$C" --tests harness --preflight > /dev/null 2>&1
+  run bash -c 'cd "$1" && "$2" "$3" "$4"' x "$X" "$nodejs" "$D/load.mjs" "$G"
+  [ "$status" -eq 0 ] || { echo "$output"; false; }
+  [[ $output == '[2,'*'["**/node_modules/**"],"'"$X"'",null,false,false,null,null]' ]]
 }

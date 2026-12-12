@@ -1177,6 +1177,93 @@ SH
   ! grep -qF 'n >= 10' "$R/sut/lib/a.js"
 }
 
+# testFramer-2fw.14: a lane for a bytecode tool, as PIT, writes apply-mutant
+# missing and mutate present. The stub mutate logs each call's test, and
+# test_pos kills mu_1 when its copy holds the ref's test_m.py. With FAILNEG
+# set, test_neg fails its baseline. The rest survive. The per-merge copy
+# holds the SUT and an older harness.
+pit_verbs() {
+  local VS=$BATS_TEST_DIRNAME/../framer-verbs/verbs.sh SD=$R/.framer/scripts W=$R/.framer/logs/mutation/inc/work
+  export FRAMER_VERBS=$BATS_TEST_DIRNAME/../framer-verbs
+  bash "$VS" missing apply-mutant "$SD" "PIT mutates bytecode, so no source edit puts a mutant in a file" > /dev/null
+  bash "$VS" new mutate "$SD" > /dev/null
+  cat > "$D/mutate.body" <<'SH'
+  t=$(cat "$V_TEST_IDS")
+  printf '%s|%s|%s|%s\n' "${V_COPY##*/}" "$V_TESTS" "$t" "${V_MUTANTS[*]}" >> "$ROOT/mutate-calls"
+  if [[ -n ${FAILNEG:-} && $t == *::test_neg ]]; then printf 'baseline\tfail\nFAILED %s - assert 1 == 2\n' "$t"; exit 3; fi
+  for m in "${V_MUTANTS[@]}"; do
+    s=survived
+    [[ $m == mu_1 && $t == harness/unit/test_m.py::test_pos && -f $V_COPY/harness/unit/test_m.py ]] && s=killed
+    printf '%s\t%s\n' "$m" "$s"
+  done
+SH
+  awk -v b="$D/mutate.body" '/^  verb_not_measured "no body for / { while ((getline l < b) > 0) print l; next } { print }' "$SD/mutate" > "$SD/mutate.new"
+  mv "$SD/mutate.new" "$SD/mutate" && chmod +x "$SD/mutate"
+  bash "$VS" manifest mutate "$SD" status=present tool=pit body=written
+  bash "$VS" index "$SD" > /dev/null
+  mkdir -p "$W/pkg" "$W/harness/unit"
+  cp "$R/sut/pkg/m.py" "$W/pkg/"
+}
+
+@test "trace.sh wrap: with apply-mutant missing and mutate present, kills run each test through mutate in a copy, with the apply path's rows" {
+  make_repo
+  fake_harness
+  pit_verbs
+  printf 'mu_1\tsut/pkg/m.py\t2\tkilled\tx\nmu_2\tsut/pkg/m.py\t3\tkilled\tx\n' > "$R/.framer/gain/mutants-harness.tsv"
+  run bash "$TS" wrap "$R" --left 900
+  echo "$output"
+  [[ $output == *"trace wrap: kills ran. kills: 2 of 2 mutants run against 3 tests through mutate"* ]]
+  K=$R/.framer/logs/trace
+  [ "$(grep -c . "$K/kills.tsv")" -eq 2 ]
+  grep -qP '^mu_1\tsut/pkg/m.py\tharness.unit.test_m\ttest_pos$' "$K/kills.tsv"
+  grep -qP '^mu_2\tsut/pkg/m.py\tharness.unit.test_m\ttest_pos\tsurvived\t$' "$K/kill-results.tsv"
+  grep -qP '^mu_1\tsut/pkg/m.py\tharness.unit.test_m\ttest_neg\tsurvived\t$' "$K/kill-results.tsv"
+  [ "$(sort "$K/kills-ran.txt" | paste -sd' ')" = "mu_1 mu_2" ]
+  [ ! -s "$K/kills-notrun.tsv" ]
+  # One call a test, each from the copy with --tests harness and every mutant.
+  [ "$(sort "$R/mutate-calls" | paste -sd' ')" = "trace-copy|harness|harness/unit/test_m.py::test_g|mu_1 mu_2 trace-copy|harness|harness/unit/test_m.py::test_neg|mu_1 mu_2 trace-copy|harness|harness/unit/test_m.py::test_pos|mu_1 mu_2" ]
+  # The copy has the per-merge copy's SUT and main's harness. The per-merge
+  # copy is as it was, and the worktree is gone.
+  [ -f "$R/.framer/wt/trace-copy/harness/unit/test_m.py" ]
+  [ -f "$R/.framer/wt/trace-copy/pkg/m.py" ]
+  [ ! -e "$R/.framer/logs/mutation/inc/work/harness/unit/test_m.py" ]
+  [ ! -d "$R/.framer/wt/trace" ]
+  grep -qP '^kills\tran\t' "$K/wrap.tsv"
+  # TRACE reads the kill: test_pos kills 1 of the 2 run.
+  [ "$(awk -F'\t' '$2 == "test_pos" { print $12 "/" $13 }' "$R/harness/trace.tsv")" = 1/2 ]
+}
+
+@test "trace.sh kills --mutate: --test-ids picks the tests, a failed baseline is not run, and a budget cut leaves an unkilled mutant not run" {
+  make_repo
+  fake_harness
+  pit_verbs
+  printf '#id\tfile\tline\tstatus\tmutation\nmu_1\tsut/pkg/m.py\t2\tsurvived\tx\nmu_2\tsut/pkg/m.py\t3\tsurvived\tx\n' > "$R/.framer/gain/mutants-before.tsv"
+  printf 'harness/unit/test_m.py::test_neg\nharness/unit/test_m.py::test_pos\n' > "$D/tests"
+  printf 'mu_1\nmu_2\n' > "$D/ids"
+  K=$R/.framer/logs/kill/b1
+  FAILNEG=1 run bash "$TS" kills "$R" --mutate "$R/.framer/logs/mutation/inc/work" --test-ids "$D/tests" --ids "$D/ids" --logs "$K"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  grep -qP '^mu_1\tsut/pkg/m.py\tharness.unit.test_m\ttest_pos$' "$K/kills.tsv"
+  grep -qP '^mu_1\tsut/pkg/m.py\tharness.unit.test_m\ttest_neg\tnot run\tthe baseline failed: FAILED harness/unit/test_m.py::test_neg - assert 1 == 2$' "$K/kill-results.tsv"
+  [ "$(sort "$K/kills-ran.txt" | paste -sd' ')" = "mu_1 mu_2" ]
+  [ "$(grep -c . "$R/mutate-calls")" -eq 2 ]
+  [ -d "$R/.framer/wt/kill-b1-copy" ]
+  [ ! -e "$R/.framer/logs/trace/kills.tsv" ]
+  # Past the budget only the first test runs. Neither mutant died under it,
+  # and the cut test might have killed them, so neither counts as run.
+  run bash "$TS" kills "$R" --mutate "$R/.framer/logs/mutation/inc/work" --test-ids "$D/tests" --ids "$D/ids" --logs "$K" --budget 0
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ $output == *"kills: 2 of 2 mutants run against 2 tests, 1 cut by the budget through mutate"* ]]
+  [ ! -s "$K/kills-ran.txt" ]
+  grep -qP '^mu_2\tthe budget cut 1 of its 2 tests, and none that ran killed it$' "$K/kills-notrun.tsv"
+  grep -qP '^mu_2\t.*\ttest_neg\tsurvived\t$' "$K/kill-results.tsv"
+  # mutate and --apply don't mix.
+  run bash "$TS" kills "$R" --mutate "$R/.framer/logs/mutation/inc/work" --apply 'x "$MUTANT"' --restore true
+  [ "$status" -eq 2 ]
+}
+
 @test "trace.sh and framer.sh hold the same MTE_APPLY and mte_reports" {
   for x in '^MTE_APPLY=' '^  (shopt -s globstar' '^  local -a reps'; do
     [ -n "$(grep "$x" "$TS")" ]

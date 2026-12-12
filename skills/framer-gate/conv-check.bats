@@ -254,11 +254,28 @@ test('x', () => {});"
 # phases. conv-check and handback fill the same way.
 @test "fill: {files,} joins with commas, -Dtest= takes class names, {classes} gives them, and a plain {files} is unchanged" {
   for f in "$BATS_TEST_DIRNAME/conv-check.sh" "$BATS_TEST_DIRNAME/../framer-run/handback.sh"; do
-    run bash -c 'source <(sed -n "/^fill() {/,/^}/p" "$1"); fill "mvn test -Dtest={files,} -q" src/test/java/a/BTest.java src/test/java/a/CTest.java; fill "pytest -q {files}" "t/a b.py" t/c.py; fill "npx vitest run" a.test.ts; fill "run {files,} {classes,}" x/A.kt x/B.kt' x "$f"
+    run bash -c 'source <(sed -n "/^fill() {/,/^}/p" "$1"); fill "mvn test -Dtest={files,} -q" src/test/java/a/BTest.java src/test/java/a/CTest.java; fill "pytest -q {files}" "t/a b.py" t/c.py; fill "npx vitest run" a.test.ts; fill "run {files,} {classes,}" x/A.kt x/B.kt; fill "mvn -q checkstyle:check -Dcheckstyle.includes={files} -Dx.y={files}" a/B.java a/C.java' x "$f"
     [ "$status" -eq 0 ]
     [ "${lines[0]}" = "mvn test -Dtest=BTest,CTest -q" ]
     [ "${lines[1]}" = 'pytest -q t/a\ b.py t/c.py' ]
     [ "${lines[2]}" = "npx vitest run a.test.ts" ]
     [ "${lines[3]}" = "run x/A.kt,x/B.kt A,B" ]
+    # Any other -Dname={files} is one property: java-smoke-2's checkstyle line.
+    [ "${lines[4]}" = "mvn -q checkstyle:check -Dcheckstyle.includes=a/B.java,a/C.java -Dx.y=a/B.java,a/C.java" ]
   done
+}
+
+# java-smoke-2 (2026-12-12): checkstyle got a harness layer's pom.xml, laid
+# at its home with the tests, and the lint step failed every such bead.
+@test "lint and format take the bead's source files only, never a build or data file laid beside them" {
+  need_pytest
+  build pytest
+  bead data 'harness/unit/test_data.py=def test_data():
+    assert True' 'harness/unit/settings.json={"note": "print(1) is data"}'
+  run bash "$CC" "$R" data
+  echo "$output"
+  [ "$status" -eq 0 ]
+  printf '%s\n' "${lines[@]}" | grep -qx 'conv: lint ok: python3 scripts/lint.py tests/test_data.py'
+  printf '%s\n' "${lines[@]}" | grep -q '^conv: format ok: .*tests/test_data.py$'
+  [ "${lines[-1]}" = "conv: pass" ]
 }

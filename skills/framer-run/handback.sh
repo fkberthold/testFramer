@@ -246,6 +246,12 @@ fill() {
     cmd=${cmd//-Dtest=\{files,\}/-Dtest=\{classes,\}}
     cmd=${cmd//-Dtest=\{files\}/-Dtest=\{classes,\}}
   fi
+  # Any other -Dname={files} is one property, so its files join with commas.
+  # java-smoke-2's Lint line, -Dcheckstyle.includes={files}, joined them
+  # with spaces, and Maven read the second path as a goal.
+  while [[ $cmd =~ (-D[A-Za-z0-9_.-]+=)\{files\} ]]; do
+    cmd=${cmd/"${BASH_REMATCH[0]}"/"${BASH_REMATCH[1]}{files,}"}
+  done
   if [[ $cmd == *'{files'* || $cmd == *'{classes'* ]]; then
     cmd=${cmd//\{files,\}/$c}
     cmd=${cmd//\{files\}/$q}

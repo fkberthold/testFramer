@@ -488,6 +488,111 @@ SH
   ! grep -qF 'n >= 10' sut/lib/a.js
 }
 
+# testFramer-2fw.14: PIT mutates bytecode, so its lane writes apply-mutant
+# missing, and java-smoke-1 read every kill check not measured. Here the
+# lane's verbs have apply-mutant missing and a stub mutate, which BODY
+# gives. The stub logs each call and kills mutant 12 under test_kill when
+# the bead's test_kill.py reached its copy and keepsalive didn't. The
+# per-merge copy holds the SUT and main's harness, without test_kill.py.
+pit_lane() {
+  local V=.claude/skills/framer-verbs D=.framer/scripts W=.framer/logs/mutation/inc/work
+  rm -f .framer/kill-apply .framer/kill-restore
+  bash "$V/verbs.sh" missing apply-mutant "$D" "PIT mutates bytecode, so no source edit puts a mutant in a file" > /dev/null
+  bash "$V/verbs.sh" new mutate "$D" > /dev/null
+  awk -v b="$BATS_TEST_TMPDIR/mutate.body" '/^  verb_not_measured "no body for / { while ((getline l < b) > 0) print l; next } { print }' "$D/mutate" > "$D/mutate.new"
+  mv "$D/mutate.new" "$D/mutate" && chmod +x "$D/mutate"
+  bash "$V/verbs.sh" manifest mutate "$D" status=present tool=pit body=written
+  bash "$V/verbs.sh" index "$D" > /dev/null
+  mkdir -p "$W/app" "$W/harness/component"
+  cp sut/app/*.py "$W/app/"
+  cp harness/component/test_seed.py "$W/harness/component/"
+  B=framer-component-surv-contacts-enrich-12
+  git checkout -qb "bead/$B"
+  printf 'def test_kill():\n    assert True\n' > harness/component/test_kill.py
+  [ -z "${1:-}" ] || touch "harness/component/$1"
+  git add harness/component && git commit -qm kill
+  git checkout -q main
+  git worktree add -q ".framer/wt/$B" "bead/$B"
+}
+
+# The stub that narrows: it reads V_TEST_IDS, as a written PIT body must.
+pit_body() {
+  cat > "$BATS_TEST_TMPDIR/mutate.body" <<'SH'
+  t=$(cat "$V_TEST_IDS")
+  printf '%s|%s|%s|%s\n' "${V_COPY##*/}" "$V_TESTS" "$t" "${V_MUTANTS[*]}" >> "$ROOT/mutate-calls"
+  for m in "${V_MUTANTS[@]}"; do
+    s=survived
+    [[ $m == *_12 && $t == harness/component/test_kill.py::test_kill && -f $V_COPY/harness/component/test_kill.py && ! -e $V_COPY/harness/component/keepsalive ]] && s=killed
+    printf '%s\t%s\n' "$m" "$s"
+  done
+SH
+}
+
+@test "kill-check: with apply-mutant missing and mutate present, mutate runs the mutant against the new test in a copy, and the kill joins the ledger" {
+  kill_repo
+  pit_body
+  pit_lane
+  run timeout 120 bash "$W/.claude/skills/framer-run/framer.sh" kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ ${lines[-1]} == "killed app.contacts.x_enrich__mutmut_12 by harness.component.test_kill::test_kill" ]]
+  # The same ledger row the apply path writes.
+  grep -qP "^app.contacts.x_enrich__mutmut_12\tsut/app/contacts.py\t$B\tharness.component.test_kill::test_kill\t1[0-9]\tkilled$" .framer/gain/survivor-kills.tsv
+  # One call, for the one new test, from the kill copy, with every candidate.
+  [ "$(grep -c . mutate-calls)" -eq 1 ]
+  [[ $(cat mutate-calls) == "kill-$B-copy|harness|harness/component/test_kill.py::test_kill|app.contacts.x_enrich__mutmut_12"* ]]
+  grep -qx "harness/component/test_kill.py::test_kill" ".framer/logs/kill/$B.tests"
+  grep -qx app.contacts.x_enrich__mutmut_12 ".framer/logs/kill/$B/kills-ran.txt"
+  grep -qP "^app.contacts.x_enrich__mutmut_12\tsut/app/contacts.py\tharness.component.test_kill\ttest_kill\tkilled\t$" ".framer/logs/kill/$B/kill-results.tsv"
+  # The bead's test reached the kill copy, never the per-merge copy, and
+  # main's SUT and the trace worktree are as they were.
+  [ -f ".framer/wt/kill-$B-copy/harness/component/test_kill.py" ]
+  [ ! -e .framer/logs/mutation/inc/work/harness/component/test_kill.py ]
+  [ ! -d ".framer/wt/kill-$B" ]
+  [ ! -e applied ]
+}
+
+@test "kill-check: a mutant mutate reads survived under the new test reworks the bead, as the apply path does" {
+  kill_repo
+  pit_body
+  pit_lane keepsalive
+  run timeout 120 bash "$W/.claude/skills/framer-run/framer.sh" kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 1 ]
+  [[ $output == *"survived app.contacts.x_enrich__mutmut_12: no test failed with it applied"* ]]
+  grep -qP "^app.contacts.x_enrich__mutmut_12\t.*\t$B\t-\t1[0-9]\tsurvived$" .framer/gain/survivor-kills.tsv
+}
+
+@test "kill-check: a mutate body that can't narrow to the new tests is not run, never a kill or a survival" {
+  kill_repo
+  # A body written before --test-ids: it runs every test and reads no ids.
+  printf '%s\n' '  for m in "${V_MUTANTS[@]}"; do printf "%s\tkilled\n" "$m"; done' > "$BATS_TEST_TMPDIR/mutate.body"
+  pit_lane
+  run timeout 120 bash "$W/.claude/skills/framer-run/framer.sh" kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ $output == *"not run app.contacts.x_enrich__mutmut_12: not measured: this mutate body can't run mutants against chosen tests (--test-ids)"* ]]
+  ! grep -qP "^app.contacts.x_enrich__mutmut_12\t" .framer/gain/survivor-kills.tsv
+}
+
+@test "kill-check: with apply-mutant present the apply path runs, and mutate isn't called" {
+  kill_repo
+  pit_body
+  pit_lane
+  bash .claude/skills/framer-verbs/verbs.sh new apply-mutant .framer/scripts > /dev/null
+  # shellcheck disable=SC2016
+  sed -i 's|^  verb_not_measured "no body for apply-mutant.*|  echo MUTATED >> "$V_TREE/$V_MUTANT_FILE"; echo "$V_MUTANT" >> "$ROOT/applied"|' .framer/scripts/apply-mutant
+  bash .claude/skills/framer-verbs/verbs.sh manifest apply-mutant .framer/scripts status=present tool=pit body=written
+  bash .claude/skills/framer-verbs/verbs.sh index .framer/scripts > /dev/null
+  run timeout 120 bash "$W/.claude/skills/framer-run/framer.sh" kill-check "$B"
+  echo "$output"
+  [ "$status" -eq 0 ]
+  [[ ${lines[-1]} == "killed app.contacts.x_enrich__mutmut_12 by harness.component.test_kill::test_kill" ]]
+  [ "$(head -1 applied)" = app.contacts.x_enrich__mutmut_12 ]
+  [ ! -e mutate-calls ]
+  [ ! -d ".framer/wt/kill-$B-copy" ]
+}
+
 # testFramer-own.193: with per-test coverage, a bead's kill check runs the
 # live mutants on the lines its new tests run, only the new tests' layers,
 # and pytest only the new tests by name. Run 10's check ran 3 survivor

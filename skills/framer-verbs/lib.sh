@@ -28,7 +28,7 @@ verb_call() {
     run-layer) echo '<layer> [--ids FILE | --files F...]' ;;
     lint-files) echo '[--format] F...' ;;
     list-mutants) echo '<copy> <targets.txt> --until EPOCH [--out DIR]' ;;
-    mutate) echo '<copy> [--tests sut|harness] [--preflight | --results] ID...' ;;
+    mutate) echo '<copy> [--tests sut|harness] [--test-ids FILE] [--preflight | --results] ID...' ;;
     apply-mutant) echo 'MUTANT MUTANT_FILE TREE' ;;
     invoke-sut) echo '--cli ARGS | --call EXPR | --http REQ | --query Q [--log ID]' ;;
     read-contracts) echo '<path>' ;;
@@ -192,11 +192,15 @@ verb_args_list_mutants() {
   V_OUT=${V_OUT:-$VERB_ROOT/.framer/logs/mutation}
 }
 
+# --test-ids FILE runs the mutants against only the tests FILE names, one
+# file::name a line (testFramer-2fw.14). --results runs nothing, so it
+# takes none.
 verb_args_mutate() {
-  V_COPY='' V_TESTS=sut V_MODE=run V_MUTANTS=()
+  V_COPY='' V_TESTS=sut V_TEST_IDS='' V_MODE=run V_MUTANTS=()
   while (($#)); do
     case $1 in
       --tests) _need "$@"; [[ $2 == sut || $2 == harness ]] || verb_usage "--tests is sut or harness"; V_TESTS=$2; shift ;;
+      --test-ids) _need "$@"; V_TEST_IDS=$2; shift ;;
       --preflight) [[ $V_MODE == run ]] || verb_usage "--preflight or --results"; V_MODE=preflight ;;
       --results) [[ $V_MODE == run ]] || verb_usage "--preflight or --results"; V_MODE=results ;;
       -*) verb_usage "unknown flag $1" ;;
@@ -205,6 +209,7 @@ verb_args_mutate() {
     shift
   done
   [[ -n $V_COPY ]] || verb_usage "no copy"
+  [[ $V_MODE != results || -z $V_TEST_IDS ]] || verb_usage "--results runs no test, so no --test-ids"
   [[ $V_MODE != run || ${#V_MUTANTS[@]} -gt 0 ]] || verb_usage "no mutant id"
 }
 
@@ -333,5 +338,11 @@ verb_main() {
     exit
   fi
   "verb_args_${VERB//-/_}" "$@"
+  # A mutate body that never reads V_TEST_IDS would run every test and call
+  # a mutant killed by a test the caller didn't name. Every body written
+  # before --test-ids is one, so it reads not measured (testFramer-2fw.14).
+  if [[ $VERB == mutate && -n $V_TEST_IDS ]] && ! declare -f verb_body | grep -q V_TEST_IDS; then
+    verb_not_measured "this mutate body can't run mutants against chosen tests (--test-ids)"
+  fi
   verb_body
 }

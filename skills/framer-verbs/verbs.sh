@@ -28,6 +28,9 @@ usage: verbs.sh <command>
   path ROOT VERB           print ROOT/.framer/scripts/VERB. Exit 0 present; 1 the run has
                            no INDEX.md or recon wrote nothing for VERB yet, so callers do what
                            they did before; 2 recon wrote it missing, the why on stderr
+  kill-mode ROOT           how a kill check or kill trace runs a mutant: apply (cmd kill-apply
+                           gives a command), mutate (apply-mutant written missing, mutate
+                           present), or none
 EOF
   exit 64
 }
@@ -233,6 +236,20 @@ cmd_cmd() {
   esac
 }
 
+# How a kill check or kill trace runs one mutant (testFramer-2fw.14). PIT
+# mutates bytecode, so recon writes apply-mutant missing, and java-smoke-1
+# read every kill check not measured. mutate --test-ids then runs each
+# mutant against chosen tests in a copy. none leaves the caller its own
+# fallbacks, the mutmut copy and StrykerJS's reports.
+cmd_kill_mode() {
+  [[ $# -eq 1 ]] || usage
+  local rc=0
+  if cmd_cmd "$1" kill-apply > /dev/null 2>&1; then echo apply; return 0; fi
+  verb_state "$1" apply-mutant || rc=$?
+  if ((rc == 2)) && verb_state "$1" mutate; then echo mutate; return 0; fi
+  echo none
+}
+
 [[ $# -ge 1 ]] || usage
 cmd=$1
 shift
@@ -249,5 +266,6 @@ case $cmd in
   check) cmd_check "$@" ;;
   path) cmd_path "$@" ;;
   cmd) cmd_cmd "$@" ;;
+  kill-mode) cmd_kill_mode "$@" ;;
   *) usage ;;
 esac

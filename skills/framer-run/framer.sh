@@ -1130,7 +1130,9 @@ mte_reports() {
 # undo it, as trace.sh kills says. .framer/kill-apply and kill-restore hold
 # them. Without those files, a mutmut copy at logs/mutation/work gets the
 # trace-kills commands from framer-run's SKILL.md, and a StrykerJS lane's
-# reports get MTE_APPLY.
+# reports get MTE_APPLY. Last, a lane that wrote apply-mutant missing and
+# mutate present, as for PIT, runs each mutant through mutate against the
+# bead's new tests (verbs.sh kill-mode, testFramer-2fw.14).
 #
 # A checked-decision bead (writer.py, testFramer-6ew.2) names probes as
 # "probe <id>" on its Driver. writer.py check turns each one on in a copy of
@@ -1161,7 +1163,7 @@ cmd_kill_check() {
 }
 
 kill_check_mutants() {
-  local id=$1 desc=$2 probes='' ref mids='' mid apply restore L t rc killer old more file stems cited='' cites='' got lost=0 notrun
+  local id=$1 desc=$2 probes='' ref mids='' mid apply restore L t rc killer old more file stems cited='' cites='' got lost=0 notrun mcopy='' kargs=()
   ! grep -qE '(^|,)[[:space:]]*probe [^[:space:],]' <<<"$3" || probes=1
   # A grouped survivor bead names several mutants (testFramer-own.162). The
   # check runs every one and names each that survives.
@@ -1202,6 +1204,18 @@ kill_check_mutants() {
     if command -v devbox >/dev/null && [[ -f $ROOT/devbox.json ]]; then eval "$(devbox shellenv -c "$ROOT")"; fi
   elif mte_reports "$ROOT"; then
     apply=$MTE_APPLY restore='true'
+  elif [[ $(bash "$HERE/../framer-verbs/verbs.sh" kill-mode "$ROOT" 2>/dev/null) == mutate ]]; then
+    # PIT mutates bytecode, so its lane writes apply-mutant missing, and
+    # java-smoke-1 read every check not measured. mutate runs each mutant
+    # against the bead's new tests in a copy of the per-merge copy, with
+    # the branch's harness in it (trace.sh kills --mutate, testFramer-2fw.14).
+    mcopy=$FR/logs/mutation/inc/work
+    [[ -d $mcopy ]] || mcopy=$FR/logs/mutation/work
+    if [[ ! -d $mcopy || ! -d $FR/wt/$id ]]; then
+      echo "kill-check: apply-mutant is missing, and mutate needs a copy in .framer/logs/mutation and the bead's worktree to run in"
+      [[ -n $mids ]] && return 2
+      return 0
+    fi
   else
     echo "kill-check: no apply command. Write one to .framer/kill-apply, as trace.sh kills --apply takes it"
     [[ -n $mids ]] && return 2
@@ -1209,6 +1223,19 @@ kill_check_mutants() {
   fi
   L=$FR/logs/kill/$id
   mkdir -p "$L"
+  if [[ -z $mcopy ]]; then
+    kargs=(--apply "$apply" --restore "$restore")
+  else
+    # The bead's new tests as file::name lines, the ones dup-check judges.
+    python3 "$HERE/trace.py" tests "$FR/wt/$id" 2>/dev/null |
+      awk -F'\t' -v ch="$(git -C "$ROOT" diff --name-only "main...bead/$id")" 'BEGIN { n = split(ch, c, "\n"); for (i = 1; i <= n; i++) w[c[i]] = 1 } $1 in w { print $1 "::" $2 }' > "$L.tests"
+    if [[ ! -s $L.tests ]]; then
+      echo "kill-check: bead/$id adds no test for mutate to run its mutants against"
+      [[ -n $mids ]] && return 2
+      return 0
+    fi
+    kargs=(--mutate "$mcopy" --test-ids "$L.tests")
+  fi
   t=$(minutes_since "${BUILD_START:-$(date +%s)}")
   # The bead's own mutants run first. Then the live mutants on the lines its
   # new tests run, best first, which dup-check needs to judge a test with no
@@ -1235,7 +1262,7 @@ kill_check_mutants() {
   if [[ ! -s $L.ids ]]; then return 0; fi
   PYTEST_ADDOPTS="${PYTEST_ADDOPTS:+$PYTEST_ADDOPTS }${names:+-k '$names'}" \
     bash "$(dirname "${BASH_SOURCE[0]}")/trace.sh" kills "$ROOT" --ref "bead/$id" --logs "$L" --ids "$L.ids" \
-    --apply "$apply" --restore "$restore" --budget "${KILL_CHECK_SECONDS:-$(( GATE_MINUTES * 30 ))}" ${lay[@]:+--layers "${lay[*]}"} > "$L.log" 2>&1
+    "${kargs[@]}" --budget "${KILL_CHECK_SECONDS:-$(( GATE_MINUTES * 30 ))}" ${lay[@]:+--layers "${lay[*]}"} > "$L.log" 2>&1
   rc=$?
   if [[ $rc -ne 0 || ! -f $L/kills.tsv ]]; then
     echo "kill-check: trace.sh kills exited $rc, see ${L#"$ROOT"/}.log"

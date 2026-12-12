@@ -2,7 +2,7 @@
 # The measured runs behind the trace table, at wrap. trace.py joins them.
 # usage: trace.sh covers ROOT --run CMD [--budget S] [--tests FILE] [--logs DIR] [--reuse DIR] [--support DIR]
 #        trace.sh reruns ROOT [N] [--tree DIR] [--logs DIR] [--reuse DIR]
-#        trace.sh kills ROOT --apply CMD --restore CMD [--ids FILE] [--budget S] [--layers "L ..."] [--ref REF] [--logs DIR] [--reuse DIR]
+#        trace.sh kills ROOT --apply CMD --restore CMD | --mutate COPY [--test-ids FILE] [--ids FILE] [--budget S] [--layers "L ..."] [--ref REF] [--logs DIR] [--reuse DIR]
 #        trace.sh table ROOT
 #        trace.sh wrap ROOT [--left S]
 #
@@ -67,6 +67,19 @@
 # so two runs never apply in one mutation copy at once. The harness runs
 # after the restore, on a saved copy of the mutated file.
 #
+# kills --mutate COPY is for a tool with no apply-mutant, as PIT, which
+# mutates bytecode (testFramer-2fw.14). It copies the mutation copy COPY
+# to the worktree's path plus -copy, with the worktree's harness/ in place
+# of COPY's, so the run sees the ref's tests. Then it calls the mutate verb
+# from there once a test, with --tests harness, that one test in
+# --test-ids, and every mutant. A status line names no killer, so one test
+# a call is how a kill gets its test. The tests are --test-ids FILE
+# (file::name lines), else every test trace.py finds in the worktree. It
+# stops starting tests after --budget seconds. The first always runs. Each
+# call stops after the budget left, at least TRACE_MUTANT_SECONDS. It
+# writes the files the apply path does, through trace.py kills-mutate.
+# The copy stays, so the next check on the ref copies only what changed.
+#
 # table runs trace.py table, which writes harness/TRACE.md and harness/trace.tsv.
 # It also reads the kill matrix mutinc.sh builds per merge and the gate's
 # kill checks. A weak or redundant verdict needs TRACE_KILL_MIN live
@@ -80,7 +93,9 @@
 # harness.tsv and .framer/logs/gain/harness.json, so gain.sh runs after
 # this. A test with no report makes that a lower bound and the exit 1. Kills uses
 # .framer/kill-apply and kill-restore, else mutmut's in the mutation copy,
-# else MTE_APPLY over a StrykerJS lane's mte reports.
+# else MTE_APPLY over a StrykerJS lane's mte reports, else, with
+# apply-mutant written missing and mutate present, kills --mutate in the
+# per-merge copy (testFramer-2fw.14).
 # Each reuses the per-merge traces under .framer/logs/mutation/inc. The time
 # is --left, else what run.env's clock leaves before CHECK_STOP plus
 # WRAP_MINUTES, less WRAP_DOCS_SECONDS plus 60 for the docs pass. Covers gets
@@ -361,13 +376,15 @@ spread() {
 }
 
 kills() {
-  local apply='' restore='' ids='' budget='' layers='' tree=$ROOT/.framer/wt/trace ref=main logs='' reuse=''
+  local apply='' restore='' ids='' budget='' layers='' tree=$ROOT/.framer/wt/trace ref=main logs='' reuse='' mcopy='' tids=''
   while [[ $# -gt 0 ]]; do
     case $1 in
       --ref) ref=$2 ;;
       --logs) logs=$2 ;;
       --apply) apply=$2 ;;
       --restore) restore=$2 ;;
+      --mutate) mcopy=${2%/} ;;
+      --test-ids) tids=$2 ;;
       --ids) ids=$2 ;;
       --budget) budget=$2 ;;
       --layers) layers=$2 ;;
@@ -376,7 +393,12 @@ kills() {
     esac
     shift 2 || usage
   done
-  [[ -n $apply && -n $restore ]] || usage
+  if [[ -n $mcopy ]]; then
+    [[ -z $apply && -z $restore ]] || usage
+    [[ -d $mcopy ]] || { echo "kills: no mutation copy at $mcopy" >&2; return 1; }
+  else
+    [[ -n $apply && -n $restore && -z $tids ]] || usage
+  fi
   # With --reuse the merges already traced most kills, so wrap's own budget
   # is TRACE_KILL_REUSE_SECONDS (default 60) unless --budget says otherwise.
   if [[ -z $budget && -n $reuse ]]; then budget=${TRACE_KILL_REUSE_SECONDS:-60}; fi
@@ -391,7 +413,7 @@ kills() {
   # expands its arguments in its own shell, so the quoted $ROOT, $MUTANT and
   # $TREE were empty before trace.sh saw them (.113).
   # shellcheck disable=SC2016 # the literal text $MUTANT, unexpanded
-  if [[ $apply != *'$MUTANT'* && $apply != *'${MUTANT'* ]]; then
+  if [[ -z $mcopy && $apply != *'$MUTANT'* && $apply != *'${MUTANT'* ]]; then
     # shellcheck disable=SC2016
     echo 'kills: --apply never reads $MUTANT, so a shell expanded it before trace.sh ran.' >&2
     echo 'kills: devbox run does that to its arguments. Run trace.sh with bash, and put devbox run inside --apply.' >&2
@@ -431,9 +453,27 @@ kills() {
   git -C "$ROOT" worktree remove --force "$tree" 2>/dev/null
   git -C "$ROOT" worktree add -q --detach "$tree" "$ref" || { echo "kills: couldn't add the worktree $tree" >&2; return 1; }
   rm -rf "$L/kills"
-  mkdir -p "$L/kills/base"
   : > "$L/kills-ran.txt"
   local t0 n=0 lay=() lk saved why crc
+  local mt=$G/mutants-before.tsv rc=0 knote=''
+  [[ -f $mt ]] || mt=$list
+  if [[ -n $mcopy ]]; then
+    mkdir -p "$L/kills"
+    t0=$(date +%s)
+    kills_mutate "$mcopy" "$tids" "$list" "$budget" "$tree" || rc=$?
+    if (( rc == 0 )); then
+      n=$total knote=" against $(grep -c . "$L/kills/tests.txt") tests"
+      [[ ! -s $L/kills/cut.txt ]] || knote+=", $(grep -c . "$L/kills/cut.txt") cut by the budget"
+      knote+=" through mutate"
+      cut -f1 "$list" > "$L/kills-ran.txt"
+      python3 "$here/trace.py" kills-mutate "$L/kills" <(cat "$mt" "$list" "$G/mutants-harness.tsv" 2>/dev/null) "$L" > "$L/kills.tsv" || rc=1
+    fi
+    git -C "$ROOT" worktree remove --force "$tree"
+    [[ $rc -eq 0 ]] || return 1
+    kills_tail
+    return
+  fi
+  mkdir -p "$L/kills/base"
   # The default applies, mutapply.py and stryker.py, read these.
   export MUTAPPLY=$here/mutapply.py STRYKERPY=${here%/*}/framer-recon/stryker.py
   read -ra lay <<< "$layers"
@@ -496,12 +536,14 @@ kills() {
     echo "$id" >> "$L/kills-ran.txt"
   done < "$list"
   exec {lk}>&-
-  local mt=$G/mutants-before.tsv
-  [[ -f $mt ]] || mt=$list
-  local rc=0
   python3 "$here/trace.py" kills "$L/kills" <(cat "$mt" "$list" "$G/mutants-harness.tsv" 2>/dev/null) "$L" > "$L/kills.tsv" || rc=1
   git -C "$ROOT" worktree remove --force "$tree"
   [[ $rc -eq 0 ]] || return 1
+  kills_tail
+}
+
+# The end both kills paths share, in kills' locals.
+kills_tail() {
   # A mutant no test ran under, from a collection error or an apply that
   # missed, measured nothing, so kills-ran.txt leaves it out.
   local nnot
@@ -516,10 +558,55 @@ kills() {
     [[ ! -f $reuse/kill-results.tsv ]] ||
       awk -F'\t' 'FILENAME == ARGV[1] { k[$1] = 1; next } FNR > 1 && ($1 in k)' "$L/kills-kept-ids.txt" "$reuse/kill-results.tsv" >> "$L/kill-results.tsv"
   fi
-  echo "kills: $n of $total mutants run${reuse:+, $nkeep reused}$( (( nnot )) && echo ", $nnot not run"), $(( $(date +%s) - t0 ))s, budget ${budget}s. $(( $(grep -c . "$L/kills.tsv") - 1 )) kills. Logs $L/kills/"
+  echo "kills: $n of $total mutants run$knote${reuse:+, $nkeep reused}$( (( nnot )) && echo ", $nnot not run"), $(( $(date +%s) - t0 ))s, budget ${budget}s. $(( $(grep -c . "$L/kills.tsv") - 1 )) kills. Logs $L/kills/"
   if (( nnot )); then
     echo "kills: $nnot not run, so they count for no test. Why, per mutant, in $L/kills-notrun.tsv"
   fi
+}
+
+# kills --mutate's runs, in kills' locals: the copy, then one mutate call a
+# test into $L/kills/t<k>.*, as trace.py kills-mutate reads them.
+kills_mutate() {
+  local src=$1 tids=$2 list=$3 budget=$4 tree=$5 K=$L/kills kc mverb denv="" one k=0 cap
+  local -a mids call
+  kc=$tree-copy
+  mverb=$(bash "$VERBS" path "$ROOT" mutate 2>/dev/null) || { echo "kills: no present mutate verb" >&2; return 1; }
+  if [[ -n $tids ]]; then
+    awk 'NF' "$tids" > "$K/tests.txt"
+  else
+    python3 "$here/trace.py" tests "$tree" | awk -F'\t' 'NF >= 2 { print $1 "::" $2 }' > "$K/tests.txt"
+  fi
+  [[ -s $K/tests.txt ]] || { echo "kills: no tests to run the mutants against" >&2; return 1; }
+  cut -f1 "$list" > "$K/ids.txt"
+  mapfile -t mids < "$K/ids.txt"
+  : > "$K/cut.txt"
+  # COPY's SUT and tool setup, and the ref's harness as mutinc.sh's
+  # sync_harness puts main's there. results/ is a run's output, so it stays out.
+  mkdir -p "$kc/harness"
+  if ! { rsync -a --delete --exclude /harness/ "$src/" "$kc/" &&
+    rsync -a --delete --filter='P results/' --exclude results/ --exclude __pycache__/ "$tree/harness/" "$kc/harness/"; } > "$K/copy.log" 2>&1; then
+    echo "kills: couldn't copy $src to $kc, see $K/copy.log" >&2
+    return 1
+  fi
+  # The working repo's devbox env, as mutinc.sh's run_env gives the per-merge
+  # mutate, loaded in each call's own subshell.
+  if [[ -f $ROOT/devbox.json ]] && command -v devbox >/dev/null; then denv=$(devbox shellenv -c "$ROOT" 2>/dev/null) || denv=''; fi
+  while IFS= read -r one; do
+    if (( k > 0 && $(date +%s) - t0 >= budget )); then printf "%s\n" "$one" >> "$K/cut.txt"; continue; fi
+    k=$((k + 1))
+    printf "%s\n" "$one" > "$K/t$k.ids"
+    cap=$(( budget - ($(date +%s) - t0) ))
+    (( cap >= ${TRACE_MUTANT_SECONDS:-120} )) || cap=${TRACE_MUTANT_SECONDS:-120}
+    # The call is built before devbox's env loads, since that env sets
+    # names of its own.
+    call=(timeout -k 5 "$cap" "$mverb" "$kc" --tests harness --test-ids "$K/t$k.ids" "${mids[@]}")
+    ( cd "$kc" || exit 1
+      export ROOT
+      [[ -z $denv ]] || eval "$denv"
+      exec "${call[@]}"
+    ) > "$K/t$k.out" 2> "$K/t$k.log" < /dev/null
+    echo $? > "$K/t$k.rc"
+  done < "$K/tests.txt"
 }
 
 wrap() {
@@ -606,7 +693,7 @@ wrap() {
   fi
 
   # Kills.
-  local APPLY='' RESTORE=''
+  local APPLY='' RESTORE='' KA=() kwhy="no apply command. Write .framer/kill-apply, or keep the mutmut copy in .framer/logs/mutation/work or StrykerJS's reports in .framer/logs/mutation"
   if APPLY=$(bash "$VERBS" cmd "$ROOT" kill-apply 2>/dev/null); then
     RESTORE=$(bash "$VERBS" cmd "$ROOT" kill-restore 2>/dev/null || echo true)
   elif [[ -d $ROOT/.framer/logs/mutation/work/mutants ]]; then
@@ -618,9 +705,17 @@ wrap() {
     if command -v devbox >/dev/null && [[ -f $ROOT/devbox.json ]]; then eval "$(devbox shellenv -c "$ROOT")"; fi
   elif mte_reports "$ROOT"; then
     APPLY=$MTE_APPLY RESTORE='true'
+  elif [[ $(bash "$VERBS" kill-mode "$ROOT" 2>/dev/null) == mutate ]]; then
+    # PIT mutates bytecode, so its lane writes apply-mutant missing. Each
+    # mutant runs through mutate in a copy of the per-merge copy, which
+    # holds the harness, else the before copy (testFramer-2fw.14).
+    local mc=$ROOT/.framer/logs/mutation/inc/work
+    [[ -d $mc ]] || mc=$ROOT/.framer/logs/mutation/work
+    if [[ -d $mc ]]; then KA=(--mutate "$mc"); else kwhy="apply-mutant is missing, and mutate has no copy in .framer/logs/mutation to run in"; fi
   fi
-  if [[ -z $APPLY ]]; then
-    miss kills "no apply command. Write .framer/kill-apply, or keep the mutmut copy in .framer/logs/mutation/work or StrykerJS's reports in .framer/logs/mutation"
+  [[ -z $APPLY ]] || KA=(--apply "$APPLY" --restore "$RESTORE")
+  if (( ${#KA[@]} == 0 )); then
+    miss kills "$kwhy"
   elif [[ ! -s $ROOT/.framer/gain/mutants-before.tsv && ! -s $ROOT/.framer/gain/mutants-harness.tsv ]]; then
     miss kills "no mutants: .framer/gain/mutants-before.tsv is missing"
   else
@@ -630,7 +725,7 @@ wrap() {
     local kr=''
     [[ ! -d $I/kills ]] || kr="--reuse $I/kills"
     # shellcheck disable=SC2086 # kr is two words or none
-    if kills --apply "$APPLY" --restore "$RESTORE" --budget "$kb" $kr >> "$log" 2>&1 && [[ -s $L/kills.tsv ]]; then
+    if kills "${KA[@]}" --budget "$kb" $kr >> "$log" 2>&1 && [[ -s $L/kills.tsv ]]; then
       note kills ran "$(tail -n 1 "$log")"
       echo "trace wrap: kills ran. $(tail -n 1 "$log")"
     else

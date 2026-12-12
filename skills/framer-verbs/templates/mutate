@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # framer verb: mutate
-# call: mutate <copy> [--tests sut|harness] [--preflight | --results] ID...
+# call: mutate <copy> [--tests sut|harness] [--test-ids FILE] [--preflight | --results] ID...
 # body: written for this repo from skills/framer-verbs/templates/mutate
 #
 # The contract is skills/framer-verbs/VERBS.md. verb_main loads mutate.env
 # beside this script, answers --self-test from mutate.proof, or parses the
-# call and runs verb_body with these set: V_COPY, V_TESTS (sut or harness), V_MODE (run, preflight or results), V_MUTANTS (an array), and ROOT.
+# call and runs verb_body with these set: V_COPY, V_TESTS (sut or harness), V_TEST_IDS (a file of file::name test ids, or empty), V_MODE (run, preflight or results), V_MUTANTS (an array), and ROOT.
 set -uo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 for VERBS_HOME in "${FRAMER_VERBS:-}" "$here/.." "$here/../../.claude/skills/framer-verbs"; do

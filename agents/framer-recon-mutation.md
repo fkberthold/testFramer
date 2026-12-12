@@ -721,6 +721,37 @@ second script for the per-merge runs. In smoke run java-smoke-1 the lane
 wrote `inc/pit-harness.sh`, whose preflight wrote no JUnit, and every
 per-merge job failed.
 
+A tool that mutates bytecode, as PIT does, edits no source, so no
+apply-mutant can put its mutant in a file. Write apply-mutant missing with
+that why. The kill check and the kill trace then run each mutant through
+mutate with `--test-ids FILE`, one test id a call (`verbs.sh kill-mode`
+prints `mutate`, testFramer-2fw.14). In java-smoke-1 every one read not
+measured. So the mutate you write takes `--test-ids`, as `VERBS.md` gives
+it: run the given mutants against only the tests FILE names, one
+`file::name` a line, and print `id TAB status` as for any run. Your
+`verb_body` must read `V_TEST_IDS`, or lib.sh answers every such call not
+measured. For PIT: `targetTests` from the classes of the ids' files,
+each its package line and file name. A harness test can sit flat in
+`harness/<layer>/`, as in java-smoke-1 and java-smoke-2, or under a
+`src/test/java` there, so copy each named file into the copy's test
+source folder at its package's path, and never find it by a path
+pattern: java-smoke-2's mutate looked only under
+`harness/<layer>/src/test/java`, and every kill check read not measured.
+`targetClasses` from each mutant's class, `fullMutationMatrix=true`, and
+the XML report's `killingTests` per mutation: the element's text, the
+tests joined by `|`, not child elements. java-smoke-2's judge read its
+children, found none, and called every kill survived. A mutant is killed only when
+one of its killing tests is a method FILE names, since PIT runs every
+method of a class it targets. Survived and no coverage are survived and
+no-tests. A file or method it can't find exits 2 with not measured, never
+no-tests. Keep the run's report apart from the statuses `--results` prints,
+so a narrow run never changes the score. Prove it on one catalog id and a
+harness test that runs its line, laid out as the harness lays its tests,
+such as a copy of one SUT test at `harness/unit/<Name>Test.java` with its
+package line: exit 0 and the id's status line. Pick an id the suite
+kills, so the proof wants `killed`: a judge that never finds a killer
+reads survived, and a survived proof can't tell.
+
 ## Stryker4s
 
 On an sbt or Mill SUT, `stryker.py` drives Stryker4s by mutant id, so every
@@ -887,8 +918,12 @@ L="$ROOT/.framer/logs/mutation"; S="$ROOT/.claude/skills/framer-recon"; "$ROOT/.
 **PHASE after**: copy the merged `harness/` into the copy as step 1 says,
 then run the after queue the same way, with `--tests harness` in place of
 `--tests sut` and the log dir `after/`. The verb loads the harness's
-packages through `js-deps.sh` itself. Its results go through `rows` to
-`mutants-harness.tsv` as in step 3.
+packages through `js-deps.sh` itself. Its results, `mutate <copy> --tests
+harness --results`, go through `rows` to `mutants-harness.tsv` as in step 3.
+The verb keeps each `--tests` set's statuses apart, so a results call
+names the set its runs did. In ts-smoke-2 `INC_RESULTS` named none, read
+the empty `sut` set, and every per-merge job ran its mutants and counted
+none (testFramer-2fw.13).
 
 **PHASE inc-setup**: copy the before copy as step 1 says (its
 `.stryker-lane/` comes along), copy main's `harness/` in, and write
@@ -897,7 +932,7 @@ packages through `js-deps.sh` itself. Its results go through `rows` to
 ```bash
 L="$ROOT/.framer/logs/mutation"; cat > "$L/inc/tool.env" <<'ENV'
 INC_CMD='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --tests harness'
-INC_RESULTS='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --results'
+INC_RESULTS='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --tests harness --results'
 INC_PREFLIGHT='"$ROOT/.framer/scripts/mutate" "$ROOT/.framer/logs/mutation/inc/work" --tests harness --preflight'
 INC_ABORT='baseline failed'
 INC_ENV=

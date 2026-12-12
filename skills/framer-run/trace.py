@@ -5,6 +5,7 @@ usage: trace.py covers DATA JSON|- ROOT
        trace.py tests ROOT
        trace.py junit RUNDIR ...
        trace.py kills KILLDIR MUTANTS_TSV [OUTDIR]
+       trace.py kills-mutate KILLDIR MUTANTS_TSV OUTDIR
        trace.py table ROOT
 
 covers reads a coverage.py data file recorded with test contexts
@@ -33,6 +34,14 @@ under a mutant after passing at base. MUTANTS_TSV gives each mutant's file.
 OUTDIR gets kill-results.tsv, each test's result under each mutant
 (killed, survived or not run, with why), and kills-notrun.tsv, the mutants
 no test ran under. A collection error is not run, never survived.
+
+kills-mutate gives the same output from trace.sh kills --mutate, which
+runs the mutate verb once a test in place of an apply and a harness run
+(testFramer-2fw.14). KILLDIR/ids.txt holds the mutants every call ran.
+Call k ran them against the one test id in KILLDIR/t<k>.ids, with its
+stdout in t<k>.out and its exit in t<k>.rc. KILLDIR/cut.txt names the
+tests the budget cut. A mutant none of the run tests killed is not run
+when tests were cut, since a cut one might have.
 
 table joins each test's provenance block (provenance.py list) with the
 measures under ROOT/.framer/logs/trace/ (covers.tsv, reruns.tsv, kills.tsv,
@@ -260,9 +269,81 @@ def kill_runs(kdir, files, misplaced=None):
     return out
 
 
-def cmd_kills(kdir, mtsv, outdir=None):
+# mutate's words (VERBS.md) for a test that failed under the mutant, and
+# for one that ran and passed or never reached it. Any other word is a run
+# that tested nothing, such as compile-error, so not run.
+DEAD = ("killed", "timeout", "segfault")
+LIVE = ("survived", "no-tests")
+
+
+def test_key(tid):
+    """A file::name test id as JUnit's (classname, name), as run-layer's JUnit names it.
+
+    The classname is the file's path dotted, without its extension, and any
+    class part of the name after it. junit_key_matches and the kill check's
+    new-test match both read it.
+    """
+    f, _, rest = tid.partition("::")
+    parts = rest.split("::")
+    cl = os.path.splitext(f)[0].replace("/", ".")
+    return ".".join([cl] + parts[:-1]), parts[-1]
+
+
+def call_why(rc, out, log):
+    """Why a mutate call with exit RC tested nothing, from its stdout lines."""
+    nm = next((l for l in out if l.startswith("not measured:")), "")
+    if rc == "2":
+        return nm or "mutate exited 2"
+    if rc == "3":
+        why = next((l for l in out[1:] if l.strip()), "")
+        return "the baseline failed" + (f": {why[:160]}" if why else "")
+    if rc in ("124", "137"):
+        return "mutate ran past its time"
+    return f"mutate exited {rc or 'with no code'}, see {log}"
+
+
+def mutate_runs(kdir, files):
+    """Each mutate call under KDIR as kill_runs' rows, and the mutants the budget left unmeasured."""
+    ids = [l.strip() for l in read_text(os.path.join(kdir, "ids.txt")).splitlines() if l.strip()]
+    cut = [l for l in read_text(os.path.join(kdir, "cut.txt")).splitlines() if l.strip()]
+    out = []
+    calls = glob.glob(os.path.join(kdir, "t*.ids"))
+    for p in sorted(calls, key=lambda x: int(re.sub(r"\D", "", os.path.basename(x)) or 0)):
+        stem = p[:-len(".ids")]
+        cl, n = test_key(read_text(p))
+        rc = read_text(stem + ".rc")
+        lines = read_text(stem + ".out").splitlines()
+        got = {}
+        for l in lines:
+            parts = l.split("\t")
+            if len(parts) == 2:
+                got[parts[0]] = parts[1].strip()
+        why = "" if rc == "0" else call_why(rc, lines, stem + ".log")
+        for mid in ids:
+            st = got.get(mid)
+            if why:
+                r, w = "not run", why
+            elif st in DEAD:
+                r, w = "killed", ""
+            elif st in LIVE:
+                r, w = "survived", ""
+            elif st is None:
+                r, w = "not run", "mutate printed no status for it"
+            else:
+                r, w = "not run", f"mutate read it {st}"
+            out.append([mid, files.get(mid, ""), cl, n, r, w])
+    short = {}
+    if cut:
+        dead = {r[0] for r in out if r[4] == "killed"}
+        for mid in ids:
+            if mid not in dead:
+                short[mid] = f"the budget cut {len(cut)} of its {len(cut) + len(calls)} tests, and none that ran killed it"
+    return out, short
+
+
+def cmd_kills(kdir, mtsv, outdir=None, mutate=False):
     files = mutant_files(mtsv)
-    runs = kill_runs(kdir, files)
+    runs, short = mutate_runs(kdir, files) if mutate else (kill_runs(kdir, files), {})
     print("mutant\tfile\tclassname\tname")
     for r in runs:
         if r[4] == "killed":
@@ -280,6 +361,10 @@ def cmd_kills(kdir, mtsv, outdir=None):
                 notrun.setdefault(r[0], r[5])
             else:
                 ran.add(r[0])
+        for m, why in short.items():
+            if m in ran:
+                ran.discard(m)
+                notrun[m] = why
         with open(os.path.join(outdir, "kills-notrun.tsv"), "w", encoding="utf-8") as f:
             for m, why in notrun.items():
                 if m not in ran:
@@ -1088,8 +1173,10 @@ def main(argv):
         return cmd_junit(argv[2:])
     if len(argv) == 5 and argv[1] == "kills":
         return cmd_kills(*argv[2:])
+    if len(argv) == 5 and argv[1] == "kills-mutate":
+        return cmd_kills(*argv[2:], mutate=True)
     if len(argv) < 2 or argv[1] not in cmds or len(argv) - 2 != cmds[argv[1]][1]:
-        print("\n".join(__doc__.split("\n")[2:8]), file=sys.stderr)
+        print("\n".join(__doc__.split("\n")[2:9]), file=sys.stderr)
         return 2
     return cmds[argv[1]][0](*argv[2:])
 

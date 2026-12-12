@@ -10,7 +10,7 @@
 # env: MUTATE_TIMEOUT_MS=5000  StrykerJS's timeoutMS a mutant
 # env: MUTATE_TIMEOUT_FACTOR=1.5  StrykerJS's timeoutFactor
 # env: MUTATE_SECONDS=  a cap on one call's wall time (empty: none)
-# env: MUTATE_PREFLIGHT_CMD=  the preflight for a runner other than tap: a command run from the copy, the test files its "$@", writing JUnit to $JUNIT
+# env: MUTATE_PREFLIGHT_CMD=  the preflight: a command run from the copy, the test files its "$@", writing JUnit to $JUNIT (empty: the body's own for tap, vitest, and jest with jest-junit in the copy)
 # env: MUTATE_PREFLIGHT_SECONDS=600  a cap on each preflight run
 # env: MUTATE_STRYKER_CONFIG=  JSON merged into each run's config, such as {"mochaOptions":{"require":["tsx"]}}
 # env: MUTATE_JS_DEPS=  the folder js-deps.sh installs the harness's packages in (empty: deps/js beside the copy)
@@ -39,10 +39,15 @@
 # .stryker-lane/, never in sut/. strykerjs.py beside lib.sh does the work.
 #
 # Another runner is one setting away: MUTATE_RUNNER=mocha, jest or vitest
-# with its @stryker-mutator plugin in the copy, and for a preflight with
-# JUnit, MUTATE_PREFLIGHT_CMD, such as
-# 'npx --no-install vitest run --reporter=junit --outputFile="$JUNIT" "$@"' or
+# with its @stryker-mutator plugin in the copy. vitest's preflight runs
+# vitest with its junit reporter, and jest's runs jest-junit when the copy
+# has it. For mocha, or jest without it, MUTATE_PREFLIGHT_CMD gives a
+# preflight with JUnit, such as
 # 'npx --no-install mocha --reporter xunit --reporter-option output="$JUNIT" "$@"'.
+# --tests harness on vitest runs with a vitest config mutate writes in the
+# copy's .stryker-lane/: the project's own, with only the harness globs
+# included. In ts-smoke-1 the project's include matched no harness test
+# (testFramer-2fw.13).
 set -uo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 recon=$here/../../framer-recon

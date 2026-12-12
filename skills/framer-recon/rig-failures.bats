@@ -177,3 +177,31 @@ holds() {
   holds profiles/python.md 'through `\$FRAMER_SUT`, never `Path\(__file__\)\.parents\[\]`'
   holds skills/framer-work/SKILL.md 'A `char` entry under `Proposed:` quotes one run on a `Ran:` line'
 }
+
+# ts-smoke-2 (2026-12-12): StrykerJS's verb keeps each --tests set's
+# statuses apart. INC_RESULTS named no set, read the empty sut one, and
+# every per-merge job ran its mutants and counted none (testFramer-2fw.13).
+@test "StrykerJS's per-merge and after results name the harness set their runs used" {
+  holds agents/framer-recon-mutation.md "INC_RESULTS='\"\\\$ROOT/\.framer/scripts/mutate\" \"\\\$ROOT/\.framer/logs/mutation/inc/work\" --tests harness --results'"
+  holds agents/framer-recon-mutation.md 'Its results, `mutate <copy> --tests harness --results`'
+  ! grep -qE "^INC_RESULTS='\"\\\$ROOT/\.framer/scripts/mutate\" [^ ]+ --results'" "$REPO/agents/framer-recon-mutation.md"
+}
+
+# java-smoke-2 (2026-12-12): the written PIT mutate found harness tests only
+# under harness/<layer>/src/test/java, but the harness lays them flat, so
+# every kill check read not measured (testFramer-2fw.14).
+@test "a written JVM mutate takes a test's class from its package line, wherever the harness lays it" {
+  holds agents/framer-recon-mutation.md 'each its package line and file name'
+  holds agents/framer-recon-mutation.md 'never find it by a path pattern'
+  holds agents/framer-recon-mutation.md 'a copy of one SUT test at `harness/unit/<Name>Test\.java`'
+  holds skills/framer-verbs/VERBS.md 'class is its package line and its file name, not its path'
+  ! grep -q 'harness/unit/src/test/java/a/BTest.java' "$REPO/skills/framer-verbs/VERBS.md"
+}
+
+# java-smoke-2 (2026-12-12): the written judge read killingTests' child
+# elements, found none, and called every kill survived. Its proof used a
+# survived id, so it couldn't tell (testFramer-2fw.14).
+@test "a written PIT judge reads killingTests' text, and the mutate proof wants an id read killed" {
+  holds agents/framer-recon-mutation.md "the element's text, the tests joined by \`\|\`, not child elements"
+  holds agents/framer-recon-mutation.md 'Pick an id the suite kills, so the proof wants `killed`'
+}
